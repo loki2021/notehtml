@@ -1,0 +1,15 @@
+# 本地 ASR 模型缓存（约 464M，绝不能推到远端）
+_models/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 截帧/下载的临时媒体（成品只发 book.html + images/）
+*.mp4
+!*/video_source.mp4
+video_source.mp4
+audio.m4a
+*.tmp.png
