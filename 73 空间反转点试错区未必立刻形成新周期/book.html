@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空间龙的冰点与试错区：为什么压缩到二板未必立刻出新周期</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">空间龙的冰点与试错区：为什么压缩到二板未必立刻出新周期</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：73 空间反转点试错区未必立刻形成新周期</li>
+<li><strong>视频时长</strong>：00:16:59</li>
+<li><strong>核心内容</strong>：空间龙高度图（Excel 统计的连续涨停高度）如何读；顶到底「空间压缩、每天空间龙都不同」与底到顶「空间打开、多条龙竞争且有淘汰」的不对称；反转点/冰点/拐点对大盘与板块（医药 9 月 27 日）的巨大意义，以及它在空间龙高度图上为什么要打折扣；为什么二板才是硬约束的冰点、二板直接走到十板的妖股传统；反复试错轮动中「突破五板才算新周期龙」与「中通周期」；反转点只能说明情绪差、龙头断板也未必变差；跟风高标的核按钮才是退潮的先行信号；高度图为什么火，以及 5000 只股票里只有约 1% 能涨停的概率账。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与数字与画面不符，已按视频画面与 A 股常识逐处校正。主要校正如下——「XL」→<strong>Excel</strong>（画面为 WPS 表格）；「800/600/500/400/300/200」等→<strong>8 板/6 板/5 板/4 板/3 板/2 板</strong>（画面纵轴为「一」到「八」的板数刻度）；「进击」→<strong>晋级</strong>；「手板」→<strong>首板</strong>；「二版/三版/十版/13 版」→<strong>二板/三板/十板/13 板</strong>；「打车扣」→<strong>打折扣</strong>；「兵点」→<strong>冰点</strong>；「老龙已领」→<strong>老龙以岭（以岭药业 002603，画面左上角标题栏可见，2022 年 12 月 2 日收 42.95）</strong>；「一药 / 一要」→<strong>医药</strong>（画面为申万医药指数 399933，讲义原文亦作「医药」）；「上正指数」→<strong>上证指数</strong>（999999）；「实业底」→<strong>4 月底</strong>（画面为 2022 年上证 2863.65 一线的极弱低点）；「腰骨」→<strong>妖股</strong>；「铃掌龙 / 凌掌鼓 / 领掌股 / 遗领」→<strong>领涨龙 / 领涨股</strong>；「砸毛 / 杂毛」→<strong>杂毛</strong>；「河岸牛 / 何安妞 / 开刀附就 / 和的这么厉害」→<strong>核按钮</strong>（开盘直接大幅低开下砸）及「核得这么厉害」；「纸面化」→<strong>字面化</strong>；「申期制」→<strong>神奇制药</strong>（600613，画面左上角标题栏可见）；「遗领」→<strong>以岭</strong>（以岭药业 002603，画面为 2022 年 11 月 21 日分时图）；「出妖龙概率很大」「首板必有晋级」等以画面讲义为准。数字「21、13、12、10」等为 Excel 表格顶部逐日数值，原字幕未口述其含义，本书按画面原样保留、不作解释。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">空间高度图：压缩与打开的两种走法</a></li>
+<li><a href="#2">反转点对大盘与板块的意义：上证与医药</a></li>
+<li><a href="#3">但在空间龙高度图上，反转点要打折扣</a></li>
+<li><a href="#4">哪个高度才算冰点：压到二板才是硬约束</a></li>
+<li><a href="#5">反复试错：二板、三板、四板的拉锯</a></li>
+<li><a href="#6">周期龙的目标：超越前面最近的周期龙高度</a></li>
+<li><a href="#7">反转点只说明情绪差；龙头断板也未必说明情绪差</a></li>
+<li><a href="#8">试错区与轮动区：压缩到二板也未必立马出新周期</a></li>
+<li><a href="#9">退潮的判定：看跟风高标的核按钮，而不是看龙头断板</a></li>
+<li><a href="#10">高度图为什么这么火：一场概率极低的赌局</a></li>
+</ol>
+<h2 id="1">1 空间高度图：压缩与打开的两种走法</h2>
+<p><em>(参考时间: 00:00:01)</em> 前面我们把空间龙以及跟在它后面的小弟们，全部统计到一张 Excel 表里，做成了这张<strong>空间高度图</strong>。所谓「空间」，指的就是涨停板的高度——一只股票连续涨停的数量；所谓「空间龙」，就是当下连续涨停板数最高的那只个股。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="空间高度图：从顶一路压缩到底的蓝色柱状图" loading="lazy">
+  <p class="video-caption">📷 空间高度图：从顶一路压缩到底的蓝色柱状图<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>这张图的读法是：纵轴是板数（一板到八板），横轴是日期，蓝色柱子就是每一天市场的空间高度。从顶部一路慢慢压缩到底，这就叫<strong>空间压缩</strong>；从底部一路往上顶，就叫<strong>空间打开</strong>。</p>
+<h3 id="11">1.1 顶到底：空间压缩，每天空间龙都不同</h3>
+<p>在高度不断下降的过程中，每一天的空间龙<strong>都不同</strong>。道理很直白：昨天那条龙如果断板了，它的高度就归零了，今天最高的那一档自然换成它的后排。所以只要处在空间压缩的阶段，每天的空间龙一定都在换人。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_35.avif" alt="顶到底：空间压缩，每天空间龙都不同" loading="lazy">
+  <p class="video-caption">📷 顶到底：空间压缩，每天空间龙都不同<br><a href="video_source.mp4#t=35" target="_blank" rel="noopener">回到原视频 (00:00:35)</a></p>
+</div>
+
+<h3 id="12">1.2 底到顶：空间打开，多条龙竞争、晋级有淘汰</h3>
+<p>反过来，从底到顶空间打开的时候，每天的空间龙是不是就相同了？<strong>也不一定。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_50.avif" alt="底到顶：空间打开，多条龙竞争，晋级的时候可能有淘汰" loading="lazy">
+  <p class="video-caption">📷 底到顶：空间打开，多条龙竞争，晋级的时候可能有淘汰<br><a href="video_source.mp4#t=50" target="_blank" rel="noopener">回到原视频 (00:00:50)</a></p>
+</div>
+
+<p>比如这个位置同时有三条龙在竞争，结果只有两条晋级；再往后，这两条龙里又只有一条继续晋级。所以从底到顶的过程中，多条龙是<strong>竞争关系</strong>，晋级的时候是<strong>有淘汰</strong>的，空间的归属未必一致。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[空间高度图] --&gt; B[顶到底：空间压缩]
+  A --&gt; C[底到顶：空间打开]
+  B --&gt; D[昨天的龙断板 → 高度归零]
+  D --&gt; E[每天的空间龙都不同]
+  C --&gt; F[多条龙同时竞争]
+  F --&gt; G[晋级有淘汰：三条龙 → 两条 → 一条]
+  G --&gt; H[空间龙归属未必一致]
+</code></pre></div>
+
+<p><em>(参考时间: 00:01:16)</em> 我们研究大盘、研究个股、研究板块，最喜欢抓的就是<strong>最低点</strong>——拐点、冰点、反转点、回转点，这几个词说的是同一个意思。抄底抄到那个底，后面就是上涨。</p>
+<h2 id="2">2 反转点对大盘与板块的意义：上证与医药</h2>
+<p>反转点之后，后面一般是<strong>长期上涨</strong>。就拿上证指数来说：前面我们讲过的那一次极弱，这个位置就是反转点，后面大盘长期上涨；4 月底（2863.65）这个地方也是一个极弱、一个反转点，大盘后面同样是长期上涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_35.avif" alt="上证指数日线：3730.84 高点与 2863.65 低点，两次极弱即反转点" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：3730.84 高点与 2863.65 低点，两次极弱即反转点<br><a href="video_source.mp4#t=95" target="_blank" rel="noopener">回到原视频 (00:01:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_45.avif" alt="4 月底的极弱低点：反转点之后大盘长期上涨" loading="lazy">
+  <p class="video-caption">📷 4 月底的极弱低点：反转点之后大盘长期上涨<br><a href="video_source.mp4#t=105" target="_blank" rel="noopener">回到原视频 (00:01:45)</a></p>
+</div>
+
+<p>所以抓反转点，是股市里非常重要的一个部分。</p>
+<p>板块层面也一样，而且更典型。独立的板块，例如<strong>医药</strong>，长期下跌、跌得非常惨；但在 9 月 27 日——其实应该说是 <strong>9 月 26 日</strong>——就已经可以断定这个位置是一个反转点了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_05.avif" alt="申万医药指数（399933）日线：长期下跌后在 2022 年 9 月 27 日反转" loading="lazy">
+  <p class="video-caption">📷 申万医药指数（399933）日线：长期下跌后在 2022 年 9 月 27 日反转<br><a href="video_source.mp4#t=125" target="_blank" rel="noopener">回到原视频 (00:02:05)</a></p>
+</div>
+
+<p>为什么能这么早断定？因为 <strong>9 月 26 日晚上，「放开」的新闻已经出来了</strong>。所以到了 9 月 27 日，医药就已经开始暴涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_20.avif" alt="申万医药指数 2022 年 9 月 27 日分时图：开盘即一路上行" loading="lazy">
+  <p class="video-caption">📷 申万医药指数 2022 年 9 月 27 日分时图：开盘即一路上行<br><a href="video_source.mp4#t=140" target="_blank" rel="noopener">回到原视频 (00:02:20)</a></p>
+</div>
+
+<p>而这一个预期是<strong>长期的</strong>，是一个<strong>二级预期</strong>，所以直接就能断定这个板块的反转。于是医药是<strong>逆着大盘往上走</strong>的：大盘即使在 9 月 27 日之后，上证还在一个下跌的过程中（2885.09 一线还在往下探），医药板块却已经提前反转了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="上证指数在 9 月 27 日之后仍在下跌，医药已提前反转" loading="lazy">
+  <p class="video-caption">📷 上证指数在 9 月 27 日之后仍在下跌，医药已提前反转<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>放开这件事最受益的，肯定还是老龙<strong>以岭</strong>（以岭药业 002603）。9 月 27 日之后消息不断发酵，股价不断往上走，现在还在 40 多块钱的位置横盘。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_55.avif" alt="以岭药业（002603）日线：9 月 27 日启动，现仍在 42.95 一线横盘" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：9 月 27 日启动，现仍在 42.95 一线横盘<br><a href="video_source.mp4#t=175" target="_blank" rel="noopener">回到原视频 (00:02:55)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[9 月 26 日晚：放开新闻出台] --&gt; B[9 月 27 日：医药板块开盘暴涨]
+  B --&gt; C[预期是长期的 → 二级预期]
+  C --&gt; D[直接断定板块反转]
+  D --&gt; E[医药逆大盘上行]
+  E --&gt; F[上证 9 月 27 日后仍在下跌]
+  E --&gt; G[老龙以岭药业持续走高，40 多元横盘]
+</code></pre></div>
+
+<p>我们看到一个冰点、拐点、最低点、反转点，它对大盘和板块的巨大作用是不言而喻的——能抄到最低点、能抄到一个拐点，那肯定是非常好的。</p>
+<h2 id="3">3 但在空间龙高度图上，反转点要打折扣</h2>
+<p><em>(参考时间: 00:03:13)</em> 问题是：如果我们研究的是<strong>空间龙的高度图</strong>，反转点还有这么大的作用吗？</p>
+<p>先看从顶到底这一段：我们发现每天的空间龙都不同。这是肯定的——昨天这一条龙如果断板了，它的高度就归零了，剩下的最高档肯定是它的后排。所以一旦处于空间压缩的情况，每天的空间龙都不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_25.avif" alt="Excel 高度图：顶到底阶段每天的空间龙都换人" loading="lazy">
+  <p class="video-caption">📷 Excel 高度图：顶到底阶段每天的空间龙都换人<br><a href="video_source.mp4#t=205" target="_blank" rel="noopener">回到原视频 (00:03:25)</a></p>
+</div>
+
+<p>而晋级的时候，又因为是多条龙在竞争，它也有淘汰，你也未必能买到最后那一条。所以单纯从空间龙的图来看——当然这张图上肯定每一个都要标出来，最高板具体有几条龙——它的作用<strong>肯定要打折扣</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_53.avif" alt="讲义要点：单纯研究反转点、冰点，在空间龙图上要打折扣" loading="lazy">
+  <p class="video-caption">📷 讲义要点：单纯研究反转点、冰点，在空间龙图上要打折扣<br><a href="video_source.mp4#t=233" target="_blank" rel="noopener">回到原视频 (00:03:53)</a></p>
+</div>
+
+<p>结论就是：<strong>单纯研究反转点、冰点，在空间龙高度图（也就是这种情绪周期表）上是要打折扣的。</strong> 讲义上写得更直白——如果后面不能继续晋级，那这个反转点就<strong>毫无意义</strong>。</p>
+<h2 id="4">4 哪个高度才算冰点：压到二板才是硬约束</h2>
+<p><em>(参考时间: 00:04:11)</em> 我们举一个例子。假设空间从 8 板一直降到 6 板，降到 5 板，降到 4 板，降到 3 板。好了，那你说哪个位置是最低点、是反转点？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_15.avif" alt="Excel 高度图：空间从 8 板一路压到 3 板、2 板" loading="lazy">
+  <p class="video-caption">📷 Excel 高度图：空间从 8 板一路压到 3 板、2 板<br><a href="video_source.mp4#t=255" target="_blank" rel="noopener">回到原视频 (00:04:15)</a></p>
+</div>
+
+<p>在空间龙上，这个地方就是有一条龙要晋级——<strong>不知道</strong>。你说它会不会往 2 板走？有可能；往 3 板走？也有可能；往 4 板走呢？也有可能。都不知道。</p>
+<p>所以这个位置我们只能<strong>看下一天</strong>。假设这个 3 板的晋级到 4 板了，好，那这个 4 板如果一直往 5、6、7、8、9 板走，那这个位置肯定是个拐点、肯定是个反转点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_45.avif" alt="假设 3 板晋级到 4 板并一路往上：这个位置就是拐点" loading="lazy">
+  <p class="video-caption">📷 假设 3 板晋级到 4 板并一路往上：这个位置就是拐点<br><a href="video_source.mp4#t=285" target="_blank" rel="noopener">回到原视频 (00:04:45)</a></p>
+</div>
+
+<p>但问题是——<strong>我们不知道</strong>。如果我们知道这个位置是个拐点，而且它还能往上走 10 个板，那这个位置我们肯定干了，对不对？没有那么容易。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="前一天的 2、3、4 板全断：空间只能靠首板晋级来重建" loading="lazy">
+  <p class="video-caption">📷 前一天的 2、3、4 板全断：空间只能靠首板晋级来重建<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<p>而且往往有可能 <strong>2、3、4 板全断</strong>，下一天就是首板晋级：最后在前一天的 2、3、4 板全断了，下一天空间就压缩到 2 板了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_40.avif" alt="只要能够降到 2 板高度，下一天必然会晋级" loading="lazy">
+  <p class="video-caption">📷 只要能够降到 2 板高度，下一天必然会晋级<br><a href="video_source.mp4#t=340" target="_blank" rel="noopener">回到原视频 (00:05:40)</a></p>
+</div>
+
+<p>那我们前面定的这个假设就错了——因为我们定的假设是「不可能还会更低」，所以这地方肯定不是一个冰点、不是一个反转点。</p>
+<p>那这个位置就是：有同志问，还有没有可能它继续降到 1 板？<strong>不可能。</strong> 以你现在中国股市的流动性，只要是能够降到 2 板的高度，下一天绝对是会晋级的。</p>
+<p>就是说如果你运气好，你遇到了某一天，前一天的 2、3、4 板全断了，你打了那个首板进 2 板、还板了（封住了），然后这一天你就是打了那个 2 板，你下一天肯定是赚钱的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="二板直接走到十板的股在历史上非常多" loading="lazy">
+  <p class="video-caption">📷 二板直接走到十板的股在历史上非常多<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<p>而且这种情况下一般都比较少出现；往往一旦出现，都代表着<strong>情绪到了一个最差的时候</strong>。而且在情绪那么差的时候，昨天的 2、3、4 都死了，还能在这种情况下晋级的，那也都是比较好的股。而且在历史上，<strong>2 板直接走到 10 板的股是非常多的</strong>。</p>
+<p>所以玩龙头战法、打板的这些人，非常喜欢在 2 板的时候去搏一把——我去搏它一把。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="空间压到 2 板之后，下一天必然有票晋级" loading="lazy">
+  <p class="video-caption">📷 空间压到 2 板之后，下一天必然有票晋级<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<p>所以空间高度主要压到 2 板，下一天一定是有一只要晋级的。因为这个历史的多次记忆，留给这些打板的同志、包括玩龙头战法、玩情绪、玩空间龙的，是<strong>深刻的烙印</strong>——这个时候一定要去搏一把，一定要去搏一把。所以 3 板肯定是能顶死好几只的，应该好几只都能被顶死的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_58.avif" alt="3 板位置：好几只都能被顶死" loading="lazy">
+  <p class="video-caption">📷 3 板位置：好几只都能被顶死<br><a href="video_source.mp4#t=418" target="_blank" rel="noopener">回到原视频 (00:06:58)</a></p>
+</div>
+
+<p>所以我们说，从一个高度一直往下打，如果说打到 2 板，那这一段的下降基本上就已经结束了；这个位置我们就可以直接定位为一个<strong>反转点——空间龙头的反转点</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[空间从 8 板一路压到 3 板] --&gt; B{哪一档是反转点?}
+  B --&gt; C[3 板位置：不知道，只能看下一天]
+  C --&gt; D{下一天 3 板是否晋级为 4 板?}
+  D -- 晋级并一路向上 --&gt; E[事后确认：这就是拐点/反转点]
+  D -- 2、3、4 板全断 --&gt; F[空间进一步压到 2 板]
+  F --&gt; G[原假设作废：这个位置不是冰点]
+  G --&gt; H[但 2 板是硬约束：不可能再降到 1 板]
+  H --&gt; I[下一天必然有票晋级 → 2 板即空间龙头的反转点]
+</code></pre></div>
+
+<p>一句话记：<strong>二板一定冰点</strong>——情绪到了最差的时候后面变好，别人都死了他还优秀，首板必有晋级，出妖龙的概率很大。</p>
+<h2 id="5">5 反复试错：二板、三板、四板的拉锯</h2>
+<p><em>(参考时间: 00:07:15)</em> 但是你说它能一直往上走吗？<strong>也不一定。</strong></p>
+<p>假如说我们先晋级了，晋级到 3 板了，结果他又断了——也就是前一天的 2 板、3 板，下一天又都没晋级，最后还是前一天的首板晋级了几个 2 板。这种情况下又回到了 2 板的一个高度。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_25.avif" alt="晋级到 3 板之后又断板，空间重新回到 2 板" loading="lazy">
+  <p class="video-caption">📷 晋级到 3 板之后又断板，空间重新回到 2 板<br><a href="video_source.mp4#t=445" target="_blank" rel="noopener">回到原视频 (00:07:25)</a></p>
+</div>
+
+<p>但是这个 2 板的高度我们看，跟前面那都<strong>不是一只股</strong>了，肯定对不对。因为我们本来想的是打这个 3 板，结果这个 3 板他没晋级，他又下来了；那这个 2 板又是前一天的首板晋级的。那这样的话就又回到过去了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_50.avif" alt="回到 2 板：这一批 2 板已经不是前面那一批股" loading="lazy">
+  <p class="video-caption">📷 回到 2 板：这一批 2 板已经不是前面那一批股<br><a href="video_source.mp4#t=470" target="_blank" rel="noopener">回到原视频 (00:07:50)</a></p>
+</div>
+
+<p>但是我们不管怎么样，这个位置他又回到 2 板，所以下一天一定有 3 板进去的；我们讲说他又进到 4 板，然后又空间降到 3 板的高度、降到 2 板，那肯定又得上 3 板；假如说又上了 4 板，又降到 2 板了；2 板再上 3 板，再上 4 板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_05.avif" alt="反复在 2 板、3 板、4 板之间拉锯" loading="lazy">
+  <p class="video-caption">📷 反复在 2 板、3 板、4 板之间拉锯<br><a href="video_source.mp4#t=485" target="_blank" rel="noopener">回到原视频 (00:08:05)</a></p>
+</div>
+
+<p>好，这一次这个 4 板<strong>终于有一只能进到 5 板的高度了</strong>。只要他一旦能突破 5 板，那他就突破了左边两个 4 板都没能上去的这个高度，我们就把它叫作一个新的<strong>空间高度情绪周期龙</strong>，那他就开启了新的空间高度情绪周期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_25.avif" alt="突破 5 板：越过左边两个 4 板的高度，开启新周期" loading="lazy">
+  <p class="video-caption">📷 突破 5 板：越过左边两个 4 板的高度，开启新周期<br><a href="video_source.mp4#t=505" target="_blank" rel="noopener">回到原视频 (00:08:25)</a></p>
+</div>
+
+<p>那 4 板这种叫不叫新的周期龙？他一般是<strong>不叫</strong>的，因为 4 板的高度领导力还是有限。像过去的那些妖股，13 板的、12 板的都有，4 板还是未免有点寒碜了。所以一般还是从 5 板开始算——当然每个人都不一样，每个人的看法都是不一样的。这个地方 4 板只能说他<strong>有希望</strong>，他如果下一天晋级了，那可能就打开了一个新的周期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="4 板只是有希望：领导力有限，一般从 5 板开始算" loading="lazy">
+  <p class="video-caption">📷 4 板只是有希望：领导力有限，一般从 5 板开始算<br><a href="video_source.mp4#t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<p>而这个周期的名字，一般就是<strong>以这只股票来命名</strong>的，就像我们「中通」的周期——伟大的龙头<strong>中通客车 13 个涨停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_16.avif" alt="以周期龙的名字命名周期：伟大的龙头中通客车 13 个涨停" loading="lazy">
+  <p class="video-caption">📷 以周期龙的名字命名周期：伟大的龙头中通客车 13 个涨停<br><a href="video_source.mp4#t=556" target="_blank" rel="noopener">回到原视频 (00:09:16)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[2 板冰点] --&gt; B[晋级 3 板后断板]
+  B --&gt; C[回到 2 板，但已不是同一批股]
+  C --&gt; D[再上 3 板、再上 4 板、又降到 2 板]
+  D --&gt; E[反复试错轮动]
+  E --&gt; F{终于有一只 4 板晋级 5 板?}
+  F -- 是 --&gt; G[突破左边两个 4 板的高度]
+  G --&gt; H[新的空间高度情绪周期龙，开启新周期]
+  F -- 否 --&gt; E
+  H --&gt; I[周期以这只股票命名：中通客车 13 板]
+</code></pre></div>
+
+<h2 id="6">6 周期龙的目标：超越前面最近的周期龙高度</h2>
+<p><em>(参考时间: 00:09:19)</em> 不过这个只是我们研究问题的一个角度——以空间板的角度来看，它确实是龙头。</p>
+<p>那这个周期龙的上涨，他就有一个<strong>目标</strong>：目标就是<strong>超越前面最近的周期龙的高度</strong>。也就是前面是一个 8 板高度，他的一个目标——也就是我们后面不论有多远，他的目标肯定还是要超越这个 8 板的周期。但是不一定能不能成功。他现在 5 板吧，他必须再往上涨 4 个板，才能够超越这个周期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_40.avif" alt="周期龙的目标：超越前面最近的周期龙高度" loading="lazy">
+  <p class="video-caption">📷 周期龙的目标：超越前面最近的周期龙高度<br><a href="video_source.mp4#t=580" target="_blank" rel="noopener">回到原视频 (00:09:40)</a></p>
+</div>
+
+<p>所以很多人有时候看到有些朋友拿股票都拿到 7 个板了，怎么还不走？说明他的<strong>角度可能不同</strong>。以我们普通人的角度来看，可能这个位置已经很高了，我想卖掉、我想兑现了；但是他可能觉得上一个周期是 8 板高度，我非常看好这个周期，我觉得这个周期能超过上个周期的高度，能再进一个 8 板到 9 板，那可能最后就如愿了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_10.avif" alt="拿到 7 板还不走：他的角度是「超越上一周期的 8 板」" loading="lazy">
+  <p class="video-caption">📷 拿到 7 板还不走：他的角度是「超越上一周期的 8 板」<br><a href="video_source.mp4#t=610" target="_blank" rel="noopener">回到原视频 (00:10:10)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph LR
+  A[新周期龙出现：当前 5 板] --&gt; B[目标：超越前面最近的周期龙 8 板]
+  B --&gt; C[还需再涨 4 个板]
+  C --&gt; D{能否成功?}
+  D -- 成功 --&gt; E[超越 8 板，周期延续到 9 板]
+  D -- 失败 --&gt; F[周期结束]
+  B --&gt; G[普通人视角：7 板已经很高，兑现离场]
+  B --&gt; H[周期视角：看好超越上一周期，继续持有]
+</code></pre></div>
+
+<h2 id="7">7 反转点只说明情绪差；龙头断板也未必说明情绪差</h2>
+<p><em>(参考时间: 00:10:25)</em> 所以这个空间板的反转点一旦出现，能说明情绪会持续变好吗？<strong>不能。</strong></p>
+<p>它只能说明<strong>现在情绪很差</strong>；也只能说明在这个位置的那两只股——2 板的股基本上肯定是能晋级的——但并不能说明别的问题，<strong>什么问题都说明不了</strong>。它并不能保证这个 3 板还能继续往上晋，这是不能的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_35.avif" alt="反转点只能说明当下情绪很差" loading="lazy">
+  <p class="video-caption">📷 反转点只能说明当下情绪很差<br><a href="video_source.mp4#t=635" target="_blank" rel="noopener">回到原视频 (00:10:35)</a></p>
+</div>
+
+<p>所以你只能说明这个位置是个<strong>你可以去试试错</strong>、或者说一个<strong>轮动</strong>的位置，总之是情绪很差的一个地方。他如果不能往上去走的话，那肯定是不行的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_55.avif" alt="反转点只是试错位、轮动位" loading="lazy">
+  <p class="video-caption">📷 反转点只是试错位、轮动位<br><a href="video_source.mp4#t=655" target="_blank" rel="noopener">回到原视频 (00:10:55)</a></p>
+</div>
+
+<p>那也就是说，反过来讲：这个位置 8 板的龙头一旦断板了，我们能说情绪就一定变差了吗？<strong>也是不能的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_20.avif" alt="8 板龙头断板，未必说明情绪变差" loading="lazy">
+  <p class="video-caption">📷 8 板龙头断板，未必说明情绪变差<br><a href="video_source.mp4#t=680" target="_blank" rel="noopener">回到原视频 (00:11:20)</a></p>
+</div>
+
+<p>如果这个龙头，即使他断板了、高度一直往下打，但是<strong>这个龙头并没有跌</strong>，龙头还可能以一种另外的方式慢慢的再往上长，那你也不能说情绪变差了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_40.avif" alt="龙头断板但没有跌：以另一种方式慢慢往上长" loading="lazy">
+  <p class="video-caption">📷 龙头断板但没有跌：以另一种方式慢慢往上长<br><a href="video_source.mp4#t=700" target="_blank" rel="noopener">回到原视频 (00:11:40)</a></p>
+</div>
+
+<p>所以：<strong>反转点未必能说明情绪是变好的，龙头断板了也未必能说明情绪是在变差了。</strong> 当然了，那肯定有龙头还是不断的好，但是它断了也不能说明就是要暴跌了。</p>
+<p>所以还得这个<strong>领涨股</strong>——它一直能往上打，空间形成新周期，并且不断往上打，甚至能突破左边的高度，那他才是一个好的领涨股，我们才能有一个更好的周期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="好的领涨股：形成新周期并突破左边高度" loading="lazy">
+  <p class="video-caption">📷 好的领涨股：形成新周期并突破左边高度<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>那他如果能走出来这种走势，那往往是要考虑到<strong>炒作情绪</strong>，还要考虑到<strong>大盘的情绪</strong>，还要考虑到这个<strong>他自身的一个属性</strong>。如果他自身啥都不是，单纯是因为跌到一个 2 板了，我们不得不去——就是很多人去抱着搏一把的一个心态——那这种的话，他往往的<strong>领导力是很差的</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[空间板出现反转点] --&gt; B{能说明情绪持续变好吗?}
+  B -- 不能 --&gt; C[只说明当下情绪很差]
+  C --&gt; D[只说明 2 板的股基本能晋级]
+  D --&gt; E[只是一个试错位 / 轮动位]
+  F[8 板龙头断板] --&gt; G{能说明情绪变差吗?}
+  G -- 也不能 --&gt; H[断板但龙头没有跌]
+  H --&gt; I[龙头以另一种方式慢慢往上长 → 情绪未必差]
+  J[真正好的领涨股] --&gt; K[空间形成新周期 + 不断往上打 + 突破左边高度]
+  K --&gt; L[还要看炒作情绪、大盘情绪、自身属性]
+  M[自身啥都不是，只因跌到 2 板去搏一把] --&gt; N[领导力很差]
+</code></pre></div>
+
+<h2 id="8">8 试错区与轮动区：压缩到二板也未必立马出新周期</h2>
+<p><em>(参考时间: 00:12:22)</em> 所以我们即使空间压缩到 2 板，处在<strong>试错区和轮动区</strong>，也就是他也未必能立马出新周期。他也可能不断的<strong>试错、轮动</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_25.avif" alt="讲义：即使空间压缩到 2，试错区/轮动区未必立马出新周期" loading="lazy">
+  <p class="video-caption">📷 讲义：即使空间压缩到 2，试错区/轮动区未必立马出新周期<br><a href="video_source.mp4#t=745" target="_blank" rel="noopener">回到原视频 (00:12:25)</a></p>
+</div>
+
+<p>因为情绪太差，这个时候一般长到 3 板的，都是一些<strong>产业链的那些消息股</strong>：就最近出了一个消息，出了一个可能小概念，拉个 3 板后面就退了；又切到下一个新概念又拉一下。基本就是在<strong>博弈消息</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="情绪太差时，长到 3 板的多是消息股" loading="lazy">
+  <p class="video-caption">📷 情绪太差时，长到 3 板的多是消息股<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<p>这种时候周期太差，<strong>走不出什么周期龙</strong>。</p>
+<h2 id="9">9 退潮的判定：看跟风高标的核按钮，而不是看龙头断板</h2>
+<p><em>(参考时间: 00:12:54)</em> 那我们的一个周期龙高位断板，也<strong>未必是立马退潮暴跌</strong>。如果周期龙和其余的高标<strong>横盘或者继续涨</strong>，都不是退潮——因为他还没有跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_55.avif" alt="讲义：周期龙高位断板，也未必立马退潮暴跌" loading="lazy">
+  <p class="video-caption">📷 讲义：周期龙高位断板，也未必立马退潮暴跌<br><a href="video_source.mp4#t=775" target="_blank" rel="noopener">回到原视频 (00:12:55)</a></p>
+</div>
+
+<p>但是如果<strong>跟风的高标</strong>，他出现了一个<strong>核按钮</strong>，而且不能收回核按钮的跌幅去扛这个分歧，或者他干脆就直接暴跌了，那很有可能是<strong>高标资金预判龙头要退潮了</strong>。因为这些跟风的一些资金都很聪明了，它基本上是要<strong>提前预判</strong>的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_10.avif" alt="讲义：跟风高标出现核按钮且收不回跌幅，可能是高标资金预判龙头要退潮" loading="lazy">
+  <p class="video-caption">📷 讲义：跟风高标出现核按钮且收不回跌幅，可能是高标资金预判龙头要退潮<br><a href="video_source.mp4#t=790" target="_blank" rel="noopener">回到原视频 (00:13:10)</a></p>
+</div>
+
+<p>像这个<strong>神奇制药</strong>（600613），它一个核按钮，开盘就大幅低开下砸，然后拉起又跌下来，这个就不太好了。本身核按钮就不太好——因为如果一个板块真的好，怎么会核按钮这么厉害？我们一开始都是往上涨的，也不会说核得这么厉害。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="神奇制药（600613）日线：14.20 高点后放量大阴线回落" loading="lazy">
+  <p class="video-caption">📷 神奇制药（600613）日线：14.20 高点后放量大阴线回落<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>讲师在这里用了一个很形象的类比：大家都在<strong>创业</strong>、都在往上涨，你开一个核按钮，你是什么意思？</p>
+<blockquote>
+<p>我们都在轰轰烈烈地开店创业，你想关门吗？对吧，你是什么意思？那你如果想关门，我们不答应你啊——你拉回去，你必须拉回来，你要不然影响我们、影响我们创业的心情。</p>
+</blockquote>
+<p>结果呢，往上拉好了，哎又跌下来了。那这样的话就有点不太对了，可能就要退潮了，属于退潮的一个<strong>前兆</strong>（钱）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_20.avif" alt="神奇制药核按钮拉起又跌回：属于退潮的前兆" loading="lazy">
+  <p class="video-caption">📷 神奇制药核按钮拉起又跌回：属于退潮的前兆<br><a href="video_source.mp4#t=860" target="_blank" rel="noopener">回到原视频 (00:14:20)</a></p>
+</div>
+
+<p>所以这些跟风的资金都很聪明、很灵活。龙头如果核按钮——也就是说，<strong>神奇制药在 21 号的时候</strong>已经核按钮了，而<strong>这个以岭</strong>（以岭药业 002603）21 号还没有去暴跌，还没有去暴跌；但是呢，他下一天就暴跌了，下一天就暴跌了两天。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_40.avif" alt="以岭药业（002603）2022 年 11 月 21 日分时图：当日尚未暴跌" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）2022 年 11 月 21 日分时图：当日尚未暴跌<br><a href="video_source.mp4#t=880" target="_blank" rel="noopener">回到原视频 (00:14:40)</a></p>
+</div>
+
+<p>所以龙头如果核按钮，而且不能够收回这个跌幅，就例如暴跌了，那肯定就是<strong>退潮</strong>了。因为你龙头都已经崩了，对吧，那跟风的肯定是跌停了。基本这些都是字面化，也都是很容易理解的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="讲义：龙头如果核按钮且不能收回跌幅，肯定是退潮" loading="lazy">
+  <p class="video-caption">📷 讲义：龙头如果核按钮且不能收回跌幅，肯定是退潮<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<p>我们前面也讲了，你这个<strong>杂毛</strong>是跟龙头走的：龙头下一天走不好，杂毛今天就不再看好了，可能今天就死了。所以一般龙头跌了都晚一点跌，但是这个龙头跌了晚，他要是跌那完了，那杂毛更得死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="龙头跌了，杂毛更得死" loading="lazy">
+  <p class="video-caption">📷 龙头跌了，杂毛更得死<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<p>所以玩杂毛一定要很灵活啊——这个龙头死之前你也得跑，因为<strong>龙头死之前有人抢跑</strong>。你要是在龙头死之前没跑，那就被别人砸了；如果再拿着拿到龙头真的死了，那又是一个跌停了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[周期龙高位断板] --&gt; B{周期龙与其余高标的表现?}
+  B -- 横盘或继续涨 --&gt; C[不是退潮：他还没有跌]
+  B -- 出现核按钮且收不回跌幅 --&gt; D[可能是高标资金预判龙头要退潮]
+  E[跟风高标：神奇制药 11 月 21 日核按钮] --&gt; D
+  F[龙头：以岭药业 11 月 21 日尚未暴跌] --&gt; G[下一天暴跌两天]
+  D --&gt; G
+  G --&gt; H[龙头崩了 → 跟风必然跌停 → 退潮确立]
+  H --&gt; I[杂毛跟龙头走：龙头死之前必须先跑，否则被抢跑者砸]
+</code></pre></div>
+
+<h2 id="10">10 高度图为什么这么火：一场概率极低的赌局</h2>
+<p><em>(参考时间: 00:15:44)</em> 所以为什么这个高度图这么火？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_48.avif" alt="高度图为什么火：在空间极低处买入领涨龙" loading="lazy">
+  <p class="video-caption">📷 高度图为什么火：在空间极低处买入领涨龙<br><a href="video_source.mp4#t=948" target="_blank" rel="noopener">回到原视频 (00:15:48)</a></p>
+</div>
+
+<p>那就是因为确实有一些人，是在市场达到了一个<strong>空间非常低</strong>的时候，买入了一只<strong>领涨龙</strong>，然后这只领涨龙不断的突破——首先是突破了左边的一个周期的高度，并且达到了 <strong>10 板</strong>，甚至说更高的高度，形成了一波<strong>暴富</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="突破左边周期高度并达到 10 板：形成一波暴富" loading="lazy">
+  <p class="video-caption">📷 突破左边周期高度并达到 10 板：形成一波暴富<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_25.avif" alt="高度图上那一次从 2 板走到 5 板以上的完整周期" loading="lazy">
+  <p class="video-caption">📷 高度图上那一次从 2 板走到 5 板以上的完整周期<br><a href="video_source.mp4#t=985" target="_blank" rel="noopener">回到原视频 (00:16:25)</a></p>
+</div>
+
+<p>但是我们有 <strong>5000 只股</strong>，甚至说快 5100 只了。在 5100 只里面，<strong>每天能涨停的，也就只有接近 1%</strong>——100 只里才有一只股能摸一个涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_45.avif" alt="5100 只股票里每天只有接近 1% 能涨停" loading="lazy">
+  <p class="video-caption">📷 5100 只股票里每天只有接近 1% 能涨停<br><a href="video_source.mp4#t=1005" target="_blank" rel="noopener">回到原视频 (00:16:45)</a></p>
+</div>
+
+<p>那想能做到刚才讲的那种，对吧，一路往上扬、扬到 10 个板，那可能<strong>这一年里面也就有这么几次</strong>。所以这种情况是非常稀少的。</p>
+<p>炒股为啥难呀？<strong>难就难在这个概率</strong>——100 个里才有一个能涨停，那不知道多少个里面才能出一个这种牛股了。所以如果是靠概率去蒙的话，那最后肯定是亏的，因为本身大部分的股票就是<strong>长期下跌</strong>的，这也是我们股市不断抽血所造成的。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[全市场约 5000—5100 只股票] --&gt; B[每天能涨停的只有接近 1%]
+  B --&gt; C[100 只里才有一只摸一个涨停]
+  C --&gt; D{能一路扬到 10 板的有几只?}
+  D --&gt; E[一年里也就那么几次 → 极其稀少]
+  E --&gt; F[靠概率去蒙：长期必然亏损]
+  F --&gt; G[因为大部分股票本身就是长期下跌的]
+  G --&gt; H[根源：股市不断抽血]
+</code></pre></div>
+
+<p>把整堂课串起来，本课真正要交出去的是这样一条判断链：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[空间压缩到 2 板] --&gt; B[二板一定冰点：下一天必有晋级]
+  B --&gt; C[但这只是试错区 / 轮动区]
+  C --&gt; D[未必立马出新周期：可能反复试错轮动]
+  D --&gt; E[必须突破 5 板、越过左边高度]
+  E --&gt; F[才算新的空间高度情绪周期龙]
+  F --&gt; G[目标：超越前面最近的周期龙高度]
+  C --&gt; H[反转点只说明情绪差，不说明情绪会变好]
+  H --&gt; I[龙头断板也未必变差：没跌就不是退潮]
+  I --&gt; J[真正信号：跟风高标核按钮且收不回跌幅]
+</code></pre></div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>板块跟风入门：从属、强相关与相互助攻</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">板块跟风入门：从属、强相关与相互助攻</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：32 先接触一下板块跟风的概念</li>
+<li><strong>视频时长</strong>：00:21:20</li>
+<li><strong>核心内容</strong>：正股与可转债的从属关系、同板块强相关与不同板块弱相关的层次划分、同板块个股的相互影响与"助攻／叠 buff"，日内强度"谁先涨停谁最强"的排序，以及 2022 年 11 月 9 日中药板块特一药业、盘龙药业、众生药业相互助攻的实盘复盘</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">三层关系：从属、强相关、弱相关</a></li>
+<li><a href="#2">同板块两只股票：相互影响，而非从属</a></li>
+<li><a href="#3-buff">助攻与叠 buff：日内强度看涨停先后</a></li>
+<li><a href="#4-2022-11-9">案例：2022 年 11 月 9 日的中药板块</a></li>
+<li><a href="#5">实盘复盘：特一转债的一天</a></li>
+</ol>
+<h2 id="1">1 三层关系：从属、强相关、弱相关</h2>
+<h3 id="11">1.1 正股与可转债：天经地义的从属</h3>
+<p>可转债可以转换成正股，正股却不能转换成可转债，所以可转债完全跟着正股走。课程把这一对定义为<strong>完全的从属关系</strong>：处理从属关系时，只需要考虑正股一只。</p>
+<h3 id="12">1.2 同板块强相关，不同板块弱相关</h3>
+<p>两只股票即使在同一个板块，例如茅台和五粮液，虽然极大相关，但五粮液的股票终究没法直接转成茅台的股票，所以只是<strong>强相关</strong>，还没到从属的程度。茅台和其余板块的股票（例如医药）不是一个板块，但都是股票，相互之间也存在<strong>弱相关</strong>。课件给出的结论：同板块一般为强相关，不同板块为弱相关；广义来讲，所有股票之间都是相关的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课件：从属、强相关与弱相关三层关系" loading="lazy">
+  <p class="video-caption">📷 课件：从属、强相关与弱相关三层关系<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="13">1.3 茅台一字跌停，平安也跌</h3>
+<p>课程用 2018 年 10 月 29 日举例：贵州茅台一字跌停，中国平安当天反而高开约 1 个点，随后仍跌了五六个点。茅台与平安不是一个板块、不是一个行业，但都是大市值蓝筹，属于弱相关里相关性稍大的一类。按课程的说法，茅台如果一字跌停，"所有的蓝筹没有一个好的"，连三一重工这种距离更远的也不会好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="贵州茅台与中国平安行情对照" loading="lazy">
+  <p class="video-caption">📷 贵州茅台与中国平安行情对照<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="2">2 同板块两只股票：相互影响，而非从属</h2>
+<h3 id="21-a-bb-a">2.1 A 涨停带动 B，B 涨停反哺 A</h3>
+<p>同板块的两只股票 A 和 B，没法用从属关系去处理：A 对 B 有影响，B 对 A 也有影响，相互影响的股票要两边都考虑。课件推演的第一种情形是良性循环——A 涨停（10 个点），B 跟着涨到 3 个点；若 B 随后也涨到 10 个点涨停，它又会反过来对 A 产生促进、增强作用。A 带动了 B，B 最后反过来带动 A。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="课件：A 涨停带动 B、B 涨停反哺 A" loading="lazy">
+  <p class="video-caption">📷 课件：A 涨停带动 B、B 涨停反哺 A<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="22-b-a">2.2 B 突然跌停，会减弱 A 的涨停</h3>
+<p>另一种情形是坏影响：同样是 A 涨停 10 个点、B 跟到 3 个点，如果 B 突然跌停，就会对 A 的涨停板产生减弱作用。此时 A 影响 B 是好影响，B 影响 A 却是坏影响——所以 A、B 双方后面的表现都要盯。</p>
+<h3 id="23">2.3 相关之中仍有独立</h3>
+<p>课件进一步指出：A 和 B 有其相关的地方，也有其相互独立的地方。即使 A 大涨，如果 B 是可转债，B 肯定大涨；但如果 B 是股票，B 有自己的独立性——A 大涨时 B 自己发生变化，也可能暴跌，然后反过来影响 A。这就是同板块两只股票相互影响的关系。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="课件：相关与独立并存" loading="lazy">
+  <p class="video-caption">📷 课件：相关与独立并存<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<h2 id="3-buff">3 助攻与叠 buff：日内强度看涨停先后</h2>
+<h3 id="31-b1b2-a">3.1 B1、B2 先后涨停，给 A 增加强度</h3>
+<p>课程接下来研究"B 对 A 的助攻"。假设 A 先涨停，同板块的 B1 约 5 分钟后涨停、B2 再后涨停，那么 B1、B2 都会助攻 A、给 A 增加强度，也就是"叠 buff"（借游戏术语，指进入更好的状态，攻击更强）。此时 A 被增强了两次：强度是自身强度加上 B1、B2 的助攻；B1 只有自己的强度，因此强度排序是 <strong>A &gt; B1 &gt; B2</strong>。B1 们既是被 A 影响的、受 A 的恩惠，又反过来助攻 A。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="课件：助攻、叠 buff 与 A>B1>B2" loading="lazy">
+  <p class="video-caption">📷 课件：助攻、叠 buff 与 A>B1>B2<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="32">3.2 谁先涨停谁最强</h3>
+<p>日内的情况下，谁先涨停谁最强，后涨停的弱——课程把这归为约 99% 的情形。由此还有一条强度链条：只要 B2 不炸板，B1 就不会开；只要 B1 不炸，A 就不会开。A 的强度受 B2（最靠后的助攻者）的影响最直观。</p>
+<h3 id="33">3.3 关于卡位</h3>
+<p>课程补充：现在基本没什么卡位了；原来证券股经常有卡位，如今证券股主要在情绪特别好的时候才出现卡位。一般情况下，第一个涨停的股票炸板了、第二个再上板，那就算第二个先涨停。</p>
+<h2 id="4-2022-11-9">4 案例：2022 年 11 月 9 日的中药板块</h2>
+<h3 id="41-942">4.1 9:42 特一药业缩量涨停</h3>
+<p>特一药业（002728）11 月 9 日 9 点 42 分缩量涨停，缩量幅度不小，课程认为这类必须要关注。它为什么涨停：中药逻辑——按课程的复盘，疫情防控放开预期下所有人都会得新冠、人人要买中药、喝止咳药，而特一药业正是止咳药，逻辑被资金抢筹。它是当天中药板块第一个涨停的，正常思路此时已经可以看好它下一天开一字；课程进一步提出"保险"的办法：如果同板块还有股票可以助攻它，它会更强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="特一药业日 K 线" loading="lazy">
+  <p class="video-caption">📷 特一药业日 K 线<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="42-1012-1049">4.2 盘龙 10:12 强势涨停，众生 10:49 涨停</h3>
+<p>按课程说法，中药就那 30 只股。盘龙药业（002864）10 点 12 分强势涨停：它涨停时也被特一带动了一小下，一度只到 3 个点，随后靠自己的力量拉了 7 个点封板——从 3 个点拉到 10 个点的强势涨停，而且自身也基本没放量。众生药业（002317）最晚，10 点 49 分涨停，封单很大。课程的强度排序：<strong>特一 &gt; 盘龙 &gt; 众生</strong>。此外精华制药没有涨停，只是先被特一带了一下、又被盘龙带了一下、再自己起来一下，课程称其为"跟风狗"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="盘龙药业 2022-11-09 分时图" loading="lazy">
+  <p class="video-caption">📷 盘龙药业 2022-11-09 分时图<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="课件：9:42 特一、10:12 盘龙、10:49 众生" loading="lazy">
+  <p class="video-caption">📷 课件：9:42 特一、10:12 盘龙、10:49 众生<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<h3 id="43">4.3 高度龙不是日内最强</h3>
+<p>很多人会问：众生药业高度最高。课程承认它是高度龙、情绪上的大龙，但强调<strong>不是日内最强</strong>——日内最强的一般叫先锋龙或补涨龙，强度大、后期补涨、涨得最早。强度存在日内的高切低（高位切低位）切换：不能光涨，"小弟们"也可能日内先涨停——反正谁先涨停谁最强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="课件：高度龙、先锋龙与高切低" loading="lazy">
+  <p class="video-caption">📷 课件：高度龙、先锋龙与高切低<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h2 id="5">5 实盘复盘：特一转债的一天</h2>
+<h3 id="51">5.1 买点：看盘龙助攻进转债</h3>
+<p>课程展示了老师 14:59:39 的实盘截图：特一转债（128025）报 154.198、涨 13.38%，正股特一药业 17.41 已涨停（+9.98%），转股价值 132.395、溢价率 16.47%、纯债价值 102.239，当日成交额 34.25 亿，分时最高约 157.5（+15.81%）。第一个买点标注在特一转债分时图上：盘龙约 10:12 涨停、封单很稳时买入——特一本是缩量涨停就很强、本身就该涨，又有盘龙这个强势助攻，会让聪明人产生"特一要开一字"的预期；按课程的思路，即使盘龙炸板，特一自身的缩量涨停也亏不了。随后转债冲到十三个多点，"该走就走"，因为已经拉得够多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="特一转债 14:59:39 实盘截图" loading="lazy">
+  <p class="video-caption">📷 特一转债 14:59:39 实盘截图<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="52">5.2 下午回补与尾盘集合竞价</h3>
+<p>下午看到众生药业涨停已稳、封单大而稳，而特一转债已横了很久、应该有一波突破，于是再进一次、高点卖出。尾盘还有一个细节：A 股 14:57 到 15:00 也是集合竞价、不可撤单，会出现竞价向上或向下。课程认为：缩量涨停加两只最强的股票助攻、看好的人多，尾盘竞价向上的概率更大——很多人会到尾盘再看看有没有能隔夜的涨停标的，"你就得挣这些人的钱，赶紧先接回来"。按课程描述，特一转债从竞价开始时的约 154.1 拉到收盘约 155.2，多收约 0.7 个点；课程把这一小段称为"快两个点"的细节：既能吃早盘的竞价高开，又能吃尾盘的竞价向上。当天歌尔股份跌停、大盘氛围一般，中午之后老师没怎么盯盘。</p>
+<h3 id="53">5.3 隔夜与下一天</h3>
+<p>课程由此做出隔夜的判断：既然很确定特一下一天能涨，就持券隔夜。复盘结果是：特一药业下一天直接开一字，特一转债跟着跨级别高开约 7 个点——课程称这属于"送钱"行情。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

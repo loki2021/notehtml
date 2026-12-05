@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业和行业的概念的分类（下）：四类概念与行业、概念双方向</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">行业和行业的概念的分类（下）：四类概念与行业、概念双方向</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：105.2 行业和行业的概念的分类</li>
+<li><strong>视频时长</strong>：00:35:08</li>
+<li><strong>核心内容</strong>：承接上节的行业划分，完整梳理消费医疗、新能源、数字、事件四类概念及代表股时间线；讲解新能源概念的"一体性"、概念高切低与连板榜归档方法，并区分"行业方向"与"概念方向"两个技能点</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">消费与医疗概念：老蓝筹方向上的题材</a></li>
+<li><a href="#2">新能源概念：概念新、股票少、辨识度高</a></li>
+<li><a href="#3">数字概念：以计算机和传媒为载体</a></li>
+<li><a href="#4">事件概念与借壳预期</a></li>
+<li><a href="#5">复盘归档与概念高切低</a></li>
+<li><a href="#6">行业方向与概念方向：技能点点哪里</a></li>
+</ol>
+<h2 id="1">1 消费与医疗概念：老蓝筹方向上的题材</h2>
+<p>本节从上一节的消费、医疗概念列表继续讲起。这一方向的概念多与放开预期、事件驱动相关，代表股几乎都是小市值股票，概念一般只涉及 10～20 只股票。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="消费与医疗概念列表" loading="lazy">
+  <p class="video-caption">📷 消费与医疗概念列表<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="11">1.1 消费类概念时间线</h3>
+<p>课程按时间顺序归档了消费方向的几个代表概念：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>时间</th>
+<th>代表股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人造肉</td>
+<td>2019 年 5 月</td>
+<td>双塔食品（大豆蛋白"做肉"）</td>
+</tr>
+<tr>
+<td>免税</td>
+<td>2020 年 5 月</td>
+<td>王府井</td>
+</tr>
+<tr>
+<td>预制菜</td>
+<td>2022 年 1 月</td>
+<td>得利斯</td>
+</tr>
+<tr>
+<td>放开·大消费复苏</td>
+<td>2022 年 10 月</td>
+<td>西安饮食</td>
+</tr>
+</tbody>
+</table>
+<p>其中大消费复苏是 2022 年 10 月放开预期发酵后的主线，课程反复引用西安饮食"三个月十倍"作为消费复苏概念的样本。</p>
+<h3 id="12">1.2 医疗类概念时间线</h3>
+<p>医疗方向的概念同样按时间归档：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>时间</th>
+<th>代表股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>医美概念</td>
+<td>2020 年 12 月</td>
+<td>朗姿股份</td>
+</tr>
+<tr>
+<td>新冠特效药</td>
+<td>2022 年 4 月</td>
+<td>新华制药、华润双鹤（涨四五倍）</td>
+</tr>
+<tr>
+<td>放开刺激·治新冠药</td>
+<td>2022 年 9 月</td>
+<td>以岭药业、众生药业、新华制药</td>
+</tr>
+<tr>
+<td>熊去氧胆酸</td>
+<td>2022 年 11 月</td>
+<td>宣泰药业</td>
+</tr>
+<tr>
+<td>抗原概念</td>
+<td>2022 年 12 月</td>
+<td>毅昌集团</td>
+</tr>
+<tr>
+<td>血氧仪</td>
+<td>2022 年 12 月</td>
+<td>奥佳华</td>
+</tr>
+</tbody>
+</table>
+<p>医美概念中的朗姿股份连涨了半年；新冠特效药中华润双鹤涨了四五倍；后段的熊去氧胆酸、抗原、血氧仪则都是放开后炒起来的短概念。课程强调：以后再出新概念，一看属于消费医疗这边，就归到"老蓝筹方向"的抽屉里。</p>
+<h2 id="2">2 新能源概念：概念新、股票少、辨识度高</h2>
+<h3 id="21-poe">2.1 POE 胶膜：一个"新概念"的完整样本</h3>
+<p>课程用 2022 年 12 月同花顺新添加的 POE 胶膜概念做样本：POE 因水汽阻隔、抗 PID 等性能优异，在 N 型电池封装胶膜中的渗透率提高，而 N 型电池自身装机量也在快速增长，于是出现了这个概念。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="POE胶膜概念页" loading="lazy">
+  <p class="video-caption">📷 POE胶膜概念页<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>这个样本展示了两条规律：</p>
+<ul>
+<li><strong>概念很难脱离板块</strong>：同花顺刚添加该概念时恰逢 12 月锂矿、硅片价格暴跌，新能源板块下行，概念指数同步下跌；</li>
+<li><strong>反弹时弹性大</strong>：新能源板块反弹时，因为概念新、股票少（约 21 只）、辨识度高，它反弹得最多。</li>
+</ul>
+<h3 id="22">2.2 新能源概念全景</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="新能源概念列表" loading="lazy">
+  <p class="video-caption">📷 新能源概念列表<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<p>课件把新能源概念归档为电池、光伏、汽车三块：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>时间</th>
+<th>代表股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>锂电池</td>
+<td>2017 年</td>
+<td>赣锋锂业</td>
+</tr>
+<tr>
+<td>钠离子电池</td>
+<td>2021 年 7 月</td>
+<td>传艺科技</td>
+</tr>
+<tr>
+<td>PET 铜箔</td>
+<td>2022 年 11 月</td>
+<td>英联股份</td>
+</tr>
+<tr>
+<td>光伏建筑一体化</td>
+<td>（概念较老，未单独标注）</td>
+<td>芯能科技、森特股份</td>
+</tr>
+<tr>
+<td>储能</td>
+<td>2021 年 7 月</td>
+<td>上能电气</td>
+</tr>
+<tr>
+<td>HJT 电池</td>
+<td>2021 年 8 月</td>
+<td>京山轻机、宝馨科技</td>
+</tr>
+<tr>
+<td>TOPCon 电池／钙钛矿电池</td>
+<td>2022 年 5 月</td>
+<td>京山轻机、宝馨科技</td>
+</tr>
+<tr>
+<td>POE 胶膜</td>
+<td>2022 年 12 月</td>
+<td>明冠新材</td>
+</tr>
+<tr>
+<td>一体化压铸</td>
+<td>—</td>
+<td>今飞凯达</td>
+</tr>
+<tr>
+<td>汽车热管理、减速器等</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>碳中和（电力）</td>
+<td>2021 年 3 月</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>其中上能电气是课程强调的储能"情绪龙头"：20 厘米涨幅连续四五个涨停，相当于主板股票十个涨停。森特股份则因 B 站某 UP 主"讲了一年"而被点名为光伏建筑一体化的代表。</p>
+<h3 id="23">2.3 光伏的几个概念"是一个东西"</h3>
+<p>课程指出 HJT、TOPCon、钙钛矿本质都是 N 型电池，POE 胶膜正是用在 N 型电池封装上的材料，所以这几个概念走势一致、成分股重叠度约 80%。课程打了个比方：POE 胶膜之于光伏，就像光刻胶（南大光电）之于半导体——都是行业内的关键材料环节。</p>
+<p>打开同花顺看概念指数排名，POE 胶膜排第一（最新），后面跟着 TOPCon 电池、HJT 电池、钙钛矿电池、一体化压铸等，都是新能源这条线上的概念；再往后还有碳纤维、PVDF、有机硅等材料概念，以及宁德时代概念、特斯拉、稀土永磁、盐湖提锂、比亚迪概念、新能源汽车、风电、储能、光伏等。</p>
+<p>课程给出的观察结论：</p>
+<ul>
+<li>股票数量决定冲前排的速度：POE 胶膜约 21 只股，TOPCon、HJT 各约 40 只，股票少的概念拉一只股就容易排到涨幅榜第一；</li>
+<li>2022 年 5 月 TOPCon 概念出来后，京山轻机一个月从 7 元涨到 30 元，宝馨科技同样很猛；</li>
+<li>以后新能源再出新概念要记下来：新能源要冲的时候，新概念首当其冲。买 HJT 和买 POE 胶膜没有本质区别，都会涨，只是最新的 POE 胶膜辨识度高、可能涨得更多，老概念慢一点、少一点，但不会落下。</li>
+</ul>
+<h3 id="24">2.4 反弹的源头：通达动力的"高质量一字板"</h3>
+<p>这一轮新能源反弹中，课程复盘的真实源头是通达动力：周五通达动力开出质量非常高的一字板（几十万手封单），把光伏这边带出了接近一个点的高开，盘中甚至涨到七个点；通达电气也接近一字、秒封涨停。最后冲得最猛的反而是 POE 胶膜——因为板块股票太少，一涨就是两三个点，资金一看"POE 胶膜一分钟涨了几个点"就直接冲进去了；今飞凯达（比亚迪电机概念）也涨停了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="同花顺概念指数排名与连板天梯" loading="lazy">
+  <p class="video-caption">📷 同花顺概念指数排名与连板天梯<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>但课程强调：虽然 POE 胶膜涨得最凶，真正的源头不是它带的，而是通达动力开一字板把整个新能源板块带起来。光伏这轮反弹激烈的主要原因是跌得太多（如天合光能直接跌到腰斩）、位置足够低，再叠加高质量一字板的带动，板块就"容易冲过头"。</p>
+<h2 id="3">3 数字概念：以计算机和传媒为载体</h2>
+<h3 id="31">3.1 数字概念时间线</h3>
+<p>数字方向的概念在 2022 年尤其多，课件按时间归档如下：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>时间</th>
+<th>代表股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>区块链</td>
+<td>2017 年 12 月</td>
+<td>科蓝软件、新晨科技、汇金科技、远光软件、恒银金融、安妮股份</td>
+</tr>
+<tr>
+<td>互联网金融</td>
+<td>2019 年 2 月</td>
+<td>（范围大，课程未展开）</td>
+</tr>
+<tr>
+<td>华为鸿蒙／欧拉</td>
+<td>2021 年 6 月</td>
+<td>润和软件</td>
+</tr>
+<tr>
+<td>元宇宙／NFT</td>
+<td>2021 年 10 月</td>
+<td>中青宝（游戏股即传媒股）</td>
+</tr>
+<tr>
+<td>数字货币</td>
+<td>2022 年 1 月</td>
+<td>翠微股份</td>
+</tr>
+<tr>
+<td>冬奥会（冰墩墩）</td>
+<td>2022 年 2 月</td>
+<td>元隆雅图（传媒股）</td>
+</tr>
+<tr>
+<td>东数西算</td>
+<td>2022 年 2 月</td>
+<td>美利云、贵广网络</td>
+</tr>
+<tr>
+<td>电子身份证</td>
+<td>2022 年 3 月</td>
+<td>南威软件</td>
+</tr>
+<tr>
+<td>信创</td>
+<td>2022 年 10 月</td>
+<td>国脉科技、英飞拓</td>
+</tr>
+<tr>
+<td>Web3.0</td>
+<td>2022 年 11 月</td>
+<td>天地在线、二六三、安妮股份</td>
+</tr>
+<tr>
+<td>数据确权</td>
+<td>2022 年 12 月</td>
+<td>人民网</td>
+</tr>
+<tr>
+<td>数字经济</td>
+<td>2022 年 12 月</td>
+<td>英飞拓、安妮股份</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="数字概念列表" loading="lazy">
+  <p class="video-caption">📷 数字概念列表<br><a href="video_source.mp4#t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<p>其中东数西算是 2022 年 2 月 17 日晚间文件印发后启动的概念：美利云、贵广网络等直接开一字板，连拉五六个一字板、封单达几百万手。但课程指出它没有长期预期，只是短炒——开完一字板就往下走、结束了。计算机和传媒本身没有业绩，传媒股从中视传媒这类票看是从 2015 年一路阴跌到现在，只有概念"加上"的时候才能起来。</p>
+<h3 id="32">3.2 数字经济是贯穿的大线，小概念高度重叠</h3>
+<p>数字经济是这条大线的"灵魂"，英飞拓是灵魂龙头，安妮股份则是先锋、补涨股。数字经济一涨，华为欧拉、元宇宙、数字货币、东数西算、信创、Web3.0、数据确权、区块链全都在涨——因为这些概念全部以计算机股和传媒股为载体，股票只能从这两个行业里挑，成分股重叠度太大。</p>
+<p>课程举了两个提问作例子：</p>
+<ul>
+<li>有同学问"华为欧拉板块涨了 8 个点，有什么利好"——没有利好，因为华为欧拉里面都是计算机股，跟数字经济重叠了 70% 的股票，板块股票又少，一涨就涨到前排；</li>
+<li>有同学问"为什么信创这波涨那么好"——也不是信创本身的事，信创里都是计算机股，跟数字经济的成分股重叠。</li>
+</ul>
+<p>半导体、通信、果链也有概念：先进封装（2022 年 8 月，对应拜登制裁）、通信 5G（2018 年）、果链 mini LED（2020 年 12 月）、VR／MR（2022 年 8 月，虚拟现实眼镜，因当时行情太弱没起大浪）。但科技线的主要概念还是集中在数字上。</p>
+<h2 id="4">4 事件概念与借壳预期</h2>
+<h3 id="41">4.1 事件类概念</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="事件概念列表" loading="lazy">
+  <p class="video-caption">📷 事件概念列表<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<p>事件类概念涉及面比较综合，可能不只一个行业：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>时间</th>
+<th>背景／代表股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中俄贸易</td>
+<td>2022 年 2 月</td>
+<td>俄乌冲突，锦州港（东北港口周期股）</td>
+</tr>
+<tr>
+<td>上合峰会</td>
+<td>2022 年 9 月</td>
+<td>一带一路物流，天顺股份</td>
+</tr>
+<tr>
+<td>供销社</td>
+<td>2022 年 11 月</td>
+<td>天鹅股份（农业周期股）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42">4.2 炒借壳预期：炒的是没落地的"朦胧美"</h3>
+<p>借壳预期是事件类里独特的一类。课程举例：习酒想上市，A 股排队要排一两年，于是资金预期（课程口语原话"意淫"）它会借壳贵州的股票直接上市，贵州的壳股都被拿来赌。类似的还有"蚂蚁金服可能要上市"这类事件预期。</p>
+<p>课程给出两条纪律：</p>
+<ol>
+<li><strong>炒的是没落地的</strong>：借壳预期炒的是"朦胧美"，资金赌的是一个还没发生的预期；</li>
+<li><strong>已公告重组的不要碰</strong>：重组消息已经落地，真正的利好连续一字板你买不到，能买到的就是坑——说明资本市场不认。</li>
+</ol>
+<p>课程总结：概念主要还是前三种（消费医疗、新能源、数字），事件类只是补充。</p>
+<h2 id="5">5 复盘归档与概念高切低</h2>
+<h3 id="51">5.1 概念的三大类加事件类</h3>
+<p>课件把本节内容收拢成一页总结：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_00.avif" alt="概念主要分为3类的总结页" loading="lazy">
+  <p class="video-caption">📷 概念主要分为3类的总结页<br><a href="video_source.mp4#t=1560" target="_blank" rel="noopener">回到原视频 (00:26:00)</a></p>
+</div>
+
+<ul>
+<li>① 消费医疗概念（老蓝筹方向）</li>
+<li>② 新能源概念</li>
+<li>③ 数字概念</li>
+<li>事件概念（综合、涉及面广）</li>
+</ul>
+<p>课件同时做了两个辨析：金融方向的利好一般是"行业利好"，会炒作整个行业——例如 2022 年 12 月 1 日房地产再融资利好、地产前排全体一字板，2019 年 2 月 23 日政治局关于促进金融发展、证券前排全体一字板，这些是利好行业，并不是概念炒作；同理，新能源涨价／跌价的结果会影响行业所有龙头，也不是概念。</p>
+<h3 id="52">5.2 连板榜归档：上周五与周一的对照</h3>
+<p>课程用连板榜演示归档方法。看连板天梯（2023 年 1 月 6 日，上周五）：2 板五只全是新能源——众业达、通达动力、同兴环保（钠电池）、芯能科技（光伏）、通达电气（通达动力的小弟）；而周一（1 月 9 日）榜单上的二板、三板、四板多是数字方向——安妮股份带队的英飞拓那批股票在涨。</p>
+<p>所以每天的复盘，最起码要把连板榜、首板榜归好档：这些股票为什么涨，属于新能源、数字，还是老蓝筹方向的概念；当下三个方向里各有什么预期。</p>
+<h3 id="53">5.3 高切低：为什么资金去吹比亚迪电机</h3>
+<p>课程接着复盘当时资金为什么吹新能源的新概念：</p>
+<ul>
+<li><strong>消费那边太高</strong>：消费复苏的西安饮食们涨得非常高，而且 1 月 3 日集体被监管（进监管池、收问询函）；</li>
+<li><strong>数字那边出雷</strong>：数字经济的灵魂龙头英飞拓出了业绩预亏的利空。课程类比 2022 年 1 月的亚联发展——同样是数字货币概念股，涨停之后出业绩预亏公告，直接四个一字跌停；英飞拓这次类似，业绩雷后直接跌停，作为补涨股的安妮股份也扛不住炸板跌停；</li>
+<li><strong>新能源本身超低</strong>：没有比新能源位置更低的板块了。</li>
+</ul>
+<p>于是资金吹起"比亚迪电机"概念，完成一次概念的高切低：周四晚上把比亚迪电机（黑科技传闻）的搜索热度吹到第一，周四通达动力涨了一个首板，周五直接一进二、顶着很强的一字板。</p>
+<h2 id="6">6 行业方向与概念方向：技能点点哪里</h2>
+<h3 id="61">6.1 两个技能点</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_00.avif" alt="技能点方向页" loading="lazy">
+  <p class="video-caption">📷 技能点方向页<br><a href="video_source.mp4#t=1680" target="_blank" rel="noopener">回到原视频 (00:28:00)</a></p>
+</div>
+
+<p>课件把技能点分成两个方向：</p>
+<ul>
+<li><strong>① 行业方向 → 看指数</strong>（老蓝筹／新能源；课件口语原文写作"老屁股"）。投行业或者 ETF，看前三到前五市值的大股——他们占了行业 80% 的市值，行业指数的走势和位置必须了然于胸。提消费行业，就是茅台＋美的＋海天。</li>
+<li><strong>② 概念方向（风口／题材／事件／预期）→ 短线、超短线</strong>。概念主要是事件驱动，一般做的是小股，短线情绪炒作，股票数量有限，持续性短（一日游、几日游）。</li>
+</ul>
+<p>课程强调两个方向不要串线：想把几万块钱做快的超短选手，天天去看别人分析指数、分析行业大方向没有意义；而做行业、买 ETF 的人，天天听别人讲概念也跟自己无关——恒瑞医药不可能因为以岭药业的概念被带起来。做行业看的是估值低、指数低；做概念就把当下三个大类（消费医疗、新能源、数字）里面各自的预期搞清楚：医疗有放开的预期、消费有放开的预期，新能源有没有新概念、新技术、多少股票，数字有没有新概念、哪个票在动，连板榜上把它们分好。</p>
+<h3 id="62">6.2 行业大票跟着指数走</h3>
+<p>课程随后用一组 K 线演示"指数下跌影响的是行业"。上证指数自 3708 点高位一路回落、见底后回升到 3157 点附近，这期间行业大票同步很惨：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_30.avif" alt="上证指数日K线" loading="lazy">
+  <p class="video-caption">📷 上证指数日K线<br><a href="video_source.mp4#t=1890" target="_blank" rel="noopener">回到原视频 (00:31:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_35.avif" alt="宁德时代日K线" loading="lazy">
+  <p class="video-caption">📷 宁德时代日K线<br><a href="video_source.mp4#t=1895" target="_blank" rel="noopener">回到原视频 (00:31:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_40.avif" alt="隆基绿能日K线" loading="lazy">
+  <p class="video-caption">📷 隆基绿能日K线<br><a href="video_source.mp4#t=1900" target="_blank" rel="noopener">回到原视频 (00:31:40)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_50.avif" alt="中国平安日K线" loading="lazy">
+  <p class="video-caption">📷 中国平安日K线<br><a href="video_source.mp4#t=1910" target="_blank" rel="noopener">回到原视频 (00:31:50)</a></p>
+</div>
+
+<p>宁德时代从高点 692 元跌到 400 元附近；隆基绿能从 73.58 元跌到 39.90 元；老蓝筹的中国平安从 88.92 元跌到 33.80 元，反弹也只在 49.70 元附近。课程用这组对照说明：行业就是老蓝筹和新能源两大块，指数下跌时这些大票跟着遭殃，买行业亏了（比如通策医疗从 421.99 元跌到 143.23 元附近）说明指数没看准、行业没看准。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_00.avif" alt="通策医疗日K线" loading="lazy">
+  <p class="video-caption">📷 通策医疗日K线<br><a href="video_source.mp4#t=2040" target="_blank" rel="noopener">回到原视频 (00:34:00)</a></p>
+</div>
+
+<h3 id="63">6.3 概念小票基本无视指数</h3>
+<p>但指数下跌、行业下跌、大票下跌，不代表小票一定跌。课程连用三个概念股的 K 线对照：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_00.avif" alt="浙江建投日K线" loading="lazy">
+  <p class="video-caption">📷 浙江建投日K线<br><a href="video_source.mp4#t=1920" target="_blank" rel="noopener">回到原视频 (00:32:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_15.avif" alt="华润双鹤日K线" loading="lazy">
+  <p class="video-caption">📷 华润双鹤日K线<br><a href="video_source.mp4#t=1935" target="_blank" rel="noopener">回到原视频 (00:32:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_30.avif" alt="以岭药业日K线" loading="lazy">
+  <p class="video-caption">📷 以岭药业日K线<br><a href="video_source.mp4#t=1950" target="_blank" rel="noopener">回到原视频 (00:32:30)</a></p>
+</div>
+
+<p>浙江建投作为基建概念根本无视指数；华润双鹤作为特效药概念基本无视指数在涨（K 线显示其从低位一路拉到 36.97 元高点）；以岭药业更是无视上证 10 月份的持续下跌、一直涨到 10 月 31 日——因为它有"放开刺激新冠药"的预期在。课程总结：大市值的股跟着指数有回调，概念小票则是完全独立的上涨；当然小票也不能说与指数完全无关，指数暴跌对它肯定也有影响，只是独立性想当强。</p>
+<h3 id="64">6.4 找到上涨的真正源头</h3>
+<p>新能源的这些概念都跟着板块一体走，但课程强调"领涨的真正源头要清楚"：周五那波新能源的真正源头是比亚迪电机（黑科技传闻），不是涨得最凶的 POE 胶膜。</p>
+<p>数字这边同理：数字经济板块股票太多，板块只能涨三四个点；华为欧拉股票少，所以能涨七八个点——但上涨的源头不是华为欧拉，而是数字经济这条线：英飞拓打出来高度，安妮股份领着大家补涨。不能单纯看一个板块涨幅排第一，就以为它是上涨的源头；要知道每一段上涨的真正原因——是什么消息、什么概念、什么预期在驱动。</p>
+<h3 id="65">6.5 对每一笔操作了然于胸</h3>
+<p>最后课程落到执行层面：做短线，就把三大类加事件类里当下哪个方向有预期搞清楚，每天复盘，像对指数一样了然于胸；出手之前想清楚这一把做的是行业还是概念，赚了亏了都要心中有数：</p>
+<ul>
+<li><strong>输在行业</strong>：说明指数看错了。行业就是老蓝筹们和新能源，2021 年新能源一直涨、却买在老蓝筹方向，二选一都选错了；</li>
+<li><strong>输在概念</strong>：每次概念涨起来、涨老高了才去追，就是输在概念；还要分清到底输在新能源的概念，还是数字的概念。</li>
+</ul>
+<p>技能点点到行业还是点到概念，这把出手的是行业还是概念，一定要分清。其余内容下节课再讲。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

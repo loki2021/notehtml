@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骚操作要靠强周期兜底：从丰山转债的"高开五个点又砸到负九"说起</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">骚操作要靠强周期兜底：从丰山转债的"高开五个点又砸到负九"说起</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：52 骚操作需要好周期支撑</li>
+<li><strong>视频时长</strong>：00:13:48</li>
+<li><strong>核心内容</strong>：先用丰山转债"竞价高开近五个点、盘中却砸到负九"这个反直觉现象讲透"竞价看当天预期、盘中看明天竞价预期"；再把"接炸板、做补涨、追高位情绪股"这一类骚操作统一归因到周期——只有在极弱解除后的强周期里，板块预期给得高、后排有助攻、买错了还有人兜底，同样的打法搬到弱周期就是 A 杀</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，书中的专有名词一律按行情软件画面校正，包括：丰山集团与丰山转债（字幕作"风山集团/封山集团/风扇转载/封闪转载"）、可转债（"转载/客转载"）、竞价（"净价/镜价"）、一字板（"异字"）、封单（"风单"）、正股（"政府/证股"）、补涨（"补掌"）、妖股（"腰骨/腰鼓"）、炸板（"炸版"）、涨停板（"版"）、强周期与弱周期（"墙周期/强州期/弱州期/弱肉期"）、神奇制药（"神奇字/神奇之药"）、天鹅股份（"天鹅股份"）、襄阳轴承（"襄阳周成"）、国证2000（"国挣两千"）、中证医药（画面所示）、以岭药业（"遗领要业"）、佛燃能源（"佛然"）、海鸥住工（"海欧"）、公元股份（"公园"）、天顺股份（"天顺"）、20cm 独苗（"200 的毒苗"）、新能源（"新动员"）、指数（"直数"）、A 股（"记软"）。字幕中"黑洞集团"一词在对应画面（上证指数日线）上并无对应标的，书中未采用；"双顺"按讲师原话保留，指周期顺、板块顺。字幕"一号"依上下文作"医药"处理。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">丰山转债的疑问：竞价高开五个点，为什么盘中砸到负九</a></li>
+<li><a href="#2">接炸板、做补涨这类骚操作，只有强周期才用得起</a></li>
+<li><a href="#3-a">弱周期的教训：高位情绪股没有容量，只有 A 杀</a></li>
+</ol>
+<h2 id="1">1 丰山转债的疑问：竞价高开五个点，为什么盘中砸到负九</h2>
+<h3 id="11">1.1 学员的困惑</h3>
+<p>课是从一个学员的提问开始的。这位学员觉得丰山转债的走势"很不可思议"：<strong>竞价还能高开，接近五个多点，然后立马就能砸到负九</strong>。他觉得不可思议，来问为什么。讲师反问了他一句"你看完前面的了没"，他说看完了，就是觉得不可思议。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="丰山转债（113646）日线：2022 年 11 月 18 日一根大阴线" loading="lazy">
+  <p class="video-caption">📷 丰山转债（113646）日线：2022 年 11 月 18 日一根大阴线<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<h3 id="12">1.2 预期差才是波动的来源</h3>
+<p>讲师没有直接解释，而是从最根本的道理讲起：<strong>股市就是因为有预期差，才有波动。</strong></p>
+<p>反过来说：如果你想想今天的集合竞价和今天的盘中，是<strong>同样的预期</strong>，那这个股它还会走吗？它不就横着走了吗。所以很明显的一个道理就是——<strong>股票之所以开盘价之后会有波动，就是因为开盘和盘中不是一个预期。</strong></p>
+<p>这句话是整节课的地基。后面所有"为什么高开""为什么砸下来"的解释，都是在给"开盘预期"和"盘中预期"分别填内容。</p>
+<h3 id="13">1.3 竞价那五分钟是冲动交易，盘中四小时是理性交易</h3>
+<p>先看开盘这一头。开盘的预期、当天竞价开盘的预期，就看当天的竞价——<strong>因为只有 5 分钟，是冲动交易</strong>。他是不是一个冲动交易？冲动只有 5 分钟。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_05.avif" alt="丰山转债 2022 年 11 月 18 日分时图：开盘冲高后一路下行" loading="lazy">
+  <p class="video-caption">📷 丰山转债 2022 年 11 月 18 日分时图：开盘冲高后一路下行<br><a href="video_source.mp4#t=65" target="_blank" rel="noopener">回到原视频 (00:01:05)</a></p>
+</div>
+
+<p>而盘中不是冲动交易，<strong>盘中是看预期，炒股是要看预期</strong>。讲师接着把话说明白：盘中看的是<strong>明天竞价的预期</strong>。明天的竞价要涨，我们今天才会买。</p>
+<p>这就解释了两件事：为什么开盘会涨，以及为什么开盘之后会跌下来。</p>
+<h3 id="14">1.4 开盘为什么高开：正股丰山集团开了一字</h3>
+<p>开盘之所以涨，是因为<strong>丰山集团是一字涨停</strong>，而且这个一字涨停还封了 2 分钟——你看到 9 点 31 分多才涨，对吧，还封了有两分钟。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="丰山集团（603810）日线：2022 年 11 月 18 日一字涨停，涨 10.03%" loading="lazy">
+  <p class="video-caption">📷 丰山集团（603810）日线：2022 年 11 月 18 日一字涨停，涨 10.03%<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<p>那既然正股开盘的时候是一个一字涨停，它对应的转债开盘当然就会高开。这里讲师复述了课程前面已经讲过的规律：<strong>正股只要能开一字，同强度是带得动可转债的</strong>——不管他前一天涨的是 10 个点还是 20 个点，只要他能开个同强度的一字，转债就能带得动、高开个 5 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="丰山集团日线：正股一字涨停是转债高开的全部理由" loading="lazy">
+  <p class="video-caption">📷 丰山集团日线：正股一字涨停是转债高开的全部理由<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>讲师还特意补了一句："一字跨一字，转债是带得动的，因为正股跟转债相关性强。"——这句话是第 51 课那条结论的延续，本课直接拿它当已知条件用。</p>
+<h3 id="15">1.5 开盘以后为什么下来：盘中看的是明天竞价的预期</h3>
+<p>那开盘以后为什么下来了？因为这时候他是不是就看盘中。A 股盘中是 4 个小时的交易，<strong>他不是冲动交易，他是绝对理性的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="丰山转债日线：最高冲到 170，收盘跌 8.85%" loading="lazy">
+  <p class="video-caption">📷 丰山转债日线：最高冲到 170，收盘跌 8.85%<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>哪怕开盘那 5 分钟可能会有冲动——你看其实这个债他到了 31 分的时候还是红的（+2.53 那个位置），我们可以把这个行情往上拉，都是可以看得到的。那你说谁在买？那还是那些冲动的人。</p>
+<p>问题是冲动的人买完了，剩下的四个小时就得讲道理了。讲师给出一条判断：<strong>丰山集团他是肯定封不住第三个一字的</strong>——哪有一个合作协议给你开三个一字的呀。今天的竞价能开一字就不错了，盘中肯定有人砸；哪怕开盘不砸，盘中也会有放量。那这样的话，明天他就开不出一字了。</p>
+<p>而一字是必须<strong>下一天继续开同强度的一字</strong>，还能带得动他的转债；要是开不出来，转债绝对是大幅度低开；能开出来同强度的一字，那转债就大幅度高开。所以丰山转债它就能高开，你看高得还挺多吧，甚至开盘那一颗还冲到 170 了。</p>
+<p><strong>但没用啊。</strong>你一旦到了盘中，你就不是看当天的、你就不是看竞价的预期了，你就是看<strong>明天竞价的预期</strong>了。</p>
+<p>讲师在这里把整条链收成一句可以背下来的话：</p>
+<blockquote>
+<p>这地方都是看竞价的预期，只是当天的竞价看当天竞价的预期；<strong>当天的盘中，是看明天竞价开得高不高的预期。</strong>我们正是因为明天竞价知道它要涨，才会在当天盘中买入。</p>
+</blockquote>
+<p>也就是说，丰山转债从高开五个点砸到负九，不是有人在做局，也不是什么"不可思议"，而是<strong>预期从"今天的一字"切换到了"明天还能不能开一字"</strong>，而后者明显更难。</p>
+<h3 id="16">1.6 这一课真正想说的事</h3>
+<p>讲完丰山转债，讲师话锋一转，点出本课的题目：有同志跟我说，11 月 16 号那天的玩法"周期强，接了什么神奇"——炸板也接，然后下一天又加了。</p>
+<p>讲师的回答是：<strong>你这个玩法，只有在强周期才能用。</strong></p>
+<h2 id="2">2 接炸板、做补涨这类骚操作，只有强周期才用得起</h2>
+<h3 id="21-11-16">2.1 11 月 16 日的玩法：周期强，炸板也敢接</h3>
+<p>先把学员的玩法说清楚：11 月 16 日那天，周期强，他去接了炸板（接的是神奇制药这一类），然后下一天又加仓了。讲师对这套玩法的评价只有一句：<strong>你只有在强周期才能用。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="神奇制药（600613）日线：这一波从启动位一路连板" loading="lazy">
+  <p class="video-caption">📷 神奇制药（600613）日线：这一波从启动位一路连板<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>紧接着讲师用大盘来反证。他指着上证指数问：现在是谁带的大盘？是不是医药啊？基本上算医药带的了吧。那反正不是新能源吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_20.avif" alt="上证指数（999999）日线：这一段靠医药板块撑住" loading="lazy">
+  <p class="video-caption">📷 上证指数（999999）日线：这一段靠医药板块撑住<br><a href="video_source.mp4#t=260" target="_blank" rel="noopener">回到原视频 (00:04:20)</a></p>
+</div>
+
+<p>那大盘只跌靠的是啥？<strong>靠的是最极弱的那一部分能止跌。</strong>医药现在还很强，你看，还是非常强的——我们这个药从开板开始一直往上涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="中证医药（399393）指数日线：从底部一路抬升" loading="lazy">
+  <p class="video-caption">📷 中证医药（399393）指数日线：从底部一路抬升<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>讲师还顺带插了一句自己的动机："我也正是因为能帮你们挣回来学费嘛，所以才设一个门槛，我又不坑你，是不是。而且你待会问我了，我都说了，你买医药呗，哪那么难啊。"</p>
+<h3 id="22">2.2 预期级别到二级，板块必然要爆</h3>
+<p>那为什么医药能这么强？讲师给的是周期框架里的标准答案：</p>
+<ol>
+<li><strong>第一个是预期的级别达到二级，有长期预期</strong>；</li>
+<li>在这大盘进——虽然 31 号极弱就解除了——<strong>进入极强周期</strong>；</li>
+<li><strong>极强周期还是一个二级的预期，那这个板块必然是要爆的。</strong></li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="神奇制药日线：强周期里后排助攻多，走得出来" loading="lazy">
+  <p class="video-caption">📷 神奇制药日线：强周期里后排助攻多，走得出来<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<p>所以得明白：你能靠"神奇"这两个字赚到钱，是因为周期给到了二级预期、板块必然要爆，<strong>你千万別在弱周期用。</strong></p>
+<h3 id="23">2.3 我们是用道在挣钱，不是用术</h3>
+<p>讲师在这里把话拔高了一层，这也是全课最该记住的一句：</p>
+<blockquote>
+<p>你别管什么接力、穿越，或者追高什么的，<strong>你都是因为周期好、板块的预期给得高，才能走出来。</strong>你弱周期的时候这么玩，真的会死得很惨。千万记住：<strong>我们是用道在挣钱，不是用术。</strong>术的话很好学，但是道的话是一切的基础。</p>
+</blockquote>
+<p>"道"在这里指的就是<strong>周期</strong>。你要确立了我们在正确的道上、在正确的周期上，我们确定在这个周期内，主线当然容易走出来；而不是说我看到一个什么主线就去买。</p>
+<p>讲师还补了一个反直觉的提醒：<strong>有些很好的主线，即使在弱周期他也走不出来。不怪他，怪周期太弱了。</strong></p>
+<p>所以你现在买个神奇、咔咔挣 20 个点，那是因为你在对了的周期里，他容易走出来。</p>
+<h3 id="24">2.4 天鹅股份：强周期里补涨做得动，弱周期里就是死</h3>
+<p>接下来是本课最典型的一组对照。讲师切到天鹅股份的日线：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="天鹅股份（603029）日线：一路连板，后排补涨跟得上" loading="lazy">
+  <p class="video-caption">📷 天鹅股份（603029）日线：一路连板，后排补涨跟得上<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<p>他说：你就像这个天鹅股份，对吧，他这个"神奇"，只要做他的补涨，就能补涨得动，就能从这个位置开始补涨做。<strong>但是你如果是在弱周期，你会死，真的会死。</strong></p>
+<p>理由讲师讲得很实在：<strong>起码强周期不会 A 杀你吧。</strong>不会 A 杀你啊，但是你在弱周期是 A 杀的，兄弟，你可不要瞎搞啊。弱周期你接，就是 A 杀你，真的是一字搞你的。</p>
+<p>然后他指着后排说：你可以明显看到他后排没有任何助攻。神奇制药做起来也好，还是因为后排助攻他的比较多——<strong>这个周期打开了，量能打开了，成交的这个活跃度打开了</strong>，那才他好。他自己首先也好，别人板块那也好，板块又有预期。</p>
+<h3 id="25">2.5 襄阳轴承：强周期能往上冲，弱周期冲不动</h3>
+<p>第二个对照是襄阳轴承。讲师把话说得非常直接：</p>
+<blockquote>
+<p>这个襄阳轴承，我说实话，如果它是发生在我们这个（强）周期——那 8 月份肯定不行了，都太晚了——<strong>如果在强周期，它一样能往上冲；但是在弱周期就冲不动了。</strong>明白吗？</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_25.avif" alt="襄阳轴承（000678）日线：不复权视图" loading="lazy">
+  <p class="video-caption">📷 襄阳轴承（000678）日线：不复权视图<br><a href="video_source.mp4#t=445" target="_blank" rel="noopener">回到原视频 (00:07:25)</a></p>
+</div>
+
+<p>他接着用前复权视图把那一段连板走势拉出来看，并给了一个非常形象的类比：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_32.avif" alt="襄阳轴承前复权日线：连板那一段的完整形态" loading="lazy">
+  <p class="video-caption">📷 襄阳轴承前复权日线：连板那一段的完整形态<br><a href="video_source.mp4#t=452" target="_blank" rel="noopener">回到原视频 (00:07:32)</a></p>
+</div>
+
+<blockquote>
+<p><strong>这就是大环境不好。</strong>你振臂高呼"大家跟我来创业"，谁来跟你来创业？对不对。但是行情好、大环境好的时候，"兄弟们跟我冲，大家来创业"，好了，大家都给你来冲，那你就冲出来是吧。</p>
+</blockquote>
+<p>所以讲师的结论是：这些同志，我说话讲你这个很危险，<strong>你要在弱周期这么玩，你肯定死</strong>。我建议你这种同志在弱周期千万不要瞎追，你嘎嘎不亏死呀。</p>
+<h3 id="26">2.6 所有的补涨逻辑，前提都是"周期不拖后腿"</h3>
+<p>把上面这些收成一条操作纪律：</p>
+<blockquote>
+<p>你所有的这些补涨的逻辑什么也好，<strong>你一定要建立在更高的（层级）上</strong>——先保证超越周期的力量不会拖你的后腿，保证超越个股的力量不会拖你后腿，原来（这样）吧你才能去做。</p>
+</blockquote>
+<p>所以周期对了，你这个中药啊、医药啊各种，他这个板块才能起来。从这一波起来，可能七个小二十个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_48.avif" alt="以岭药业（002603）日线与 11 月 18 日分时：医药里出来的全是牛股" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线与 11 月 18 日分时：医药里出来的全是牛股<br><a href="video_source.mp4#t=528" target="_blank" rel="noopener">回到原视频 (00:08:48)</a></p>
+</div>
+
+<p>而那些"很担心"的同志，讲师顺手就回了一句：上次上周直播有人很担心，担心啥，对不对，医药——他大不了，最差也是横着。<strong>结果这周直接 5 个板。</strong></p>
+<h2 id="3-a">3 弱周期的教训：高位情绪股没有容量，只有 A 杀</h2>
+<h3 id="31-2000">3.1 国证 2000：即使新能源拖后腿，指数也跌不下去</h3>
+<p>讲师先给了一个指数层面的对照样本。他切到国证 2000 这种小盘股指数：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="国证 2000（399303）指数日线与 11 月 16 日分时" loading="lazy">
+  <p class="video-caption">📷 国证 2000（399303）指数日线与 11 月 16 日分时<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<p>即使新能源那么拖后腿——新能源在前面那个周期里也就涨了四天，那时候大家都是最极强的时候了，涨四天——然后新能源后面那么多拖后腿的，<strong>你看这个指数仍然能下不来</strong>。当然了，他也有点跌，但还行，这天还能高开一下。</p>
+<h3 id="32">3.2 佛燃能源：天地板，独木难支</h3>
+<p>接下来讲师把时间倒回 7 月，来看"买神奇的那些同志，你要是用在佛燃能源身上"会是什么结果。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="佛燃能源（002911）日线与 2022 年 8 月 3 日分时：天地板" loading="lazy">
+  <p class="video-caption">📷 佛燃能源（002911）日线与 2022 年 8 月 3 日分时：天地板<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>他说：买神奇的那些同志，你要是用在佛燃能源身上，这是 7 月的，那时候周期、那时候股市还算有点活跃，还不至于说全退掉。但你看成交额——最后 5 个亿就不大，两个亿的，就几个亿的。<strong>如果说你看好它能往上走，你进——我去，真的是天地板啊，就这样输了，很惨了。</strong></p>
+<p>对比一下现在：你看现在成交了，都是接近 20 个亿一只票，他完全不一样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="以岭药业日线：现在的量能和 7 月完全不是一个级别" loading="lazy">
+  <p class="video-caption">📷 以岭药业日线：现在的量能和 7 月完全不是一个级别<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p><strong>佛燃能源为啥难做？他是自己独木难支。</strong>他自己还行，情绪那边就其余的股票不行、带不动他；他自己一直裂（独立），带不动别人，别人也没有助攻他。你看现在这整个集团，我现在有活力、现在有活力，<strong>就这个时候你会发现全是牛股，全都是牛股。</strong></p>
+<h3 id="33">3.3 海鸥住工、公元股份、天顺股份：一个亿的成交额</h3>
+<p>顺着"容量"这条线，讲师连着点了三只 9 月前后的高位情绪股。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_15.avif" alt="海鸥住工（002084）日线：连板上去，成交额只有 1 个亿" loading="lazy">
+  <p class="video-caption">📷 海鸥住工（002084）日线：连板上去，成交额只有 1 个亿<br><a href="video_source.mp4#t=615" target="_blank" rel="noopener">回到原视频 (00:10:15)</a></p>
+</div>
+
+<p>第一个是海鸥住工。"他这个还凑合，但成交也不大呀，看多少——一个亿啊。"所以这种，<strong>你看他容量就很小</strong>，就只有纯情绪选手还玩玩，玩了也是被干。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="公元股份（002641）日线：冲高后一根长上影砸下来" loading="lazy">
+  <p class="video-caption">📷 公元股份（002641）日线：冲高后一根长上影砸下来<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<p>最惨的是那个公元股份。公元股份更惨，<strong>是干进去就下来了</strong>，你在这买的全都是死，30 个点就没有了，就是没有人能（接得住）。</p>
+<p>讲师还专门交代了当时为什么炒公元股份：<strong>那天 20cm 的独苗，就剩他一个 20cm 了</strong>，所以大家又觉得他是能跨国庆过节的妖股才顶他。"那你这种理由的话就有点牵强了。"</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_02.avif" alt="天顺股份（002800）日线：一字那一段只成交了三四个亿" loading="lazy">
+  <p class="video-caption">📷 天顺股份（002800）日线：一字那一段只成交了三四个亿<br><a href="video_source.mp4#t=662" target="_blank" rel="noopener">回到原视频 (00:11:02)</a></p>
+</div>
+
+<p>第三个是天顺股份。这个天顺还行——天顺的话是炒那个有一个大会，就一带一路那边有一个上合组织的大会，这个大领导们、大 boss 们都去了，所以这个涨得还不错。<strong>但是成交你看也就是一个亿。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="天顺股份日线：放量到 1 个亿以上后走势就散了" loading="lazy">
+  <p class="video-caption">📷 天顺股份日线：放量到 1 个亿以上后走势就散了<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<p>讲师把量能这笔账算了一遍：就这前面加起来就几个亿成交，然后就一字、就一字，这个地方也就成交了几个亿，三四个亿就下来了。<strong>所以这种他没容量的，没有什么容量。</strong>这种行情，基本虽然我们都在谈论他，<strong>但是买他的都在亏</strong>，除非说提前买的。你说这这一个亿，那你得有很有预见性了才能买到，就是你对这种行情很有预见性。</p>
+<h3 id="34">3.4 天顺股份：三十万变二十万</h3>
+<p>这一段是本课最血淋淋的注脚。讲师说：天顺的话不是有几个很厉害的人还买了，不一样给他们都按死了。<strong>这三十块钱直接按到二十，你三十万就剩二十万了；挣回来二十万挣到三十万，得五十个点。</strong></p>
+<p>然后他给出劝告：我建议还是你还是悠着点，你别——就这一次你这个周期对了、板块对了买了，下一次又在弱周期里面还去这么赌，<strong>真的是 30 个点就没了。</strong></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

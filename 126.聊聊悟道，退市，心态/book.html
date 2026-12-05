@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悟道、退市与心态：把 A 股按月来理解的周期课</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a">悟道、退市与心态：把 A 股按月来理解的周期课</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：126.聊聊悟道，退市，心态</li>
+<li><strong>视频时长</strong>：00:17:19</li>
+<li><strong>核心内容</strong>：长征期（6–10 月）四个亏损案例复盘、位置／政策／成交额三要素框架、按月悟道与按月退市、9 月底政策行情与"精神图腾"、复利与时间</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">开课答疑：二次收费、抽奖与进阶资料</a></li>
+<li><a href="#2">四个亏损案例：长征会把利润全部收走</a></li>
+<li><a href="#3-610">6–10 月的判断框架：位置、政策氛围、成交额</a></li>
+<li><a href="#4-610-10">走势印证：连年的 6–10 月阴跌与红盘率 10%</a></li>
+<li><a href="#5">再谈"悟道"：按月悟，而不是按年悟</a></li>
+<li><a href="#6">再谈"退市"：按月退，而不是整年退</a></li>
+<li><a href="#7-9-a-10">9 月的转机：《A 股的曙光》与"最迟 10 月底"</a></li>
+<li><a href="#8-300">精神图腾：沪深 300 周线的那一根线</a></li>
+<li><a href="#9">心态、复利与时间</a></li>
+</ol>
+<h2 id="1">1 开课答疑：二次收费、抽奖与进阶资料</h2>
+<p>课程开始先处理了几件学员关心的事务。当时 A 股成交额明显活跃，讲师表示"长话短说"：</p>
+<ul>
+<li><strong>二次收费</strong>：课程原本说的是两年，但讲师认为有些学员还需要提高——"应该是我们一起去提高"，所以老学员没有二次收费，后面一定多多更新；</li>
+<li><strong>抽奖</strong>：老学员直接走讲师朋友圈里发的抽奖"后门"链接填上就行，不必去挤普通通道的概率；</li>
+<li><strong>进阶资料</strong>：讲师建议先自己去淘宝搜一搜、各个公众号多看一看，喜欢什么风格就搜什么——"我不可能固定你所有的模式，来我这儿只是学一学我自己的模式，拓展一下视野"。他也提到一个自己买过、认为资料比较全的渠道（wuyou6388，一个月二三十块钱，不喜欢可以无条件退款），并说国庆节八天假期正好拿来看资料，"如果有好的东西，麻烦给我分享一下"。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="开课答疑页：二次收费、抽奖与进阶资料" loading="lazy">
+  <p class="video-caption">📷 开课答疑页：二次收费、抽奖与进阶资料<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h2 id="2">2 四个亏损案例：长征会把利润全部收走</h2>
+<p>最近网上有个很火的帖子：一位交易者<strong>6 万做到 300 万，又亏回 6 万</strong>。课件复盘了他的轨迹——从 22 年到 24 年，他每次都是 5 月创出新高，然后在 6–10 月的"长征"里死掉；今年他 5 月新高之后，长征四个月亏了 80 个点、约 70 万（课件贴出的账户截图显示亏损 694,042.93 元）。原帖自述："6 月大亏，7 月小赚，8 月大亏，9 月彻底雪崩……可能最终压死骆驼的最后一根稻草来了吧。幸福总是相似，不幸各有千秋。"</p>
+<p>讲师又连续举了三个例子：</p>
+<ol>
+<li><strong>代客理财亏了客户 97% 的老师</strong>——上过新闻，很多人都关注过他的公众号，就是在 7–9 月给客户亏掉的；</li>
+<li><strong>做到 3000 万的账户</strong>，长征里亏到只剩 100 万；</li>
+<li><strong>圈内一位主播代客理财</strong>，约定"亏 40 个点算自己的"，结果长征里直接给人腰斩——打板这种进攻手法，亏起来非常快。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="课件"大寒"页：四个长征期亏损案例" loading="lazy">
+  <p class="video-caption">📷 课件"大寒"页：四个长征期亏损案例<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<p>讲师强调：这几位的手法其实都没问题——能从 6 万做到 300 万，能被客户托付资金，进攻手法都是 OK 的。问题出在<strong>错误的大环境下还那么激进</strong>。</p>
+<h2 id="3-610">3 6–10 月的判断框架：位置、政策氛围、成交额</h2>
+<h3 id="31">3.1 三要素里，长征期只看成交额</h3>
+<p>课程原来就讲过：6–10 月份，如果没有极大的外力刺激（也就是政策），市场不会主动放量。判断行情考虑三点：<strong>位置 + 政策氛围宽松 + 成交额（水）</strong>。</p>
+<ul>
+<li>极弱、极强的月份，只考虑位置和宽松程度，不用考虑成交额；</li>
+<li>正常的 6–10 月行情里，位置默认不用考虑——因为 2–5 月一般都是涨周期，走到年中位置不会低、默认偏高；政策一般也不会有什么大动作，所以<strong>最主要就看成交额：水多不多</strong>。</li>
+</ul>
+<p>A 股漏洞多、"砸盘的人"多，位置又有这么大的泡沫，没有成交额是接不住的。24 年 5 月底成交额 6000 亿，水明显不够，注定要走长征阴跌；再叠加疯狂的监管函和 ST 新规袭扰，更要收着做——用课件的话说，"穿着羽绒服做，别那么浪"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="三要素框架与 6000 亿成交额的判断" loading="lazy">
+  <p class="video-caption">📷 三要素框架与 6000 亿成交额的判断<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h3 id="32-12">3.2 课件回顾：12 个月的大环境底稿</h3>
+<p>讲到这里，讲师翻出此前课件里总结"12 个月平均股价大环境"的一页，"再提一嘴"：</p>
+<ul>
+<li><strong>【1 月极弱，2 月极强】【4 月极弱，5 月极强】【10 月极弱，11 月极强】</strong>——A 股特色，每个月大环境不同；</li>
+<li><strong>3 月</strong>是个大弹性月份：跌得巨多、涨得也巨多，一般先暴跌再暴涨（继承 2 月的弹性、政治事件又多），有大危险也有大机会；</li>
+<li><strong>长征段（6–11 月）</strong>：平均股价行情越来越差、弹性都小，做主线核心股。弱周期的本质，是有消化 2–5 月"小作文"泡沫的压力：6 月平均股价还有活力、大概率收个小红（长征第一月）；7、8 月需要史诗级的成交额激活，否则继续消化泡沫；9 月基本铁跌（长征第四月，资金已经累死）。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件"12 个月大环境"回顾页" loading="lazy">
+  <p class="video-caption">📷 课件"12 个月大环境"回顾页<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="4-610-10">4 走势印证：连年的 6–10 月阴跌与红盘率 10%</h2>
+<h3 id="41">4.1 每年都在重演的节奏</h3>
+<p>讲师随后翻到行情软件复盘：从 22 年到 24 年，6–10 月的窗口基本都是下跌的。今年的平均股价也是从 5 月 20 号开始跌，一直跌到 9 月份；去年流动性还好一点、毕竟还有点量，从 7 月份开始阴跌，后面 7 月、8 月、9 月、10 月也都在崩。中间除了 2 月份的一段极强、11 月份的一段极强、4 月底的一波拉伸之外，就没有任何上涨。</p>
+<p>画面中的上证指数日 K 线正是这个节奏：2024 年 5 月 20 日冲高 3174 点附近见顶，随后一路阴跌到 9 月 18 日的 2689.70 点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_50.avif" alt="上证指数日K线：2024年5月20日见顶后一路阴跌" loading="lazy">
+  <p class="video-caption">📷 上证指数日K线：2024年5月20日见顶后一路阴跌<br><a href="video_source.mp4#t=350" target="_blank" rel="noopener">回到原视频 (00:05:50)</a></p>
+</div>
+
+<h3 id="42-1020-18">4.2 红盘率 10%：20 天亏 18 天很正常</h3>
+<p>这种情况下，<strong>红盘率只有 10%</strong>——也就是赢面只有 10%，20 个交易日里亏 18 天很正常，只要猛干就很难赚钱，最要紧的是求稳。而在红盘率只有 10%、90% 的股票都是绿的情况下，还能上涨的那些股票就叫<strong>抱团</strong>。抱团的意思就是大部分的股票都在跌——也就意味着市场正处于长征。</p>
+<h2 id="5">5 再谈"悟道"：按月悟，而不是按年悟</h2>
+<p>讲师说，真正听到有人播讲"我要悟道""我要退市"，其实都可能代表一种心态问题。先谈悟道：</p>
+<ul>
+<li>这里的悟道指的是<strong>大环境</strong>，而不是独立手法——独立手法是不受大环境影响的，有就能赚钱；</li>
+<li><strong>很多人按年悟道，这是错的</strong>。核心是按 12 个月、每个月行情的特点，悟 12 个月的道，按月来：先把每个月熟悉了，再把每个月组合起来整体分析（长征就是五六个月的组合）。</li>
+</ul>
+<p>课件用穿衣作比：一年有春夏秋冬，夏天穿短袖、冬天穿羽绒服，按当前的温度来应对。但有的人偏偏反着来：</p>
+<ul>
+<li><strong>羡慕别人夏天穿短袖玩爽了，秋天冬天也学人家穿短袖——把自己冻死</strong>。就像好多手法很强的老师，3–5 月赚出了自信，以为 6–10 月行情还好；可 6000 亿的成交额肯定不够，肯定要走长征阴跌。手法很厉害的老师，不一定代表大环境看得准，最后就"挂掉了"；</li>
+<li><strong>羡慕别人冬天羽绒服穿得挺好——把自己热死</strong>。在长征里自己穿"短袖"玩亏得很惨，看到一些空仓的、仓位低的、防守好的老师还挣了钱，就羡慕别人；结果行情转好的时候，他反而开始萎缩、一直空仓。有人说"空仓比亏钱都难受"，但正确的做法是按每个月的环境独立分析，该穿什么穿什么。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="课件：再谈什么是悟道——按月悟道" loading="lazy">
+  <p class="video-caption">📷 课件：再谈什么是悟道——按月悟道<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<p>课件右侧配了一张"24 年 1 月极弱和 2 月极强"的 K 线对照图：先是近乎垂直的暴跌，随后 V 型暴力拉升——相邻的两个月，行情可以截然相反。</p>
+<h2 id="6">6 再谈"退市"：按月退，而不是整年退</h2>
+<p>退市也一样：<strong>不是整年都退，而是按月退</strong>。</p>
+<ul>
+<li>你再菜，今年 2 月的行情不赚钱吗？"傻子都赚钱"。前面的课讲过：中证 2000 能涨一个点，基本代表 90% 的小盘股都是红的；能涨两个点，基本就没什么绿的了（也就 5% 左右的小盘股收绿）。当你知道 2 月极强这一波的时候，随便买都是赚钱的——这种行情你会退市吗？肯定不会；</li>
+<li>一年 12 个月，哪个月玩得不好、那个月不玩了，可以理解；但<strong>整年全都不玩，肯定是不对的</strong>——到时候你又会这种行情勾引回来，然后死在别的月份。</li>
+</ul>
+<p>所以一定要记住一句话：<strong>风水轮流转</strong>。1 月份的股市再差，能代表 2 月份差吗？不能。10 月份再差，能代表 11 月份差吗？也不代表。<strong>每个月都是独立的，A 股就是这样的。</strong></p>
+<p>天气也是一样：夏天热得要死，你甚至觉得不可能再有冬天了；当你在冬天冻在被窝里的时候，你肯定想"不可能有夏天了"——实际上还会有，肯定都会有。这不是由谁决定的，它就是自然规律，就是周期。课件又回到那张"24 年 1 月极弱和 2 月极强"的对照图：1 月跌得想跳楼，2 月又突然好得不行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="课件：再谈什么是退市——按月退市" loading="lazy">
+  <p class="video-caption">📷 课件：再谈什么是退市——按月退市<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>人生也是一样：你觉得今天没有机会、今天很抑郁，并不代表下个月抑郁；这个月没有机会，也不代表下个月没有机会，更不代表未来人生的任何一个月都没有机会。所以不要因为当前非常颓，就断定未来永远没有翻身的机会；也不要因为当前比较顺，就觉得未来一直这样下去——不会的。<strong>有夏天自然有冬天，都要做好准备。</strong></p>
+<p>回测数据也是这样：大部分的模式都是按月表现的，大部分模式放到缩量的长征里也是死。所以不要因为某一个月的失利，太过影响自己。</p>
+<h2 id="7-9-a-10">7 9 月的转机：《A 股的曙光》与"最迟 10 月底"</h2>
+<h3 id="71">7.1 长征不会补量，补量一定是外力</h3>
+<p>A 股的成交额最近整个回来了，但当时已经是 9 月份。课程讲过：<strong>长征是不会补量的；如果补量，一定是政策氛围宽松了、有巨大的外力来影响</strong>。按正常的走势，今年大概率也会像去年一样——不管怎么样，10 月底起来一波大的。画面中翻出的正是去年（2022 年）那张图：10 月底砸出低点后，11 月起了一波有力的反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="上证指数：2022年10月底见底后起来的那波行情" loading="lazy">
+  <p class="video-caption">📷 上证指数：2022年10月底见底后起来的那波行情<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>但这一次政策太强了：这一波国家也等不了了——还要完成 5% 的 GDP，要赶在国庆前把行情刺激起来、让大家去消费；国际形势也处处不顺，各方面都需要刺激一把。</p>
+<h3 id="72-9-18">7.2 为什么敢在 9 月 18 日喊"曙光"</h3>
+<p>讲师在 9 月 18 日发了一篇《A 股的曙光》，发完之后就开始涨了。这篇文章讲的最后一个核心就是：<strong>最迟一定会在 10 月底开始涨</strong>；评论区给的目标是 3000 点。判断依据有两条：</p>
+<ol>
+<li><strong>位置</strong>：当时本身是一个低位的极弱。第 123 课讲过这个问题——低位的极弱是必胜的，是能够收回所有跌幅、能够"发财"的位置；</li>
+<li><strong>氛围</strong>：到 10 月底，三季报的"雷"也基本全爆完了，消息面会非常宽松。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="上证指数日K线：低位极弱后的放量大涨与3000点目标" loading="lazy">
+  <p class="video-caption">📷 上证指数日K线：低位极弱后的放量大涨与3000点目标<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<p>所以当时评论区有人问"A 股会不会横着不涨"，讲师的回答是：<strong>绝对不可能</strong>。一年里 1 月份极弱、4 月份极弱、10 月份极弱，中间还夹着极强月，A 股怎么可能横得住？它一定是波动很大的。虽然当时仍有百分之三五十的人怀疑，但那正是因为大部分人没有按月份来看问题——可以对 9 月份的 A 股很久（悲观），但要考虑到 10 月份：第一是低位，第二是"雷"都爆完了。</p>
+<h2 id="8-300">8 精神图腾：沪深 300 周线的那一根线</h2>
+<p>9 月底 A 股涨得非常之猛，这几根大阳线跟讲师此前的视频和文章里讲的如出一辙。他称之为 A 股的<strong>精神信仰、精神图腾</strong>：以沪深 300 的周线为例——就这么一根放巨量的大阳线。这根线一出来，以后 A 股但凡再跌到一个低位，就没有人会看空了。这根线的精神意义太强大了，类似于当年的 <strong>5·19 行情</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_43.avif" alt="沪深300周线：放巨量的一根大阳线" loading="lazy">
+  <p class="video-caption">📷 沪深300周线：放巨量的一根大阳线<br><a href="video_source.mp4#t=883" target="_blank" rel="noopener">回到原视频 (00:14:43)</a></p>
+</div>
+
+<p>为什么老股民很少有空头、都是"死多头"？就是因为这种信仰比较重——过去曾有各种精神的信仰，相信 A 股是能起来的；现在互联网传播又非常快，所以未来大家都有很大的机会。</p>
+<h2 id="9">9 心态、复利与时间</h2>
+<h3 id="91">9.1 心态问题，多半还是月份问题</h3>
+<p>很多人的心态问题，其实还是月份的问题：9 月份再绝望、8 月份再绝望——按课程这套框架，其实都知道 10 月底肯定会涨。外面的人不知道情有可原，学员最起码知道，就不应该有什么心态问题。至于非要在 8 月份 4000 亿成交额的行情里猛干，那就不是心态问题，是季节穿错了衣服。</p>
+<h3 id="92">9.2 复利：最重要的就是时间</h3>
+<p>关于复利，课件算了一笔账：<strong>1 年 1 倍，2 年 2 倍，6 年接近 100 倍</strong>。咱们不要 100 倍——6 年 10 倍行不行？6 年 5 倍行不行？6 年 5 倍已经比 10 年 10 倍还要厉害了。复利最重要的就是<strong>时间</strong>：指数函数就是越往后越是指数性的增长、爆炸性的增长——高中课本讲函数的第一册就讲过。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="课件：1年1倍、6年5倍与指数型增长" loading="lazy">
+  <p class="video-caption">📷 课件：1年1倍、6年5倍与指数型增长<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="93">9.3 二年级小学生与大学生</h3>
+<p>很多人很焦虑："桃子哥"很厉害、赚那么多钱。讲师的回应是：假如你是个二年级的小学生，我已经是炒股接近 12 年的"大学生"了，你怎么跟我比？毕竟我玩的时间这么长，你才二年级。这中间的差距，再聪明也比不了——就是时间。</p>
+<p>但事实很有可能是：过了 10 年之后，你反过来叫我一声"小桃二"。二年级的小学生，终究是会长大的。</p>
+<p>网上也有很多"两三年就做了 100 倍"的说法，讲师个人觉得可复制性不强、挺离谱的；当然也见过一些真实的短期暴利高手（比如圈内知名的"六神"），但都是有特殊的历史环境——是那一段行情里那个手法管用，并不是可持续的东西。<strong>手法不可能永远有用；真正的大道还是把大环境看对</strong>——当然手法也很重要，都很重要。</p>
+<p>所以不要太羡慕别人：你炒股二三年、三四年，去羡慕一个炒了十几年的人，没有意义。<strong>时间，才是最关键的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="课件：2年级与大学生——时间拉开的差距" loading="lazy">
+  <p class="video-caption">📷 课件：2年级与大学生——时间拉开的差距<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

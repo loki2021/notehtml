@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A 股一年第二阶段：3 月大震、4 月极弱、5 月极强</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a-3-4-5">A 股一年第二阶段：3 月大震、4 月极弱、5 月极强</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：118 a股一年第2阶段行情规律</li>
+<li><strong>视频时长</strong>：00:11:00</li>
+<li><strong>核心内容</strong>：A 股一年中第二个阶段（3—5 月）的行情规律：3 月为什么是大震月、历年 3 月出过哪些事、今年 3 月的走势与历史统计；4 月为什么极弱（年报雷、6 年崩 6 次）；5 月极强但要分低位与次高位来看；以及讲师对今年 3 月、去年 4 月半导体行情的复盘</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-3-4-5">第二阶段的骨架：3 月大震、4 月极弱、5 月极强</a></li>
+<li><a href="#2-3">3 月：历年都出过什么事</a></li>
+<li><a href="#3-3-2024">3 月：今年（2024 年）的走势与历史统计</a></li>
+<li><a href="#4-4">4 月：极弱的月份</a></li>
+<li><a href="#5-5">5 月：极强，但要看位置</a></li>
+<li><a href="#6">小结：普通周期里波动最大的月份</a></li>
+<li><a href="#7-4-4">补充：去年 4 月的半导体行情与眼前的 4 月</a></li>
+</ol>
+<h2 id="1-3-4-5">1 第二阶段的骨架：3 月大震、4 月极弱、5 月极强</h2>
+<p>这一课接着讲“A 股一年”的行情规律，重点是第二个阶段：经历 3 月大震、4 月极弱、5 月极强。课程录制于 2024 年 3 月 31 日，所以课中说的“今年”指 2024 年，“去年”指 2023 年。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_29.avif" alt="课件第 38 页：第二阶段总览，3 月大震、4 月极弱、5 月极强，右侧是 2018—2023 年 3、4、5 月涨跌幅统计表" loading="lazy">
+  <p class="video-caption">📷 课件第 38 页：第二阶段总览，3 月大震、4 月极弱、5 月极强，右侧是 2018—2023 年 3、4、5 月涨跌幅统计表<br><a href="local?t=569" target="_blank" rel="noopener">回到原视频 (00:09:29)</a></p>
+</div>
+
+<h3 id="11-3">1.1 3 月为什么波动大：三点原因</h3>
+<p>课件对 3 月的定位是“波动必然非常大”。讲师给了三条原因：</p>
+<ol>
+<li><strong>遗传了点 2 月的弹性。</strong> 3 月刚从 2 月过来，讲师称它是“2 月份的儿子”，2 月的弹性非常大，3 月也带一点。</li>
+<li><strong>易出政治事件利空。</strong></li>
+<li><strong>2 月涨太多，3 月空间有限。</strong> 即使没有政治事件利空，3 月稍微涨一涨，最后还是要跌下来。</li>
+</ol>
+<p>讲师说 3 月在历史上吃过不少亏，但算下来整体还是正收益；“10 年下来总体收益肯定归 0，就是波动太大”。3 月并没有像 2 月那样稳定的累积涨幅，所以收红收绿无所谓，它的特点就是波动大。</p>
+<h2 id="2-3">2 3 月：历年都出过什么事</h2>
+<p>接着讲师按年份过了一遍 2018 年到 2024 年的 3 月，每一年 3 月都出过事。</p>
+<h3 id="21-20182020">2.1 2018—2020 年：贸易战、中信跌停、欧美疫情</h3>
+<ul>
+<li><strong>18 年 3 月：贸易战制裁第一枪。</strong> 讲师指着课件里嵌的那根 K 线说，这就是贸易战制裁那一根线，属于政治事件。</li>
+<li><strong>19 年 3 月：中信跌停。</strong> 起因是中信公开看空人保，最后中信自己也跌停。</li>
+<li><strong>20 年 3 月：欧美疫情，美股腰斩。</strong> 讲师说 A 股这边“就更惨了”，20 年 3 月那一根线就跌四个点，这种线很吓人，“3 月份你基本上买就是死了”。</li>
+</ul>
+<h3 id="22-21-3">2.2 21 年 3 月：白酒腰斩</h3>
+<p>21 年 3 月白酒被唱空，白酒腰斩。讲师打开通达信里酒 ETF 的日线：21 年 3 月走了一波腰斩，从“1 块 2 到 6 毛”（图上最高 1.213、最低 0.691），其中有一根线直接跌 10 个点——白酒 ETF 跌停。讲师说这一根线自己是吃了亏的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_56.avif" alt="行情软件：酒 ETF 日线，2021 年 3 月的腰斩走势" loading="lazy">
+  <p class="video-caption">📷 行情软件：酒 ETF 日线，2021 年 3 月的腰斩走势<br><a href="local?t=116" target="_blank" rel="noopener">回到原视频 (00:01:56)</a></p>
+</div>
+
+<h3 id="23-22-3">2.3 22 年 3 月：上海封城</h3>
+<p>课件写的是“上海封城，暴跌到 3100，中概腰斩”。讲师说上海封城“更变态”，22 年 3 月那轮股灾比较凶。他切到国证2000 指数的日线：这一根线跌三个点，这一根线跌五个点——前面课程讲过，三个点就已经“贴死”，五个点更是贴死。“这个上海封城非常吓人，跌得非常惨。”</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_12.avif" alt="行情软件：国证2000 日线，2022 年 3 月上海封城期间的连续大阴线" loading="lazy">
+  <p class="video-caption">📷 行情软件：国证2000 日线，2022 年 3 月上海封城期间的连续大阴线<br><a href="local?t=132" target="_blank" rel="noopener">回到原视频 (00:02:12)</a></p>
+</div>
+
+<h3 id="24-23-24-3">2.4 23 年、24 年 3 月与历年走势图</h3>
+<ul>
+<li><strong>23 年 3 月：</strong> 出口数据下滑，上半月大跌。</li>
+<li><strong>24 年 3 月：</strong> 俄罗斯版 911。</li>
+</ul>
+<p>讲师强调，这类事件都是政治事件，根本没办法提前预知。课件第 40 页把 18—23 年各年 3 月的走势图放在了一页：</p>
+<ul>
+<li>18 年 3 月：贸易战全跌停；</li>
+<li>19 年 3 月：中信那一根，以及随后几根都是非常大的阴线，“贴死的、百分之三那种”；</li>
+<li>20 年 3 月：美股腰斩，全都死；</li>
+<li>21 年 3 月：也是崩，就是白酒腰斩那时候；</li>
+<li>22 年 3 月：上海封城你怕不怕；</li>
+<li>23 年 3 月：上半月一样噶你——一开始就不行，先下跌。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件第 40 页：18—23 年各年 3 月的走势图" loading="lazy">
+  <p class="video-caption">📷 课件第 40 页：18—23 年各年 3 月的走势图<br><a href="local?t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="3-3-2024">3 3 月：今年（2024 年）的走势与历史统计</h2>
+<h3 id="31-3-35">3.1 今年 3 月：先涨后跌，一根跌 3.5</h3>
+<p>今年的 3 月一开始是往上涨的；后面下跌，是因为前面涨得多了，要回调，所以跌了下来。讲师说这正是前面讲过的情形：即使政治事件没那么大，因为 2 月涨太多、3 月空间有限，还是有可能加速跌下来。他调出国证2000 的日线，鼠标停在 2024 年 3 月 27 日那根线上，提示框显示跌幅 -3.44%——“你看这一根跌 3.5，这个跌幅非常大。”</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_56.avif" alt="行情软件：国证2000 日线，2024 年 3 月先涨后跌" loading="lazy">
+  <p class="video-caption">📷 行情软件：国证2000 日线，2024 年 3 月先涨后跌<br><a href="local?t=236" target="_blank" rel="noopener">回到原视频 (00:03:56)</a></p>
+</div>
+
+<p>讲师接着说，今年换了证监会主席，3 月刚开始看似宽松一点，一下就往上走了；如果放在平时不会走成这样，可能会更加震荡一些。所以要从博弈的角度多想一层，没有把握千万别乱干。3 月确实是历史上非常难过的一个月，但它是一个弹性大的月份：像贸易战这类事件如果躲过去了，后面的反弹还是可以的；只要能把下跌少吃一点，它的波动幅度并不小，还是有机会的。</p>
+<h3 id="32-3-5">3.2 历史统计：大跌里 3 月占 5 次</h3>
+<p>课件的总结是：历史上普通周期除了 1、4、10 月极弱极强，18 年到现在平时没大跌过几次，而 3 月占了 5 次；但因为历史上 3 月后 10 天的反弹，又神奇回正。（这页课件早先的写法是“18 年到现在也就大跌过 8 次，3 月占 5 次”，讲到后面被改成了“平时没大跌过几次”。）</p>
+<p>课件右侧的表格列出了 2018—2023 年这六年 3、4、5 月的涨跌幅（课件没有注明统计的是哪个指数，2024 年一行尚无数据）：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>3 月</th>
+<th>4 月</th>
+<th>5 月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018</td>
+<td>+4.89%</td>
+<td>-4.09%</td>
+<td>-0.49%</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>+10.75%</td>
+<td>-3.82%</td>
+<td>-4.24%</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>-4.09%</td>
+<td>+2.89%</td>
+<td>+2.24%</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>+1.81%</td>
+<td>+0.46%</td>
+<td>+6.60%</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>-5.51%</td>
+<td>-15.28%</td>
+<td>+11.76%</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>-1.24%</td>
+<td>-3.07%</td>
+<td>+1.06%</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>+6.61%</td>
+<td>-22.91%</td>
+<td>+16.93%</td>
+</tr>
+</tbody>
+</table>
+<p>三列的六年合计分别是：3 月 +6.61%，4 月 -22.91%，5 月 +16.93%。</p>
+<h3 id="33">3.3 大震月，不是极弱月</h3>
+<p>所以讲师提醒：别天天一看到 3 月的一根大阴线就喊“极弱”。3 月是大震月，它的特点是震荡比较大，跟“极弱”没有关系。课件上写得更直接：“别天天 3 月一个大阴线喊极弱、大震月，这名号和你开玩笑么？光 2 月爽了，3 月还想那么爽？”——3 月不会像 2 月那样让人舒服，这是很正常的事。</p>
+<h2 id="4-4">4 4 月：极弱的月份</h2>
+<h3 id="41-20-20">4.1 前 20 天弹性不大，20 号以后是年报雷</h3>
+<p>跨过 3 月这个大震荡的月份，进入 4 月极弱的月份。课件给 4 月的规律是：</p>
+<ul>
+<li><strong>4 月前 20 天弹性不大。</strong> 从 3 月过来，弹性已经变小了，有点类似于 1 月份的前 20 天。</li>
+<li><strong>4 月 20 号以后是年报雷，极弱的月份。</strong> 6 年崩 6 次，大崩小崩反正是崩。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_50.avif" alt="课件第 39 页：4 月与 5 月的规律" loading="lazy">
+  <p class="video-caption">📷 课件第 39 页：4 月与 5 月的规律<br><a href="local?t=410" target="_blank" rel="noopener">回到原视频 (00:06:50)</a></p>
+</div>
+
+<h3 id="42-4-6-6">4.2 历年 4 月：6 年崩 6 次</h3>
+<p>18 年也是崩，19 年也是崩，20 年也是崩，21 年还是崩，22 年崩得更厉害，23 年也是崩。课件第 41 页放了 18—23 年各年 4 月的走势图。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_46.avif" alt="课件第 41 页：18—23 年各年 4 月的走势图" loading="lazy">
+  <p class="video-caption">📷 课件第 41 页：18—23 年各年 4 月的走势图<br><a href="local?t=406" target="_blank" rel="noopener">回到原视频 (00:06:46)</a></p>
+</div>
+
+<p>课件给的例子：22 年 4 月平均股价极弱，直接崩 -23%，随后极强 3 天反弹 10%，仍跌 -15%；20、21 年是 4 月初涨了，所以没崩到绿。</p>
+<h3 id="43-2023-4-3">4.3 去年（2023 年）4 月：两根 -3</h3>
+<p>去年 4 月没有崩得那么厉害，但也不轻松。讲师调出国证2000 的日线：其中一根大阴线收在全天最低点，提示框显示为 2023 年 4 月 21 日、跌幅 -2.92%，讲师说“这根线的跌幅 -3”；这两天“一天也是 -2，一天跌到 -3 才收起来”。“所以这两天只要你不躲，肯定是要大亏的。”结论还是那句：4 月份 6 年崩 6 次，应该小心一点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="行情软件：国证2000 日线，2023 年 4 月的两根大阴线" loading="lazy">
+  <p class="video-caption">📷 行情软件：国证2000 日线，2023 年 4 月的两根大阴线<br><a href="local?t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<h2 id="5-5">5 5 月：极强，但要看位置</h2>
+<h3 id="51-2511">5.1 2、5、11 月是最宽松的月份</h3>
+<p>5 月是极强月份。它没有 2 月那么强，但也非常好，因为 2 月、5 月、11 月是一年里最宽松的月份。讲师解释，“宽松”可以理解为没有各种限制、没有各种雷要担心，所以资金做题材会吹得很猛（讲到后面，他还在课件上补了三个字：“题材猛”）。他说，尤其是经历完 3 月的大震荡和几天的极强反弹以后，5 月的表现要看位置。</p>
+<h3 id="52">5.2 低位：一直涨</h3>
+<p>课件：低位就极好——20、21、22 年极弱砸得多，位置低，又这么宽松，就一直涨。讲师以 22 年为例：砸得非常低，所以后面一直涨得比较多；像 20 年、22 年、21 年那种低位情况下砸得多，涨起来非常猛。</p>
+<h3 id="53">5.3 次高位：上半月涨、下半月回调</h3>
+<p>课件：次高位，18、19 年上半月虽然涨了，但是下半月有回调。23 年的极强则位置有点偏高（课件：23 年极强，4 月底就反弹到 3400），所以 5 月初在极强反弹完以后先小跌了一下，后面又涨回。讲师说去年就是这个位置，位置已经非常高，反弹了一下又开始往下走，后面又往上涨——位置高的话，反弹可能会受限一点，但去年这里并没有。</p>
+<h3 id="54-5">5.4 5 月初的宽松</h3>
+<p>尽管如此，5 月初是非常宽松的，和 3 月不一样：课件写的是 <code>没一根&gt;-2的K</code>，口述是没有任何一根 -2 的阴线，一根阴线最多 -1，再多一点 -1.5。</p>
+<h2 id="6">6 小结：普通周期里波动最大的月份</h2>
+<p>第二阶段里有一个普通周期的 3 月。讲师说，在普通周期（3、6、7、8、9、12 月）里，3 月是波动最大的一个月份，所以“痛苦系数比较大”——经常波动太大，还经常出点事。4 月不用多讲；5 月无非稍微注意一下，如果指数还在高位，要稍微注意：很多时候 4 月底的极弱极强，4 月份自己就走完了，5 月虽然很宽松，但低位就往上涨，高位则扭来扭去——同样宽松，做题材很猛。</p>
+<p>对于 3 月，讲师再强调一遍：不要一根大阴线就喊极弱，“3 月份什么时候让你爽过”，今年也是给你砸下来了；即使不出政治事件，也会因为 2 月涨太多、3 月空间有限，最后砸下来。今年换了证监会主席、环境这么宽松，3 月照样崩下来；今年的 3 月应该算是历史上发挥最好的 3 月，还是给你崩下来。</p>
+<p>所以结论是：3 月一定要“神经紧绷起来”，对行情足够敏感。只要足够敏感，像欧美疫情爆发、上海封城这样的事都能跑得出来。讲师说，自己一看位置，今年 3 月就先跑了，所以没有遭，而很多人遭了。</p>
+<h2 id="7-4-4">7 补充：去年 4 月的半导体行情与眼前的 4 月</h2>
+<h3 id="71-2023-4">7.1 去年（2023 年）4 月的半导体</h3>
+<p>讲师以去年 4 月的半导体行情作例子：去年 4 月半导体（芯片）还是挺猛的，很多人觉得芯片的业绩会很好；结果到了 4 月份，芯片的业绩很糟糕，连续大阴线——一天崩 5 个点，一天崩 3 个点，又一天 3 个点，再一天 3 个点，“直接给套麻了”。当时很多人说“没有极弱了”，讲师表示自己还是谨慎：他一直看空 A 股的 4 月份，大概率都是对的，所以没有参与，“还好我没有去，不然破产了”。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_58.avif" alt="行情软件：半导体 ETF 日线，2023 年 4 月的连续大阴线" loading="lazy">
+  <p class="video-caption">📷 行情软件：半导体 ETF 日线，2023 年 4 月的连续大阴线<br><a href="local?t=598" target="_blank" rel="noopener">回到原视频 (00:09:58)</a></p>
+</div>
+
+<h3 id="72-4">7.2 眼前的 4 月怎么过</h3>
+<p>录制时已是 3 月底，马上 4 月。讲师的提醒是：4 月前 15 天，题材该怎么做还是怎么做；4 月 20 号以后还是要防年报爆雷，毕竟 6 年崩 6 次。去年虽然没崩得那么厉害，但那两根 -3，一般人还是吃不下的。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

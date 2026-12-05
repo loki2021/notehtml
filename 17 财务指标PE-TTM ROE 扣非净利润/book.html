@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>市盈率、ROE 与扣非净利润：财务指标怎么看</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="roe">市盈率、ROE 与扣非净利润：财务指标怎么看</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：17 财务指标PE-TTM ROE 扣非净利润</li>
+<li><strong>视频时长</strong>：00:19:11</li>
+<li><strong>核心内容</strong>：经济周期与利率的复习、市盈率／市净率／ROE 三个核心指标的含义与关系、用业绩增速给市盈率定位的两个案例，以及股息率、扣非净利润、PE-TTM 扣非市盈率、静态／动态市盈率、商誉、ROIC 等概念</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">开场复习：经济周期与利率</a></li>
+<li><a href="#2">贸易顺差：越高并不一定越好</a></li>
+<li><a href="#3">行业与个股的两种分类</a></li>
+<li><a href="#4">三个核心财务指标</a></li>
+<li><a href="#5-roe">市盈率代表市值，ROE 代表盈利能力</a></li>
+<li><a href="#6">用业绩增速给市盈率定位：两个案例</a></li>
+<li><a href="#7">股息率：靠分红赚钱的时代过去了</a></li>
+<li><a href="#8-pe-ttm">扣非净利润与 PE-TTM 扣非市盈率</a></li>
+<li><a href="#9-roic">商誉与 ROIC</a></li>
+<li><a href="#10">小结与下一课预告</a></li>
+</ol>
+<h2 id="1">1 开场复习：经济周期与利率</h2>
+<h3 id="11">1.1 经济周期的四个阶段</h3>
+<p>课程开头先复习上一节的经济周期示意图（课件图片取自百度百科）：沿一条周期曲线，依次经过四个阶段——繁荣期（利率低档、股市高点）、衰退期（利率由低走高、股市看跌）、萧条期（利率高档、股市低点）、复苏期（利率由高走低、股市开始走高）。课程由此引出：利率是贯穿周期的重要变量。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="经济周期四阶段示意图" loading="lazy">
+  <p class="video-caption">📷 经济周期四阶段示意图<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12">1.2 用极限法判断降息的好坏</h3>
+<p>政策降息对市场是好还是坏？课程用"极限法"做思想实验：如果利率降到 -100%，存银行一年钱就被没收，谁还存银行？肯定去投资；反过来，如果利率是 10000%、存银行一年翻 100 倍，谁还炒股？肯定存银行。由此课程总结：加息对投资市场有害，降息对投资市场有利。课程还以当时美联储持续加息、美股走弱，以及 A 股同步回落作为印证。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="政策降息与极限法推理" loading="lazy">
+  <p class="video-caption">📷 政策降息与极限法推理<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<h2 id="2">2 贸易顺差：越高并不一定越好</h2>
+<h3 id="21">2.1 定义与顺差数据</h3>
+<p>贸易顺差指一个国家一定时期内出口额大于进口额。课程强调只考虑人口多、体量大、面积大的国家：小体量国家可能因地理原因出现"天上掉馅饼"式的数据，或是资本聚集地，参考价值不高。课件引用国家外汇管理局的新闻数据：当年 5 月国际货物和服务贸易顺差 3514 亿元，创年内新高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="贸易顺差的定义与顺差数据" loading="lazy">
+  <p class="video-caption">📷 贸易顺差的定义与顺差数据<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h3 id="22">2.2 过高顺差的两个风险</h3>
+<p>课程提醒，出口大于进口意味着挣钱多，但顺差越多并不一定越好，过高的贸易顺差反而是件危险的事：</p>
+<ul>
+<li>该国经济增长比过去几年任何时候都更依赖外部需求，对外依存度过高，而且往往靠劳动密集型产业，转型非常困难，一旦转型就可能引发各个行业的巨变；</li>
+<li>巨额贸易顺差带来外汇储备的膨胀，给本国货币带来更大的升值压力。</li>
+</ul>
+<p>课程由此补充：贸易顺差多的国家未必好，贸易逆差的国家也未必差，人家实力可能很强。</p>
+<h2 id="3">3 行业与个股的两种分类</h2>
+<h3 id="31">3.1 周期性行业与非周期性行业</h3>
+<p>周期性行业的产品价格周期性波动较大，"今年一个天、明年一个地"——课件举例：煤炭今年可能两千亿、明年八百亿、后年又一千亿。课件列出的周期性行业包括钢铁、煤炭、有色金属、船舶，它们各有各的周期。非周期性行业则基本不受宏观经济影响，集中在消费类：食品、医药、酒类、服装——不管经济好坏，人都得生病吃药、吃饭穿衣。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="周期性行业与非周期性行业" loading="lazy">
+  <p class="video-caption">📷 周期性行业与非周期性行业<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<h3 id="32">3.2 黑马股与白马股</h3>
+<p>课件给出两个对应概念：白马股是业绩优秀、长期上涨的股票；黑马股是价格短期快速上涨的股票。</p>
+<h2 id="4">4 三个核心财务指标</h2>
+<h3 id="41">4.1 市盈率与市净率：都用"买下自己"来理解</h3>
+<ul>
+<li><strong>市盈率 = 市值 / 净利润</strong>：买下这个公司需要的钱，除以公司一年赚的钱，也就是公司用自己一年赚的钱买下自己需要几年；</li>
+<li><strong>市净率 = 市值 / 净资产</strong>：买下公司需要的钱除以公司的资产，即公司几倍的资产可以买下自己。</li>
+</ul>
+<p>课程给了一个统一的记忆口径：不管什么率，都按"公司自己买下自己需要几年／几倍"来理解。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="市盈率与市净率的定义" loading="lazy">
+  <p class="video-caption">📷 市盈率与市净率的定义<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h3 id="42-roe">4.2 ROE：企业真实的盈利能力</h3>
+<p><strong>ROE（净资产收益率）= 净利润 / 净资产</strong>。课程特别指出：ROE 的公式里没有市值，它与市值没有关系；它衡量企业每一块钱真实资产能带来多少真实利润，因此代表企业真实的盈利能力——这是它与市盈率、市净率最关键的区别。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="ROE 的定义" loading="lazy">
+  <p class="video-caption">📷 ROE 的定义<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h2 id="5-roe">5 市盈率代表市值，ROE 代表盈利能力</h2>
+<h3 id="51">5.1 市盈率的意义</h3>
+<p>市盈率的意义在于把股票的市值和财务数据联系在一起：分子是市值、分母是财务数据，"在分子上的才是主导的"，所以市盈率最终代表的还是市值；从估值角度讲，市盈率代表市场能给企业净利润多少倍的市值。市净率同理。而 ROE 与市值无关，代表企业真实的盈利能力。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="市盈率的意义" loading="lazy">
+  <p class="video-caption">📷 市盈率的意义<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="52-roe">5.2 ROE 与市盈率的四种组合</h3>
+<p>既然 ROE 越高、越能赚钱的企业，市场愿意给越大的市值（也就是越大的市盈率），课件顺势列出四种组合：</p>
+<ul>
+<li>ROE 小 + 市盈率高：必死——盈利能力差还给不了那么高的市盈率；</li>
+<li>ROE 小 + 市盈率低：正常——盈利能力一般，只能给低的市值；</li>
+<li>ROE 大 + 市盈率高：正常——盈利能力强，给高市盈率很正常；</li>
+<li>ROE 大 + 市盈率低：千载难逢的机会——又能赚钱、市值还低。</li>
+</ul>
+<p>课程举例：2018 年的五粮液跌到 8 倍市盈率（8 年就能"买下自己"），增速又大，就是课件所说的"千载难逢"，后面股价涨了约 10 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="ROE 与市盈率的四种组合" loading="lazy">
+  <p class="video-caption">📷 ROE 与市盈率的四种组合<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="53-roe">5.3 先看 ROE，再看市盈率</h3>
+<p>课程给出的顺序是：买股票先看企业的盈利能力（ROE），再看市盈率。ROE 小的企业，起码从价值角度讲都不买——业绩增速不够，就没法给高市盈率、高市值；ROE 大的企业，只要增速足够快，市盈率都不是问题。</p>
+<h2 id="6">6 用业绩增速给市盈率定位：两个案例</h2>
+<h3 id="61-100-80">6.1 爱美客：100% 增速下 80 倍市盈率并不高</h3>
+<p>爱美客是做医美产品的公司，毛利率很高（课件标注 95%），业绩增速稳定在一年 100%。课程设问：假设它一年盈利 5 个亿，我们给 400 亿市值、80 倍市盈率，高不高？答案显然不高——如果真能维持 100% 的增速，三年业绩就是 8 倍、净利润提高 8 倍；假设市值不变，三年后市盈率就变成 10。按现在的价格等到三年后 PE 只有 10，那就太低了，所以给 100 多、甚至 200 的市盈率都没有问题。风险在于：医美行业未来会不会被政策强行降价——一旦业绩增速下来，就给不了这么高的市盈率、这么高的市值。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="爱美客案例的增速演算" loading="lazy">
+  <p class="video-caption">📷 爱美客案例的增速演算<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="62-35-10">6.2 工商银行：3.5% 的增速给不了 10 倍市盈率</h3>
+<p>工商银行的业绩增速稳定在 3.5%，课程问：能给 10 倍 PE 吗？显然太高——3.5% 的增速基本等于没有增速，业绩每年稳定的情况下，一般给的市盈率比业绩增速稍大一些，给 10 倍过头了，4-5 倍最多。课程还补充：工商银行 10 年前的增速在 10% 左右，现在已经明显放缓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="工商银行案例" loading="lazy">
+  <p class="video-caption">📷 工商银行案例<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="63">6.3 这套算法的前提：业绩每年稳定</h3>
+<p>课程总结：投资低市盈率的股票，一定要看它的业绩增速——能给多少市盈率，全在于业绩每年稳定的情况下增速怎么样。课程强调这个前提是"业绩每年稳定"，业绩不稳定的企业为什么不能用这套方法，留到后面的课程再讲。</p>
+<h2 id="7">7 股息率：靠分红赚钱的时代过去了</h2>
+<p><strong>股息率 = 公司一年的分红 / 总市值</strong>。课程观点：现在 A 股一年分红能达到总市值 6% 的公司基本没有了——经济环境不好，企业自己一年都挣不了多少钱，更何况分红；像工商银行这种增速只有 3% 的公司，也分不出来。课程认为靠吃公司分红赚钱不可取，中国未来还是要投成长性企业，或者做技术流，"看股息率的时代应该是一去不复返了"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_30.avif" alt="股息率的定义" loading="lazy">
+  <p class="video-caption">📷 股息率的定义<br><a href="video_source.mp4#t=750" target="_blank" rel="noopener">回到原视频 (00:12:30)</a></p>
+</div>
+
+<h2 id="8-pe-ttm">8 扣非净利润与 PE-TTM 扣非市盈率</h2>
+<h3 id="81">8.1 壳价值与借壳上市</h3>
+<p><strong>扣非净利润，就是扣除和公司经营业务无关的利润或者损失</strong>。课程先解释了这个指标出现的背景：A 股存在"壳价值"。过去上市公司数量少、发行审核慢，企业排好几年队也上不了市、融不到那笔钱，于是干脆借一家空壳上市公司入主，再把公司名字改掉，这就是借壳上市。因此在中国股市，"壳"（也就是上市资格）本身就值钱，一家公司哪怕连年亏损、公司里没几个人，只要还挂着上市公司的牌子，这个位置就值好几个亿。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_30.avif" alt="借壳上市与壳价值" loading="lazy">
+  <p class="video-caption">📷 借壳上市与壳价值<br><a href="video_source.mp4#t=870" target="_blank" rel="noopener">回到原视频 (00:14:30)</a></p>
+</div>
+
+<h3 id="82">8.2 保壳做账：卖一套房</h3>
+<p>连续亏损的公司会被退市，壳就没了；但壳值钱，所以公司会想办法"保壳"——做账把利润做正。课程举的例子：上市公司谁没有几栋楼？卖一套房，扣非前的净利润不就做正了，壳也就保住了。所以 <strong>PE-TTM 扣非市盈率</strong>和<strong>扣非净利润</strong>这两个指标，都是为了更好地观察公司自己经营的真实盈利，而不是靠卖房、倒卖资产这类与经营无关的收益撑起来的利润。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="保壳与做账的例子" loading="lazy">
+  <p class="video-caption">📷 保壳与做账的例子<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h3 id="83">8.3 静态市盈率与动态市盈率</h3>
+<ul>
+<li><strong>静态市盈率</strong>：按上一年的业绩计算；</li>
+<li><strong>动态市盈率</strong>：按最新一期的业绩计算。</li>
+</ul>
+<p>课程举例药明康德：按去年业绩算的市盈率是 40 多倍，但今年业绩增长了 60% 多，按最新业绩算，PE 只有 20 多。所以一般要看动态与静态的比较：好企业的动态市盈率肯定更小，因为业绩在增长。打开同花顺看到的 PETTM，就是按滚动业绩计算的市盈率。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_00.avif" alt="静态市盈率与动态市盈率" loading="lazy">
+  <p class="video-caption">📷 静态市盈率与动态市盈率<br><a href="video_source.mp4#t=960" target="_blank" rel="noopener">回到原视频 (00:16:00)</a></p>
+</div>
+
+<h2 id="9-roic">9 商誉与 ROIC</h2>
+<h3 id="91">9.1 商誉：收购多花的钱</h3>
+<p><strong>商誉 = 收购别的公司时，超过对方净资产的钱，也就是收购多花的钱</strong>，本质上就是损失。课程举例：王健林的万达电影在 2017-2018 年收购了不少海外公司，花了一百多个亿，但这些公司可能就值 50 个亿——为了抢占全球市场而高溢价收购，多花的钱就是亏损。商誉麻烦的地方在于：要计提到年报业绩里才算亏损，而什么时候计提并不确定。课程形容：商誉特别大的公司一旦计提——本来一年赚 3 个亿或 10 个亿，计提 50 个亿商誉后亏 40 个亿——业绩一出来就是三个一字跌停，"太坑人了"。所以课程的态度是：有商誉的公司一般情况下不要买。原来经济形势好、溢价收购多的时候，"商誉雷"很常见，一到年底有商誉的股票绝对不能买，是 A 股老股民的记忆；而按课程的判断，现在经济形势不好、普遍不再高溢价收购，有商誉的公司基本没有了，商誉潮不会再出现。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_00.avif" alt="商誉的定义与万达案例" loading="lazy">
+  <p class="video-caption">📷 商誉的定义与万达案例<br><a href="video_source.mp4#t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p>
+</div>
+
+<h3 id="92-roic">9.2 ROIC：知道就行</h3>
+<p><strong>ROIC（资本回报率）= 税前利润 / 投入资本</strong>，衡量投入的本金能赚多少钱。课程认为这个指标同花顺上不显示，"看不到你就别学了"——知道它是资本回报率、肯定是越高越好即可，主要是在研报里遇到时能认出来。</p>
+<h2 id="10">10 小结与下一课预告</h2>
+<p>本节概念较多：市盈率、市净率、ROE、股息率、扣非净利润、PE-TTM 扣非市盈率、静态／动态市盈率、商誉、ROIC。课程认为这些概念配着例子并不难懂，并预告下一节最关键的内容——当这些指标失效的时候，我们看什么。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="课程小结" loading="lazy">
+  <p class="video-caption">📷 课程小结<br><a href="video_source.mp4#t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

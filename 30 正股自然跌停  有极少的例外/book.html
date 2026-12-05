@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正股自然跌停：第二天的四种走势与极少的例外</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">正股自然跌停：第二天的四种走势与极少的例外</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：30 正股自然跌停 有极少的例外</li>
+<li><strong>视频时长</strong>：00:21:18</li>
+<li><strong>核心内容</strong>：正股第一天自然跌停后第二天四种走势（一字跌停、大幅度低开、小幅度低开、高开）的逐一拆解；"上涨难、下跌易"导致的转债跌透逻辑与人心不对称；起步股份、浙农股份两个案例，以及"极度缩量跌停"这一极少数例外</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">自然跌停第二天的四种走势</a></li>
+<li><a href="#2">第一种：第二天一字跌停（跨级别）</a></li>
+<li><a href="#3-44">第二种：第二天大幅度低开（-4到+4）</a></li>
+<li><a href="#4">第三种：第二天小幅度低开</a></li>
+<li><a href="#5">第四种：第二天高开</a></li>
+<li><a href="#6">例外中的例外：跌得越低（连续多日自然跌停）</a></li>
+<li><a href="#7">总结：跌停下一天基本是亏</a></li>
+</ol>
+<h2 id="1">1 自然跌停第二天的四种走势</h2>
+<h3 id="11">1.1 分类框架</h3>
+<p>课程承接前面自然涨停的部分，给出正股第一天自然跌停后第二天走势的四分法：①一字跌停（不管封单多少）、②大幅度低开、③小幅度低开、④高开。这套分法与自然涨停那节课一一对应；课件特别标注"小幅度大幅度都是相对"——幅度没有绝对的数值标准，要结合个股平时的波动来看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="正股自然跌停第二天的四种走势课件" loading="lazy">
+  <p class="video-caption">📷 正股自然跌停第二天的四种走势课件<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12">1.2 上涨难、下跌易：跌停一定跌透</h3>
+<p>分完类后课程先讲底层逻辑：因为上涨难、下跌易，正股第一天自然跌停时，可转债的跌幅会很大。前面一字跌停的课讲过，那种情况下可转债一般都是下跌-15%（课件手绘图上标注的量级为-16%/-20%）。由此出现不对称：</p>
+<ul>
+<li>一字涨停的情况下，可转债未必能涨得特别多——涨停一般涨不那么透；</li>
+<li>一字跌停的情况下，可转债基本都跌透了——跌停一定是跌透的。</li>
+</ul>
+<h3 id="13">1.3 维格转债与特一转债：一老一新两个案例</h3>
+<p>老师用两个例子说明"跌透"与"涨不透"。老案例维格转债（113527）：正股一字跌停，转债第一天就跌了25个点；下一天正股还是那么大的封单继续一字跌停，转债却没有低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_45.avif" alt="维格转债（113527）崩跌阶段的日K线" loading="lazy">
+  <p class="video-caption">📷 维格转债（113527）崩跌阶段的日K线<br><a href="video_source.mp4#t=105" target="_blank" rel="noopener">回到原视频 (00:01:45)</a></p>
+</div>
+
+<p>新案例是课程录制前一日的特一转债（128025）：正股封了一字涨停，转债前一天已经透支——涨幅从五六个点拉到二十个点；但因为正股又是一字涨停，转债第二天仍然高开4个点。涨幅20%之后还能再高开，这就是涨停那边的"涨不透"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="特一转债（128025）拉升阶段的日K线" loading="lazy">
+  <p class="video-caption">📷 特一转债（128025）拉升阶段的日K线<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<p>课程随后算了笔回本账：跌25个点，大概要涨33个点才能回本，相当于三个涨停。所以维格转债第一天就跌透了，第二天自然不好跌，下一天还能高开5个点左右——这就是后面要讲的"三天那种情况"。</p>
+<h3 id="14">1.4 为什么自然跌停比涨停复杂</h3>
+<p>涨停是最简单的情况，直接套公式就行；自然跌停却牵扯人性：跌停的时候人心动了，人心恐慌，而这种恐慌要远远大于上涨时的疯狂。课程的原话是"这个世界是不对称的"——很多东西研究多了，会发现它并不是对称的。</p>
+<h2 id="2">2 第一种：第二天一字跌停（跨级别）</h2>
+<h3 id="21-1-7">2.1 转债低开-1到-7</h3>
+<p>第一种情况：第一天自然跌停，第二天一字跌停——这就算跨级别了。跨级别之后可转债肯定低开，一般是1到7个点；即使一字跌停已经很强，大部分情况下跨级别还要再跌三五个点。原因仍然是第一天就已经跌透了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="第一种走势课件：跨级别低开与人心不对称" loading="lazy">
+  <p class="video-caption">📷 第一种走势课件：跨级别低开与人心不对称<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="22-10">2.2 人心的不对称：涨停侧高开10%</h3>
+<p>同一个"跨级别"放到涨停那边对比：第二天一字涨停时，可转债高开10%。课程举了前面讲过的大中矿业案例——第一天自然涨停、第二天一字涨停，可转债高开10%；而跌停这边第二天一字跌停，转债却只低开-1到-7，甚至只低开1个点左右、0.5都有可能。低开的幅度远远小于涨停侧高开的幅度，这就是人心的不对秤。</p>
+<h3 id="23">2.3 自然跌停没有大肉</h3>
+<p>课程坦言这种情况本来没必要讲，因为没有大肉：自然涨停可以往上跨级别，第二天跨到一字涨停会吃个大肉，或者维持大幅度高开也有大肉；自然跌停的三种情况——往一字跌停跨（往下跨级别，肯定是亏的）、大幅度低开（大概率还是亏）、小幅度低开（除非运气很好才有可能赚）。老师强调技术要"双修"：第一个保证不亏，第二个把赚钱的都拿了。把亏损的场景讲细致，也是课程的一部分。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="自然跌停没有大肉的课件" loading="lazy">
+  <p class="video-caption">📷 自然跌停没有大肉的课件<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<h2 id="3-44">3 第二种：第二天大幅度低开（-4到+4）</h2>
+<h3 id="31">3.1 看第一天大部分人的预期</h3>
+<p>第二种情况：第二天大幅度低开时，可转债-4到+4都有可能。这个区间要靠"看第一天大部分人的预期"来理解：人心极度恐慌时，大家会预期下一天开一字跌停；如果第二天没有一字跌停、只是大幅度低开，那反而是好——所以转债才极少数可能开到0到+4，一般是-4到-1。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="第二种走势课件：大幅度低开看预期" loading="lazy">
+  <p class="video-caption">📷 第二种走势课件：大幅度低开看预期<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="32">3.2 例外只出现在自然缩量跌停</h3>
+<p>课件明确标注：这种例外首先在自然涨停方向是不可能出现的，只可能出现在正股自然缩量跌停。缩量跌停是很强的一种跌停，下一天很容易让人产生"要开一字跌停"的想法——预期差就藏在这里。</p>
+<h3 id="33">3.3 案例：起步股份的缩量跌停与起步转债的高开</h3>
+<p>课程案例：起步股份9月24日缩量跌停——量缩得很厉害、砸得很厉害（行情软件中该股现名"ST起步"603557，案例发生当时涨跌幅限制为10%，因此次日才能低开8个点）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="起步股份（603557）9月24日缩量跌停" loading="lazy">
+  <p class="video-caption">📷 起步股份（603557）9月24日缩量跌停<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<p>当天起步转债跌了18%，跌过了头。因为跌了18个点，一般就把它当一字跌停来处理：那下一天如果起步股份不跌一字跌停，转债是不是会出现临盘高开？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_10.avif" alt="起步转债当日大跌18%" loading="lazy">
+  <p class="video-caption">📷 起步转债当日大跌18%<br><a href="video_source.mp4#t=550" target="_blank" rel="noopener">回到原视频 (00:09:10)</a></p>
+</div>
+
+<p>结果第二天起步股份没有一字跌停，只是低开了8个点；而转债高开4.2%，成交9600万。为什么？大部分人发现9月24日看错了——不该跌到那么低——反而疯狂抢。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="次日正股低开8个点、转债高开4.2%" loading="lazy">
+  <p class="video-caption">📷 次日正股低开8个点、转债高开4.2%<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<h3 id="34">3.4 预期别人的预期：需要基本功</h3>
+<p>老师强调这是一种"非常需要基本功的玩法"：极度缩量的跌停、能感觉到人心的恐慌、能预期到大部分人把它当一字跌停处理，三者齐备才谈得上参与；而且转债本身最好已经跌到很低的位置。基本功不行，这些是看不出来的。与之对照，自然涨停方向人心本来就是"上涨难"，不会出现这种幺蛾子——只要正股能开一字，转债就是高开（特一转债价格那么高，照样高开四五个点）。一字涨停跟一字跌停本身就比较极端，没有幺蛾子；自然跌停的情况下，人心的幺蛾子才很大。</p>
+<p>按对应关系复盘起步案例：一般情况下缩量跌停的下一天，转债应该是低开的；对应到涨停方向，正股高开八九个点时，转债起码高开3个点左右。但起步转债前一天被当作一字跌停处理、跌了18个点，第二天正股没开一字就"已经很好了"，转债反而高开4个点。这套分析是老师一年前9月份做的，当时没敢在B站讲——他知道听不懂、解释不清楚；他顺带提到自己打比赛40天38天红，这种事同样没法解释。结论是：极少数的可能课程都标出来了，但别赌——挣大钱不靠玩这种。</p>
+<h2 id="4">4 第三种：第二天小幅度低开</h2>
+<h3 id="41-10">4.1 放量跌停常见，-1到0</h3>
+<p>第三种情况同样看第一天大部分人的预期：如果大部分人把下一天当大幅度低开或一字跌停来处理，结果它只是小幅度低开，那基本上还是有可能高开的。但小幅度低开一般不太会出现缩量跌停，而是放量跌停（跌停了又打开、跌停又打开）——这种情况下正股低开本身就不大，转债一般就是-1，也有可能高开，低开高开都不大。课件的结论：这种更不要看了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="第三种走势课件：小幅度低开" loading="lazy">
+  <p class="video-caption">📷 第三种走势课件：小幅度低开<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<h2 id="5">5 第四种：第二天高开</h2>
+<p>第四种就是第二天高开：哪个股票第一天跌停、第二天还能高开？基本遇不到，直接忽略掉。课件顺手写下这一条：可转债第二天高开1-3。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="第四种走势课件：第二天高开" loading="lazy">
+  <p class="video-caption">📷 第四种走势课件：第二天高开<br><a href="video_source.mp4#t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<p>至此三种情况小结：第一种（一字跌停）是亏，第二种（大幅度低开）极少数可能赚钱，第三种（小幅度低开）没有必要买。课程的立场很直白：跌停的转债尽量不要买；除非看准了预期——但即使看准了，也挣不了几个钱。</p>
+<h2 id="6">6 例外中的例外：跌得越低（连续多日自然跌停）</h2>
+<h3 id="61">6.1 三天连续自然跌停后的高开概率</h3>
+<p>课件标注的例外是"跌得越低"的情况：第一天自然跌停、第二天自然跌停，这时候进，下一天赚钱的概率就大一些——小幅度低开可能就是赚，大幅度低开可能就是少亏，一般不可能再开一字。到了三天连续自然跌停，下一天小幅度低开就是赚；但也只是小赚0.5个点左右——没有强度、是自然的那一种，红的概率很大，但基本遇不到。即使出现，也挣不多：最好0.5，基本上1个点就是上限；如果第二天是大幅度低开，还有可能亏1个点左右。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="跌得越低：连续自然跌停课件" loading="lazy">
+  <p class="video-caption">📷 跌得越低：连续自然跌停课件<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h3 id="62">6.2 案例：浙农股份与华通转债</h3>
+<p>活跃的股票应该都有这种情况，老师举浙农股份（002758）：先是一个倒一字跌停，下一天直接跌停开，前后三个跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="浙农股份（002758）倒一字跌停" loading="lazy">
+  <p class="video-caption">📷 浙农股份（002758）倒一字跌停<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<p>再看对应的转债——改名之前的华通转债（128040）：正股第一天一字跌停时转债就跌透了，下一天不跌；到第三天无所谓了，肯定高开，实际高开了两个点。这种就可以把它当一字跌停来处理。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_00.avif" alt="华通转债（128040）走势" loading="lazy">
+  <p class="video-caption">📷 华通转债（128040）走势<br><a href="video_source.mp4#t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p>
+</div>
+
+<p>老师坦白：本来不想举这个例子——他想举个自然跌停的例子，但这只股票是倒一字跌停，下一天开了一字跌停，只是打开以后往上冲，后面又是一个自然涨停（强度一般）。而3月3号周期变了、进入下降周期，所以转债只高开不到1个点；正股上冲的时候转债跟着上冲，但正股没封死，转债下午就跌了——纯跟着正股走。这种案例很少，老师自己也做了、肯定挣了，但问题是很少遇到。</p>
+<h2 id="7">7 总结：跌停下一天基本是亏</h2>
+<h3 id="71">7.1 课件结论逐条过</h3>
+<p>课程最后把结论在课件上重新打了一遍：</p>
+<ul>
+<li><strong>第二天一字跌停</strong>：基本肯定是亏，-1到-7；</li>
+<li><strong>第二天大幅度低开</strong>：一般是-4到0，还是亏；除非出现极少的缩量跌停、且大部分人看下一天一字跌停而实际没开，才有可能挣1-4个点，这种是极少数；</li>
+<li><strong>第二天小幅度低开</strong>：-1到0上下，实际挣0.5、挣1个点都很难，不用考虑；</li>
+<li><strong>第二天高开</strong>：遇不到，别考虑了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_30.avif" alt="总结课件：跌停下一天基本是亏" loading="lazy">
+  <p class="video-caption">📷 总结课件：跌停下一天基本是亏<br><a href="video_source.mp4#t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p>
+</div>
+
+<p>所以自然跌停的情况下，下一天基本是亏。课程认为这很容易理解：涨停方向往上走，正股要么开一字（转债约10%）、要么大部分高开（转债起码连涨3个点）；跌停方向的下一天，自然大部分是亏。把这一章讲全，是"怕你踩雷"。</p>
+<h3 id="72">7.2 技术的上限与心态</h3>
+<p>即使出现"跌得越低"的情况也挣不多——最好0.5、基本上1个点就是最好了——所以基本没有必要参与。但老师还是把这种极少的情况讲了出来，因为学员里也有高手，有的人能拿捏得住，那也是可以用的。课程收尾有两层意思：</p>
+<ul>
+<li>把"看到自然跌停就想买转债"的念头断了；</li>
+<li>给出技术的上限：大幅度低开的情况下、极少的缩量跌停，可以考虑去预期一下别人的预期——这样也能挣，只是没有必要，老师自己也没有必要做这个事。</li>
+</ul>
+<p>一般情况下，自然跌停的下一天会"很惨，毁天灭地的惨"，就像起步转债单日跌18个点那种时候才比较明显：大家预期很差，其实下一天正股开不出来一字跌停——只是大部分人看错了。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

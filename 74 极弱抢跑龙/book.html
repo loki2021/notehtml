@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极弱里的抢跑者：龙头战法最肥的一段行情从哪来</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">极弱里的抢跑者：龙头战法最肥的一段行情从哪来</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：74 极弱抢跑龙</li>
+<li><strong>视频时长</strong>：00:15:08</li>
+<li><strong>核心内容</strong>：大盘情绪与个股板块逻辑孰重孰轻；极弱与极强对「高度」的一次性清零与拉满；极弱抢跑龙的定义与试错困境；保利联合逆大盘扛出八板的完整复盘；为什么要「抢跑」——身位差与资金的唯一选择；2019 年 1 月极弱中银星能源抢跑、接棒国风新材（柔性屏）的接力链；周期归属之争与「抢风口」的逻辑本质；为什么这类龙对龙头战法选手格外友好。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面逐处校正。主要校正如下——「机枪 / 机墙」→<strong>极强</strong>；「上升指数」→<strong>上证指数</strong>；「石板 / 手板」→<strong>首板</strong>；「主生龙」→<strong>主升龙</strong>；「T队」→<strong>梯队</strong>；「A沙」→<strong>A杀</strong>；「情侣 / 情愈」→<strong>情绪</strong>；「大凡情绪」→<strong>大盘情绪</strong>；「古民」→<strong>股民</strong>；「腰骨」→<strong>妖股</strong>；「总农头 / 总统头」→<strong>总龙头</strong>；「银行能源 / 隐形能源 / 英雄醒」→<strong>银星能源</strong>；「国风速业 / 国风素页」→<strong>国风新材</strong>（原名国风塑业）；「如如性平」→<strong>柔性屏</strong>；「风单」→<strong>封单</strong>；「掌钦」→<strong>涨停</strong>；「盆满薄满」→<strong>盆满钵满</strong>；「襄阳周成」→<strong>襄阳轴承</strong>；「爹个地板 / 爹亭」→<strong>跌个地板 / 跌停</strong>；「依字」→<strong>一字</strong>；「老彩了」→<strong>老惨了</strong>；「十百龙 / 十年完」→<strong>十板龙 / 十连板</strong>；「达一课」→<strong>上一课</strong>；「公园股份」→<strong>公元股份</strong>（002641，画面确认）；「保利联合」经画面确认为 <strong>002037</strong>；「银星能源」经画面确认为 <strong>000862</strong>；「国风新材」经画面确认为 <strong>000859</strong>；「襄阳轴承」经画面确认为 <strong>000678</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">两种驱动力：大盘情绪与个股板块逻辑</a></li>
+<li><a href="#2">龙头战法最爱的位置，与最恶心的位置</a></li>
+<li><a href="#3-2022-1-4">高度的一次性清零：2022 年 1 月与 4 月的两次极弱</a></li>
+<li><a href="#4">极弱抢跑龙：试错的代价</a></li>
+<li><a href="#5">案例一：保利联合——逆着大盘扛出来的八板</a></li>
+<li><a href="#6">为什么非要抢那么早：身位差与资金的唯一选择</a></li>
+<li><a href="#7">市场给予先知先觉者的回报是最丰厚的</a></li>
+<li><a href="#8-2019-1">案例二：2019 年 1 月的极弱，银星能源的抢跑</a></li>
+<li><a href="#9">国风新材接棒：柔性屏与中军套利</a></li>
+<li><a href="#10">周期归属之争：银星周期还是国风周期</a></li>
+<li><a href="#11">抢风口：抢跑龙的逻辑本质</a></li>
+<li><a href="#12">这种龙对龙头战法选手格外友好</a></li>
+<li><a href="#13">全课小结：极弱抢跑龙的完整链条</a></li>
+</ol>
+<h2 id="1">1 两种驱动力：大盘情绪与个股板块逻辑</h2>
+<p><em>(参考时间: 00:00:01)</em> 做短线炒作，一般只考虑两件事。</p>
+<p>第一件是<strong>大盘的情绪</strong>——具体拆开就是个股的情绪、振幅、波动率，这几项在前面的课里已经讲过。第二件是<strong>个股与板块自身的逻辑</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_13.avif" alt="开篇：炒作的两个考量维度" loading="lazy">
+  <p class="video-caption">📷 开篇：炒作的两个考量维度<br><a href="video_source.mp4#t=13" target="_blank" rel="noopener">回到原视频 (00:00:13)</a></p>
+</div>
+
+<p>那么这两件事哪一件更重要？</p>
+<p><em>(参考时间: 00:00:18)</em> 上一课其实已经给过答案：<strong>个股和板块自身的逻辑如果足够强，是可以无视大盘的</strong>。但这种情况基本不会出现，属于特例——道理很简单，真要有这么牛的逻辑，大家早就冲进去了，轮不到你。</p>
+<p>所以一般的周期，还是要跟随大盘的情绪。而大盘情绪最好的那个点，就是<strong>极强</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_44.avif" alt="前面讲过的冰点、拐点、最低点、翻转点" loading="lazy">
+  <p class="video-caption">📷 前面讲过的冰点、拐点、最低点、翻转点<br><a href="video_source.mp4#t=44" target="_blank" rel="noopener">回到原视频 (00:00:44)</a></p>
+</div>
+
+<p>这里要把前面几课的术语串起来：冰点、拐点、最低点、翻转点、回升点，指的都是同一类位置——<strong>极弱</strong>的位置。而极弱之后紧跟着的那一段，就是极强。</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[大盘情绪周期] --&gt; B[极弱：冰点 / 拐点 / 最低点]
+  B --&gt; C[高度清零]
+  C --&gt; D[极强：情绪回暖]
+  D --&gt; E[高度拉满，梯队持续往上打]
+  E --&gt; F[突破左边周期的高度]
+</code></pre></div>
+
+<h2 id="2">2 龙头战法最爱的位置，与最恶心的位置</h2>
+<p><em>(参考时间: 00:00:53)</em> 前面讲的龙头战法，包括做空间龙、主升龙的这些选手，最喜欢的就是<strong>打到一个冰点，然后直接试错</strong>——直接拉一个首板，首先突破上一个周期的高度，然后继续往上走一波。</p>
+<p>不管是做主升龙、做空间龙、做总龙头，还是做情绪龙，做龙头战法的选手最喜欢的动作就是<strong>试错</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_04.avif" alt="龙头战法：在冰点直接试错" loading="lazy">
+  <p class="video-caption">📷 龙头战法：在冰点直接试错<br><a href="video_source.mp4#t=64" target="_blank" rel="noopener">回到原视频 (00:01:04)</a></p>
+</div>
+
+<p>但最恶心的也正是这件事：错了，割；又错了，又割。反复被市场打脸，这是最难受的。</p>
+<p><em>(参考时间: 00:01:29)</em> 而<strong>极强</strong>的时候不一样。因为极强的时候个股的情绪、振幅、波动率全都起来了，在这种情况下最容易突破左边周期的高度——所以一般情况下，<strong>梯队都是一直往上打、一直往上打</strong>，突破左边周期的高度，这是最好的时机。</p>
+<p>一句话概括这个不对称：</p>
+<blockquote>
+<p><strong>极弱极强不默计：极弱直接把高度清零，极强直接把高度拉满。</strong></p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_49.avif" alt="连板梯队示意：极弱把高度清零、极强直接把高度拉满" loading="lazy">
+  <p class="video-caption">📷 连板梯队示意：极弱把高度清零、极强直接把高度拉满<br><a href="video_source.mp4#t=109" target="_blank" rel="noopener">回到原视频 (00:01:49)</a></p>
+</div>
+
+<h2 id="3-2022-1-4">3 高度的一次性清零：2022 年 1 月与 4 月的两次极弱</h2>
+<p><em>(参考时间: 00:01:54)</em> 拿今年的行情来验证这条规律。</p>
+<p>今年 1 月的那一次极弱，<strong>高度被清到了 2 板</strong>。随后梯队一直往上打，一路打到了 <strong>8 板</strong>的高度。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_05.avif" alt="上证指数 2022 年 1 月的一波极弱" loading="lazy">
+  <p class="video-caption">📷 上证指数 2022 年 1 月的一波极弱<br><a href="video_source.mp4#t=125" target="_blank" rel="noopener">回到原视频 (00:02:05)</a></p>
+</div>
+
+<p>也就是上证指数在这个位置，很明显的一波极弱——这个太明显了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_16.avif" alt="极弱的位置已经明确走出来" loading="lazy">
+  <p class="video-caption">📷 极弱的位置已经明确走出来<br><a href="video_source.mp4#t=136" target="_blank" rel="noopener">回到原视频 (00:02:16)</a></p>
+</div>
+
+<p>为什么说它明显？因为我们判断极弱，本来就是看 <strong>1 月、4 月、7 月、10 月的后半段</strong>这四个窗口。它既然给了，那资金肯定要往上推梯队了。</p>
+<p><em>(参考时间: 00:02:32)</em> 再看今年 4 月的这一次，<strong>这个极弱就是相当大了——它跌了 500 个点</strong>。跌得越深，后面的龙头肯定越猛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="上证指数 2022 年 4 月低点 2863.65：跌了 500 个点的极弱" loading="lazy">
+  <p class="video-caption">📷 上证指数 2022 年 4 月低点 2863.65：跌了 500 个点的极弱<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>我们可以看到，<strong>4 月 26 号基本就能判断这个压力要开了</strong>，极弱要结束了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_53.avif" alt="4 月 26 日：极弱结束的位置" loading="lazy">
+  <p class="video-caption">📷 4 月 26 日：极弱结束的位置<br><a href="video_source.mp4#t=173" target="_blank" rel="noopener">回到原视频 (00:02:53)</a></p>
+</div>
+
+<p>4 月 26 号的时候，市场上已经出来一个 <strong>3 板</strong>的高度了。所以后面肯定会一路往上进击。</p>
+<h2 id="4">4 极弱抢跑龙：试错的代价</h2>
+<p><em>(参考时间: 00:03:00)</em> 所以，广大的那些做龙头战法的人，最希望抓到的就是<strong>极弱抢跑龙</strong>——在极弱里面出来的、在极弱的时候就开始拉、一路进击的那只票。基本上市场的情绪做龙头，就是这样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_05.avif" alt="极弱抢跑龙：在极弱里就开始拉" loading="lazy">
+  <p class="video-caption">📷 极弱抢跑龙：在极弱里就开始拉<br><a href="video_source.mp4#t=185" target="_blank" rel="noopener">回到原视频 (00:03:05)</a></p>
+</div>
+
+<p>但是为了抓到这种极弱抢跑龙，他们只能<strong>不断地试错</strong>。因为他们分不清、也不看大盘情绪——基本上情绪一到 2 板、3 板就开始试错。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="情绪一到二三板就开始试错" loading="lazy">
+  <p class="video-caption">📷 情绪一到二三板就开始试错<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<p>一般叫试错，但肯定是被坑嘛。很多人试错错了几次就不敢玩了，结果最后就错过了这一次——就出来一个<strong>十板龙</strong>，就很懊恼，最后心态爆炸。这个很正常，太多了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_44.avif" alt="试错几次之后心态爆炸" loading="lazy">
+  <p class="video-caption">📷 试错几次之后心态爆炸<br><a href="video_source.mp4#t=224" target="_blank" rel="noopener">回到原视频 (00:03:44)</a></p>
+</div>
+
+<p>因为我们上一节也讲了：<strong>冰点是不一定能够直接出来新的周期龙的</strong>。我们还是要看大盘情绪和个股自身的逻辑。如果这两个都没有，那凭啥他能拉十个板？就靠主力硬顶吗？那没有必要——<strong>主力的钱也不是大风刮来的</strong>，直接给你顶十个板、一点逻辑都没有，那也不太合理。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_56.avif" alt="冰点不一定能直接出新的周期龙" loading="lazy">
+  <p class="video-caption">📷 冰点不一定能直接出新的周期龙<br><a href="video_source.mp4#t=236" target="_blank" rel="noopener">回到原视频 (00:03:56)</a></p>
+</div>
+
+<p><em>(参考时间: 00:04:12)</em> 就像我们这个二板的位置，有一个<strong>公元股份</strong>，你看它就是硬顶了 5 个板，最后直接是 A 杀下来的，根本出不去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_24.avif" alt="公元股份（002641）：硬顶 5 个板后 A 杀" loading="lazy">
+  <p class="video-caption">📷 公元股份（002641）：硬顶 5 个板后 A 杀<br><a href="video_source.mp4#t=264" target="_blank" rel="noopener">回到原视频 (00:04:24)</a></p>
+</div>
+
+<h2 id="5">5 案例一：保利联合——逆着大盘扛出来的八板</h2>
+<p><em>(参考时间: 00:04:25)</em> 所以我们先看一下<strong>保利联合</strong>这只股。我们叠加一下大盘。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_31.avif" alt="保利联合（002037）日线" loading="lazy">
+  <p class="video-caption">📷 保利联合（002037）日线<br><a href="video_source.mp4#t=271" target="_blank" rel="noopener">回到原视频 (00:04:31)</a></p>
+</div>
+
+<p>这样就能看清了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="叠加之后：保利联合与上证指数的对照" loading="lazy">
+  <p class="video-caption">📷 叠加之后：保利联合与上证指数的对照<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p><strong>保利联合跟大盘的关系非常清楚：在大盘下跌的时候，也就是极弱的时候，它是在逆着大盘在扛。</strong> 这一点很明显。而且在大盘要跌的时候，它<strong>先启动了</strong>——启动得非常漂亮，下一天很强，非常强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_02.avif" alt="保利联合在大盘下跌途中率先启动" loading="lazy">
+  <p class="video-caption">📷 保利联合在大盘下跌途中率先启动<br><a href="video_source.mp4#t=302" target="_blank" rel="noopener">回到原视频 (00:05:02)</a></p>
+</div>
+
+<p>然后在大盘基本上极弱快结束的那一天、大盘要助攻的那一天，早盘还是那句话：<strong>早盘封死，一定要顶死</strong>。这样的话，等极强的时候就能吃个四五个涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_20.avif" alt="大盘助攻那天早盘封死" loading="lazy">
+  <p class="video-caption">📷 大盘助攻那天早盘封死<br><a href="video_source.mp4#t=320" target="_blank" rel="noopener">回到原视频 (00:05:20)</a></p>
+</div>
+
+<p>这只股票大概是个 <strong>8 板</strong>的高度。</p>
+<p>所以就是<strong>极弱抢跑龙</strong>：在极弱的时候，刚出来它就要点了，你就一定要点了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="极弱里刚出来就必须点" loading="lazy">
+  <p class="video-caption">📷 极弱里刚出来就必须点<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<h2 id="6">6 为什么非要抢那么早：身位差与资金的唯一选择</h2>
+<p><em>(参考时间: 00:05:38)</em> 那为什么非要点那么早呢？这个也不难理解。</p>
+<p>因为<strong>股民刚被极弱暴揍，揍得都有点痛</strong>——所以一定要亲眼看到情绪回暖，他才认为新周期有可能开始。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_47.avif" alt="股民被极弱暴揍之后必须看到情绪回暖" loading="lazy">
+  <p class="video-caption">📷 股民被极弱暴揍之后必须看到情绪回暖<br><a href="video_source.mp4#t=347" target="_blank" rel="noopener">回到原视频 (00:05:47)</a></p>
+</div>
+
+<p>如果你从首板再开始拉、从首板开始接，你已经差了现在的空间龙好几个身位——<strong>空间差了三个板，甚至有可能时不我待</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_03.avif" alt="从首板接起已经差了三个板的身位" loading="lazy">
+  <p class="video-caption">📷 从首板接起已经差了三个板的身位<br><a href="video_source.mp4#t=363" target="_blank" rel="noopener">回到原视频 (00:06:03)</a></p>
+</div>
+
+<p>所以资金更愿意去接<strong>离现在最高位的那几个板</strong>。而且在情绪非常好、有可能要突破上个周期高度的时候，还会疯狂地继续接。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_16.avif" alt="资金更愿意接离最高位的几个板" loading="lazy">
+  <p class="video-caption">📷 资金更愿意接离最高位的几个板<br><a href="video_source.mp4#t=376" target="_blank" rel="noopener">回到原视频 (00:06:16)</a></p>
+</div>
+
+<p>就像保利联合就是这样：当资金看到情绪回暖的时候，疯狂地顶它、疯狂地抢。他们就认为，我只要能抢到这个<strong>总龙头</strong>——妖股确实是天天抢——直接抢到 8 板去了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_33.avif" alt="保利联合被一路抢到八板" loading="lazy">
+  <p class="video-caption">📷 保利联合被一路抢到八板<br><a href="video_source.mp4#t=393" target="_blank" rel="noopener">回到原视频 (00:06:33)</a></p>
+</div>
+
+<p>你看到了，8 板还在疯狂地抢，<strong>一天成交了 30 个亿</strong>。所以在这个地方进到这些资金，他们就赚大了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_40.avif" alt="八板当天成交 30 个亿" loading="lazy">
+  <p class="video-caption">📷 八板当天成交 30 个亿<br><a href="video_source.mp4#t=400" target="_blank" rel="noopener">回到原视频 (00:06:40)</a></p>
+</div>
+
+<h2 id="7">7 市场给予先知先觉者的回报是最丰厚的</h2>
+<p><em>(参考时间: 00:06:44)</em> 这很明显是<strong>有人在埋伏</strong>的，太明显了。你看大盘在往下跌，它怎么跌？为什么还得拉呀，对不对。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_50.avif" alt="大盘在跌，它却在拉：明显的埋伏" loading="lazy">
+  <p class="video-caption">📷 大盘在跌，它却在拉：明显的埋伏<br><a href="video_source.mp4#t=410" target="_blank" rel="noopener">回到原视频 (00:06:50)</a></p>
+</div>
+
+<p>但是没有办法。市场有一句话叫：<strong>市场给予先知先觉者的回报，那是最丰厚的。</strong> 这些人活该赚钱——他们已经完全利用了市场情绪，卡在了抢先。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_01.avif" alt="先知先觉者卡在抢先的位置" loading="lazy">
+  <p class="video-caption">📷 先知先觉者卡在抢先的位置<br><a href="video_source.mp4#t=421" target="_blank" rel="noopener">回到原视频 (00:07:01)</a></p>
+</div>
+
+<p>为什么抢跑？抢在最高的空间——<strong>它把位置占了</strong>。</p>
+<p>那你想，这资金没有办法啊。他们发现这个大盘、这个情绪回暖得这么好，他除了买这个保利联合，<strong>还有别的选择吗？没有了，一点选择都没有，完全没有任何的选择。</strong></p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[大盘极弱] --&gt; B[先知先觉资金埋伏，抢跑拉板]
+  B --&gt; C[抢在最高身位，把位置占了]
+  C --&gt; D[情绪回暖，龙头战法资金必须进场]
+  D --&gt; E{还有别的标的可买吗}
+  E --&gt;|没有| F[只能接抢跑龙]
+  F --&gt; G[身位领先 → 一路往上飙]
+</code></pre></div>
+
+<h2 id="8-2019-1">8 案例二：2019 年 1 月的极弱，银星能源的抢跑</h2>
+<p><em>(参考时间: 00:07:22)</em> 然后我们再往前面拉一拉，看一下 <strong>2019 年</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_28.avif" alt="上证指数 2019 年 1 月的极弱" loading="lazy">
+  <p class="video-caption">📷 上证指数 2019 年 1 月的极弱<br><a href="video_source.mp4#t=448" target="_blank" rel="noopener">回到原视频 (00:07:28)</a></p>
+</div>
+
+<p>19 年的时候，上证指数 1 月份的这个极弱是很明显的。我们把指标切出来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_38.avif" alt="切出跌停家数指标" loading="lazy">
+  <p class="video-caption">📷 切出跌停家数指标<br><a href="video_source.mp4#t=458" target="_blank" rel="noopener">回到原视频 (00:07:38)</a></p>
+</div>
+
+<p>1 月份我们可以看到，这太明显了吧——<strong>兄弟们，在前面都没事，你看这个位置就跌停 100 多家</strong>，天天都在死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_52.avif" alt="跌停 100 多家：极弱的标志" loading="lazy">
+  <p class="video-caption">📷 跌停 100 多家：极弱的标志<br><a href="video_source.mp4#t=472" target="_blank" rel="noopener">回到原视频 (00:07:52)</a></p>
+</div>
+
+<p>然后跌得最狠的那个叫<strong>天神娱乐</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_59.avif" alt="天神娱乐：跌得最狠的那一只" loading="lazy">
+  <p class="video-caption">📷 天神娱乐：跌得最狠的那一只<br><a href="video_source.mp4#t=479" target="_blank" rel="noopener">回到原视频 (00:07:59)</a></p>
+</div>
+
+<p><em>(参考时间: 00:08:01)</em> <strong>1 月 31 号肯定后面要开了</strong>，我们就判断这一天几乎肯定结束了。也就是说我们要去拉——我们要去拉，肯定要找一只不错的股拉。</p>
+<p>而且左边的话，在 18 年底是出了一个<strong>风范股份</strong>，风范股份打出了一波<strong>十连板</strong>，非常霸气的十连板。它这一波周期也是走了一个妖股，非常强，走了一波十连板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_16.avif" alt="风范股份：18 年底的一波十连板" loading="lazy">
+  <p class="video-caption">📷 风范股份：18 年底的一波十连板<br><a href="video_source.mp4#t=496" target="_blank" rel="noopener">回到原视频 (00:08:16)</a></p>
+</div>
+
+<p>这样的话我们去拉就非常爽了——因为<strong>左边已经给了一个十连板</strong>，这一波极弱完了以后极强，走个十连板不难吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_36.avif" alt="上证指数从 2440.91 一路涨到 3176.62" loading="lazy">
+  <p class="video-caption">📷 上证指数从 2440.91 一路涨到 3176.62<br><a href="video_source.mp4#t=516" target="_blank" rel="noopener">回到原视频 (00:08:36)</a></p>
+</div>
+
+<p><em>(参考时间: 00:08:39)</em> <strong>银星能源</strong>，相信这一只股的大名，在股民里基本没有没听过的——龙头信仰。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="银星能源日线" loading="lazy">
+  <p class="video-caption">📷 银星能源日线<br><a href="video_source.mp4#t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<p>那银星能源是哪一天启动的？<strong>1 月 30 号启动。</strong> 我们把上证指数叠加上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="银星能源叠加之上证指数" loading="lazy">
+  <p class="video-caption">📷 银星能源叠加之上证指数<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<p>我们可以看到，上证的一个下跌——总之就是上证在这两根线，<strong>在 1 月 31 号才止跌，但是银星能源在 1 月 30 号就已经起了</strong>，1 月 31 号继续拉，然后下一天大盘回暖，<strong>直接开一字、顶一字、早盘封死</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_10.avif" alt="1 月 30 日启动，1 月 31 日大盘才止跌" loading="lazy">
+  <p class="video-caption">📷 1 月 30 日启动，1 月 31 日大盘才止跌<br><a href="video_source.mp4#t=550" target="_blank" rel="noopener">回到原视频 (00:09:10)</a></p>
+</div>
+
+<p>后面的话就是继续接力了。因为本身它这个时候<strong>身位已经领先太多了</strong>——那个时候银星能源是绝对的身位最靠前的一只股，<strong>4 板的高度，是绝对的市场上唯一的总龙头</strong>。所以它的分歧也不是很大，基本就是一路往上飙，一路往上飙。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_35.avif" alt="银星能源 4 板：市场上唯一的总龙头" loading="lazy">
+  <p class="video-caption">📷 银星能源 4 板：市场上唯一的总龙头<br><a href="video_source.mp4#t=575" target="_blank" rel="noopener">回到原视频 (00:09:35)</a></p>
+</div>
+
+<p>所以这一波龙头战法的同志们是又赚得盆满钵满。</p>
+<h2 id="9">9 国风新材接棒：柔性屏与中军套利</h2>
+<p><em>(参考时间: 00:09:51)</em> 但是在此时很多人不服了：为啥你银星能源能这么走？别的资金也开始干活了——<strong>国风新材</strong>直接开干。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_58.avif" alt="国风新材（000859）日线" loading="lazy">
+  <p class="video-caption">📷 国风新材（000859）日线<br><a href="video_source.mp4#t=598" target="_blank" rel="noopener">回到原视频 (00:09:58)</a></p>
+</div>
+
+<p>国风新材在 2 月 12 号极强的时候顶了一个首板，第二天直接顶首板，拉了大概有<strong>七个一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="国风新材拉出七个一字" loading="lazy">
+  <p class="video-caption">📷 国风新材拉出七个一字<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>"银星能源牛逼是吧？我卡你，我更顶。"</p>
+<p>所以这个国风新材原来叫<strong>国风塑业</strong>，它改名了。可能国风新材很多人没有听过，国风塑业肯定听过了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_16.avif" alt="国风新材原名国风塑业" loading="lazy">
+  <p class="video-caption">📷 国风新材原名国风塑业<br><a href="video_source.mp4#t=616" target="_blank" rel="noopener">回到原视频 (00:10:16)</a></p>
+</div>
+
+<p>然后它是哪个板块？<strong>柔性屏</strong>。它也顶了 10 个板，也有 10 个板，而且最后一天还是开了个一字，就非常疯狂。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_28.avif" alt="柔性屏板块" loading="lazy">
+  <p class="video-caption">📷 柔性屏板块<br><a href="video_source.mp4#t=628" target="_blank" rel="noopener">回到原视频 (00:10:28)</a></p>
+</div>
+
+<p>然后那个时候就很简单了：<strong>国风新材的封单都 200 多万手了</strong>，你这还考虑啥？直接去柔性屏套利呗——就找个中军，多简单。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_37.avif" alt="封单 200 多万手" loading="lazy">
+  <p class="video-caption">📷 封单 200 多万手<br><a href="video_source.mp4#t=637" target="_blank" rel="noopener">回到原视频 (00:10:37)</a></p>
+</div>
+
+<p><strong>京东方 A</strong> 这个，也都被它带涨停了，很疯狂的。就像这个——国风新材买不到，就买个中国软件，什么都是一样的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="京东方 A 被带涨停" loading="lazy">
+  <p class="video-caption">📷 京东方 A 被带涨停<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<p><strong>用中军套利的话比较稳一些</strong>。当然也可以买影子龙。基本我们去套利都是买一个中军或者套影子龙——<strong>资金大的就去中军，资金小的就拨影子龙就可以。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_01.avif" alt="中军与影子龙的选择" loading="lazy">
+  <p class="video-caption">📷 中军与影子龙的选择<br><a href="video_source.mp4#t=661" target="_blank" rel="noopener">回到原视频 (00:11:01)</a></p>
+</div>
+
+<p><em>(参考时间: 00:11:11)</em> 然后等这一波走完了以后，又发利好，<strong>证券</strong>又开一支涨停，大盘又往上走。所以这一波大盘也是涨了非常多——就极强这一波的话，加上利好，<strong>大盘涨了 800 个点</strong>，非常可怕。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_17.avif" alt="证券涨停，大盘再往上走" loading="lazy">
+  <p class="video-caption">📷 证券涨停，大盘再往上走<br><a href="video_source.mp4#t=677" target="_blank" rel="noopener">回到原视频 (00:11:17)</a></p>
+</div>
+
+<p>直接从 2400 干到 3300 点一线。这一波<strong>退学炒股</strong>是翻了 3 倍，从 300 万挣到 1000 万，一战成名——直接把该做的那些都做到了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_30.avif" alt="2019 年 1—2 月上证指数从 2440 涨到 3176" loading="lazy">
+  <p class="video-caption">📷 2019 年 1—2 月上证指数从 2440 涨到 3176<br><a href="video_source.mp4#t=690" target="_blank" rel="noopener">回到原视频 (00:11:30)</a></p>
+</div>
+
+<h2 id="10">10 周期归属之争：银星周期还是国风周期</h2>
+<p><em>(参考时间: 00:11:42)</em> 然后这个地方就出现一个问题：因为银星能源作为前面一个总龙头，它是一直往上打，但是后面它断了。它断板以后呢，假如又出来另外一只股票<strong>立马接替它的位置</strong>，那这个时候怎么算？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_50.avif" alt="银星能源断板之后有新股接替" loading="lazy">
+  <p class="video-caption">📷 银星能源断板之后有新股接替<br><a href="video_source.mp4#t=710" target="_blank" rel="noopener">回到原视频 (00:11:50)</a></p>
+</div>
+
+<p>玩这种的人他们也是有争论的：有些人就认为那这个地方就算那个<strong>国风新材的一个周期</strong>；有一些人就认为那它只是<strong>银星能源周期的一个延续</strong>，应该叫"银星国风周期"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="梯队示意图：A 与 B 两个身位的接替关系" loading="lazy">
+  <p class="video-caption">📷 梯队示意图：A 与 B 两个身位的接替关系<br><a href="video_source.mp4#t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>对这个我觉得无所谓啊。你总之知道<strong>确确实是国风新材接它的班</strong>，这个情绪还 OK 就可以了，没有必要争论这个名字。</p>
+<p>我抛股票最头疼的就是这种各种定义什么的——<strong>知道情绪好就 OK 了，对不对？不要考虑那么多。</strong></p>
+<p><em>(参考时间: 00:12:28)</em> 我们去研究这些玩意，就是为了<strong>反过来利用</strong>嘛。</p>
+<h2 id="11">11 抢风口：抢跑龙的逻辑本质</h2>
+<p>既然他们打龙头战法的人喜欢去打一个周期高度、喜欢去接，那有一些人——我——就<strong>抢跑</strong>，我就提前把位置抢了，你来不来吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_41.avif" alt="提前把位置抢了：你来不来" loading="lazy">
+  <p class="video-caption">📷 提前把位置抢了：你来不来<br><a href="video_source.mp4#t=761" target="_blank" rel="noopener">回到原视频 (00:12:41)</a></p>
+</div>
+
+<p>就有点<strong>马云抢风口</strong>的意思：我把风口都抢了，你到时候投只能投我。我的公司再烂，你不投他，你只能投我这个。</p>
+<p>所以这个也是一样的——他先把风口抢了，然后等那些龙头战法的同志们看到没办法，也只能上他的那个车了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="抢风口：龙头战法资金只能上车" loading="lazy">
+  <p class="video-caption">📷 抢风口：龙头战法资金只能上车<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<p>他们能不去吗？不能。因为他们的战法告诉他，这个股是要往上打的。</p>
+<p>那这个战法错了吗？<strong>那肯定也是没有的</strong>——因为它确实是这些股龙头都会突破左边的一个周期的高度，最后是这只股票都赚钱。所以我说<strong>最后死的时候，那可能才套一批人</strong>，看一下就好。</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[龙头战法的规律] --&gt; B[龙头会突破左边周期的高度]
+  C[抢跑资金] --&gt; D[提前占住最高身位]
+  D --&gt; E[龙头战法资金被迫上车]
+  E --&gt; F[规律依然成立 → 抢跑者赚钱]
+  B --&gt; F
+</code></pre></div>
+
+<h2 id="12">12 这种龙对龙头战法选手格外友好</h2>
+<p><em>(参考时间: 00:13:34)</em> 看一下就好。像这个银星能源的话，它的这最后一个板——<strong>放量大烂板，但是最后还是能收一个板</strong>。就是说你在前面这一天接力，总归是下一天还不会让你死的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_40.avif" alt="银星能源最后一个板：放量大烂板仍收板" loading="lazy">
+  <p class="video-caption">📷 银星能源最后一个板：放量大烂板仍收板<br><a href="video_source.mp4#t=820" target="_blank" rel="noopener">回到原视频 (00:13:40)</a></p>
+</div>
+
+<p>它基本上是一个<strong>放量分歧大烂板才会死</strong>，而且后面也没有死，还是很强，还是往上打。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_58.avif" alt="后面没有死，还是往上打" loading="lazy">
+  <p class="video-caption">📷 后面没有死，还是往上打<br><a href="video_source.mp4#t=838" target="_blank" rel="noopener">回到原视频 (00:13:58)</a></p>
+</div>
+
+<p>所以就是这种龙头，它一般不会说像普通的那种龙，加速以后就直接可能高开低走天地板。这个是不会的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_07.avif" alt="普通加速龙：高开低走天地板" loading="lazy">
+  <p class="video-caption">📷 普通加速龙：高开低走天地板<br><a href="video_source.mp4#t=847" target="_blank" rel="noopener">回到原视频 (00:14:07)</a></p>
+</div>
+
+<p>就这种龙的话，它即使出一个分歧、放量很大，那基本<strong>尾盘也是能收个板</strong>，最后还是收个板。因为市场上做龙头战法的有那么多人，一人买一手也基本能给它顶回去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_19.avif" alt="一人买一手也能顶回去" loading="lazy">
+  <p class="video-caption">📷 一人买一手也能顶回去<br><a href="video_source.mp4#t=859" target="_blank" rel="noopener">回到原视频 (00:14:19)</a></p>
+</div>
+
+<p>所以这个就是它相对于普通的那种——就是什么 5 板、6 板那种加速龙——它就是跟普通周期里面的还是不一样。<strong>普通周期里面的加速就死了。</strong></p>
+<p>所以的话，这种龙对龙头战法的同志还是很友好的。不像在普通的热周期里面，好，能加速以后高开几个点，跌个地板——<strong>当天可以 20 个点，下一天要开个一字跌停</strong>。它跟那个还是不一样，这种一般还是比较友好的，<strong>基本还是能给走的机会</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_40.avif" alt="普通周期里的加速：天地板接一字跌停" loading="lazy">
+  <p class="video-caption">📷 普通周期里的加速：天地板接一字跌停<br><a href="video_source.mp4#t=880" target="_blank" rel="noopener">回到原视频 (00:14:40)</a></p>
+</div>
+
+<p><em>(参考时间: 00:14:55)</em> 像我们今年的这个<strong>襄阳轴承</strong>，这个真的就太坑了——相信他的人都死了，老惨了。基本上是接近一个天地板，加一个一字，再加一个一字，也挺——<strong>40 个点就没有了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_58.avif" alt="襄阳轴承：天地板接两个一字，40 个点没了" loading="lazy">
+  <p class="video-caption">📷 襄阳轴承：天地板接两个一字，40 个点没了<br><a href="video_source.mp4#t=898" target="_blank" rel="noopener">回到原视频 (00:14:58)</a></p>
+</div>
+
+<h2 id="13">13 全课小结：极弱抢跑龙的完整链条</h2>
+<p>把这一课的东西串起来，一条完整的链条是这样的：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[大盘极弱：冰点 / 拐点 / 最低点] --&gt; B[连板高度被清零]
+  B --&gt; C[先知先觉资金埋伏，抢在最高身位拉板]
+  C --&gt; D[情绪回暖，股民才确认新周期]
+  D --&gt; E[龙头战法资金进场，但已无标的可选]
+  E --&gt; F[只能接抢跑龙 → 一路往上飙]
+  F --&gt; G[突破左边周期的高度]
+  G --&gt; H[放量分歧仍能收板，给走的机会]
+</code></pre></div>
+
+<p>几个关键结论：</p>
+<ul>
+<li><strong>两种驱动力</strong>：大盘情绪（个股情绪、振幅、波动率）与个股板块自身逻辑。板块逻辑够强可以无视大盘，但基本不出现；一般周期还是要跟随大盘情绪。</li>
+<li><strong>极弱极强不默计</strong>：极弱直接把高度清零，极强直接把高度拉满。极强时梯队持续往上打，最容易突破左边周期的高度。</li>
+<li><strong>极弱抢跑龙</strong>：在极弱里就启动、逆着大盘扛、在大盘极弱快结束那天早盘封死的那只票。保利联合（8 板）、银星能源（1 月 30 日启动、4 板身位领先）都是典型。</li>
+<li><strong>为什么要抢跑</strong>：股民被极弱暴揍过，必须亲眼看到情绪回暖才敢确认新周期；从首板接起已经差三个板的身位；抢跑者把最高身位占了，后来资金别无选择。</li>
+<li><strong>市场给予先知先觉者的回报是最丰厚的</strong>——这些人活该赚钱。</li>
+<li><strong>接棒与套利</strong>：总龙头断板后有新股接替（国风新材接银星能源的班），周期归属的命名之争没有意义；封单足够大时去板块里找<strong>中军</strong>（资金大）或<strong>影子龙</strong>（资金小）套利。</li>
+<li><strong>对龙头战法友好</strong>：这类龙即使放量分歧，尾盘也能收板，一人买一手就顶回去了；不像普通周期里的 5 板、6 板加速龙，加速完就是天地板接一字跌停（襄阳轴承 40 个点没了）。</li>
+</ul>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

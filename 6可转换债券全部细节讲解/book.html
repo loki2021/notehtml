@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可转债全景：从溢价率、小盘炒作到横河转债的流动性样本</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">可转债全景：从溢价率、小盘炒作到横河转债的流动性样本</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：6. 可转换债券全部细节讲解</li>
+<li><strong>视频时长</strong>：00:46:07</li>
+<li><strong>核心内容</strong>：先讲财联社投资日历、选股宝风口板块、韭菜公社三个常用工具；再拆可转债的定义、溢价率与转股损失、T+0 与 20% 涨跌幅、剩余规模清单；用横河转债 2020 年实盘演示「小盘 + T+0 + A 股无法做空」的炒作逻辑与反复做 T 的节奏；最后落到品种降维打击、北交所新股与股债联动。</li>
+<li><strong>说明</strong>：本书为课程内容的忠实整理与术语校正版，所有观点均为课程口径，不构成任何投资建议。</li>
+<li><strong>术语校正</strong>：依课件与画面校正转写同音词——「一加率 / 一家率 / 一加律」→<strong>溢价率</strong>，「客转债 / 客战债 / 客人来 / 科转债」→<strong>可转债</strong>，「玄古堡」→<strong>选股宝</strong>，「封口板块」→<strong>风口板块</strong>，「韭菜公司」→<strong>韭菜公社</strong>，「童花顺」→<strong>同花顺</strong>，「吉斯路」→<strong>集思录</strong>，「专家 / 装家」→<strong>庄家</strong>，「炒责」→<strong>炒作</strong>，「肌股传话」→<strong>击鼓传花</strong>，「腰债」→<strong>妖债</strong>，「三位」→<strong>三倍</strong>，「降位 / 降给打击」→<strong>降维打击</strong>；转债名按课件表校正为横河、晶瑞、盛路、溢利、天铁、广电、通光、蓝盾、凯发、万顺、模塑等。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">开工前的三个工具：财联社、选股宝、韭菜公社</a></li>
+<li><a href="#2">可转债是什么：债券的壳，股票的心</a></li>
+<li><a href="#3">溢价率：一把量「转股损失」的尺子</a></li>
+<li><a href="#4-t020-10">交易制度：T+0、20% 涨跌幅、10 张起买</a></li>
+<li><a href="#5">规模：真正要看的是剩余规模</a></li>
+<li><a href="#6">为什么小盘转债会被炒：庄家的剧本</a></li>
+<li><a href="#7">横河转债实盘（一）：从地量到第一波起飞</a></li>
+<li><a href="#8-t">横河转债实盘（二）：反复做 T 与资金流入</a></li>
+<li><a href="#9">妖债的收益样本与讲师自我复盘</a></li>
+<li><a href="#10">品种降维打击：从横河到北交所</a></li>
+<li><a href="#11_1">剩余年限与收尾：股债联动是方向</a></li>
+</ol>
+<h2 id="1">1 开工前的三个工具：财联社、选股宝、韭菜公社</h2>
+<h3 id="11">1.1 财联社：只看投资日历里的高星事件</h3>
+<p>课程开头先讲几个常用 App。第一个是看未来大事的财联社：下载后进入「投资工具」，向左滑到「投资日历」，点开后<strong>只看事件</strong>，不要看经济数据和交易提示。点筛选，只选四星到五星的事件，再点具体日期，就能看到例如 11 月 3 日美联储利率决议，并显示公布时间为凌晨两点。</p>
+<p>知道这个时间有什么用？如果周四凌晨两点公布利率决议，你害怕的话周三就得走；愿意赌就周三拿着，周四夜里等结果。工具本身不复杂，关键是把它变成可执行的持仓决策。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="财联社投资日历：筛选四到五星事件与公布时间" loading="lazy">
+  <p class="video-caption">📷 财联社投资日历：筛选四到五星事件与公布时间<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<h3 id="12-915930">1.2 选股宝：9:15—9:30 看当日最强板块</h3>
+<p>第二个是选股宝的涨停连板榜。9:15 到 9:30 打开它，基本就能看到当天日内最强板块的标注。课程演示当天 9:15—9:25 打开时是「智慧政务」比较火；点开风口板块，上方是板块、下方是涨停板高度，做得非常详细。</p>
+<p>当日连板梯队里，四板有信创 2 只，三板信创 1 只，二板里医药和信创各有一些。ST 和业绩增长直接忽略，于是市场的主线就很清楚：最主流是信创，其次医药。这份梯队是后面判断题材和个股的地图。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="选股宝风口板块：智慧政务与涨停板高度梯队" loading="lazy">
+  <p class="video-caption">📷 选股宝风口板块：智慧政务与涨停板高度梯队<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="课件：选股宝涨停连板榜与韭菜公社的题材挖掘入口" loading="lazy">
+  <p class="video-caption">📷 课件：选股宝涨停连板榜与韭菜公社的题材挖掘入口<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<h3 id="13">1.3 韭菜公社：按题材挖个股，但小心吹票</h3>
+<p>第三个是挖掘题材新个股的韭菜公社。你有一个非常关心的题材、却不知道对应哪些股票，就在搜索栏搜这个题材，能看到大量相关帖子：从「为什么是这个题材」的逻辑，到业绩预测，到方方面面都讲得很全。</p>
+<p>但讲师提醒：韭菜公社里主力非常多，也可能吹票，要自己小心。它主要用于「你关心的题材去里面找」，因为它东西多，方便按题材把个股一次看全。</p>
+<h2 id="2">2 可转债是什么：债券的壳，股票的心</h2>
+<h3 id="21">2.1 定义、期限与六个月冻结期</h3>
+<p>接下来进入正题。可转债是 A 股的一个投资品种，它不是股票，而是某公司发行的、<strong>可以转换成发行公司股票的债券</strong>。它首先是债券，但性质上又能转换成公司股票；转换之后就成了股票，只是还没转换之前仍是债。正因为具备「可以转成股票」这个能力，它的走势与正股高度相关。</p>
+<p>规则上有两个时间点：可转换公司债券的期限<strong>最长 6 年</strong>，到期就得还；自发行结束之日起<strong>满 6 个月</strong>才能转换成股票，也就是说刚发行的前 6 个月有冻结期，不能转股。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="课件：可转债定义——可转换成公司股票的债券，最长6年" loading="lazy">
+  <p class="video-caption">📷 课件：可转债定义——可转换成公司股票的债券，最长6年<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<h3 id="22">2.2 为什么溢价率决定转债与正股的相关性</h3>
+<p>一定市值的可转债，一定能转换成同等市值的股票吗？当然不是。这里就要引入最重要的指标——<strong>溢价率</strong>。课件给出的定义是：可转债的价值需要再增多多少个百分点，才能转换成与转债同等市值的股票。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="课件：溢价率的意义——转债价值需再增多多少才能换成同等市值股票" loading="lazy">
+  <p class="video-caption">📷 课件：溢价率的意义——转债价值需再增多多少才能换成同等市值股票<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<h2 id="3">3 溢价率：一把量「转股损失」的尺子</h2>
+<h3 id="31-50100200">3.1 50%、100%、200% 三档换算</h3>
+<p>课程用整数例子把溢价率的换算讲透：</p>
+<ul>
+<li><strong>溢价率 50%</strong>：1 万元转债要变成 1.5 万元价值，才能换成 1 万元股票；反过来看，现在 1 万元转债只能换成 6667 元左右股票，保留约 <strong>66%</strong> 市值，转股损失约三分之一。</li>
+<li><strong>溢价率 100%</strong>：需要价值翻一倍才能等值转换，也就是 2 万元转债换 1 万元股票；现在只有 1 万元，只能换 5000 元，保留 <strong>50%</strong>。</li>
+<li><strong>溢价率 200%</strong>：要把转债市值提到 3 万元才能换 1 万元股票，所以 1 万元只能换 3333 元，保留约 <strong>33%</strong>，损失约 66%。</li>
+</ul>
+<p>讲师强调：溢价率越大，转债价值越低——因为它需要「多弄一点」价值才能换成同样市值的股票；溢价率越小，尤其是负数，转债价值越高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="课件：50%/100%/200% 溢价率对应的保留市值66%/50%/33%" loading="lazy">
+  <p class="video-caption">📷 课件：50%/100%/200% 溢价率对应的保留市值66%/50%/33%<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<h3 id="32">3.2 小溢价率与负溢价率，不必真去转股</h3>
+<p>小数值可以简化：溢价率 5% 大致就损失 5%，溢价率 -5% 则转股反而多赚 5%。负溢价率意味着转债即使打了折，也能换回更多市值的股票——比如 9500 元转债就能换 1 万元股票，那 1 万元转债自然能换得更多。</p>
+<p>所以结论是：<strong>溢价率就是转股损失的近似量</strong>。正溢价率越大，转股损失越大；负溢价率则转股还赚钱。但课程明确说，投资者基本不会真的去操作转股，研究太细没有意义，只要知道「溢价率高，转成股票就少很多钱、会亏」即可。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_50.avif" alt="课件：负溢价率下转股反而增加市值，以及「不必操作转股」的提醒" loading="lazy">
+  <p class="video-caption">📷 课件：负溢价率下转股反而增加市值，以及「不必操作转股」的提醒<br><a href="video_source.mp4#t=470" target="_blank" rel="noopener">回到原视频 (00:07:50)</a></p>
+</div>
+
+<h3 id="33-20">3.3 溢价率与走势相关性：接近零、大于 20%、为负</h3>
+<p>因为可转债既有债性又有股性，它的走势与溢价率直接挂钩：</p>
+<ul>
+<li><strong>溢价率接近 0</strong>：转股基本没有损失，转债走势与股票极大相关，基本完全相关；</li>
+<li><strong>溢价率大于 20%</strong>：转股要损失接近 20%，转债价值下降、愿意买的人少，与正股的相关性就减小很多；</li>
+<li><strong>溢价率为负</strong>：转股还能赚钱，这是好事，走势与股票非常相关。</li>
+</ul>
+<p>这条分档是后面所有转债交易的底层标尺——后面的课程还会回到它。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="课件：溢价率接近0、大于20%、为负三种情形与正股相关性的关系" loading="lazy">
+  <p class="video-caption">📷 课件：溢价率接近0、大于20%、为负三种情形与正股相关性的关系<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<h2 id="4-t020-10">4 交易制度：T+0、20% 涨跌幅、10 张起买</h2>
+<h3 id="41-t0">4.1 T+0：今天买，下一秒就能卖</h3>
+<p>可转债实行 <strong>T+0</strong> 制度。股票今天买入要隔一夜才能卖，转债则今天买、今天就能卖，刚买一秒下一秒就能卖，比股票灵活得多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="课件：可转债 T+0 与股票 T+1 的对比" loading="lazy">
+  <p class="video-caption">📷 课件：可转债 T+0 与股票 T+1 的对比<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<h3 id="42">4.2 涨跌幅与手续费</h3>
+<p>可转债的涨跌幅限制是 <strong>20%</strong>：主板股票是 10%，创业板股票是 20%，转债的幅度与创业板一致。交易成本方面，讲师说手续费不可能比万 1.4 更低（极少券商贴钱），一般人约为万 1.5。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="课件：转债20%涨跌幅、手续费与最小购买单位" loading="lazy">
+  <p class="video-caption">📷 课件：转债20%涨跌幅、手续费与最小购买单位<br><a href="video_source.mp4#t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<h3 id="43-10">4.3 为什么是 10 张起买</h3>
+<p>股票最低买 100 股，转债最低买 <strong>10 张</strong>。原因是价格：转债刚上市基本是 100 元一张，股票刚上市基本 10 元一股，转债单价贵十倍，所以买 10 张就够了。讲师评价这些规定「都还挺合理」。</p>
+<h2 id="5">5 规模：真正要看的是剩余规模</h2>
+<h3 id="51">5.1 同花顺上看规模，集思录上做筛选</h3>
+<p>基础讲完，进入最核心的东西——<strong>可转债的规模</strong>。同花顺手机截图里，某只转债当天涨幅 20%，规模 7.8 亿、<strong>剩余规模 7.62 亿</strong>；两者都要看，但看哪个？当然看剩余规模——规模代表原来的量，剩余规模代表现在的量。</p>
+<p>接着登录<strong>集思录</strong>（jisilu.cn），这是专门看转债的网站。可转债列表里有转债名称、现价、涨跌幅、对应正股代码与名称、正股价格、溢价率，最重要的是<strong>剩余规模</strong>。列表里剩余规模最大的是兴业转债约 500 亿——银行债一律不做，因为盘子越大越难拉升；只关注规模小的那些债。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_05.avif" alt="课件中嵌入的同花顺截图：规模与剩余规模的区别" loading="lazy">
+  <p class="video-caption">📷 课件中嵌入的同花顺截图：规模与剩余规模的区别<br><a href="video_source.mp4#t=785" target="_blank" rel="noopener">回到原视频 (00:13:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="集思录可转债列表：价格、涨跌幅、正股、溢价率与剩余规模" loading="lazy">
+  <p class="video-caption">📷 集思录可转债列表：价格、涨跌幅、正股、溢价率与剩余规模<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<h3 id="52">5.2 小盘转债清单：越小越有炒作价值</h3>
+<p>课件把盘子最小的转债摘了出来（单位：亿元）：</p>
+<table>
+<thead>
+<tr>
+<th>转债</th>
+<th>剩余规模</th>
+<th>转债</th>
+<th>剩余规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横河转债</td>
+<td>0.379</td>
+<td>广电转债</td>
+<td>0.707</td>
+</tr>
+<tr>
+<td>晶瑞转债</td>
+<td>0.529</td>
+<td>通光转债</td>
+<td>0.778</td>
+</tr>
+<tr>
+<td>盛路转债</td>
+<td>0.529</td>
+<td>蓝盾转债</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>溢利转债</td>
+<td>0.542</td>
+<td>凯发转债</td>
+<td>1.160</td>
+</tr>
+<tr>
+<td>天铁转债</td>
+<td>0.585</td>
+<td>万顺转债</td>
+<td>1.224</td>
+</tr>
+<tr>
+<td>模塑转债</td>
+<td>1.311</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>横河只有约 3000 万规模，是绝对的老大；晶瑞、盛路约 0.5 亿，溢利 0.542 亿，广电 0.707 亿，通光 0.778 亿；从蓝盾 1 亿往下，盘子就比横河大好几倍了。讲师的判断是：<strong>盘子小才好拉升，具有潜在的炒作价值</strong>。庄家如果愿意拉 10 亿的盘子，得多花几十倍的钱，当然更愿意拉几千万的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_35.avif" alt="课件：小盘转债剩余规模清单，横河0.379亿居首" loading="lazy">
+  <p class="video-caption">📷 课件：小盘转债剩余规模清单，横河0.379亿居首<br><a href="video_source.mp4#t=1055" target="_blank" rel="noopener">回到原视频 (00:17:35)</a></p>
+</div>
+
+<h2 id="6">6 为什么小盘转债会被炒：庄家的剧本</h2>
+<h3 id="61">6.1 拿货、找理由、拉高出货</h3>
+<p>课程把庄家做一只小盘转债的剧本拆成三步：</p>
+<ol>
+<li><strong>拿货</strong>：在低位把大部分货拿到手里，不然拉升也要花钱，高位卖了才赚钱；</li>
+<li><strong>找理由、造人气</strong>：编一个理由，在各大论坛发帖子吹，让散户觉得它能涨；</li>
+<li><strong>拉升与出货</strong>：顺势拉升五六倍，在高位再发更大的利好，散户跟风买，把货卖给他们。</li>
+</ol>
+<p>关键在第三步——<strong>出货时得有人愿意买</strong>。拉起来没人接就是空中楼阁，浮盈不是盈利，只有卖出去才叫真正的盈利。横河这样的转债盘子才几千万，只要有资金愿意来，涨幅空间极大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="课件：小盘转债的炒作价值与「击鼓传花」逻辑" loading="lazy">
+  <p class="video-caption">📷 课件：小盘转债的炒作价值与「击鼓传花」逻辑<br><a href="video_source.mp4#t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<h3 id="62-a-t0">6.2 A 股无法做空 + T+0：一个被发现了八年的缺口</h3>
+<p>A 股本身不能做空，买了只能等涨；而可转债恰好是 T+0。这两点拼在一起就很有意思：国外做空可以今天 10 点空、11 点平，赚一个小时的跌；国内不让做空，于是转债成了<strong>地下的做空场所</strong>。</p>
+<p>庄家只需要在每次大盘大跌时反向拉升横河转债——3 月 10 号大盘暴跌，横河却涨 10%，连续几次后，在各大论坛花五毛钱发帖子，说「横河转债是新的战场」「A 股做空的机制」，让大家在这里厮杀。这是一张赌桌，只要肯宣传，A 股两三亿股民里玩的人会越来越多；而这些小转债加起来才五六个亿，哪怕只吸引一百亿资金进来，涨十倍绝对可以。</p>
+<p>可转债 2011、2012 年就有了，但真正的炒作从 2020 年才开始——整整八年多没人想到利用 T+0 与「A 股无法做空」这两个缺口，在大盘大跌时反向拉升，把它变成默认的地下做空渠道。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_50.avif" alt="课件：A股无做空机制 + 可转债T+0，构成「地下做空」缺口" loading="lazy">
+  <p class="video-caption">📷 课件：A股无做空机制 + 可转债T+0，构成「地下做空」缺口<br><a href="video_source.mp4#t=1190" target="_blank" rel="noopener">回到原视频 (00:19:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_20.avif" alt="课件：大盘大跌时反向拉升小盘转债的宣传剧本" loading="lazy">
+  <p class="video-caption">📷 课件：大盘大跌时反向拉升小盘转债的宣传剧本<br><a href="video_source.mp4#t=1280" target="_blank" rel="noopener">回到原视频 (00:21:20)</a></p>
+</div>
+
+<h2 id="7">7 横河转债实盘（一）：从地量到第一波起飞</h2>
+<h3 id="71">7.1 起飞前的地量</h3>
+<p>2019 年 10 月 31 日，横河转债成交量只有 172 万；到 2020 年 2 月 3 日也只有 300 万。当时价格 92 元，盘子约 3000 万——小到令人难以置信。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_05.avif" alt="横河转债日K：起飞前的长期地量与92元低价" loading="lazy">
+  <p class="video-caption">📷 横河转债日K：起飞前的长期地量与92元低价<br><a href="video_source.mp4#t=1325" target="_blank" rel="noopener">回到原视频 (00:22:05)</a></p>
+</div>
+
+<h3 id="72-2020-3-10">7.2 2020 年 3 月 10 日：美股熔断那一天</h3>
+<p>2020 年 2 月，武汉疫情春节后虽然国内控制住，国外却控制不住：德国、英国、法国、美国相继失控，全球股市暴跌，苹果、微软等一天跌 10%。3 月 10 日美股正式跌了 15%，A 股一片绿。就在这一天，庄家想通了：拉横河转债。当天拉了 <strong>15%</strong>，大家一看大盘跌成这样、横河却在涨，立刻被吸引过来。</p>
+<p>接下来几天大盘继续暴跌（3 月 10 日到 3 月 16 日）：3 月 11 日庄家又拉 <strong>18%</strong>，3 月 12 日拉 <strong>21%</strong>。成交量同步三级跳：第一天 2800 万，第二天 1.3 亿，第三天 2.7 亿。讲师说这在当年属于拓荒级别的成交。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_50.avif" alt="横河转债：3月10日美股熔断当天的反向拉升" loading="lazy">
+  <p class="video-caption">📷 横河转债：3月10日美股熔断当天的反向拉升<br><a href="video_source.mp4#t=1370" target="_blank" rel="noopener">回到原视频 (00:22:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_35.avif" alt="横河转债：3月11日、12日连续拉升18%与21%" loading="lazy">
+  <p class="video-caption">📷 横河转债：3月11日、12日连续拉升18%与21%<br><a href="video_source.mp4#t=1415" target="_blank" rel="noopener">回到原视频 (00:23:35)</a></p>
+</div>
+
+<h3 id="73">7.3 监管插曲与抢筹</h3>
+<p>3 月 20 日交易所表态「波动太大、要监管」，转债随之下跌。但讲师反问：A 股谁怕过监管？130 元的横河转债，未来涨五倍不过分——市场资金源源不断流入，十个这种小盘转债加起来还不够半个股票的市值。</p>
+<p>随后一天给横河拉了约 70%，直接起飞；下一天顶到 <strong>288 元</strong>，一天接近翻倍、再一天涨 40%。此时转债的炒作价值被彻底发现，庄家开始抢筹：横河只有 3000 万盘子，1.5 亿规模的转债拉到 200 元也才 3 亿，横河要拉到 1000 元才 3 亿市值。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_50.avif" alt="横河转债日K：从92元到288元、成交额持续放大" loading="lazy">
+  <p class="video-caption">📷 横河转债日K：从92元到288元、成交额持续放大<br><a href="video_source.mp4#t=1550" target="_blank" rel="noopener">回到原视频 (00:25:50)</a></p>
+</div>
+
+<h2 id="8-t">8 横河转债实盘（二）：反复做 T 与资金流入</h2>
+<h3 id="81-300-600">8.1 300 进、600 出：把波动做成节奏</h3>
+<p>横河被炒作起来后，讲师演示的是一套围绕价值线的反复操作：</p>
+<ul>
+<li>冲到 351 先撤，做一个 T，等回落到 215、190 再接；</li>
+<li>从 500 跌到 300，判断「转债资金越来越多，早晚还得爆发」，300 元对应约 9000 万市值，继续等；</li>
+<li>拉到 600 直接翻倍，回落到 300 又接；再拉到 500 又卖，来回「又赢了」；</li>
+<li>跌到 335—350 区间时，已经能看到资金开始抢、拉高建仓的痕迹——「看起来是回落，人家进来了」。</li>
+</ul>
+<p>课程反复强调耐心：不急，等待转债资金介入，「不急我们稳赢」，因为资金是流入的，早晚还得冲 600。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_35.avif" alt="横河转债：300元附近的反复建仓与600元卖出" loading="lazy">
+  <p class="video-caption">📷 横河转债：300元附近的反复建仓与600元卖出<br><a href="video_source.mp4#t=1595" target="_blank" rel="noopener">回到原视频 (00:26:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_20.avif" alt="横河转债：回落中的拉高建仓痕迹与再度拉升" loading="lazy">
+  <p class="video-caption">📷 横河转债：回落中的拉高建仓痕迹与再度拉升<br><a href="video_source.mp4#t=1700" target="_blank" rel="noopener">回到原视频 (00:28:20)</a></p>
+</div>
+
+<h3 id="82-54">8.2 一天成交 54 亿：资金介入的证据</h3>
+<p>2020 年 12 月，张坤、蓝筹大白马正火，而转债与小盘相关，讲师提醒要小心一些。但成交数据说明问题：某一天横河成交 <strong>54 亿</strong>，原本根本没有量，突然一天 54 亿，说明介入资金已经非常大，可能有几千亿在关注这个市场。既然格局变了，350 进、500 出、700 先撤，就按这个节奏做。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_20.avif" alt="横河转债：单日54亿成交额，资金大规模介入" loading="lazy">
+  <p class="video-caption">📷 横河转债：单日54亿成交额，资金大规模介入<br><a href="video_source.mp4#t=1820" target="_blank" rel="noopener">回到原视频 (00:30:20)</a></p>
+</div>
+
+<h3 id="83-8-1">8.3 8 月 1 日新规：涨幅收窄后的等待</h3>
+<p>课程提醒了一个关键时间点：<strong>8 月 1 日可转债新规</strong>——原来一天能涨 30 个点，之后只能涨 20 个点，还设置了进入门槛（需要一定资金才能开）。这显然是很大的利空，转债后面会有一波下跌，所以先等它跌到 400 左右；虽然新规压制了弹性，但两年以后转债肯定还会有行情。实战上，跌到 400 后又有资金来抢，拉到 500 多、再跌到 420、再拉到 520，日涨幅约 12 个点；到 10 月已经没有原来那么牛，但仍有单日拉 50 个点的动作。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_35.avif" alt="横河转债：新规后涨幅收窄、等待回落到400一带的策略" loading="lazy">
+  <p class="video-caption">📷 横河转债：新规后涨幅收窄、等待回落到400一带的策略<br><a href="video_source.mp4#t=1955" target="_blank" rel="noopener">回到原视频 (00:32:35)</a></p>
+</div>
+
+<h2 id="9">9 妖债的收益样本与讲师自我复盘</h2>
+<h3 id="91">9.1 横河就是转债流动性的标配</h3>
+<p>讲师总结：横河的转变很简单，就是个<strong>资金盘</strong>——玩的人越来越多，每次下跌早晚迎来一个更大的反弹。它盘子最小、炒作价值最大，本身就是横河转债流动性的标配：转债玩的人越多，横河作为最特殊的那只，走势越能代表整个转债市场的流动性。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_05.avif" alt="横河转债日K：玩的人越来越多，走势就是流动性标配" loading="lazy">
+  <p class="video-caption">📷 横河转债日K：玩的人越来越多，走势就是流动性标配<br><a href="video_source.mp4#t=2045" target="_blank" rel="noopener">回到原视频 (00:34:05)</a></p>
+</div>
+
+<h3 id="92">9.2 别人的几十倍与自己的一倍</h3>
+<p>说到收益，讲师很坦率：圈里做妖债的人，有人赚了 400 倍，淘股吧上「牛气冲天」「小小妹妹」两三年也有 300 倍，懂这个的赚几十倍的挺多。自己当年也懂，但「不纯粹」，没有把所有精力放到转债上，还是主要做股票，所以妖债只赚了一倍左右，挺惭愧；2020 年 10 月那一波也只是小赚。</p>
+<p>他特别提到 2022 年初横河跌到 200 多、盘子只剩六七千万，那时候「梭哈一个横河等它翻倍」就很好——这是马后炮，但确实安全。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_50.avif" alt="横河转债：别人几十倍与自己一倍的复盘对照" loading="lazy">
+  <p class="video-caption">📷 横河转债：别人几十倍与自己一倍的复盘对照<br><a href="video_source.mp4#t=2090" target="_blank" rel="noopener">回到原视频 (00:34:50)</a></p>
+</div>
+
+<h3 id="93">9.3 横河与盛路：最特殊的老大与老二</h3>
+<p>盛路转债是老二，盘子约 5000 万；跌到 139 元时盘子只剩五六千万，那时候买进去翻倍很正常，后面涨到 400 也不奇怪。这一波它比横河涨得还多，原因很简单——它价格低：横河当时都已 600，盛路才 180、190。不过总体看盛路仍不如横河，横河波动更大、走势更漂亮。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_37_50.avif" alt="盛路转债日K：低价小盘债的补涨弹性" loading="lazy">
+  <p class="video-caption">📷 盛路转债日K：低价小盘债的补涨弹性<br><a href="video_source.mp4#t=2270" target="_blank" rel="noopener">回到原视频 (00:37:50)</a></p>
+</div>
+
+<h2 id="10">10 品种降维打击：从横河到北交所</h2>
+<h3 id="101">10.1 新品种才是最大的降维打击</h3>
+<p>讲横河的真正目的，是提醒一种更上位的东西：<strong>品种的降维打击</strong>。A 股未来会产生大量衍生品，金融是一个发展方向；一旦出现新的金融品种，要第一时间研究。北交所这次炒作就是最近的样本——几千万盘子的股票发到三四倍，大量股票翻倍。</p>
+<p>讲师把话说得很重：一个品种如果就比你那个强，模式根本不用谈；股票里很强的模式，在品种优势面前也会被降维打击。可转债赚的是纯流动性的钱——只要玩的人越来越多它就往上走，而且根本不存在爆雷，这与股票怕爆雷完全不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_35.avif" alt="横河转债日K：A股未来还会有更多这类小盘品种" loading="lazy">
+  <p class="video-caption">📷 横河转债日K：A股未来还会有更多这类小盘品种<br><a href="video_source.mp4#t=2315" target="_blank" rel="noopener">回到原视频 (00:38:35)</a></p>
+</div>
+
+<h3 id="102">10.2 价格围绕价值线：流动性的价值在上升</h3>
+<p>横河的逻辑可以用一句话概括：价格围绕价值波动，而它的<strong>价值线是往上走的</strong>——流动性越来越好、玩的人越来越多。原来一天成交一两百万，现在一天能到 100 亿。所以跌到价值线下方就会往上走，涨过头又要跌回来，来回就是机会。讲师用这个框架解释反复做 T 的底气来源。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_40_05.avif" alt="横河转债：价格围绕不断抬升的流动性价值线波动" loading="lazy">
+  <p class="video-caption">📷 横河转债：价格围绕不断抬升的流动性价值线波动<br><a href="video_source.mp4#t=2405" target="_blank" rel="noopener">回到原视频 (00:40:05)</a></p>
+</div>
+
+<h3 id="103-10-30">10.3 10 月新规：涨 30% 停牌到尾盘</h3>
+<p>这一轮下跌还有一个直接原因：10 月的新规。原来一天可以不设限上涨，涨 48%、100% 都可以；新规之后<strong>涨 30% 就停牌到尾盘</strong>，今天就不让再涨了。横河因此低迷了一年多，偶尔反弹 50%，但和左边动不动三倍的行情差太多。另一方面，资金转向做股债联动、做新能源债（中矿、小康一类），也分流了妖债的热情。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_40_50.avif" alt="横河转债日K：新规后涨30%停牌压制弹性" loading="lazy">
+  <p class="video-caption">📷 横河转债日K：新规后涨30%停牌压制弹性<br><a href="video_source.mp4#t=2450" target="_blank" rel="noopener">回到原视频 (00:40:50)</a></p>
+</div>
+
+<h3 id="104">10.4 面对新品种，看两种价值</h3>
+<p>以后 A 股新品种会越来越多。第一时间要关注两件事：一是<strong>真正的价值</strong>，二是<strong>炒作价值</strong>，也就是规模价值、盘子价值。北交所就是典型——参与门槛 50 万，但盘子小、是新品种，所以有炒作价值，和可转债是一个道理。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_44_35.avif" alt="集思录转债列表：规模价值与盘子价值的筛选现场" loading="lazy">
+  <p class="video-caption">📷 集思录转债列表：规模价值与盘子价值的筛选现场<br><a href="video_source.mp4#t=2675" target="_blank" rel="noopener">回到原视频 (00:44:35)</a></p>
+</div>
+
+<h2 id="11_1">11 剩余年限与收尾：股债联动是方向</h2>
+<h3 id="111">11.1 集思录上的到期时间</h3>
+<p>在集思录里还能看到剩余年限：横河到期时间是 2024 年 7 月（约一年多），晶瑞约 2.8 年，天铁转债最长约 3.3 年，东时转债约一年就到期，通光转债还有三年、价格 242 元。老妖债因为剩余年限越来越少，参与价值以后会变小，通光剩下三年已是其中最长的之一。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_43_05.avif" alt="集思录：横河、晶瑞、天铁、东时、通光转债的剩余年限" loading="lazy">
+  <p class="video-caption">📷 集思录：横河、晶瑞、天铁、东时、通光转债的剩余年限<br><a href="video_source.mp4#t=2585" target="_blank" rel="noopener">回到原视频 (00:43:05)</a></p>
+</div>
+
+<h3 id="112">11.2 全课小结</h3>
+<p>本课讲了三件事：几个 App 的用法（财联社投资日历、选股宝风口板块、韭菜公社挖题材）；可转债的基础（定义、溢价率、交易制度、规模大小）；以及最关键的判断——<strong>最可怕的是品种的降维打击，其次才是模式的降维打击</strong>。老妖债的剩余年限越来越少，未来的参与价值会降低；而<strong>股债联动</strong>会是接下来比较好的方向。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_45_20.avif" alt="课件收尾：本课小结与股债联动的后续方向" loading="lazy">
+  <p class="video-caption">📷 课件收尾：本课小结与股债联动的后续方向<br><a href="video_source.mp4#t=2720" target="_blank" rel="noopener">回到原视频 (00:45:20)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

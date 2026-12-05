@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正股第一天自然涨停、第二天开一字：级别跨越与最强临盘高开</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">正股第一天自然涨停、第二天开一字：级别跨越与最强临盘高开</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：27.正股第一天自然涨停 第二天开一字</li>
+<li><strong>视频时长</strong>：00:27:49</li>
+<li><strong>核心内容</strong>：一字开盘的简化结论与"巨量"封单的定义、连续一字涨停时高开幅度递减的规律，以及正股第一天自然涨停后第二天四种开盘价对应的可转债开盘预期——"自然涨停跨到一字涨停"的级别跨越会产生最强临盘高开，配合大中矿业、华森制药、日丰股份、泰林生物、联诚精密、今飞凯达、特一药业等案例与"必死"形态的警示</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">复习：开盘一字板的推演框架</a></li>
+<li><a href="#2">连续一字涨停：高度越高越难高开</a></li>
+<li><a href="#3">第一天自然涨停，第二天的四种开盘价</a></li>
+<li><a href="#4">案例复盘：从前一天自然涨停预测次日一字</a></li>
+<li><a href="#5">高开之后："必死"形态与隔夜的判断</a></li>
+</ol>
+<h2 id="1">1 复习：开盘一字板的推演框架</h2>
+<h3 id="11">1.1 从"巨量封单"到"只看一字开盘"</h3>
+<p>前几节课在讲 A（正股）跟 B（可转债）的关系时，反复强调的是"巨量封单的一字涨停"和"一字跌停"。之所以当时讲得那么细，是为了让大家提前消化一段时间，现在接受起来就不会突兀，也能把整条逻辑链理清楚。</p>
+<p>本节课先做一个重要简化：<strong>只要开盘是一字涨停的，或者一字跌停的，就可以了，其实不用纠结封单是不是巨量。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="A与B推演框架：一字开盘的四种可能" loading="lazy">
+  <p class="video-caption">📷 A与B推演框架：一字开盘的四种可能<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>继续沿用四种可能的推演：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="一字涨停的第二天必须巨量一字涨停，可转债才能临盘高开" loading="lazy">
+  <p class="video-caption">📷 一字涨停的第二天必须巨量一字涨停，可转债才能临盘高开<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<ul>
+<li>第一天开盘是一字涨停 → 下一天必须继续<strong>巨量一字涨停</strong>开盘，可转债才能临盘高开；</li>
+<li>如果下一天不是巨量一字封单开盘 → 就是坏的变化 → 可转债临盘低开。</li>
+</ul>
+<p><strong>临盘高开/低开都在 9 点 20 分以后才见分晓</strong>：9 点 20 分以前集合竞价是可以撤单的，那是"假的"；9 点 20 分以后不能再撤单，才产生真实的临盘高开或低开——它们分别由好的变化、坏的变化导致。</p>
+<h3 id="12">1.2 "巨量"的定义：相对于昨天的封单</h3>
+<p>很多人问第二天什么叫巨量。答案很简单：<strong>相对于昨天的封单</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt=""巨量"的定义：第二天封单要跟昨天比" loading="lazy">
+  <p class="video-caption">📷 "巨量"的定义：第二天封单要跟昨天比<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<ul>
+<li>昨天开盘封单 40 万手，今天也有 40 万手 → 没问题，属于巨量；</li>
+<li>今天只有 20 万手 → 就有点悬；</li>
+<li>今天只有 10 万手 → 肯定不行；</li>
+<li>封单比昨天还多 → 肯定是越多越好。</li>
+</ul>
+<p>一句话：<strong>巨量就是跟昨天最起码是相同的量级，或者更大。</strong></p>
+<h3 id="13">1.3 一字跌停的第二天：拆开讲四种可能</h3>
+<p>第一天是一字跌停的情况下，第二天如果还是<strong>巨量一字跌停</strong>（跟昨天相同的量级），那就是相当坏的变化：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="第一天一字跌停，第二天巨量一字跌停是坏的变化" loading="lazy">
+  <p class="video-caption">📷 第一天一字跌停，第二天巨量一字跌停是坏的变化<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<p>9 点 20 分以后可转债开始临盘低开，一直到 9 点 25 分低开到最低。</p>
+<p>这里先明确"好的变化/坏的变化"的定义：<strong>今天的竞价相对于昨天的强度，是变好了还是变坏了。</strong> 第一天一字跌停，第二天本该变好一点，结果开了一个同等量级的一字跌停，那就是坏的变化，竞价强转弱。</p>
+<p>第二天其实有很多种情况，要拆开来讲：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="一字跌停第二天开盘价的四种可能" loading="lazy">
+  <p class="video-caption">📷 一字跌停第二天开盘价的四种可能<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<ol>
+<li><strong>巨量一字跌停</strong>：坏的变化 → 临盘低开；</li>
+<li><strong>小量一字跌停</strong>（比昨天小挺多）：好的变化 → 9 点 20 分以后竞价转强，但<strong>未必高开</strong>。临盘高开一定是高开吗？不一定——它是相对于 9 点 15 分竞价情况的一个逐步走强的过程；</li>
+<li><strong>低开 -7% 左右</strong>：相对昨天的一字跌停肯定是好的变化 → 竞价转强，大概率高开；</li>
+<li><strong>低开 -2%、-3%、-5% 甚至开到红盘</strong>：好的变化 → 9 点 20 分以后竞价一直转强，强到 9 点 25 分，基本就高开了。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="好的变化与坏的变化：竞价相对昨天强度的增减" loading="lazy">
+  <p class="video-caption">📷 好的变化与坏的变化：竞价相对昨天强度的增减<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="14">1.4 三天、四天的情况：低度越低越容易高开</h3>
+<p>跌停方向最主要是考虑<strong>三天的情况</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_30.avif" alt="三天的情况：低度越低越容易高开" loading="lazy">
+  <p class="video-caption">📷 三天的情况：低度越低越容易高开<br><a href="video_source.mp4#t=570" target="_blank" rel="noopener">回到原视频 (00:09:30)</a></p>
+</div>
+
+<p>第一天、第二天都是一字跌停（此时不再细分巨量不巨量），第三天即使还是巨量一字跌停——即使出现了坏的变化——可转债也只是<strong>临盘小低开</strong>，可能 -0.5% 就够了。原因就是那句话：</p>
+<blockquote>
+<p><strong>低度越低，越容易高开，越难低开，高开的程度越强。</strong></p>
+</blockquote>
+<p>低度太低，越容易去抵抗。所以不管是第三天小量封单的一字跌停，还是低开，都是好的变化，都会高开，而且高开的程度更强。</p>
+<p>课程里举了当时的一个实例：歌尔股份连续两个一字跌停，它的可转债两三个月之前已经赎回了；如果没赎回，按这个规律，第二天大胆介入——下一天肯定会放量，转债就能高开三四个点。</p>
+<p>四天、五天的情况不用再讲了：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="四天的情况：只要第三天还一字跌停，第四天不管怎么开都高开" loading="lazy">
+  <p class="video-caption">📷 四天的情况：只要第三天还一字跌停，第四天不管怎么开都高开<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>只要是四天的情况，第三天还是一字跌停，那<strong>不管第四天怎么开</strong>——因为低度越低、高开的程度越强——可转债基本都会高开，反正就不会怎么跌了。</p>
+<h2 id="2">2 连续一字涨停：高度越高越难高开</h2>
+<h3 id="21">2.1 三天一字涨停的规律</h3>
+<p>前面讲的是一字跌停方向的连续情况，一字涨停方向同样有对应的规律。一般情况下如果是一个三天的走势——第一天、第二天都是一字涨停：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="三天一字涨停：越难高开、高开程度越小、越容易低开" loading="lazy">
+  <p class="video-caption">📷 三天一字涨停：越难高开、高开程度越小、越容易低开<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<ul>
+<li>越难高开，高开的程度越小；</li>
+<li>越容易低开。</li>
+</ul>
+<p>所以第三天必须得是巨量封单；两天的情况都必须是巨量一字涨停开盘，三天就更得是巨量封单。而且<strong>即使是三天都一字涨停，可转债的高开幅度相对第二天也会变小</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="三天一字涨停时，转债高开幅度逐日递减" loading="lazy">
+  <p class="video-caption">📷 三天一字涨停时，转债高开幅度逐日递减<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>第一天一字涨停，第二天转债可能高开 7 个点；到了第三天这种情况，可能高开 3% 就差不多了。</p>
+<h3 id="22">2.2 案例：宁建转债的高开逐日递减</h3>
+<p>看看封单：像宁建的封单那么大，转债还是能开 7 个点，但是相对前一天也变小了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="宁建案例：正股封单盘口与宁建转债冲高回落的走势" loading="lazy">
+  <p class="video-caption">📷 宁建案例：正股封单盘口与宁建转债冲高回落的走势<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<p>宁建转债的实际走势把递减规律演绎得很完整：正股第二个一字涨停日的开盘，转债高开 10 个点、往上拉了 36 个点；下一天高开的幅度就只有 5 到 6 了；再下一天只有 3；再下一天都没有高开了——最后那天没有高开是因为别的都掉队了，但它的封单还是不错的。</p>
+<p>由此得出本节的又一条铁律：</p>
+<blockquote>
+<p><strong>高度越高，你去赌它继续高开的风险就越大；高度越大，越容易低开，低开的程度越大，高开的程度越小，越难高开。</strong></p>
+</blockquote>
+<p>前提仍然是第一天开盘就是一字涨停的开盘。</p>
+<h2 id="3">3 第一天自然涨停，第二天的四种开盘价</h2>
+<h3 id="31">3.1 四种开盘价与转债的预期</h3>
+<p>A 第一天<strong>自然涨停</strong>（不是一字涨停），第二天的开盘价有四种可能：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_30.avif" alt="第一天自然涨停，第二天的四种开盘价与转债预期" loading="lazy">
+  <p class="video-caption">📷 第一天自然涨停，第二天的四种开盘价与转债预期<br><a href="video_source.mp4#t=930" target="_blank" rel="noopener">回到原视频 (00:15:30)</a></p>
+</div>
+
+<ol>
+<li><strong>开一字涨停</strong>——无论封单多少；</li>
+<li><strong>大幅度高开</strong>；</li>
+<li><strong>小幅度高开</strong>；</li>
+<li><strong>低开</strong>。</li>
+</ol>
+<p>如果第一天是一字涨停，第二天必须还是同样强度的一字涨停，转债才能高开；自然涨停的要求就没有那么苛刻——因为自然涨停的强度本来就比一字涨停小，第二天能<strong>大幅度高开</strong>就算好了，预期宽松很多。但也不能前一天涨停、下一天弄个低开，那肯定是不行的。</p>
+<h3 id="32">3.2 级别跨越：最强临盘高开</h3>
+<p>四种情况里最特殊的是第一种。一字涨停是不是比自然涨停的强度大？肯定的——一字涨停开盘就涨停了，自然涨停开盘时还没涨停。所以：</p>
+<blockquote>
+<p><strong>从自然涨停跨越到一字涨停，强度跨了级别，会出现一个最强的临盘高开，比前面的都要强——一般是直接高开 10%，甚至有可能 20%。</strong></p>
+</blockquote>
+<p>这种情况非常暴力：第一天自然涨停你进去，下一天它开了一字，转债基本绝对高开 10%。当然，下一天开一字的概率本身很低，连百分之一都不到。</p>
+<p>其余三种情况对应的转债开盘预期：</p>
+<ul>
+<li><strong>下一天大幅度高开</strong>：好的变化（最好的变化）→ 转债一般<strong>高开 2-3 个点</strong>；</li>
+<li><strong>下一天小幅度高开</strong>：就不行了，坏的变化，很多人得跑，集合竞价转弱 → 转债<strong>临盘低开，一般低开 2-3 个点</strong>；</li>
+<li><strong>下一天低开</strong>：更不用想了——前一天涨停、下一天低开，转债得低开得更多，<strong>一般低开 4-7 个点</strong>。</li>
+</ul>
+<h3 id="33">3.3 四步推演逻辑链</h3>
+<p>这一整套要按固定的顺序推：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="四步推演逻辑链" loading="lazy">
+  <p class="video-caption">📷 四步推演逻辑链<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<ol>
+<li>先用第一天 A 自然涨停，推出来<strong>第二天 A 的高度</strong>（高开的幅度）；</li>
+<li>再由正股的高度推出来<strong>第二天可转债 B 高开的幅度</strong>；</li>
+<li>再反推<strong>第一天的走势</strong>；</li>
+<li>最终决定<strong>要不要隔夜</strong>。</li>
+</ol>
+<p>绕了一圈，核心是先看第二天的强度，再反推今天。所以这四步一定要记住。</p>
+<h3 id="34">3.4 集合竞价的时间规则与强度排序</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="完整的判定表：集合竞价 9:15-9:25 规则与涨停强度排序" loading="lazy">
+  <p class="video-caption">📷 完整的判定表：集合竞价 9:15-9:25 规则与涨停强度排序<br><a href="video_source.mp4#t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<ul>
+<li>9 点 15 分到 9 点 20 分：可以撤单，看到的信息可能是假的；</li>
+<li>9 点 20 分以后：不许撤单，好的变化、坏的变化都在这之后体现；</li>
+<li>涨停强度由低到高的排序：<strong>跌停 &lt; 高开 &lt; 涨停 &lt; 一字涨停</strong>。</li>
+</ul>
+<h3 id="35">3.5 下一天将开一字时，转债第一天的两种走法</h3>
+<p>如果判断出下一天 A 要开一字涨停，那第二天可转债肯定大幅高开 10 个点，所以第一天的走势就会分两种：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_30.avif" alt="手绘示意图：大部分人猜对与猜错时，转债第一天的两种走法" loading="lazy">
+  <p class="video-caption">📷 手绘示意图：大部分人猜对与猜错时，转债第一天的两种走法<br><a href="video_source.mp4#t=1110" target="_blank" rel="noopener">回到原视频 (00:18:30)</a></p>
+</div>
+
+<ul>
+<li><strong>绝大部分人没看出来下一天要一字</strong>：都没动，正股涨停以后转债先拉一波，后面就横着走；</li>
+<li><strong>大部分人都猜出来下一天是一字</strong>：那转债就会继续拉升。</li>
+</ul>
+<p>不管哪种，第二天正股开一字，转债都会高开 10%。这也是"提前买"的价值所在。</p>
+<h2 id="4">4 案例复盘：从前一天自然涨停预测次日一字</h2>
+<h3 id="41">4.1 大中矿业：缩量涨停 + 周末发酵</h3>
+<p>第一个案例，大中矿业。11 月 4 日中午出了个合作方面的利好新闻，先涨停：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="大中矿业：2022年11月4日缩量自然涨停当天盘中" loading="lazy">
+  <p class="video-caption">📷 大中矿业：2022年11月4日缩量自然涨停当天盘中<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<p>注意它的量能：涨停了，但量比左边小——<strong>缩量涨停是好事</strong>，卖压小，下一天大幅度高开的概率很大。更关键的是，这天正好是<strong>星期五</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="大中矿业复盘：从自然涨停跨到一字涨停" loading="lazy">
+  <p class="video-caption">📷 大中矿业复盘：从自然涨停跨到一字涨停<br><a href="video_source.mp4#t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<p>周末大家想了一下，星期一给它顶了个一字。前一天自然涨停、下一天开一字，产生了<strong>级别的跨越</strong>——从自然涨停跨到一字涨停：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_06.avif" alt="2022年11月7日收盘后查看：正股一字涨停，127070大中转债高开8.3个点" loading="lazy">
+  <p class="video-caption">📷 2022年11月7日收盘后查看：正股一字涨停，127070大中转债高开8.3个点<br><a href="video_source.mp4#t=1266" target="_blank" rel="noopener">回到原视频 (00:21:06)</a></p>
+</div>
+
+<p>所以<strong>大中转债给出了一个高开 8.3 个点</strong>，接近 10 个点。</p>
+<p>这套逻辑还可以生套下去：如果从星期一开始看，它是一字涨停开盘，那下一天能不能还开一字？肯定不行，<strong>所以就是死</strong>。而"这一天到这一天"（自然涨停到下一天大幅高开）才是活。站在 11 月 7 日星期一，你要清楚：一字涨停以后必须还开一字涨停才可以，下一天开不了一字，所以下一天转债肯定开不好，前一天就该走人。后来大中矿业冲顶 17.58 元后大幅回落，验证了这套推演：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_30.avif" alt="大中矿业完整走势：冲顶17.58后崩落（11月中旬回看）" loading="lazy">
+  <p class="video-caption">📷 大中矿业完整走势：冲顶17.58后崩落（11月中旬回看）<br><a href="video_source.mp4#t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p>
+</div>
+
+<p>要点归纳：<strong>缩量涨停 + 中间隔了一个周末（容易发酵）</strong>，下一天开一字的概率大增；就算没开出一字、只是大幅度高开，也不亏，确定性很大。</p>
+<h3 id="42">4.2 华森制药：放量涨停为什么也能开一字</h3>
+<p>开一字的案例每个月都有很多。第二个，华森制药。10 月 18 日涨停，但注意它是<strong>放量</strong>的——放量的涨停一般卖压特别大，表示涨停不是很强：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_30.avif" alt="华森制药：10月18日放量涨停，10月19日仍开出一字" loading="lazy">
+  <p class="video-caption">📷 华森制药：10月18日放量涨停，10月19日仍开出一字<br><a href="video_source.mp4#t=1290" target="_blank" rel="noopener">回到原视频 (00:21:30)</a></p>
+</div>
+
+<p>为什么卖压大的情况下第二天还能开出一个一字涨停？这是后面课程会讲的内容。反正不管怎么样，10 月 19 日它开出了一字，<strong>华森转债肯定是要高开的</strong>。</p>
+<h3 id="43">4.3 日丰股份：秒板次日开一字</h3>
+<p>第三个，日丰股份。同样是缩量涨停、<strong>秒涨停</strong>，强度非常大，形态非常好：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_00.avif" alt="日丰股份：缩量秒板，强度非常大" loading="lazy">
+  <p class="video-caption">📷 日丰股份：缩量秒板，强度非常大<br><a href="video_source.mp4#t=1320" target="_blank" rel="noopener">回到原视频 (00:22:00)</a></p>
+</div>
+
+<p>下一天开了一字。6 月 30 日看日丰转债：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="日丰转债：次日高开10个点，秒冲到15（峰值215）" loading="lazy">
+  <p class="video-caption">📷 日丰转债：次日高开10个点，秒冲到15（峰值215）<br><a href="video_source.mp4#t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<p><strong>转债高开了 10 个点，秒级冲到 15。</strong> 结论：前一天正常涨停、下一天能开一字的，不管封单怎么样，转债都绝对大幅高开；封单更大的话，高开幅度更大。</p>
+<h3 id="44-20">4.4 泰林生物：20 厘米的最强级别</h3>
+<p>再举一个 20 厘米（创业板/科创板 20% 涨跌幅）的例子——泰林生物。下午直接 20 厘米涨停，下一天开 20 厘米的一字：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_00.avif" alt="泰林生物：20cm涨停，次日20cm一字" loading="lazy">
+  <p class="video-caption">📷 泰林生物：20cm涨停，次日20cm一字<br><a href="video_source.mp4#t=1380" target="_blank" rel="noopener">回到原视频 (00:23:00)</a></p>
+</div>
+
+<p>想想这是 20 厘米的一字，强度是最高级别。看泰林转债：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_30.avif" alt="泰林转债：秒到20个点、随后冲到30个点（一度炒至514.995元）" loading="lazy">
+  <p class="video-caption">📷 泰林转债：秒到20个点、随后冲到30个点（一度炒至514.995元）<br><a href="video_source.mp4#t=1410" target="_blank" rel="noopener">回到原视频 (00:23:30)</a></p>
+</div>
+
+<p>泰林转债前一天已经涨了 30 厘米；下一天因为正股开了一字，<strong>直接秒到 20 个点，开盘都买不到</strong>，随后又到 30 个点。你说开一字可不可怕？前一天正常涨停、下一天只要能开一字，绝对暴力，是最强级别。20 厘米的一字跌停也是一样的，跟一字涨停一样分析。</p>
+<p>炒作的结局也很典型：泰林转债从底部 125 元附近被炒至 514.995 元，随后完全崩落，转股溢价率一度高达 89%——没有正股支撑的纯情绪溢价，最终都会均值回归：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="泰林转债炒作结局：从514.995崩落至160区间，溢价率89%" loading="lazy">
+  <p class="video-caption">📷 泰林转债炒作结局：从514.995崩落至160区间，溢价率89%<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<h3 id="45">4.5 联诚精密：同样的形态</h3>
+<p>随便再举联诚精密，这样的例子实在太多了。同样的形态：缩量代表卖压少，秒板强度高；又赶上 7 月 8 日<strong>周五</strong>涨停，隔了一个周末：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_30.avif" alt="联诚精密：缩量秒板，周五涨停" loading="lazy">
+  <p class="video-caption">📷 联诚精密：缩量秒板，周五涨停<br><a href="video_source.mp4#t=1470" target="_blank" rel="noopener">回到原视频 (00:24:30)</a></p>
+</div>
+
+<p>星期一开出一字（不管盘中开没开，反正开盘是一字就行）。看联诚转债高开多少：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_45.avif" alt="联诚转债：高开12个点后冲高回落（163.88长上影）" loading="lazy">
+  <p class="video-caption">📷 联诚转债：高开12个点后冲高回落（163.88长上影）<br><a href="video_source.mp4#t=1485" target="_blank" rel="noopener">回到原视频 (00:24:45)</a></p>
+</div>
+
+<p><strong>高开了 12 个点。</strong> 虽然说下一天不可能再一字了，所以先杀下来——但高开了 12 个点，开盘砸出去不就完了吗？</p>
+<h3 id="46">4.6 今飞凯达：概念龙头的高溢价</h3>
+<p>再看今飞凯达，它是那个时期所属概念的龙头，一个<strong>秒板</strong>，非常强：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_00.avif" alt="今飞凯达：概念龙头的秒板" loading="lazy">
+  <p class="video-caption">📷 今飞凯达：概念龙头的秒板<br><a href="video_source.mp4#t=1500" target="_blank" rel="noopener">回到原视频 (00:25:00)</a></p>
+</div>
+
+<p>反正下一天开了一个一字涨停。看今飞转债：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_30.avif" alt="今飞转债：前一天涨30多个点，次日仍高开十几个点（峰值217.5）" loading="lazy">
+  <p class="video-caption">📷 今飞转债：前一天涨30多个点，次日仍高开十几个点（峰值217.5）<br><a href="video_source.mp4#t=1530" target="_blank" rel="noopener">回到原视频 (00:25:30)</a></p>
+</div>
+
+<p>前一天转债已经涨了三十多个点，下一天还能<strong>高开十几个点、冲到 15 个点</strong>，然后下来——因为正股炸板了：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_00.avif" alt="今飞转债：2022年7月19日高开约19%后全天阶梯下杀" loading="lazy">
+  <p class="video-caption">📷 今飞转债：2022年7月19日高开约19%后全天阶梯下杀<br><a href="video_source.mp4#t=1560" target="_blank" rel="noopener">回到原视频 (00:26:00)</a></p>
+</div>
+
+<p>这就是从自然涨停到一字涨停的跨越：<strong>一个级别的跨越，造成一个最强的临盘高开。</strong></p>
+<p>所以涨停板学重要不重要？太重要了；量价重要不重要？太重要了。涨停板要看封单、看情绪、看各种综合面，成交量也很有用。只要能判断出下一天能开一字，正股第一天自然涨停时买进去隔夜，转债就是十几个点的高开。</p>
+<h2 id="5">5 高开之后："必死"形态与隔夜的判断</h2>
+<h3 id="51">5.1 追高必死：一字当天买转债是站岗</h3>
+<p>很多人发现：这种"容易高开十几个点就下杀"的情况，还用讲吗？一开始就讲过了——这就是"必死"形态：</p>
+<blockquote>
+<p>一字涨停必须明天开<strong>同样强度</strong>的一字板才行，能开吗？大部分都不行。今天能一字，明天不能一字了。</p>
+</blockquote>
+<p>所以你想亏得快，就去找那种"正股开个一字、今天转债高开的"去追买——<strong>百分之九十多的概率死</strong>。人家真正聪明的人，前一天自然涨停的时候就预测到今天的一字了，<strong>提前买</strong>；比较菜的人才在转债高开的当天去接盘。</p>
+<h3 id="52">5.2 特一药业：隔夜的底气来自股票判断</h3>
+<p>最近很多人问的特一药业。看它的量能表现，够厉害吧？强不强，非常强：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_00.avif" alt="特一药业：量能非常强的连板走势" loading="lazy">
+  <p class="video-caption">📷 特一药业：量能非常强的连板走势<br><a href="video_source.mp4#t=1620" target="_blank" rel="noopener">回到原视频 (00:27:00)</a></p>
+</div>
+
+<p>下一天开一字行不行？行，那我预测了——在这个位置买转债隔夜。当然，它如果开不了一字、大幅度高开也是可以的（下集会再讲）。它开了一字会怎么样？看特一转债高开了几个点——<strong>七个多点</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_30.avif" alt="特一药业：11月14日以涨停价开盘后炸板翻绿，特一转债当日高开7个多点" loading="lazy">
+  <p class="video-caption">📷 特一药业：11月14日以涨停价开盘后炸板翻绿，特一转债当日高开7个多点<br><a href="video_source.mp4#t=1650" target="_blank" rel="noopener">回到原视频 (00:27:30)</a></p>
+</div>
+
+<p>很多人就说：这"一字下一天不能再一字"不是必死形态吗？你怎么又隔夜了？回答分两层：</p>
+<ol>
+<li><strong>一字之后还能不能再开一字，这是股票的问题，不是可转债的问题。</strong> 你要判断出来这个股票一字板以后还能开一字，你才能买转债；</li>
+<li>我之所以敢隔夜，是因为判断它下一天还能开同强度的一字。这个怎么判断？<strong>这是股票的内容，不是可转债的内容</strong>，讲股票的课程里会讲。</li>
+</ol>
+<p>把涨停板玩明白了，可转债对你就是降维打击：只要有涨停的，看它下一天能开得怎么样，买进去隔夜就完了。对打板选手来说，可转债就是一场屠杀。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>领涨股一字涨停与跟风股应对：助攻、封单与板块联动</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">领涨股一字涨停与跟风股应对：助攻、封单与板块联动</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：36 领涨股第一天一字涨停 跟风股其余情况</li>
+<li><strong>视频时长</strong>：00:19:15</li>
+<li><strong>核心内容</strong>：领涨股一字涨停后跟风股的操作——用助攻与封单提前预判下一天一字（国脉科技、安图生物、中信建投、浙商证券等案例），封单不足时隔夜必死的反例（川大智胜、湖北广电、汤姆猫），以及 A/B 开盘组合的速推规则与众信旅游的板块联动</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">核心逻辑：预判下一天的一字</a></li>
+<li><a href="#2">安图生物：权重股一字带动医药板块</a></li>
+<li><a href="#3">券商案例：权重助攻下的连续一字</a></li>
+<li><a href="#4">反面案例：封单不够，隔夜必死</a></li>
+<li><a href="#5">提前预判的完整打法</a></li>
+<li><a href="#6-ab">A/B 开盘组合速推</a></li>
+<li><a href="#7">众信旅游：板块一字对跟风股的带动</a></li>
+<li><a href="#8">第二天的判断清单</a></li>
+</ol>
+<h2 id="1">1 核心逻辑：预判下一天的一字</h2>
+<h3 id="11">1.1 国脉科技回顾：助攻决定买点</h3>
+<p>本讲承接国脉科技的案例：通过板块助攻计算出来"下一天能开一字"，所以买点落在 10 月 12 日——不等第二天确认，提前预判。既然已经知道下一天肯定能开一个巨量一字，就不必等走势落地，买入发生在确认之前，这是全课反复强调的核心动作。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_22.avif" alt="国脉科技放量突破的日K线" loading="lazy">
+  <p class="video-caption">📷 国脉科技放量突破的日K线<br><a href="video_source.mp4#t=22" target="_blank" rel="noopener">回到原视频 (00:00:22)</a></p>
+</div>
+
+<h3 id="12">1.2 买不到一字时买什么</h3>
+<p>课件把"为什么买"写得很直白：一字买不到，只能买"有相关的"、类似弱可转债的标的；虽然是 T+1，但可以在尾盘做正反馈套利。另一类机会叫"提前预判"：第一个一字弱（甚至炸板），但它带动了后排，后排涨停一堆、反过来助攻它，下一天反而能开出一个强一字。这要求很有预见性，得提前把局面推演出来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_07.avif" alt="课件：为什么买与提前预判" loading="lazy">
+  <p class="video-caption">📷 课件：为什么买与提前预判<br><a href="video_source.mp4#t=67" target="_blank" rel="noopener">回到原视频 (00:01:07)</a></p>
+</div>
+
+<h2 id="2">2 安图生物：权重股一字带动医药板块</h2>
+<h3 id="21">2.1 业绩一字与板块助攻</h3>
+<p>安图生物三季报业绩很好，开出一字秒封。它是总股本约 6 亿、市值数百亿的医药权重，课程把它类比成"白酒里的五粮液"——这种地位的一字，信号价值很大。当天中证医疗高开约一个点后开始上行；涨到两三个点时，板块内已经出现一批涨停，等于集体给安图助攻。安图盘中炸板只是意外，本来就不该炸——助攻到位之后，下一天肯定还是一字，这时进场很稳。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_52.avif" alt="安图生物的K线与基本面数据" loading="lazy">
+  <p class="video-caption">📷 安图生物的K线与基本面数据<br><a href="video_source.mp4#t=112" target="_blank" rel="noopener">回到原视频 (00:01:52)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_37.avif" alt="中证医疗指数当日大涨" loading="lazy">
+  <p class="video-caption">📷 中证医疗指数当日大涨<br><a href="video_source.mp4#t=157" target="_blank" rel="noopener">回到原视频 (00:02:37)</a></p>
+</div>
+
+<h3 id="22-etf">2.2 买不到一字：医疗ETF与恒生医疗</h3>
+<p>课件列出的替代买法：恒生医疗ETF（T+0）、尚荣等医疗相关标的。既然可以预期安图下一天一字（三季报太好，给一字很正常；下一天还能带着板块继续高开；它本身又是底部超跌反弹，很容易涨过头），最简单的做法就是直接买成交量大的医疗ETF（512170）。</p>
+<p>实际走势是：512170 当天高开约一个点，尾盘最后上冲一下基本就结束了——因为它只是"有相关"，不是可转债。而到了再下一天，安图开不出一字了（助攻链条断了），相关股票、可转债都得跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_22.avif" alt="课件：恒生医疗ETF T+0 与"预期安图可以一字"" loading="lazy">
+  <p class="video-caption">📷 课件：恒生医疗ETF T+0 与"预期安图可以一字"<br><a href="video_source.mp4#t=202" target="_blank" rel="noopener">回到原视频 (00:03:22)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_52.avif" alt="医疗ETF 512170 当日分时与日线" loading="lazy">
+  <p class="video-caption">📷 医疗ETF 512170 当日分时与日线<br><a href="video_source.mp4#t=292" target="_blank" rel="noopener">回到原视频 (00:04:52)</a></p>
+</div>
+
+<h2 id="3">3 券商案例：权重助攻下的连续一字</h2>
+<h3 id="31">3.1 中信建投：缩量涨停 + 中信证券助攻</h3>
+<p>中信建投 2 月 25 日盘中涨停，关键在于那是一根缩量涨停。判断它下一天能不能开一字，要看谁能助攻：2 月 22 日（周五）中信证券从 2 个点一路拉到 10 个点，一口气拉了 8 个点——这是中信证券亲自助攻。于是下一天中信建投肯定开一个封单非常大的一字，并且会带动券商集体大幅高开。券商的号召力极强，中信证券尾盘虽然是烂板，过了一个周末照样高开 5 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_37.avif" alt="中信建投的日K线" loading="lazy">
+  <p class="video-caption">📷 中信建投的日K线<br><a href="video_source.mp4#t=337" target="_blank" rel="noopener">回到原视频 (00:05:37)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_22.avif" alt="中信建投次日封单大的一字预期" loading="lazy">
+  <p class="video-caption">📷 中信建投次日封单大的一字预期<br><a href="video_source.mp4#t=382" target="_blank" rel="noopener">回到原视频 (00:06:22)</a></p>
+</div>
+
+<h3 id="32">3.2 周五尾盘抢同花顺</h3>
+<p>最简单的参与方式是周五尾盘抢同花顺：它辨识度很高，中信建投开大单一字带动板块时，下周一高开 8-9 个点（分歧一下之后继续大幅高开）。中信建投本身是小盘次新券商，身位要往前赶两个身位，非常强。</p>
+<p>注意这个案例与国脉案例的区别：国脉是"已经开一字、预期继续一字"；中信建投是"正常的缩量涨停、预期下一天开一个爆量的一字"——两种情形不是一回事。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_07.avif" alt="中信证券周五盘中拉升的分时图" loading="lazy">
+  <p class="video-caption">📷 中信证券周五盘中拉升的分时图<br><a href="video_source.mp4#t=427" target="_blank" rel="noopener">回到原视频 (00:07:07)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_52.avif" alt="中信建投：预期开爆量一字" loading="lazy">
+  <p class="video-caption">📷 中信建投：预期开爆量一字<br><a href="video_source.mp4#t=472" target="_blank" rel="noopener">回到原视频 (00:07:52)</a></p>
+</div>
+
+<h3 id="33">3.3 浙商证券：中信证券再度助攻的正反馈</h3>
+<p>浙商证券周五开出一字；同一天中信证券同样从 1 个点拉到 10 个点助攻它。于是下一天中信证券高开 5 个点，浙商证券一字封单达到 400 万手。连续一字给板块带来非常大的正反馈：券商是二三十年的老板块，板块内相关性极强，比医药还强——盘中随便一个券商涨停，其余个股都能给两个点。所以 400 万手封单等于明牌送钱，这一波买证券ETF能赚约 30 个点。</p>
+<p>当时常见的误判是只盯着"前一天封单 100 万、下一天开不高"，却完全没考虑助攻——中信证券什么体量，亲自助攻的分量完全不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_50.avif" alt="中信证券的K线与体量数据" loading="lazy">
+  <p class="video-caption">📷 中信证券的K线与体量数据<br><a href="video_source.mp4#t=530" target="_blank" rel="noopener">回到原视频 (00:08:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_22.avif" alt="券商板块内高度相关的走势对比" loading="lazy">
+  <p class="video-caption">📷 券商板块内高度相关的走势对比<br><a href="video_source.mp4#t=562" target="_blank" rel="noopener">回到原视频 (00:09:22)</a></p>
+</div>
+
+<h2 id="4">4 反面案例：封单不够，隔夜必死</h2>
+<h3 id="41">4.1 川大智胜：老概念封单衰减太快</h3>
+<p>川大智胜当天出了很猛的元宇宙利好，封单 300 万手；但元宇宙已经炒得大家觉得没意思了，到收盘只剩几十万手封单。下一天它虽然还是开了一字，封单却不大：前一天竞价接近 90 万手封单，下一天只剩 30 万手，明显不行。第二天开一字但封单不够的，大概率低开——封单不够就完蛋。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_07.avif" alt="川大智胜涨停当日的K线" loading="lazy">
+  <p class="video-caption">📷 川大智胜涨停当日的K线<br><a href="video_source.mp4#t=607" target="_blank" rel="noopener">回到原视频 (00:10:07)</a></p>
+</div>
+
+<h3 id="42">4.2 大哥不行，小弟遭殃</h3>
+<p>湖北广电前一天那么好的一个板，下一天却低开——原因还是大哥川大智胜不行。课程现场翻出元宇宙概念成分股逐一检查：汤姆猫 11 月 2 日直接没有正反馈，当天就砸了，下一天更是低开。</p>
+<p>元宇宙是去年的老概念，大家都不认可：不像信创第一次炒那么猛（能给三四个一字），老概念封单减得太快。这种情况下去隔夜必死——下一天连巨量一字都开不了，只是勉强维持一下就死掉；而跟风股只是"有相关"，需要更强的力量才能带动。这也是课程偏好炒新概念的原因：新概念冲得猛，老概念冲不动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_52.avif" alt="元宇宙概念板块与成分股列表" loading="lazy">
+  <p class="video-caption">📷 元宇宙概念板块与成分股列表<br><a href="video_source.mp4#t=652" target="_blank" rel="noopener">回到原视频 (00:10:52)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_10.avif" alt="汤姆猫 11 月 2 日当日走势" loading="lazy">
+  <p class="video-caption">📷 汤姆猫 11 月 2 日当日走势<br><a href="video_source.mp4#t=670" target="_blank" rel="noopener">回到原视频 (00:11:10)</a></p>
+</div>
+
+<h2 id="5">5 提前预判的完整打法</h2>
+<h3 id="51">5.1 春兴精工：周五买、周二冲高走</h3>
+<p>春兴精工周一开出几百万封单的一字，一直摆到周四。课程给出的理想节奏是：提前在星期五预判出它能开一字、星期五就买入；星期一先看情况，拿到星期二冲高就走。星期一买也可以（星期二走），但最好是星期五就埋伏。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_21.avif" alt="春兴精工的日K线" loading="lazy">
+  <p class="video-caption">📷 春兴精工的日K线<br><a href="video_source.mp4#t=741" target="_blank" rel="noopener">回到原视频 (00:12:21)</a></p>
+</div>
+
+<h3 id="52">5.2 信创案例：预判国脉继续一字，买金山办公</h3>
+<p>同样的思路放回国脉：能预判它下一天是更大封单的一字时，直接去买信创概念里"政务办公"对应的金山办公。10 月 12 日下午大盘上涨时就能看出国脉能开一字，此时进金山办公能挣十几个点，下一天还能再冲十几个点——把它当一个弱可转债来做，隔夜高开就跑；买相关的ETF也没有问题。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_08.avif" alt="金山办公的日K线" loading="lazy">
+  <p class="video-caption">📷 金山办公的日K线<br><a href="video_source.mp4#t=788" target="_blank" rel="noopener">回到原视频 (00:13:08)</a></p>
+</div>
+
+<h3 id="53">5.3 国脉的助攻拆解（课件）</h3>
+<p>课件把这组助攻拆开：当日大盘从 -1.5% 拉到 +2%，全体股票给国脉助攻；南天信息当日强力助攻；竞业达作为高度龙 13:45 回封。多重助攻叠加，国脉下一天封单 50 万手；它又处在情绪周期里最好的位置（基本是板块第二号人物），所以很容易继续开一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_05.avif" alt="课件：国脉的助攻拆解（南天信息、竞业达、大盘）" loading="lazy">
+  <p class="video-caption">📷 课件：国脉的助攻拆解（南天信息、竞业达、大盘）<br><a href="video_source.mp4#t=845" target="_blank" rel="noopener">回到原视频 (00:14:05)</a></p>
+</div>
+
+<h2 id="6-ab">6 A/B 开盘组合速推</h2>
+<h3 id="61-a-b">6.1 课件手绘图：A 与 B 的强弱组合</h3>
+<p>课件用一组手绘曲线把"A（一字领涨股）与 B（跟风股）"的次日组合画成三类走势——强（红线）、中、差，并按场景编号：①A 第二天继续封单大一字时，B 高开不多（0.5、1、2、3 个点），有相关、板块内，但关联度没那么高；另有③B 低开、④A 小幅度高开等分支。</p>
+<p>速推结论：</p>
+<ul>
+<li><strong>A 大幅度高开 → B 肯定低开</strong>：A 一字涨停后下一天连一字都开不出来，就不可能指望 B 高开；B 封单稍小一点都大概率低开，这种组合直接不用看。</li>
+<li><strong>A 封单一小（川大智胜式）→ B 只能平开</strong>（湖北广电就是平开）。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_36.avif" alt="课件手绘图：③B低开与④A小幅度高开场景" loading="lazy">
+  <p class="video-caption">📷 课件手绘图：③B低开与④A小幅度高开场景<br><a href="video_source.mp4#t=876" target="_blank" rel="noopener">回到原视频 (00:14:36)</a></p>
+</div>
+
+<h3 id="62">6.2 大港股份：高度龙缩量涨停，买半导体</h3>
+<p>大港股份当天缩量涨停（半导体有利好），作为高度龙又有后排助攻，星期一大概率高开一字——这时候赶紧去买半导体板块：北方华创当日正反馈涨停，下一天冲高回落；大港自己冲高之后也炸板了，节奏与判断一致。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_22.avif" alt="大港股份缩量涨停当日封板" loading="lazy">
+  <p class="video-caption">📷 大港股份缩量涨停当日封板<br><a href="video_source.mp4#t=922" target="_blank" rel="noopener">回到原视频 (00:15:22)</a></p>
+</div>
+
+<h2 id="7">7 众信旅游：板块一字对跟风股的带动</h2>
+<h3 id="71">7.1 转债高开的真正原因</h3>
+<p>众信旅游的转债平时惯常低开，那天却高开很多，正股也高开不少——这不是它自己带的，而是板块里一字涨停的股带起来的：丽江股份 28 日回封涨停，板封得很硬（旅游板块下午出了大利好，它是第一个回封的），其他小弟助攻、众信旅游后面也涨停。丽江下一天大概率开一字，于是整个板块被带起来。</p>
+<p>课程由此把结论泛化：看一个股要看整个板块。就像茅台涨停，白酒里的伊力转债也会涨很多——它脱离了"只跟自己正股"的关系；板块内有一字涨停时，优先看板块内的联动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_55.avif" alt="丽江股份封板很硬的日K线" loading="lazy">
+  <p class="video-caption">📷 丽江股份封板很硬的日K线<br><a href="video_source.mp4#t=955" target="_blank" rel="noopener">回到原视频 (00:15:55)</a></p>
+</div>
+
+<h3 id="72">7.2 唯一活口走妖：集体高开但难维持</h3>
+<p>丽江是板块里唯一的活口，而唯一活口下一天一般都会走妖。它的封单大，把整个板块带成更强的板块、集体大幅高开；但下一天不可能再维持——丽江开不出巨量一字，板块内个股也就冲高回落了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_53.avif" alt="众信旅游的日K线" loading="lazy">
+  <p class="video-caption">📷 众信旅游的日K线<br><a href="video_source.mp4#t=1013" target="_blank" rel="noopener">回到原视频 (00:16:53)</a></p>
+</div>
+
+<h3 id="73">7.3 众信转债：跟板块一字，不跟正股</h3>
+<p>众信转债当天高开约 7 个点、冲到 16 个点后回落，下一天低开 4-5 个点。它其实没有太跟众信旅游正股，反而是跟着板块内一字涨停的那只（丽江）走。结论：板块能开起来一字，对板块内各股的带动作用非常大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_38.avif" alt="众信转债的日K线" loading="lazy">
+  <p class="video-caption">📷 众信转债的日K线<br><a href="video_source.mp4#t=1058" target="_blank" rel="noopener">回到原视频 (00:17:38)</a></p>
+</div>
+
+<h2 id="8">8 第二天的判断清单</h2>
+<p>课件最后总结：一字涨停要能"带"，必须第二天也开一个封单大的一字；下一天封单小了就不行。丽江股份、国脉科技都是下一天开了封单更大的一字——而且都可以预测：国脉是大盘助攻，加上板块内南天信息、竞业达助攻，又处于情绪周期最好的位置。</p>
+<p>把全课的判断规则收拢成清单：</p>
+<ul>
+<li><strong>① A 第二天继续封单大一字</strong> → B 高开不多（0.5-3 个点），有相关、板块内，但关联度没那么高；</li>
+<li><strong>A 大幅度高开</strong> → B 基本低开；</li>
+<li><strong>A 封单小的一字</strong> → B 大概率低开甚至平开。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_22.avif" alt="课件：①A第二天继续封单大一字与B高开幅度" loading="lazy">
+  <p class="video-caption">📷 课件：①A第二天继续封单大一字与B高开幅度<br><a href="video_source.mp4#t=1102" target="_blank" rel="noopener">回到原视频 (00:18:22)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

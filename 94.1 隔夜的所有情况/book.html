@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隔夜的四种局面：涨停债、跌停债与「跨级别」硬逻辑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">隔夜的四种局面：涨停债、跌停债与「跨级别」硬逻辑</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：94.1 隔夜的所有情况</li>
+<li><strong>视频时长</strong>：00:57:04</li>
+<li><strong>核心内容</strong>：把「涨停债 / 跌停债隔夜」的全部可能穷举成 Aa Bb 四个位置；自然涨停启动与一字涨停启动两种启动方式下，龙一第二天能否开一字决定了转债是「大肉之源」还是「回落一天」；一字到一字不算跨级别、带不动竞价，所以跟风股要单独讨论；再加一种「龙一一字跌停启动下跌、第二天打开」的跌停债隔夜；T 字板不算一字；以及为什么只讲一字跌停这一种跌停隔夜——K 线级别的跨级别才有力度，分时抢竞价没有力度。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面（PPT 幻灯片、行情软件截图、Word 答疑文档）逐处校正。主要校正如下——「大A / 小A / 大B / 小B」→ PPT 原文为 <strong>A / a / B / b</strong>（A=日内龙一，a=A 的可转债，B=跟风涨停股，b=B 的可转债）；「客栈债 / 客转债 / 客转站 / 客战债 / 客人证」→<strong>可转债</strong>；「净价 / 进家 / 仅价 / 静下」→<strong>竞价</strong>；「抢净价」→<strong>抢竞价</strong>；「跟风谷 / 耕风谷 / 根锋 / 更风龙」→<strong>跟风股 / 跟风龙</strong>；「转墙 / 转钱」→<strong>转强</strong>；「遞开 / 敌开」→<strong>低开</strong>；「风胎」→<strong>封单</strong>；「特意 / 特医」→<strong>特一药业（特一转债）</strong>；「上荣」→<strong>上能</strong>? — 见正文按画面校正；「盘龙药液」→<strong>盘龙药业</strong>；「新华智要」→<strong>新华制药</strong>；「精华制药」→<strong>精华制药</strong>（画面为精华制药，保留）；「加利转债」→<strong>佳力转债</strong>；「风山集团」→按画面校正；「春行经工 / 淳于京宫」→<strong>春兴精工</strong>；「金飞凯达 / 金维凯达」→<strong>金飞凯达</strong>；「国卖科技」→<strong>国脉科技</strong>；「科创信息」→<strong>科创信息</strong>；「三十转证」→按画面校正；「中国武艺 / 中国五仪」→<strong>中国武夷</strong>；「中天经装」→<strong>中天精装</strong>；「湖北广殿 / 湖北广念」→<strong>湖北广电</strong>；「胡广转站」→<strong>湖广转债</strong>；「集市转债」→<strong>湖广转债 / 板块内转债</strong>（按画面校正）；「北部湾岗」→<strong>北部湾港</strong>；「江车电机」→按画面校正；「铸公鼓」→<strong>助攻股</strong>；「瞄板」→<strong>秒板</strong>；「一加率」→<strong>溢价率</strong>；「债信」→<strong>债性</strong>；「隔夜」=持仓过夜。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1-aa-bb">一张表覆盖所有隔夜局面：Aa Bb 四个位置</a></li>
+<li><a href="#2">情况一：龙一以自然涨停启动，第二天能开一字</a></li>
+<li><a href="#3">情况二：自然涨停启动，但龙一开不了一字</a></li>
+<li><a href="#4">实战案例：自然涨停启动 + 龙一能开一字</a></li>
+<li><a href="#5">情况三：板块以一字涨停启动</a></li>
+<li><a href="#6">一字启动的操作选择：为什么去买股票而不是买债</a></li>
+<li><a href="#7">补充的第五种：龙一以一字跌停启动下跌</a></li>
+<li><a href="#8-t">T 字板不算一字涨停 / 一字跌停</a></li>
+<li><a href="#9">为什么只讲一字跌停这一种：其余三种跌停为什么不讲</a></li>
+<li><a href="#10">如果非要做正常跌停的隔夜：要判断三件事</a></li>
+</ol>
+<h2 id="1-aa-bb">1 一张表覆盖所有隔夜局面：Aa Bb 四个位置</h2>
+<h3 id="11">1.1 问题的来由：医药板块涨停好几个，医药债却涨得不多</h3>
+<p>这节课的起点是一位同学的提问：医药板块午后好几个涨停，包括昨天几个涨停票今天也自然涨停了，最近医药行情也可以，<strong>医药的涨停债却涨得不多</strong>。问题出在哪？</p>
+<p><em>(参考时间: 00:00:01)</em> 讲师的回答不是就事论事，而是把「涨停债」这件事的<strong>所有可能</strong>一次列全——一共四种可能，四种可能覆盖了全部情况，再没有第五种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_21.avif" alt="列出涨停债的所有情况：Aa Bb 四个位置的定义" loading="lazy">
+  <p class="video-caption">📷 列出涨停债的所有情况：Aa Bb 四个位置的定义<br><a href="local?t=21" target="_blank" rel="noopener">回到原视频 (00:00:21)</a></p>
+</div>
+
+<h3 id="12-aa-bb">1.2 Aa Bb：四个位置</h3>
+<p>讲师把这四种可能摆在 PPT 上，用四个字母标记：</p>
+<ul>
+<li><strong>A = 日内龙一</strong>：当天板块里最早涨停的那只股票；</li>
+<li><strong>a = A 的可转债</strong>；</li>
+<li><strong>B = 跟风涨停股</strong>：被龙一带起来、跟着涨停的股票；</li>
+<li><strong>b = B 的可转债</strong>。</li>
+</ul>
+<p><em>(参考时间: 00:00:21)</em> 四个字母写成两行 <code>Aa Bb</code>，就是这张表的主角。之后所有的推理，都是在问同一个问题：<strong>这四个位置里，哪一个明天会高开？</strong></p>
+<h3 id="13">1.3 为什么四个格子就穷尽了</h3>
+<p>穷举的理由很简单：一个板块里涨停的股票，要么是<strong>日内龙一</strong>，要么是<strong>跟风的</strong>——没有第三种。而每一只股票，要么有可转债，要么没有。于是「谁涨停」乘上「谁有债」，就得到 A、a、B、b 这四个格子。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  X[一个板块里涨停的股票] --&gt; A[A 日内龙一：最早涨停]
+  X --&gt; B[B 跟风涨停股：被龙一带起]
+  A --&gt; a[a：A 的可转债]
+  B --&gt; b[b：B 的可转债]
+  a --&gt; Q[第二天谁能高开？]
+  b --&gt; Q
+</code></pre></div>
+
+<p><em>(参考时间: 00:00:46)</em> 四个格子就能覆盖所有情况，不需要再往下细分。后面要做的，是给每一个格子填上「第二天竞价方向」和「第一天盘中的操作」。</p>
+<h3 id="14">1.4 全课唯一的主线：跨级别</h3>
+<p>在填格子之前，先立下整节课的判据。讲师反复强调的一个词是<strong>跨级别</strong>：</p>
+<ul>
+<li><strong>自然涨停 → 第二天一字涨停</strong>，是跨级别，是绝对好的变化；</li>
+<li><strong>一字涨停 → 第二天维持同强度一字</strong>，不是跨级别，只是延续；</li>
+<li><strong>一字跌停 → 第二天打开</strong>，也是跨级别；</li>
+<li><strong>正常跌停 → 第二天低开</strong>，不是跨级别，是本来就该这样。</li>
+</ul>
+<p>跨级别的作用在于：它<strong>有力度</strong>，能带动整个板块第二天的竞价方向——抢竞价（转强）或者砸竞价（转弱）。而没有跨级别的时候，板块的竞价方向就指望不上这只股票，只能靠它自己。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  K[跨级别 = K 线级别的跨越] --&gt; S[有力度]
+  S --&gt; P[带动整个板块第二天竞价方向]
+  P --&gt; U[抢竞价 → 转强 → 转债高开]
+  P --&gt; D[砸竞价 → 转弱 → 转债低开]
+  N[无跨级别：延续或本来就该如此] --&gt; W[没力度，带不动竞价]
+  W --&gt; Z[转债高开低开幅度都很小]
+</code></pre></div>
+
+<p>这条主线贯穿全课：涨停侧讲完四种情况，跌停侧再补一种；剩下的三种跌停情况之所以不讲，正是因为它们没有跨级别。</p>
+<h2 id="2">2 情况一：龙一以自然涨停启动，第二天能开一字</h2>
+<h3 id="21">2.1 启动方式决定分支</h3>
+<p><em>(参考时间: 00:00:55)</em> 四个位置摆好之后，先看最简单的：板块的龙一<strong>以自然涨停启动</strong>——也就是板块里第一个涨停的那只股票，是从 2 个点、3 个点一路涨到 10 个点的，<strong>不是一字涨停</strong>。</p>
+<p>自然涨停启动的板块，下面又分成两种，唯一的分水岭是：<strong>龙一（A）第二天能不能开一字</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  S[板块龙一以自然涨停启动] --&gt; Q{第二天龙一能否开一字}
+  Q --&gt;|能| G[跨级别：竞价抢 → 转强]
+  Q --&gt;|不能| B[无跨级别：竞价砸 → 转弱]
+  G --&gt; A1[a 龙一转债：高开 7%~10%]
+  G --&gt; B1[b 跟风转债：抢竞价不低开]
+  B --&gt; A2[a 龙一转债：一般低开]
+  B --&gt; B2[b 跟风转债：更低开]
+</code></pre></div>
+
+<h3 id="22-a-a-710">2.2 A 的可转债（a）：跨级别，高开 7~10%</h3>
+<p><em>(参考时间: 00:01:25)</em> 如果龙一第二天能开一字，那就是<strong>跨级别</strong>，是绝对好的变化。跨级别意味着第二天的竞价方向是<strong>抢</strong>——抢竞价就是<strong>转强</strong>。</p>
+<p>所以龙一的可转债很简单：</p>
+<ul>
+<li>第二天竞价方向肯定强；</li>
+<li>因为它第二天能跨级别，<strong>第一天拉 20 个点都完全没有问题</strong>；</li>
+<li>第二天从自然涨停跨到一字，竞价转强，转债<strong>高开 10% 左右</strong>，也可能是 8 个点、7 个点，但肯定非常乐观。</li>
+</ul>
+<p><em>(参考时间: 00:02:22)</em> 结论很干脆：板块以自然涨停启动、龙一第二天能开一字，那龙一的可转债<strong>只要干就是发财</strong>。</p>
+<h3 id="23-b">2.3 跟风股的可转债（b）：跟着抢竞价</h3>
+<p><em>(参考时间: 00:02:36)</em> 跟风股的可转债也是一样的道理。龙一第二天能开一字，9:20 到 9:25 的竞价时段，<strong>可以带动跟风股抢竞价</strong>——因为一字的龙一买不到，散户只能去买跟风股，于是跟风股被抢竞价。</p>
+<p>抢竞价是转强的，所以<strong>跟风股的可转债（b）也是转强</strong>。</p>
+<h3 id="24">2.4 推理顺序：先用第二天竞价，反推第一天盘中</h3>
+<p><em>(参考时间: 00:03:37)</em> 这里有一个推理顺序必须记牢，讲师专门在 PPT 上改了一次方向：</p>
+<blockquote>
+<p><strong>先推出第二天的竞价，再用第二天的竞价反推第一天的盘中。</strong></p>
+</blockquote>
+<p>因为「第二天的竞价预期」和「第一天盘中」的结论是同一个方向：第二天不会低开，所以第一天拉多高都安全。两条理由完全一致——</p>
+<ol>
+<li>A 第二天能一字 → 竞价转强 → 转债高开 → 所以第一天拉多少都安全；</li>
+<li>跟风股第二天能抢竞价 → 转债不低开 → 所以第一天拉多少都安全。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_37.avif" alt="自然涨停启动、龙一能开一字：a 与 b 的竞价方向与第一天盘中" loading="lazy">
+  <p class="video-caption">📷 自然涨停启动、龙一能开一字：a 与 b 的竞价方向与第一天盘中<br><a href="local?t=277" target="_blank" rel="noopener">回到原视频 (00:04:37)</a></p>
+</div>
+
+<h3 id="25">2.5 跟风股的封单多少已经不重要</h3>
+<p><em>(参考时间: 00:04:12)</em> 这个情形下有个反直觉的结论：<strong>跟风股封单多少已经不重要</strong>。关键只在于下一天板块的龙一能不能开一字——龙一开一字，就给了跟风股竞价那一个<strong>向上的方向</strong>，抢竞价、转强的方向，从而让它的转债不低开。</p>
+<p><em>(参考时间: 00:07:05)</em> 小结这一种：<strong>只要下一天龙一能开一字，板块内只要能涨停的，所有可转债都是利好</strong>——因为它们第二天都不会低开，都会拉很多。</p>
+<h2 id="3">3 情况二：自然涨停启动，但龙一开不了一字</h2>
+<h3 id="31">3.1 竞价方向从「抢」变成「砸」</h3>
+<p><em>(参考时间: 00:05:21)</em> 第二种情况：板块还是以自然涨停启动，但日内最早涨停的那个龙一，<strong>下一天开不了一字</strong>。这就麻烦了。</p>
+<p>开不了一字意味着：第二天 9:20 到 9:25 的竞价方向就是<strong>砸</strong>，就是<strong>转弱</strong>。想想这个过程——可能这只股票 9:15 到 9:20 还是一字，但你会发现到了 9:20 它<strong>封不住了</strong>，于是 9:20 之后就是砸盘。竞价转弱，不好。</p>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+  participant M as 9:15~9:20
+  participant N as 9:20~9:25
+  participant P as 开盘后
+  M-&gt;&gt;M: 还是一字封单（看似能一字）
+  N-&gt;&gt;N: 封不住了，开始往下砸
+  Note over N: 竞价方向 = 砸 = 转弱
+  P-&gt;&gt;P: 龙一转债一般低开
+</code></pre></div>
+
+<h3 id="32-a-b">3.2 a 低开，b 更低开</h3>
+<p><em>(参考时间: 00:06:02)</em> 先看龙一的可转债（a）：下一天开不了一字，竞价方向是砸，所以竞价转弱，<strong>一般是低开</strong>。</p>
+<p>再看跟风股（b），就更不行了：</p>
+<ul>
+<li>龙头龙一都开不出一字，跟风股就更开不出来；</li>
+<li>而且龙一的竞价还是往下砸的，<strong>还带着跟风股往下砸竞价</strong>；</li>
+<li>跟风股本身自己弱，还被龙头往下带。</li>
+</ul>
+<p>所以<strong>跟风股的转债肯定是低开的</strong>。</p>
+<h3 id="33">3.3 反推第一天盘中：冲高就回落</h3>
+<p><em>(参考时间: 00:06:16)</em> 用同样的顺序反推第一天盘中：</p>
+<ul>
+<li><strong>a（龙一转债）</strong>：第二天竞价都可能低开，大家都知道它要低开，第一天还会拉吗？不会。所以 A 基本就是<strong>日内拉高横盘，或者回落</strong>——没有意思。</li>
+<li><strong>b（跟风转债）</strong>：那就更惨了，<strong>基本就是冲高一下就回落</strong>。</li>
+</ul>
+<p><em>(参考时间: 00:07:22)</em> 结论：自然涨停启动的板块，龙一开不出一字，<strong>不光把它自己害了</strong>——它第二天转债会低开；<strong>跟风股的转债更得低开</strong>。两者都不会好，只是说龙一的转债可能比跟风好一点点，但<strong>都会回落</strong>。</p>
+<h3 id="34">3.4 黄色标注：第一天高度看债性与涨停板强度</h3>
+<p><em>(参考时间: 00:07:50)</em> 讲师在 PPT 上把龙一的债另外标成了黄色，因为有一个常识要单独提醒：<strong>龙一转债第一天能冲多高，取决于债性和涨停板的强度</strong>。</p>
+<ul>
+<li>可转债的<strong>溢价率</strong>如果是 100%，它也冲不高；</li>
+<li>涨停板的<strong>强度</strong>如果不够，也冲不高。</li>
+</ul>
+<p>这属于前面课程已经讲过的常识，标出来只是提醒：跨级别决定了「敢不敢拉」，但「能拉多高」还要看这两个技术条件。</p>
+<h3 id="35-92440">3.5 一个例外：9:24:40 才砸</h3>
+<p><em>(参考时间: 00:08:13)</em> 讲师还补了一个细节：第二天的竞价如果是 <strong>9 点 24 分 40 秒</strong>才开始砸——也就是它一开始封的确实是个一字，但到了最后一刻被砸开了——那么它的转债<strong>也可能高开</strong>。</p>
+<p>原因很简单：<strong>来不及</strong>。转债这边来不及跟着砸，只能等到开盘以后再砸。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_26.avif" alt="自然涨停启动、龙一开不了一字：a 与 b 都低开，第一天冲高回落" loading="lazy">
+  <p class="video-caption">📷 自然涨停启动、龙一开不了一字：a 与 b 都低开，第一天冲高回落<br><a href="local?t=506" target="_blank" rel="noopener">回到原视频 (00:08:26)</a></p>
+</div>
+
+<h2 id="4">4 实战案例：自然涨停启动 + 龙一能开一字</h2>
+<h3 id="41">4.1 回到开头的问题：为什么医药债涨得不多</h3>
+<p><em>(参考时间: 00:08:36)</em> 回到开头那位同学的提问：为什么医药的涨停债涨得不多？讲师的答案是——<strong>那肯定赖你这个龙头不给力</strong>。</p>
+<p>你做的基本上是跟风，那就要赖龙一下一天开不了一字；开不了一字就没有利润，第二天竞价就没热度，没有热度谁去冲，基本就回落。</p>
+<p>反过来，如果龙一下一天能开一字，就是前面讲的精华制药那个例子——你看跟风的债拉了多久。</p>
+<h3 id="42-a">4.2 案例一：特一药业 / 特一转债（a 位置）</h3>
+<p><em>(参考时间: 00:09:02)</em> 先举龙一自己的例子：板块以自然涨停启动，这个龙一自己就有可转债（a），而且它能开一字。最近的就是<strong>特一药业（特一转债）</strong>。</p>
+<ul>
+<li>它早上最早涨停，<strong>助攻一堆</strong>，又在情绪周期里，又是主线行情，它开一字是应该的；</li>
+<li>这一天转债涨得跟大洋一样，下一天<strong>继续高开</strong>；</li>
+<li>它自己的转债就<strong>高开了 7 个点</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_30.avif" alt="特一药业自然涨停启动、下一天开一字，特一转债高开 7 个点" loading="lazy">
+  <p class="video-caption">📷 特一药业自然涨停启动、下一天开一字，特一转债高开 7 个点<br><a href="local?t=570" target="_blank" rel="noopener">回到原视频 (00:09:30)</a></p>
+</div>
+
+<p><em>(参考时间: 00:09:36)</em> 所以我们只要看到「高开 7」就可以了，后面的问题属于下面几种情况。</p>
+<h3 id="43-b">4.3 案例二：新华制药无债 → 盘龙转债（b 位置）</h3>
+<p><em>(参考时间: 00:09:50)</em> 再看第二种：板块龙一也是以自然涨停启动，下一天也能开一字，<strong>但龙一自己没有可转债</strong>，而跟风的涨停股有可转债。这就是<strong>新华制药</strong>这种。</p>
+<ul>
+<li>新华制药做了一根缩量板，缩量得很离谱，而且<strong>港股</strong>那边很明显下一天要开一字——这种流行情就「名牌」了；</li>
+<li>这时候<strong>盘龙药业</strong>涨停，它是一个<strong>跟风的涨停股</strong>；</li>
+<li>新华制药虽然是龙一，但它<strong>没有转债</strong>；而且盘龙板得也很早，说白了反应慢的根本上不了车；</li>
+<li>上不了车，就只能考虑可转债了。</li>
+</ul>
+<p><em>(参考时间: 00:10:35)</em> 这就是我们说的第一种情况——得走 <strong>b</strong>，也就是跟风股的可转债。<strong>盘龙转债</strong>就是一直顶、一直顶、一直顶；下一天最后也没有低开，<strong>高开了一个点</strong>，还上冲了一下。</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[新华制药 龙一&lt;br/&gt;自然涨停→一字&lt;br/&gt;无转债] --&gt;|带动抢竞价| B[盘龙药业 跟风涨停&lt;br/&gt;有转债]
+  B --&gt; C[盘龙转债 b&lt;br/&gt;第一天一直顶]
+  C --&gt; D[下一天高开 1 个点&lt;br/&gt;还上冲了一下]
+</code></pre></div>
+
+<p><em>(参考时间: 00:11:00)</em> 我们要的<strong>就是保证它下一天不低开</strong>。正是因为能保证不低开，所以前一天才能猛拉——反正我拉得多高，下一天都不会低开，那我为什么不多拉一点。</p>
+<h3 id="44">4.4 案例三：神奇制药无债 → 特一转债 / 上能转债</h3>
+<p><em>(参考时间: 00:11:15)</em> 再看<strong>神奇制药</strong>：作为板块的龙一以自然涨停启动，下一天很明显要开一字，因为<strong>助攻太多了</strong>。这种情况下神奇制药有没有可转债？没有。</p>
+<p>但没关系——那个时候<strong>特一药业</strong>有可转债。所以完全就可以走<strong>特一转债</strong>（14 号）：拉得无论有多高，它下一天都不会低开；结果也确实没有低开，<strong>高开 0.5</strong>。</p>
+<p><em>(参考时间: 00:11:50)</em> 包括<strong>上能转债</strong>也是：那天还两只跟风的，不光是特一，上能也是跟风，也是 20（20% 涨停），最后上能也没有低开，也是<strong>高开了不到一个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_56.avif" alt="神奇制药为龙一但无债：特一转债与上能转债两只跟风的债都没低开" loading="lazy">
+  <p class="video-caption">📷 神奇制药为龙一但无债：特一转债与上能转债两只跟风的债都没低开<br><a href="local?t=716" target="_blank" rel="noopener">回到原视频 (00:11:56)</a></p>
+</div>
+
+<h3 id="45">4.5 为什么这是「可转债的大肉之源」</h3>
+<p><em>(参考时间: 00:12:07)</em> 这就是 b——跟风股的可转债的情况：板块龙一以自然涨停启动，它的跟风股也涨停了。跟风股涨停，不就说明它跟龙一的关系比较密切吗？</p>
+<p><em>(参考时间: 00:12:22)</em> <strong>只要板块的龙一以自然涨停启动，并且下一天能开一字，这就是可转债的大肉之源</strong>——做大肉很容易出，而且没有风险：</p>
+<ul>
+<li>龙一有转债是最好的，因为下一天它<strong>高开的还多</strong>，日内拉的又多，高开的也多；</li>
+<li>但龙一有债的不多，<strong>没关系</strong>，只要跟风股有债就可以；</li>
+<li>跟风股也会被龙一「自然涨停跨一字」带一个<strong>强竞价</strong>的方向，转债不会低开。</li>
+</ul>
+<p>所以这个时候<strong>前一天日内会有很大的肉</strong>，尤其<strong>越到尾盘，资金越会点火</strong>。讲师给了一个典型的资金心理：</p>
+<blockquote>
+<p>你想下一天又不会低开，我最后 5 分钟我点行不行？我点早了怕亏，那我最后 5 分钟点行不行——点给它 5 个点。下一天又不会低开，就白赚钱了。</p>
+</blockquote>
+<h3 id="46">4.6 反例：上能开不出一字，坑了自己也坑了队友</h3>
+<p><em>(参考时间: 00:13:23)</em> 那位同学问的「为什么涨得不多」，就肯定是第二种了：龙一虽然涨停了，但下一天<strong>开不住一字</strong>，那就很麻烦——龙一要是封不住一字，它的竞价就不行，就往下砸。</p>
+<p>这种情况太多了。讲师举的是<strong>上能</strong>：</p>
+<ul>
+<li>上能开了一个缩量的自然涨停板；</li>
+<li>但上能在一个「ICU」的位置——以这个高度去涨，<strong>就没成功过一次</strong>，太难了；</li>
+<li>下一天你看它的竞价开得跟个屎一样，<strong>不光把自己害了，还把别人也害了</strong>；</li>
+<li>它自己的转债<strong>低开了三个点</strong>——别管它后面拉红没有，低开三个点就很坑；</li>
+<li>它把队友全带到坑里去了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_16.avif" alt="上能封不住一字：自己的转债低开 3 个点，队友一起被带坑" loading="lazy">
+  <p class="video-caption">📷 上能封不住一字：自己的转债低开 3 个点，队友一起被带坑<br><a href="local?t=856" target="_blank" rel="noopener">回到原视频 (00:14:16)</a></p>
+</div>
+
+<h3 id="47">4.7 只判断龙一，不要去判断跟风股的强度</h3>
+<p><em>(参考时间: 00:14:28)</em> 这里得出一个操作层面的硬结论：<strong>你一定要去稳妥地判断这个板块的龙一能开一字，而没有必要去判断跟风股涨停的强度</strong>——判断跟风股涨停的强度没有用。</p>
+<ul>
+<li>它就是涨停得再弱、<strong>封单再小</strong>也没关系：盘龙最后就剩一万手封单，一万手不多吧？但问题是它<strong>大哥牛逼</strong>啊，大哥牛逼就 OK；</li>
+<li>就算跟风股你看着挺强，它大哥下一天竞价的时候，<strong>它大哥就给你坑死</strong>；</li>
+<li>大家今天都能看出来它大哥下一天不能一字，那跟风股就更坑了——被它大哥往下带，它自己也往下砸，竞价就肯定坑死。</li>
+</ul>
+<p><em>(参考时间: 00:15:14)</em> 所以<strong>自然涨停启动的情况，你一定要去判断的关键，就是龙一能不能开一字</strong>。只要能把这个判断对就 OK 了。只要是龙一不给力的，这就没戏了，肯定得回落——因为下一天它维持不住一字，转债基本都是竞价转弱，转弱就是低开。</p>
+<p>所有自然涨停启动的板块，就这两种情况。</p>
+<h2 id="5">5 情况三：板块以一字涨停启动</h2>
+<h3 id="51">5.1 假设龙一能维持同强度一字</h3>
+<p><em>(参考时间: 00:15:41)</em> 如果板块的龙一<strong>第一天是以一字涨停启动</strong>的，就复杂一点。先做一个假设：第二天它能<strong>维持同强度的一字</strong>。</p>
+<p>那么它第二天的竞价还是转强的——因为它还能维持同强度的一字。</p>
+<h3 id="52-a">5.2 a：一字到一字，转债继续高开</h3>
+<p><em>(参考时间: 00:16:01)</em> 先看龙一的可转债（a），这个很简单，我们讲过的：</p>
+<ul>
+<li>只要还能维持同强度的一字，它第二天竞价肯定还是<strong>继续高开</strong>；</li>
+<li>因为<strong>转债和正股贴得近</strong>，还是会继续高开 <strong>5%</strong>，基本上甚至可能更多；</li>
+<li>那第一天的盘中<strong>拉多少都无所谓了，拉多少都安全</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_22.avif" alt="一字涨停启动、龙一维持同强度一字：a 第一天拉多少都安全" loading="lazy">
+  <p class="video-caption">📷 一字涨停启动、龙一维持同强度一字：a 第一天拉多少都安全<br><a href="local?t=982" target="_blank" rel="noopener">回到原视频 (00:16:22)</a></p>
+</div>
+
+<p><strong>案例：佳力转债</strong></p>
+<ul>
+<li>佳力转债第一天<strong>拉了 50%、60%</strong>，又怎么样？</li>
+<li>下一天一样<strong>高开 8 个点</strong>，因为它的正股能够开同强度的一字。</li>
+</ul>
+<p><strong>案例：风山集团（以一字启动）</strong></p>
+<ul>
+<li>它不是一字启动吗？又开了个一字涨停；</li>
+<li><strong>没封住没关系，盘中炸了没有关系，竞价封住了就行</strong>；</li>
+<li>所以我们只看第二天竞价：它前一天拉了 20，下一天一样给你高开非常多，<strong>高开了五个点</strong>；</li>
+<li>只是说下一天它砸了——那肯定了，因为它<strong>封不住第三天的一字</strong>。</li>
+</ul>
+<h3 id="53">5.3 「第二天盘中」看的是「第三天竞价」的预期</h3>
+<p><em>(参考时间: 00:17:22)</em> 风山集团这个案例里藏着一个必须理解的时间差：</p>
+<blockquote>
+<p><strong>第二天的盘中，看的是第三天竞价的预期。</strong></p>
+</blockquote>
+<p>它能封两个一字，但封不住第三个，所以第二天竞价还能抢，<strong>竞价完就砸了</strong>——竞价本来就是冲动交易。</p>
+<p><em>(参考时间: 00:17:37)</em> 所以板块龙一一字涨停启动，它的转债很好分析，非常简单：</p>
+<table>
+<thead>
+<tr>
+<th>龙一第二天</th>
+<th>竞价方向</th>
+<th>转债表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>维持同强度一字</td>
+<td>强</td>
+<td>高开，第一天拉多少都安全</td>
+</tr>
+<tr>
+<td>维持不住同强度一字</td>
+<td>弱</td>
+<td>大幅度低开，第一天盘中跳水一天</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-b">5.4 为什么跟风股（b）必须单独讨论</h3>
+<p><em>(参考时间: 00:18:02)</em> 但是看<strong>跟风股</strong>就比较麻烦。为什么？</p>
+<p>因为<strong>股票跟股票之间的相关性很弱</strong>。</p>
+<ul>
+<li>龙一（A）自然涨停跨一字，是<strong>可以带动</strong>第二天的竞价、带动跟风股抢竞价的；</li>
+<li>但<strong>一字到一字</strong>不一样——因为它第一天就是一字了，下一天再开一字，<strong>本身就不算跨级别</strong>；</li>
+<li>股票跟股票之间本来就弱，一字到一字不算跨级别，所以它带动跟风股的力量，<strong>第一天这根跟风股日内的正反馈就消耗完了</strong>。</li>
+</ul>
+<p>也就是说：</p>
+<blockquote>
+<p>它能带的是<strong>跟风股日内能往上涨</strong>，也就是这样了；它<strong>带不了第二天的竞价</strong>。</p>
+</blockquote>
+<p>所以<strong>第二天的竞价是靠自己</strong>的——这个跟风股第二天能不能开一字，只能靠它自己。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  X[龙一：一字 → 一字] --&gt; Y{算跨级别吗}
+  Y --&gt;|不算，只是延续| Z1[带得动：跟风股日内的正反馈]
+  Y --&gt;|不算，只是延续| Z2[带不动：跟风股第二天的竞价]
+  Z2 --&gt; W[跟风股 b 只能靠自己]
+  W --&gt; P1[自己能一字 → 跨级别 → 转债高开 8%~10%]
+  W --&gt; P2[自己不能一字 → 竞价砸 → 转债一般低开]
+</code></pre></div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_47.avif" alt="一字到一字不算跨级别：带不动跟风股第二天的竞价" loading="lazy">
+  <p class="video-caption">📷 一字到一字不算跨级别：带不动跟风股第二天的竞价<br><a href="local?t=1127" target="_blank" rel="noopener">回到原视频 (00:18:47)</a></p>
+</div>
+
+<h3 id="55-b">5.5 b 靠自己：一字则高开，不一字则低开</h3>
+<p><em>(参考时间: 00:19:22)</em> 既然第二天的竞价只能靠自己，那就得对跟风股<strong>单独讨论</strong>了：</p>
+<ul>
+<li>跟风股第一天是跟风涨停，那<strong>肯定是自然涨停</strong>；</li>
+<li><strong>如果它第二天竞价能一字涨停</strong>：它自己跨级别，竞价肯定高开，能高开 <strong>8% 吧、10%</strong>，所以它的转债<strong>拉多少都安全</strong>；</li>
+<li><strong>如果它第二天不能一字涨停</strong>：因为它是靠自己，那就麻烦了，竞价的方向就是往下砸，<strong>一般就会低开</strong>；第二天竞价不能一字涨停，那第一天盘中基本就是<strong>冲高一下就回落</strong>。</li>
+</ul>
+<p><em>(参考时间: 00:20:17)</em> 所以这个地方一定得清楚：<strong>以一字涨停启动的情况下，就没有必要去考虑龙一对跟风股竞价的带动</strong>——因为他带不了竞价，他不是跨一字。这种情况下你就<strong>单独讨论</strong>，他们不相关，没必要合起来讨论，<strong>相互看各自的就可以</strong>。</p>
+<h3 id="56">5.6 一字启动的完整分支表</h3>
+<p><em>(参考时间: 00:20:53)</em> 把这一节的分支整理成表：</p>
+<table>
+<thead>
+<tr>
+<th>龙一 A</th>
+<th>跟风股 B</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一字启动，第二天维持一字</td>
+<td>—</td>
+<td><strong>a 随便拉</strong>，第二天高开</td>
+</tr>
+<tr>
+<td>一字启动，第二天维持不住一字</td>
+<td>—</td>
+<td>a 大幅低开，<strong>第一天跳水一天</strong></td>
+</tr>
+<tr>
+<td>一字启动，第二天维持一字</td>
+<td>B 第一天自然涨停，<strong>第二天能一字</strong></td>
+<td>b 跨级别，<strong>转债随便拉</strong>，高开</td>
+</tr>
+<tr>
+<td>一字启动，第二天维持一字</td>
+<td>B 第一天自然涨停，<strong>第二天不能一字</strong></td>
+<td>b 竞价砸，<strong>低开</strong>，第一天冲高回落</td>
+</tr>
+<tr>
+<td>一字启动，第二天维持不住一字</td>
+<td>B 也更开不出一字</td>
+<td><strong>两个都完蛋</strong>，b 的转债也跳水一天</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:21:19)</em> 关键推论：只有龙一一字涨停、下一天还能维持同强度一字，这个跟风股<strong>才有可能</strong>下一天一字涨停。如果连龙一第二天都开不了一字，跟风股更开不出来——<strong>两个都完蛋</strong>。</p>
+<h2 id="6">6 一字启动的操作选择：为什么去买股票而不是买债</h2>
+<h3 id="61">6.1 两种启动方式的根本区别</h3>
+<p><em>(参考时间: 00:21:54)</em> 把两种启动方式对比起来，区别就非常清楚了：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>自然涨停启动</th>
+<th>一字涨停启动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>龙一能开一字</td>
+<td><strong>a、b 都好</strong>，可以放心做债</td>
+<td>a 好，b <strong>只能靠自己</strong></td>
+</tr>
+<tr>
+<td>龙一开不了一字</td>
+<td><strong>a、b 都坏</strong></td>
+<td><strong>a、b 都完蛋</strong></td>
+</tr>
+<tr>
+<td>核心判据</td>
+<td>龙一能不能跨级别</td>
+<td>龙一能不能维持同强度</td>
+</tr>
+<tr>
+<td>对 b 的处理</td>
+<td>与 a 一起讨论</td>
+<td><strong>必须单独讨论</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:22:41)</em> 所以能成事的肯定都是板块龙一。因为板块以一字涨停启动很少，基本还是以<strong>自然涨停启动</strong>。</p>
+<h3 id="62">6.2 一字启动时，最好龙一自己有可转债</h3>
+<p><em>(参考时间: 00:22:51)</em> 板块以一字涨停启动的话：</p>
+<ul>
+<li><strong>龙一自己有可转债是最好的</strong>，因为它本身跟跟风股就是割裂的；</li>
+<li>如果龙一没有可转债，你去做<strong>跟风的可转债，成功的概率很小</strong>——因为跟风股还得下一天自己开一字才行；</li>
+<li>本身跟风股只是跟风涨停，让它下一天开一字，这个概率其实很小。</li>
+</ul>
+<p><strong>也不是没有过。</strong> 讲师举了减速器 / 一体化压铸里的<strong>春兴精工</strong>。</p>
+<h3 id="63">6.3 案例：春兴精工 → 金飞凯达</h3>
+<p><em>(参考时间: 00:23:28)</em> <strong>春兴精工</strong>的时间线是这样的：</p>
+<ul>
+<li>星期五这一天涨停，有一个新概念（周末出利好）；</li>
+<li>他们就先拉了，拉了以后等着周末概念发酵，让散户来接，<strong>顶了几个一字</strong>；</li>
+<li>春兴精工本来是<strong>自然涨停，然后下一天开一字</strong>——所以它板块内的转债应该是<strong>第一种情况</strong>（自然涨停启动下一天能开一字），板块内转债肯定往上拉，而且下一天不会低开。</li>
+</ul>
+<p><strong>但是</strong>，下一天它就<strong>以一字启动了</strong>——我们以周一的视角看，它是以一字启动的。这样的话，它下一天就<strong>带不动那些跟风股</strong>。</p>
+<p>那些跟风股如果说转债想在它开第二个一字的时候高开，<strong>必须那些跟风股也得自己能跨到一字</strong>——这个难度就很大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_05.avif" alt="春兴精工周一以一字启动：带不动跟风股第二天的竞价" loading="lazy">
+  <p class="video-caption">📷 春兴精工周一以一字启动：带不动跟风股第二天的竞价<br><a href="local?t=1445" target="_blank" rel="noopener">回到原视频 (00:24:05)</a></p>
+</div>
+
+<p><strong>但是金飞凯达做到了</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>春兴精工（龙一）</th>
+<th>金飞凯达（跟风股）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周五</td>
+<td>自然涨停</td>
+<td>涨停，本来上板很慢</td>
+</tr>
+<tr>
+<td>周一</td>
+<td>开一字，封单四五百万手</td>
+<td>因为春兴封单太大，<strong>直接秒板</strong></td>
+</tr>
+<tr>
+<td>周二</td>
+<td>—</td>
+<td><strong>自己开了个一字</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:24:32)</em> 拆开看金飞凯达的两个高开来源：</p>
+<ol>
+<li><strong>周一高开</strong>是因为春兴精工周五自然涨停、跨到周一是一字，<strong>带它一个竞价</strong>，这个很正常，所以它秒板了；</li>
+<li><strong>周二高开</strong>是因为它自己开了个一字——<strong>这就是金飞凯达自己的本事了</strong>。它盘中的时候，春兴精工给它的正反馈积累到最后，让它下一天开了个一字。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_32.avif" alt="金飞凯达：周一秒板、周二自己开一字，金飞转债周一高开 3 个点后拉 30 多个" loading="lazy">
+  <p class="video-caption">📷 金飞凯达：周一秒板、周二自己开一字，金飞转债周一高开 3 个点后拉 30 多个<br><a href="local?t=1532" target="_blank" rel="noopener">回到原视频 (00:25:32)</a></p>
+</div>
+
+<p><em>(参考时间: 00:25:32)</em> 结果：<strong>金飞转债</strong>周一的时候本来是高开了三个点，拉了三十多个；下一天因为它自己是<strong>自然涨停跨一字</strong>，又高开了十多个。</p>
+<p><em>(参考时间: 00:26:11)</em> 但这种情况<strong>很少见，基本就可以忽略</strong>——所以如果说以一字涨停启动，<strong>最好就是龙一就有可转债，我们做龙一就最好</strong>。</p>
+<h3 id="64">6.4 关键推论：一字启动就别做债了，去买股票</h3>
+<p><em>(参考时间: 00:26:33)</em> 讲师给了一个非常直接的反问：</p>
+<blockquote>
+<p>一个板块以一字涨停启动，我为什么要做债呢？如果他下一天还能维持同强度的一字，<strong>我做个跟风龙不行吗？我买股票行不行？</strong></p>
+</blockquote>
+<ul>
+<li>看到春兴精工这么猛，我买一个板块内的<strong>跟风股</strong>，那个 20 厘米也好什么也好，<strong>我做股票啊</strong>；</li>
+<li>我没有必要费劲地做转债；</li>
+<li>以一字涨停启动、下一天还能开一字的，<strong>你就买这个跟风股吧——套利龙</strong>。</li>
+</ul>
+<p><strong>案例：中国武夷 → 中交地产</strong></p>
+<p>中国武夷开一字往上冲，你买个<strong>中交地产</strong>，买个跟风股都好。它有没有可转债都不用管。</p>
+<p><strong>为什么这种情况比自然涨停启动好做？</strong> 因为它太明显了——以一字涨停启动，你在<strong>涨幅榜</strong>很容易看到；既然看到了，只要你预判他下一天还能一字，你还不赶紧找个跟风股去买？<strong>这时候就别看什么可转债了。</strong></p>
+<h3 id="65">6.5 反过来：自然涨停启动，你只能去找债</h3>
+<p><em>(参考时间: 00:27:44)</em> 但是<strong>以自然涨停启动</strong>，这种你不一定反应得过来：</p>
+<ul>
+<li>龙一以自然涨停启动了，你确定了，它可能下一天开一字；</li>
+<li>这种时候你<strong>也买不到它的股票了</strong>，你就找找它<strong>同板块的涨停的可转债</strong>，套个利就行。</li>
+</ul>
+<p><strong>案例：精华制药 + 新华制药 → 盘龙转债</strong></p>
+<ul>
+<li>精华制药<strong>高开了三个点直接秒板</strong>，一两分钟上板，你也反应不过来——说白了它是<strong>补涨逻辑</strong>，你是跟不上的；</li>
+<li>但你知道它下一天能开得很好；</li>
+<li>新华制药这两只，你也知道它下一天你也买不进、抢不进，因为它一开始<strong>高开八个点</strong>，一般人的话谁能在那儿看涨幅八个点的票？</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_30.avif" alt="新华制药先涨停、精华制药在后：两只都买不进" loading="lazy">
+  <p class="video-caption">📷 新华制药先涨停、精华制药在后：两只都买不进<br><a href="local?t=1710" target="_blank" rel="noopener">回到原视频 (00:28:30)</a></p>
+</div>
+
+<p><em>(参考时间: 00:28:28)</em> 讲师在这里还纠正了一个细节：从画面上看，<strong>新华制药是先板了</strong>，精华是在它后面的——「可能新华制药要先板了，不是很重要，这两个基本差不多」。</p>
+<ul>
+<li>但新华的<strong>港股</strong>涨了百分之五十多（可能在 3:1 位置就板了）；</li>
+<li>你这个时候<strong>很确定</strong>他下一天能开一字；</li>
+<li>既然这两只你都买不到、反应不过来，那就<strong>盘龙</strong>呗；</li>
+<li>盘龙你盯一盯，基本到<strong>十点半</strong>啊，这是个好机会；然后到后面一直涨，从七个点八个点一直往上冲，冲到了<strong>十八个点</strong>；</li>
+<li>而且下一天你<strong>隔夜也没有关系</strong>啊，因为新华肯定能开一字。</li>
+</ul>
+<h3 id="66-vs">6.6 两种启动方式的「看到 vs 看不到」</h3>
+<p><em>(参考时间: 00:29:22)</em> 把这一段总结成一句话：</p>
+<table>
+<thead>
+<tr>
+<th>启动方式</th>
+<th>你的处境</th>
+<th>该做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>自然涨停启动</strong>，下一天能开一字</td>
+<td>一般人<strong>反应不过来</strong>，绝对是要盯盘的</td>
+<td>找同板块的<strong>涨停债</strong>套一套</td>
+</tr>
+<tr>
+<td><strong>一字涨停启动</strong>，下一天能开一字</td>
+<td>你一早<strong>就看到了</strong>（能开一字板的还是很少，一眼就看得到）</td>
+<td>找同板块<strong>跟风的股票</strong>低吸，<strong>别看转债</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:30:02)</em> 为什么一字启动的转债没意义？因为它带不动——它能带的是<strong>日内的正反馈</strong>，无法带第二天的竞价，第二天的竞价靠 b 自己。所以这时候<strong>选个跟风龙是最好的</strong>，最好还是这个板块就一个 20 厘米，这种是最好的。</p>
+<h3 id="67-10-20-etf">6.7 五种套利：10 厘米套利龙、20 厘米套利龙、转债、ETF、中军</h3>
+<p><em>(参考时间: 00:30:18)</em> 至此，<strong>可转债所有的涨停情况都已经讲完了</strong>（四种），并且还稍微提了一下：板块龙一一字涨停启动的，做<strong>影子龙 / 跟风龙 / 套利龙</strong>是最好的，做转债的话不太好。</p>
+<p><strong>但买可转债也可以——如果你拿波段的话。</strong></p>
+<p><strong>案例：国脉科技 → 南天信息 / 科创信息 / 三十转债 / 计算机ETF / 中国软件</strong></p>
+<p>国脉科技要开一个一字，这时候套利你可以套一堆：</p>
+<table>
+<thead>
+<tr>
+<th>套利方式</th>
+<th>标的</th>
+<th>逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 厘米套利龙</td>
+<td><strong>南天信息</strong></td>
+<td>直接定价就强，一直拿着</td>
+</tr>
+<tr>
+<td>20 厘米套利龙</td>
+<td><strong>科创信息</strong></td>
+<td>一直涨</td>
+</tr>
+<tr>
+<td>板块内可转债</td>
+<td><strong>三十转债</strong></td>
+<td><strong>拿波段</strong>，别动了</td>
+</tr>
+<tr>
+<td>ETF</td>
+<td><strong>计算机ETF</strong></td>
+<td>拿着也没有问题</td>
+</tr>
+<tr>
+<td>中军</td>
+<td><strong>中国软件</strong></td>
+<td>一般人把握不了</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:31:10)</em> 拿波段的核心逻辑：这一天竞价就强，你<strong>别动</strong>——自有大资金来给你抬的。做可转债的大资金多了，也不光我一个，他们也会来抬的。你拿波段，拿到<strong>国脉科技要不行了</strong>，你卖就行了。</p>
+<p><strong>套利就是这五种，没有了。</strong> 但前提是<strong>得判断这个龙头行</strong>——国脉科技那个时候确实行，它是明年（次年）的一个龙头，封单很可怕：竞价的时候抢到 <strong>500 万手</strong>，最后还剩 <strong>200 多万</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_20.avif" alt="国脉科技开一字：五种套利方式与盘面" loading="lazy">
+  <p class="video-caption">📷 国脉科技开一字：五种套利方式与盘面<br><a href="local?t=1940" target="_blank" rel="noopener">回到原视频 (00:32:20)</a></p>
+</div>
+
+<p><em>(参考时间: 00:32:36)</em> 所以所有的涨停债的情况，就这四种——一个板块无非就是以自然涨停启动、以一字涨停启动，各自再分能不能开一字。<strong>所以就是了解规则嘛，遵守规则，这样才能赚钱。</strong></p>
+<h2 id="7">7 补充的第五种：龙一以一字跌停启动下跌</h2>
+<h3 id="71">7.1 为什么要加这一种</h3>
+<p><em>(参考时间: 00:32:54)</em> 讲师在这里说明：本课本来已经录完了（都录到 101 集了），现在回来再加上这一节，因为单独一课讲还不如放在这。</p>
+<p>前面讲的四种，是<strong>日内龙一涨停 / 跟风涨停股，以及它们各自的可转债</strong>；而且只讲了<strong>涨停</strong>的情况：</p>
+<ul>
+<li>自然涨停启动，能不能跨一字；</li>
+<li>一字涨停启动，能不能跨一字。</li>
+</ul>
+<p>现在把<strong>一字跌停</strong>也加在这儿。这一节讨论的是<strong>第二天竞价</strong>、也就是下一天转债能不能高开的问题。</p>
+<h3 id="72-aa-bb">7.2 跌停侧的 Aa Bb 重新定义</h3>
+<p><em>(参考时间: 00:33:47)</em> 如果板块的龙一<strong>以一字跌停启动下跌</strong>，那么此时的 B 就不再是跟风涨停股，而应该是<strong>跟风跌停的股</strong>——被 A 带的跟风跌停股。</p>
+<p>那这个 B 肯定是<strong>自然跌停</strong>，不可能两个都一字跌停。它肯定是被龙一 A 给带的，因为龙一是一字跌停，所以 B 被它带跌停了。</p>
+<p><strong>为什么非得要求 B 跌停？</strong> 讲师的论证很直接：</p>
+<blockquote>
+<p>A 都一字跌停了，你 B 都没跌停，你是什么好小弟、好跟风？你跟他都没有关系吧！如果说龙一都一字跌停了，你都不下跌或者就跌一个点，那你俩关系就不是很近。</p>
+</blockquote>
+<p><em>(参考时间: 00:34:41)</em> 但要求可以放宽：<strong>如果 B 只跌 9 个点，也没啥，那也算可以</strong>——因为如果它有债、是<strong>人气债</strong>，也没问题。</p>
+<h3 id="73">7.3 一字跌停打开也是跨级别</h3>
+<p><em>(参考时间: 00:34:49)</em> 核心机制：下一天龙一 A <strong>一字跌停打开</strong>的时候，这个<strong>也算跨级别</strong>。一字跌停打开也是跨级别，那它也能带领整个板块<strong>往上抢竞价</strong>。</p>
+<p>所以：A 以一字跌停的方式启动（启动下跌），第二天竞价可以打开一字跌停，那第二天这个板块的<strong>竞价方向就是转强</strong>了，就是往上抢竞价了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[A 龙一：一字跌停启动下跌] --&gt; B[B 跟风跌停股：自然跌停]
+  A --&gt; N[第二天 A 一字跌停打开]
+  N --&gt; K[跨级别]
+  K --&gt; D[带动整个板块往上抢竞价 = 转强]
+  B --&gt; b[b 跟风跌停股的可转债]
+  D --&gt; b
+  b --&gt; R[第二天零盘高开]
+</code></pre></div>
+
+<h3 id="74-920">7.4 「抢竞价」只相对于 9:20 的价格</h3>
+<p><em>(参考时间: 00:35:19)</em> 这里必须澄清一个容易搞混的点：<strong>抢竞价只是相对于 9:15 到 9:20、也就是开盘前那一个方向</strong>。</p>
+<ul>
+<li>抢竞价的方向是 9:20 到 9:25 往上；</li>
+<li>但如果 9:20 的时候它开个 -4，抢到 -1，这算不算抢？<strong>也算抢</strong>；</li>
+<li>但是<strong>最后高开了吗？没有</strong>。</li>
+</ul>
+<p>所以「抢竞价」的准确含义是：<strong>9:25 的价格高于 9:20 的价格就可以了</strong>。讲师在 PPT 上也标了一下。</p>
+<h3 id="75-a-b">7.5 a 与 b：第二天零盘高开，第一天跳水</h3>
+<p><em>(参考时间: 00:36:06)</em> 先看 <strong>a（龙一的转债）</strong>：</p>
+<ul>
+<li>龙一是一字跌停，下一天竞价会<strong>打开一字跌停</strong>；</li>
+<li>所以它竞价方向肯定是<strong>抢</strong>；</li>
+<li><strong>a 会零盘高开</strong>。</li>
+</ul>
+<p>但是<strong>第一天盘中</strong>，因为散户不懂这个技术，所以 <strong>a 是跳水一天</strong>。</p>
+<p>再看 <strong>b（跟风跌停股的可转债）</strong>：</p>
+<ul>
+<li>因为龙一第二天竞价可以打开一字跌停，所以它带动这个板块竞价的方向<strong>往上抢</strong>；</li>
+<li>跟风跌停股的可转债<strong>也会零盘高开</strong>；</li>
+<li>但第一天盘中的散户不懂这个技术，所以<strong>它也会跳水一天</strong>，这个转债也跳一点。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_43.avif" alt="一字跌停启动：a 与 b 第二天零盘高开，第一天盘中跳水" loading="lazy">
+  <p class="video-caption">📷 一字跌停启动：a 与 b 第二天零盘高开，第一天盘中跳水<br><a href="local?t=2203" target="_blank" rel="noopener">回到原视频 (00:36:43)</a></p>
+</div>
+
+<h3 id="76">7.6 操作：尾盘之前买进去，吃第二天的零盘高开</h3>
+<p><em>(参考时间: 00:37:10)</em> 所以你能买的点就是——<strong>尾盘之前买进去，隔夜吃一个第二天的零盘高开</strong>。</p>
+<p>讲师特别提醒了一个必须避免的错误：</p>
+<blockquote>
+<p>这个是<strong>板块的龙一</strong>。你别拿一天白酒有一只股票一字跌停，你跑到医药去隔夜去了；或者说科技有一只股票一字跌停，你隔到新能源去了——你这不乱了吗？</p>
+</blockquote>
+<p>不过讲师也说这个很难错，因为毕竟是<strong>板块龙一一字跌停启动下跌</strong>，你隔的也是<strong>被这个龙一带着跟风跌停的股</strong>。</p>
+<h2 id="8-t">8 T 字板不算一字涨停 / 一字跌停</h2>
+<h3 id="81">8.1 两种容易混淆的形态</h3>
+<p><em>(参考时间: 00:37:47)</em> 讲师在 PPT 上另外摆出了<strong>两种形态</strong>：</p>
+<ol>
+<li><strong>T 字涨停</strong>；</li>
+<li><strong>倒 T 字跌停</strong>（从 T 字跌停到 T 字跌停）。</li>
+</ol>
+<p>这两个形态的共同点是：<strong>开盘价都是跌停和涨停</strong>，但是它们<strong>盘中打开过</strong>。所以这种形态你能把它算作一字跌停或者一字涨停吗？<strong>那肯定不行。</strong></p>
+<div class="highlight"><pre><span></span><code>graph LR
+  Y[一字涨停/一字跌停] --&gt; Y1[开盘就是涨停/跌停&lt;br/&gt;全天死死封住&lt;br/&gt;分时无上下引线]
+  T[T 字板] --&gt; T1[开盘是涨停/跌停&lt;br/&gt;但盘中打开过&lt;br/&gt;分时有引线]
+  T1 --&gt; T2[不算一字&lt;br/&gt;按正常涨停/跌停处理]
+</code></pre></div>
+
+<h3 id="82">8.2 案例：中国武夷</h3>
+<p><em>(参考时间: 00:38:07)</em> 以<strong>中国武夷</strong>为例，它正好骑在这两种形态上：</p>
+<ul>
+<li>这是一个 <strong>T 字涨停</strong>——你觉得这种 T 字涨停能当一字涨停吗？不能；</li>
+<li>后面还有一个<strong>倒 T 字跌停</strong>——能当一字跌停吗？肯定不能；</li>
+<li><strong>一字涨停是开盘涨停、全天都封得死死的</strong>；</li>
+<li>T 字涨停那个板很烂，下一天都一字跌停了——那是一字跌停吧。</li>
+</ul>
+<p>再看那个<strong>倒 T 字跌停</strong>：</p>
+<ul>
+<li>开盘价是跌停，但是你说它算一字跌停吗？<strong>不算</strong>；</li>
+<li>它只是一个<strong>正常的跌停</strong>，你可以理解为挺强的；</li>
+<li><strong>因为它分时有下引线</strong>——有下引线就说明它盘中到达过很低的地方，这种就不算一字涨停/跌停了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_30.avif" alt="中国武夷：T 字涨停与倒 T 字跌停都不算一字" loading="lazy">
+  <p class="video-caption">📷 中国武夷：T 字涨停与倒 T 字跌停都不算一字<br><a href="local?t=2310" target="_blank" rel="noopener">回到原视频 (00:38:30)</a></p>
+</div>
+
+<h3 id="83">8.3 正常跌停还要再分：缩量强、放量弱</h3>
+<p><em>(参考时间: 00:39:12)</em> 而且「很强的正常跌停」还得再分一下：</p>
+<table>
+<thead>
+<tr>
+<th>量能</th>
+<th>强度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>缩量</strong></td>
+<td>强</td>
+<td>筹码锁定好</td>
+</tr>
+<tr>
+<td><strong>放量</strong></td>
+<td>弱</td>
+<td>抛压重</td>
+</tr>
+</tbody>
+</table>
+<p>这个我们刚开始讲课、前几节就已经讲了。<strong>中国武夷</strong>这一个板，从量能看肯定是很大的——这么大的一个量，<strong>那很弱了</strong>，所以跌了。</p>
+<h3 id="84">8.4 反例：中天精装没跌 → 没有隔夜的资格</h3>
+<p><em>(参考时间: 00:39:43)</em> 很多同志说：中国武夷还要一字跌停了，那找找板块有没有其余的能跟风跌停的。</p>
+<p>中国武夷是哪一天跌停的？<strong>12 月 2 号</strong>。板块里有个<strong>中天精装</strong>有可转债——但是你看他跌了吗？<strong>他都没跌</strong>，他是个装修股。</p>
+<p>所以 <strong>12 月 2 号这一天你去隔中天转债那就没有意义</strong>——他都没有跟着中国武夷下跌。</p>
+<h3 id="85-b">8.5 案例：引力传媒 → 湖北广电 / 湖广转债（b 位置）</h3>
+<p><em>(参考时间: 00:40:24)</em> 再看<strong>引力传媒</strong>这个一字跌停：</p>
+<ul>
+<li>它的下一天肯定得打开了；</li>
+<li>传媒板块的<strong>湖北广电</strong>，它的<strong>湖广转债</strong>是不是跟着暴跌？而且 <strong>11 月 25 日</strong>我还跟着跌停了；</li>
+<li>那你现在它就是引力传媒的<strong>好小弟</strong>，那又是一个板块，跟得又死——还能被引力传媒给带一个正常跌停；</li>
+<li>那你就<strong>隔它的转债</strong>呀。</li>
+</ul>
+<p><em>(参考时间: 00:40:48)</em> 这样的话，<strong>湖广转债</strong>就是作为这个<strong>跟风跌停的股</strong>——湖北广电是个<strong>大 B</strong>，那这个<strong>小 b</strong> 就是湖广转债。那他在 11 月 25 号你去隔夜，下一天肯定能给你一个<strong>两三个点的高开</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_41_06.avif" alt="引力传媒一字跌停打开：湖北广电跟风跌停，湖广转债隔夜高开两三个点" loading="lazy">
+  <p class="video-caption">📷 引力传媒一字跌停打开：湖北广电跟风跌停，湖广转债隔夜高开两三个点<br><a href="local?t=2466" target="_blank" rel="noopener">回到原视频 (00:41:06)</a></p>
+</div>
+
+<p><em>(参考时间: 00:41:08)</em> 当然了，湖广这个债<strong>盘子有点大</strong>，所以高开幅度小一点。</p>
+<h3 id="86-a">8.6 案例：统一大市场 → 北部湾港（a 位置）</h3>
+<p><em>(参考时间: 00:41:18)</em> 上面举的是小 b 的例子，再举一个小 a 的例子：板块的龙一以一字跌停启动下跌，<strong>而且它还有可转债</strong>——那这个就更直接了。</p>
+<p><strong>统一大市场</strong>（4 月份炒的）：</p>
+<ul>
+<li>龙一就是<strong>北部湾港</strong>；</li>
+<li>结果它<strong>炸板了</strong>，4 月份，因为马上 4 月份要出业绩了，所以那个时候市场已经涨停板的溢价都不大了；</li>
+<li>它这一天又是<strong>尾盘炸板，炸得稀碎</strong>，所以它就开始<strong>一字跌停启动下跌</strong>；</li>
+<li>但是<strong>封单过于大了</strong>，尤其是这一天达到了 <strong>100 万手</strong>——10 块钱的股票 100 万手就是 <strong>10 个亿的封单</strong>，所以下一天也没人敢接。</li>
+</ul>
+<p><em>(参考时间: 00:42:07)</em> 那没有关系——<strong>你两个一字跌停，下一天肯定打开了</strong>。所以在 <strong>4 月 15 号</strong>（第二个一字跌停）进去，4 月 18 号打开：</p>
+<blockquote>
+<p>因为他是板块龙一，板块龙一的话，只要能打开一字跌停就 OK。</p>
+</blockquote>
+<p>而且这个是<strong>肯定能预判出来</strong>的——因为已经两个一字跌停了，不用担心了。所以 <strong>4 月 15 号进，吃一个零盘高开就可以，三个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_42_22.avif" alt="北部湾港两个一字跌停、第三个打开：4 月 15 号隔夜吃零盘高开 3 个点" loading="lazy">
+  <p class="video-caption">📷 北部湾港两个一字跌停、第三个打开：4 月 15 号隔夜吃零盘高开 3 个点<br><a href="local?t=2542" target="_blank" rel="noopener">回到原视频 (00:42:22)</a></p>
+</div>
+
+<h2 id="9">9 为什么只讲一字跌停这一种：其余三种跌停为什么不讲</h2>
+<h3 id="91">9.1 同学的疑问</h3>
+<p><em>(参考时间: 00:42:40)</em> 很多同志肯定会想：涨停的你讲了四种，跌停的你就讲了一种？讲师把这个原理讲透——<strong>因为这些跨级别能够带得动啊</strong>。</p>
+<h3 id="92">9.2 情况一：正常跌停 → 第二天一字跌停（亏死）</h3>
+<p><em>(参考时间: 00:43:26)</em> 假设 A 是<strong>正常跌停</strong>，你去隔夜。讲师反问：假如说这个 A 第二天<strong>一字跌停</strong>怎么办？</p>
+<ul>
+<li>那这个时候他都一字跌停了，<strong>板块肯定是砸竞价</strong>，方向就向下了；</li>
+<li>那你这个时候<strong>你就亏了</strong>。</li>
+</ul>
+<p>所以这一种<strong>有必要讨论吗？没有</strong>——因为你不但赚不到，还会亏死。</p>
+<h3 id="93">9.3 情况二：正常跌停 → 第二天不一字跌停（本来就应该）</h3>
+<p><em>(参考时间: 00:44:06)</em> 那假如他第一天正常跌停，第二天<strong>不一字跌停</strong>，那能不能高开？<strong>那也不一定啊。</strong></p>
+<ul>
+<li>他本身正常跌停就<strong>不是什么强的</strong>；</li>
+<li>他下一天不一字跌停，<strong>这不是应该的事吗</strong>？他正常跌停为什么就非得第二天下一天一字跌停？没有这个逻辑；</li>
+<li>他一字跌停<strong>只能说明那麻烦了</strong>——他本来正常的跌停，下跌还一字跌停，那板块都得被他往下带；</li>
+<li>但假如说他第二天不一字跌停，<strong>那也是正常的呀</strong>；</li>
+<li>你不能说就因为这个，就能导致整个板块往上抢竞价吧？<strong>也哪有这么好的事。</strong></li>
+</ul>
+<h3 id="94">9.4 情况三：一字跌停 → 一字跌停（没有变化）</h3>
+<p><em>(参考时间: 00:45:03)</em> 如果<strong>一字跌停到一字跌停</strong>，你有必要讨论吗？<strong>没有必要</strong>——他又没有变化。</p>
+<p>所以<strong>为什么只讨论这一种</strong>（龙一一字跌停启动下跌、下一天能打开）：</p>
+<table>
+<thead>
+<tr>
+<th>跌停形态</th>
+<th>第二天</th>
+<th>有没有必要讨论</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常跌停</td>
+<td>一字跌停</td>
+<td><strong>不讨论</strong></td>
+<td>板块砸竞价，<strong>你亏死</strong></td>
+</tr>
+<tr>
+<td>正常跌停</td>
+<td>不一字跌停</td>
+<td><strong>不讨论</strong></td>
+<td>这是<strong>应该的</strong>，没有跨级别</td>
+</tr>
+<tr>
+<td>一字跌停</td>
+<td>一字跌停</td>
+<td><strong>不讨论</strong></td>
+<td><strong>没有变化</strong>，不是跨级别</td>
+</tr>
+<tr>
+<td><strong>一字跌停</strong></td>
+<td><strong>打开</strong></td>
+<td><strong>只讨论这一种</strong></td>
+<td><strong>跨级别</strong>，带动板块抢竞价</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-k">9.5 关键：分时抢竞价 ≠ K 线级别跨级别</h3>
+<p><em>(参考时间: 00:45:35)</em> 接着有同志会追问：那假如他第一天是个正常跌停，第二天 9:20 分的时候他的竞价可能在 <strong>-7%</strong>，然后从 9:20 开始往上抢，抢到 9:25 发现最后低开了可能 <strong>-4.5</strong>——那这个<strong>也算强竞价</strong>吧？他的转债能不能高开？</p>
+<p>讲师的回答是：<strong>高开能高开几个点呢？</strong> 你说这个正常跌停的股票，他下一天开个低开这个正常吧？<strong>这很正常。</strong></p>
+<ul>
+<li>虽然是从 -7 抢到 -4.5 的，但是这是很正常的一件事；</li>
+<li>就是说这个是<strong>大家都知道的事情</strong>，大家都明白，炒股的人谁不知道这个；</li>
+<li>你仅凭这一个能把转债抢高开？<strong>这个不至于。</strong></li>
+</ul>
+<p><em>(参考时间: 00:46:52)</em> 他最后这个转债竞价的方向肯定是往上的，<strong>但是因为这个没有力度，它没有跨级别</strong>。所以到最后，转债<strong>即使高开或者低开也好，都是很小的幅度</strong>——0.5、甚至 1，你别管正的还是负的，他<strong>没有力度</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  P1[分时级别的变化&lt;br/&gt;正常跌停 -7% 抢到 -4.5%] --&gt; Q1[方向确实向上]
+  Q1 --&gt; R1[但大家都知道了&lt;br/&gt;没有力度&lt;br/&gt;不是跨级别]
+  R1 --&gt; S1[转债高开/低开&lt;br/&gt;幅度只有 0.5~1 个点]
+  P2[K 线级别的跨越&lt;br/&gt;一字跌停 → 打开] --&gt; Q2[跨级别]
+  Q2 --&gt; R2[有力度&lt;br/&gt;带动整个板块抢/砸竞价]
+  R2 --&gt; S2[转债高开&lt;br/&gt;两三个点甚至更多]
+</code></pre></div>
+
+<h3 id="96-k">9.6 「力度」从哪里来：K 线级别的跨越</h3>
+<p><em>(参考时间: 00:47:32)</em> 讲师的原话值得整段记住：</p>
+<blockquote>
+<p>如果说是<strong>一字跌停能打开</strong>，那这个是直接 <strong>K 线级别</strong>的，它跨级别了。所以你是只看了<strong>分时的一个变化</strong>——一个跌停股可能下一天 -7，最后低开抢到 -4.5，它的方向确实是往上的，但是这个是大家都知道的事情。<strong>但是你没有看真正有强度的</strong>——导致这种强竞价、砸竞价的原因，是 <strong>K 线级别的跨越</strong>导致的才有强度嘛。<strong>我们要的是有强度的这种。</strong></p>
+</blockquote>
+<ul>
+<li><strong>正常跌停跨到一字跌停</strong>、<strong>一字跌停跨到正常</strong>，这两个跨级别是龙头；</li>
+<li>K 线级别跨级别导致的板块强竞价、砸竞价，转弱或转强竞价方向；</li>
+<li>所以分时那个变化<strong>力度真的一点都没有</strong>，你最后隔的话<strong>没有啥用的</strong>；</li>
+<li>但是 K 线级别的这种跨越，它的跨级别导致的这种是<strong>非常有力度的</strong>。</li>
+</ul>
+<h3 id="97">9.7 案例：引力传媒打开，整个板块的转债都高开</h3>
+<p><em>(参考时间: 00:48:45)</em> 还是用<strong>引力传媒</strong>举例。引力传媒一字要打开了，下一天你看——<strong>不只是湖北广电，他整个板块的转债都是高开的</strong>：</p>
+<ul>
+<li><strong>湖广转债</strong>：11 月 25 号你隔，下一天高开也得有<strong>小三个点</strong>；</li>
+<li><strong>其他传媒板块的转债</strong>（如集市转债）：同样能高开。</li>
+</ul>
+<p><strong>这个力度是很大的</strong>——它不只是说湖北广电一个人。引力传媒一打开，是能导致<strong>整个板块的股票竞价都能往上抢</strong>：可能这个湖北广电本来开个 -7 的竞价，最后能抢到 -2、-3。这种力度就很强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_49_06.avif" alt="引力传媒一字跌停打开：整个传媒板块的转债都高开" loading="lazy">
+  <p class="video-caption">📷 引力传媒一字跌停打开：整个传媒板块的转债都高开<br><a href="local?t=2946" target="_blank" rel="noopener">回到原视频 (00:49:06)</a></p>
+</div>
+
+<h3 id="98">9.8 反过来：正常跌停抢出高开，原因可能根本不在它</h3>
+<p><em>(参考时间: 00:49:33)</em> 然后你如果是那种<strong>纯自然跌停</strong>，你又想搏一个高开——刚才讲的你会发现，哎他现在连抢了个高开可能一个点。讲师提醒：</p>
+<blockquote>
+<p>我给你讲，<strong>说不定是因为没股涨了影响的呢？说不定是因为板块有利好影响的呢？</strong></p>
+</blockquote>
+<p>这个不是说因为他一个正常跌停、下一天正常跌停的股方向往上——<strong>他这个力度是不够的</strong>，最后导致这个结果的原因可能是<strong>各种各样的</strong>。</p>
+<h2 id="10">10 如果非要做正常跌停的隔夜：要判断三件事</h2>
+<h3 id="101">10.1 原因一：板块确实超跌了</h3>
+<p><em>(参考时间: 00:50:03)</em> 讲师举了另一个可能的原因：一个板块<strong>确实超跌了</strong>，下一天这个板块是因为超跌太多，最后板块抢竞价强了——<strong>那这个时候其实跟跌不跌停就没有关系了</strong>。</p>
+<ul>
+<li>这是因为<strong>板块</strong>确实超跌了；</li>
+<li>活跃板块下一天可能竞价转强——因为这个活跃板块肯定是<strong>主线级别</strong>的，它竞价转强是<strong>板块的原因</strong>；</li>
+<li>靠的就是板块的<strong>板块性</strong>、弹性、是不是当下热点。</li>
+</ul>
+<p>你还得判断一堆——<strong>你有必要吗？</strong> 说白了，<strong>这个很需要火候</strong>。</p>
+<h3 id="102">10.2 最简单的路径：一字跌停打开，纯技术性</h3>
+<p><em>(参考时间: 00:51:02)</em> 对比之下：</p>
+<blockquote>
+<p>也就是说你最简单的就是前面五种。这个他既然是<strong>一字跌停</strong>，他只要能<strong>打开</strong>就 OK 了——这个就<strong>纯技术性</strong>的。你也不用看这个板块到底咋样、是不是热点，你不用管那些。只要能符合，那肯定技术性的，它 <strong>K 线级别的跨越</strong>，这<strong>纯技术</strong>。</p>
+</blockquote>
+<h3 id="103">10.3 三件事：超跌程度、前一天盘中弱、板块活跃</h3>
+<p><em>(参考时间: 00:51:22)</em> 但如果你非得想做那种<strong>自然跌停</strong>的隔夜，你还要多考虑点：</p>
+<blockquote>
+<p>说白了，影响的就是<strong>这三个</strong>，而不是说因为它最后这个竞价强的那个原因。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>影响因素</th>
+<th>内容</th>
+<th>判断难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 板块超跌程度</td>
+<td>假设忽略没股、忽略板块利好，转债能不能高开<strong>完全取决于这个板块超跌的程度</strong></td>
+<td>高</td>
+</tr>
+<tr>
+<td>② 前一天盘中太弱</td>
+<td>盘中越弱，第二天越容易抢</td>
+<td>中</td>
+</tr>
+<tr>
+<td>③ 板块性质</td>
+<td>是不是<strong>当下最活跃</strong>的板块、主线级别</td>
+<td>高</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:52:17)</em> 讲师的评价：<strong>这个不靠谱的，你很需要火候</strong>。也就是说，你要能纯从这个板块的超跌程度、包括板块是当下最活跃的这些性质，<strong>直接预判出来这个板块下一天能抢竞价</strong>——而不是用<strong>跨级别</strong>这种纯技术性的、很硬的东西。</p>
+<p>跨级别这个<strong>特别硬</strong>；但正常跌停<strong>很软</strong>。</p>
+<h3 id="104">10.4 关键结论：正常跌停的隔夜，跟跌不跌停没关系</h3>
+<p><em>(参考时间: 00:52:42)</em> 所以这里有一个看起来矛盾、但逻辑上必然的结论：</p>
+<blockquote>
+<p>你如果是正常跌停，你去隔夜它的转债，你最后是看<strong>板块</strong>——那说白了就跟他<strong>跌不跌停没有关系了</strong>。只要你能判断出来这个板块下一天能抢，<strong>他不跌停又怎么样呢</strong>？</p>
+</blockquote>
+<p>所以<strong>正常跌停并不是你隔夜的一个原因</strong>。它的正确用法是反过来的：</p>
+<ul>
+<li>如果你发现这个板块<strong>确实超跌了</strong>、跌得很惨，下一天板块能够抢竞价；</li>
+<li>然后此时<strong>正好</strong>前一天有个跌停的这个债——那还行，你选他的话他高开的会多一点；</li>
+<li>因为他前一天能跌停，说明他<strong>波动比较大</strong>，下一天抢竞价抢得也会比较强。</li>
+</ul>
+<h3 id="105-k">10.5 「领跌的龙一」与 K 线级别跨越的缺失</h3>
+<p><em>(参考时间: 00:53:25)</em> 讲师再次强调画面上标注的 A 是龙头：<strong>A 是龙一，一个板块的龙一</strong>——</p>
+<blockquote>
+<p>他都是正常跌停，就是<strong>领跌的那个龙一</strong>才是正常跌停，也就是板块<strong>没有一字跌停</strong>的这种情况。那你说白了你就不能纯判断了——因为他板块<strong>没有跨级别的 K 线</strong>，得一字跌停下一天打开才是跨级别。</p>
+</blockquote>
+<ul>
+<li>正常跌停的话，他下一天如果开个<strong>一字跌停</strong>，那他反而<strong>降级别</strong>了——那么更亏死；</li>
+<li>但第二天<strong>不一字跌停</strong>，这也是他应该的，这正常的；</li>
+<li>所以这个<strong>不行</strong>啊——你如果最后隔的话，你只有这一个原因，也就是板块确实超跌。</li>
+</ul>
+<h3 id="106">10.6 案例：顺周期板块超跌三天</h3>
+<p><em>(参考时间: 00:54:17)</em> 讲师举了一个顺周期的例子：</p>
+<ul>
+<li>原来 9 月份的时候，当时是<strong>超跌</strong>，跌了三天，<strong>连跌了三天</strong>；</li>
+<li>那这一天就说明跌得非常多了，下一天竞价可能这个板块会<strong>转强一下</strong>；</li>
+<li>确实跌太多了——这个时候竞价下一天就强了，<strong>正股都强了三四个点、四五个点</strong>。</li>
+</ul>
+<p>所以这种情况是：一般<strong>跌了几天了</strong>才会出现这种情况。</p>
+<h3 id="107">10.7 案例：江车电机（超跌但没跌停）</h3>
+<p><em>(参考时间: 00:56:20)</em> 讲师再举了一个更极端的例子——<strong>江车电机</strong>：</p>
+<ul>
+<li>确实<strong>超跌三天</strong>；</li>
+<li>你看他这一天<strong>也没有跌停</strong>，但他确实超跌了；</li>
+<li>作为一个<strong>活跃的板块</strong>，可能晚上稍微想一想，下一天又开始抢。</li>
+</ul>
+<p>所以这种是需要<strong>主观预判</strong>的，也就是很需要经验——你才能判断出来这个板块他到底超跌的火候怎么样，下一天板块能不能整个竞价转强、特别强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_56_28.avif" alt="超跌三天的活跃板块：没有跌停，下一天竞价同样转强" loading="lazy">
+  <p class="video-caption">📷 超跌三天的活跃板块：没有跌停，下一天竞价同样转强<br><a href="local?t=3388" target="_blank" rel="noopener">回到原视频 (00:56:28)</a></p>
+</div>
+
+<h3 id="108">10.8 全课收尾：五种技术性隔夜 + 主观预判</h3>
+<p><em>(参考时间: 00:56:46)</em> 讲师的最后一段话把整节课的结构定了下来：</p>
+<blockquote>
+<p>所以这样的话，我们就已经把所有的<strong>涨停、跌停</strong>，所有的这种可转债的隔夜的情况，都已经讲完了。</p>
+</blockquote>
+<ul>
+<li><strong>五种纯技术性隔夜</strong>：前面讲的涨停四种 + 一字跌停打开这一种。判据都是<strong>跨级别</strong>——硬条件，不用看板块性质；</li>
+<li><strong>一种主观预判</strong>：正常跌停（或没跌停）的超跌板块隔夜。靠的是<strong>超跌程度 + 前一天盘中弱 + 板块活跃</strong>这三件事，需要火候，而且<strong>跟跌不跌停没关系</strong>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>隔夜类型</th>
+<th>判据</th>
+<th>硬度</th>
+<th>需要看板块吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然涨停启动，龙一能开一字</td>
+<td>跨级别</td>
+<td>硬</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>自然涨停启动，龙一开不了一字</td>
+<td>无跨级别（避开）</td>
+<td>硬</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>一字涨停启动，龙一维持同强度一字</td>
+<td>延续</td>
+<td>硬</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>一字涨停启动，跟风股靠自己</td>
+<td>跟风股自己跨级别</td>
+<td>硬</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td><strong>一字跌停启动，第二天打开</strong></td>
+<td><strong>跨级别</strong></td>
+<td><strong>硬</strong></td>
+<td><strong>不需要</strong></td>
+</tr>
+<tr>
+<td>正常跌停 / 超跌板块</td>
+<td>板块超跌 + 活跃</td>
+<td><strong>软</strong></td>
+<td><strong>必须，且很需要火候</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:56:55)</em> 结尾讲师这样讲：</p>
+<blockquote>
+<p>你就一年啊，等几十个点，拿这个隔夜。只要你学的好一点点，这个很轻松的，一点都不难。</p>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

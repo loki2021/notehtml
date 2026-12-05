@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可转债高开的钥匙：正股竞价转强与板块龙位</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">可转债高开的钥匙：正股竞价转强与板块龙位</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：93 word答疑今天的药盘龙 （可以先看这个）</li>
+<li><strong>视频时长</strong>：00:28:55</li>
+<li><strong>核心内容</strong>：以 12 月 12 日盘龙、迪龙、英特三只涨停债为例，拆解「可转债能否高开只取决于正股在 9:20–9:25 能否竞价转强」这一条主线；并延伸答疑了宜昌集团与泰林转债的周末发酵、胜蓝等独立「炒壳」债、蓝盾的长期问题，以及万孚、尚荣、润达三段利好剧本。</li>
+<li><strong>编者说明</strong>：字幕为 ASR 语音识别，个股与术语已按画面文字校正——「易昌集团」应为<strong>宜昌集团</strong>、「太零转债」应为<strong>泰林转债</strong>、「胜路/圣路/胜露/温胜路」应为<strong>盛路转债（盛路通信）</strong>、「异力/易丽」应为<strong>溢利转债</strong>、「精锐」应为<strong>精锻转债</strong>、「上荣/上容」应为<strong>尚荣转债</strong>、「迪笼/笛笼」应为<strong>迪龙转债</strong>、「中天经装」应为<strong>中天精装</strong>、「一家绿/一加率」应为<strong>溢价率</strong>、「腰寨/腰债」应为<strong>妖债</strong>、「龙A/龙温」应为<strong>龙N</strong>、「转墙/转抢」应为<strong>转强</strong>、「净价/仅价/政股/正骨/证股」应为<strong>竞价 / 正股</strong>、「封胆/风胆」应为<strong>封单</strong>、「梯队」即<strong>梯队股</strong>、「童话顺」应为<strong>同花顺</strong>、「韭菜公社」即<strong>韭菜公社</strong>、「割局」应为<strong>格局</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">三个提问，三个层次</a></li>
+<li><a href="#2">三个问题各自停留在哪一层</a></li>
+<li><a href="#3">核心命题：转债高开只看正股竞价</a></li>
+<li><a href="#4-n">盘龙是龙N：别看自己，看大哥</a></li>
+<li><a href="#5-10">盘中何时才能确定：从 10 点半到午后</a></li>
+<li><a href="#6">广义：肉都在日内</a></li>
+<li><a href="#7">涨停债笔记：溢价率、规模、封单都不是主要问题</a></li>
+<li><a href="#8">隔夜赚的是什么钱</a></li>
+<li><a href="#9">迪龙：没有大哥，只能靠自己</a></li>
+<li><a href="#10">英特：正股太边缘，溢价率再低也没用</a></li>
+<li><a href="#11">隔夜的底气从哪来：离大哥有多近</a></li>
+<li><a href="#12">第二个问题：宜昌集团与泰林转债的周末发酵</a></li>
+<li><a href="#13">第三个问题：胜蓝这类「炒壳」妖债跟正股无关</a></li>
+<li><a href="#14-5-9">第四个问题：正股只高开 5 个点，转债为什么高开 9 个点</a></li>
+<li><a href="#15">第五个问题：蓝盾能不能做长期</a></li>
+<li><a href="#16">第六个问题：万孚这一段你有记忆吗</a></li>
+<li><a href="#17-5-6">第七个问题：尚荣 5 月 6 日——韭菜公社周五发，周五涨</a></li>
+<li><a href="#18-16">润达：同一天同一套剧本，润达转债高开 16 个点</a></li>
+<li><a href="#19">妖债不用看溢价率</a></li>
+<li><a href="#20">全课收束：跟风股的竞价转强，只看大哥</a></li>
+<li><a href="#_3">全书要点回顾</a></li>
+</ol>
+<h2 id="1">1 三个提问，三个层次</h2>
+<p>这一节答疑的起点，是学员在群里贴出来的三个关于盘龙转债的问题。讲师开门第一句话是带着点意外的：「盘龙，我是真的没想到这么多人问，这不是就课堂里的东西吗？多简单一个东西啊。」——在他看来，这三个问题对应的都是前面课堂已经反复讲过的基础逻辑。</p>
+<p>屏幕上列出的三个问题是这样的：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_15.avif" alt="答疑文档第 45 条：三个提问与讲师对三只涨停债的初步判断" loading="lazy">
+  <p class="video-caption">📷 答疑文档第 45 条：三个提问与讲师对三只涨停债的初步判断<br><a href="local?t=15" target="_blank" rel="noopener">回到原视频 (00:00:15)</a></p>
+</div>
+
+<ul>
+<li><strong>①</strong> 桃哥，大家尾盘都去盘龙债，正股封单反而减少很多，但是有超越自身厉害、板块比较厉害，大家看好明天竞价预期，这样理解吧？</li>
+<li><strong>②</strong> 桃哥，为啥盘龙转债溢价率 30 多，今天涨得这么好啊？反而英特转债，溢价率低涨的却不多，是因为知名度吗，还是因为规模啊？</li>
+<li><strong>③</strong> 12 月 12 日，涨停债有 3 个：盘龙、迪龙、英特。看正股强势程度，英特盘龙是缩量涨停，迪龙是放量。看正股封单应该是迪龙和英特比盘龙强。预期明天三只股票都会高开，三只转债明天应该都会临盘高开，那么转债尾盘都会拉，正股位置都不算太高还可以尝试隔夜。但是为啥尾盘 3 个债拉升的幅度差异这么大，盘龙迪龙这么猛，英特就很菜鸡，是板块情绪的原因吗？看盘子的话，盘龙、迪龙确实小一些，但是看溢价率的话，英特应该还好一些。</li>
+</ul>
+<h2 id="2">2 三个问题各自停留在哪一层</h2>
+<p>讲师对这三个问题的评价，是按「有没有跳出个股自身」来分级的。</p>
+<p><strong>第一个问题问得稍靠谱一点。</strong> 它的价值在于「起码考虑到这个非板、非它个股自身的了」——提问者已经意识到，盘龙正股的封单变化不足以解释转债的表现，因为还有比盘龙更强的外部力量在起作用，也就是「他大哥」。</p>
+<p><strong>第二个问题只停留在转债层面。</strong> 它的视角是「溢价率、规模」，完全是转债自身的参数，没有往正股那头想。</p>
+<p><strong>第三个问题只停留在正股自身。</strong> 缩量还是放量、封单多少、预期正股明天怎么样——看的全是盘龙这一只股票的自身状态，仍然是「只考虑了个股」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="讲师在文档里逐条标注三个问题各自的分析层次" loading="lazy">
+  <p class="video-caption">📷 讲师在文档里逐条标注三个问题各自的分析层次<br><a href="local?t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>那么「这三个盘子差异那么大，是板块情绪问题吗」这一问又该怎么回答？讲师的结论是：<strong>都对，但都不够。</strong></p>
+<blockquote>
+<p>你就都该考虑。溢价率该考虑，可转债的规模该考虑吧，该。</p>
+</blockquote>
+<p>问题在于，这些都不是主要矛盾。讲师给出的排序非常明确：</p>
+<blockquote>
+<p>我们可转债首先是跟谁？是跟正股啊。可转债的一溢价率、规模我们大概了解一下就可以了。这几个都不大，规模都不大，都没有 10 个亿、5 个亿的吧，基本都是两三四个亿。</p>
+</blockquote>
+<p>而溢价率这一项，盘龙虽然略高一点，但「盘龙是妖债」，这个特性本身就把它的高溢价抵消掉了。所以真正的钥匙不在转债的参数表里，而在正股身上——屏幕上三行字被单独列出来：<strong>盘龙、迪龙、英特</strong>，讲师要大家先把这三只正股看明白。</p>
+<h2 id="3">3 核心命题：转债高开只看正股竞价</h2>
+<p>讲师先把最要紧的一句话写在了文档里，用红字标出：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_05.avif" alt="核心命题：可转债能不能高开，取决于正股能不能竞价转强" loading="lazy">
+  <p class="video-caption">📷 核心命题：可转债能不能高开，取决于正股能不能竞价转强<br><a href="local?t=185" target="_blank" rel="noopener">回到原视频 (00:03:05)</a></p>
+</div>
+
+<blockquote>
+<p><strong>可转债能不能高开，取决于正股能不能竞价（9:20–9:25）转强（散户抢竞价）。</strong></p>
+</blockquote>
+<p>这句话里的每一个词都要抠清楚。<strong>竞价</strong>指的是 9:20 到 9:25 这一段集合竞价的最后五分钟；<strong>转强</strong>的意思是「有人抢竞价」——注意抢的主体是<strong>散户</strong>，讲师反复强调「散户是抢竞价的」。只有正股在这五分钟里被人往上抢，转债才可能高开。</p>
+<p>讲师用反问的方式确认这条逻辑：</p>
+<blockquote>
+<p>所以转债能不能高开，完全就取决于正股能不能竞价转强，散户抢竞价，对吧。所以正股的竞价转强才是这个转债能不能高开的关键嘛。</p>
+</blockquote>
+<p>顺着这条链往下走，问题就自然换了一个：不是「盘龙债怎么样」，而是「<strong>盘龙能不能竞价转强</strong>」。而要回答这个问题，第一步居然不是看盘龙自己。</p>
+<h2 id="4-n">4 盘龙是龙N：别看自己，看大哥</h2>
+<p>盘龙在医药板块里排第几？讲师的回答是：<strong>很龙N，天天是龙N。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_15.avif" alt="盘龙在板块中的位置：补涨龙精华与新华，港股 60 个点" loading="lazy">
+  <p class="video-caption">📷 盘龙在板块中的位置：补涨龙精华与新华，港股 60 个点<br><a href="local?t=255" target="_blank" rel="noopener">回到原视频 (00:04:15)</a></p>
+</div>
+
+<p>因为它前面有一个<strong>补涨龙——精华</strong>。精华的逻辑是<strong>柴胡</strong>，讲师点出这条线索：「他不是周末、每一次到周末，这个药的逻辑就出来了。」柴胡是一个题材，精华有柴胡。另一个是<strong>新华</strong>，新华「就不用讲了」，因为新华的港股已经涨得不成样子，而且新华身上有很多概念。</p>
+<p>关键在于这两条龙怎么样。讲师在这里给出了一条他自己认为最重要的操作纪律：</p>
+<blockquote>
+<p>因为你作为龙N的话，你就别看自己了。你这个时候完全取决于你大哥怎么样。你大哥不行的话，你行，竞价也得转弱；如果说大哥行，哪怕你不行，你的竞价也是转强的。这个逻辑一定要懂啊。</p>
+</blockquote>
+<p>他用一个极具体的盘口场景把这个道理讲透：<strong>大哥顶不顶得住</strong>。看大哥 9:20、9:25 那个一字是不是破板了——如果大哥从自然涨停变成开不出一字，那个位置竞价就转弱了，「你觉得你自己能顶得住？」反过来：</p>
+<blockquote>
+<p>如果说大哥顶死个一字，从一个自然涨停到一字，那你想想，他们买不到你大哥，不就来买你了。那你竞价就转强呗。</p>
+</blockquote>
+<p>于是问题落到「他大哥行吗」上。讲师的判断是：<strong>他大哥太行了。</strong></p>
+<ul>
+<li><strong>精华</strong>：补涨龙，本来一直没涨，现在轮到它补涨了，而且是「直接秒板」，这种太明显了，「跟太龙他们一样了」，明天肯定开一字。</li>
+<li><strong>新华</strong>：是一个缩量，切出来量一看就明白，「他这么大的一个缩量」，关键是港股涨那么多——讲师给出的数字是<strong>港股 60 个点</strong>——所以新华明天基本也是一字。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_10.avif" alt="明天精华、新华双一字，买不到他俩就抢盘龙竞价" loading="lazy">
+  <p class="video-caption">📷 明天精华、新华双一字，买不到他俩就抢盘龙竞价<br><a href="local?t=370" target="_blank" rel="noopener">回到原视频 (00:06:10)</a></p>
+</div>
+
+<p>两条龙明天双一字，结论就自动生成了：</p>
+<blockquote>
+<p>明天精华和新华双一字，买不到这个、他俩，那不就来买这个，那不就 9:20 到 9:25 那肯定来买这个盘龙啊，那不就竞价转强了吗。那这样的话他的转债肯定有一个很大的确定性啊，就起码不低开吧。</p>
+</blockquote>
+<p>由此推出一条很反直觉的结论：<strong>今天顶多高都无所谓，明天的竞价还是安全的。</strong>因为安全垫来自精华和新华这两个大哥，而不是来自盘龙今天自己的涨幅。</p>
+<h2 id="5-10">5 盘中何时才能确定：从 10 点半到午后</h2>
+<p>这一节最容易被忽略、也最关键：上面这套判断<strong>不是开盘就能下的</strong>，它是在盘中一点点长出来的。讲师诚实地还原了自己的认知过程。</p>
+<p>新华一开始板死了，谁都确定不了它明天能不能开一字；精华也一样，「我就知道他是补涨龙的话，他能不能开一字我也得看一会，他别炸了呀」。真正让判断落地的，是两个盘中信号：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_40.avif" alt="后排在港股与涨停家数配合下，才确认精华是医药最强的卡位龙" loading="lazy">
+  <p class="video-caption">📷 后排在港股与涨停家数配合下，才确认精华是医药最强的卡位龙<br><a href="local?t=460" target="_blank" rel="noopener">回到原视频 (00:07:40)</a></p>
+</div>
+
+<ol>
+<li><strong>港股的涨幅</strong>：新华对应的港股涨到三四十个点、后来快 50 个点，港股这条线索给了新华一个外部锚。</li>
+<li><strong>后排的涨停家数</strong>：医药后排「已经不知道有多少个涨停了」。</li>
+</ol>
+<p>两个信号同时出现，「这个精华作为一个补涨龙就已经很确定了」，讲师把它定性为<strong>日内的卡位龙、医药最强的一个卡位龙</strong>，于是「这个一字基本稳了」。</p>
+<p>盘龙转债日内那 18 个点的拉升，就是在这个认知形成之后才发生的：</p>
+<blockquote>
+<p>所以这个盘龙转债是从后面才确定的。本身的话这个盘龙就有点妖性的，他一开始不行的。你记住 10 点半的时候大家都不确定的，是后面大家确定拉了一波。</p>
+</blockquote>
+<p>时间线被讲师明确切成了三段：</p>
+<ul>
+<li><strong>10 点半之前</strong>：盘龙九点四五十上板的时候，「我也看不出来」，资金也不敢上；</li>
+<li><strong>之后</strong>：看到新华的港股涨了那么多、后排医药又有很多涨停，才觉得「那就很稳了」；</li>
+<li><strong>午后</strong>：「其实那个新华都，港股都 50 个点了快，这个基本就是这个局的话，你就可以格局了，因为会有懂的资金来顶的。」</li>
+</ul>
+<p>盘龙的日内走势也印证了这个节奏——从 7 个点拉到 18 个点，「上午十点半以前动了嘛，都没那么动」。资金看的是同一套逻辑，确认了才进来。</p>
+<h2 id="6">6 广义：肉都在日内</h2>
+<p>把上面这套结构抽象一下，就是讲师反复强调的「<strong>广义</strong>」情形：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="盘龙作为板块跟风后排的广义情形：大哥开一字则日内拉得离谱" loading="lazy">
+  <p class="video-caption">📷 盘龙作为板块跟风后排的广义情形：大哥开一字则日内拉得离谱<br><a href="local?t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<blockquote>
+<p>他作为一个板块里的跟风后排，他不是龙一。这种情况你要看着大哥能不能开一字。如果能的话，那就是广义了。什么意思，就是今天日内会涨很多，今天日内他的转债会涨很多，下一天能保证不低开。</p>
+</blockquote>
+<p>所以「广义的肉都在日内」，日内拉得很离谱。讲师特意强调这套东西他「已经讲了多少遍了，这是第三遍还是第四遍了」，并且不客气地指出：</p>
+<blockquote>
+<p>你现在这个我再讲一遍，你可转债玩得不好，存在你股票不行，你根本不会分析。这跟可转债有什么关系？</p>
+</blockquote>
+<p>可转债在这里的角色被彻底降级——<strong>它只是预判正股用的一个东西</strong>：</p>
+<blockquote>
+<p>可转债只不过是预判正股用的一个东西，对不对。而这些跟风能不能涨，完全也是看大哥呀，他们也是在预判的大哥嘛。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_20.avif" alt="龙一的判断与龙N的判断，规则其实只有两行" loading="lazy">
+  <p class="video-caption">📷 龙一的判断与龙N的判断，规则其实只有两行<br><a href="local?t=680" target="_blank" rel="noopener">回到原视频 (00:11:20)</a></p>
+</div>
+
+<p>于是整套判断规则被压缩成两行字，讲师写在文档里：</p>
+<ul>
+<li><strong>正股是龙一</strong>：那就看它自己能不能开一字——「龙一必须要开一字了」；</li>
+<li><strong>正股不是龙一</strong>：那就看它大哥能不能开一字——「反正这个板块总得有个开一字的，他能带起来，还能带一个转强。要不然就得发利好。」</li>
+</ul>
+<p>并且把「跟风股竞价能否转强」的两种结果写成了对照：</p>
+<blockquote>
+<p>大哥不行（自然涨停，下一天开不出一字），跟风股第二天竞价转弱。
+大哥行（自然涨停跨一字），跟风股第二天竞价转强。</p>
+</blockquote>
+<p>讲师还补了一个盘口细节来解释「转弱」是怎么发生的：竞价本来在 9:15 分是一字，「到了 9:20 分就封不住了，你说谁还玩？都想着跑」。反过来，如果能跨个一字、封单挺大，「大家都会来抢，竞价就会转强」。<strong>「这个就没有第二种可能」，不会说平开的</strong>——「基本上 9 点 20 以前，那个竞价都是顶得弱，但是到了 9 点 20，有些就顶不住了。」</p>
+<h2 id="7">7 涨停债笔记：溢价率、规模、封单都不是主要问题</h2>
+<p>讲到这里，讲师把「涨停债」这一行单独用红字标了出来，因为涨停债的波动更大一些，需要单独留意。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="涨停债被单独标红：可转债高开只看正股竞价" loading="lazy">
+  <p class="video-caption">📷 涨停债被单独标红：可转债高开只看正股竞价<br><a href="local?t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>回到群里那三个问题。第一个问题里那句「正股封单反而减少很多」，在讲师看来完全不是问题：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_10.avif" alt="盘龙正股封单只剩一万手、五千手，并不重要" loading="lazy">
+  <p class="video-caption">📷 盘龙正股封单只剩一万手、五千手，并不重要<br><a href="local?t=850" target="_blank" rel="noopener">回到原视频 (00:14:10)</a></p>
+</div>
+
+<blockquote>
+<p>他封单他就剩一万手、五千手，有很重要吗？不重要啊。这要看精华和新华的。精华新华双一字，盘龙一样能竞价转强。</p>
+</blockquote>
+<p>第二个问题里的溢价率与规模，对盘龙同样没有必要考虑：</p>
+<blockquote>
+<p>可转债的溢价率、规模，对于盘龙你没有必要考虑，盘龙本身盘子就小。</p>
+</blockquote>
+<p>讲师的措辞是留了余地的——「不是说 不让你考虑溢价率、规模，他也肯定是有用的。你规模极大也没有用，对吧；溢价率很高，肯定也受影响。但是呢，他大哥太猛了。」在两个大哥足够强的情况下，参数层面的瑕疵就被覆盖掉了。</p>
+<p>这一节最后被总结成一句话，也是整节课最凝练的一句：</p>
+<blockquote>
+<p><strong>可转债能不能高开，完全就是这个正股竞价若转强还是转弱——也就是散户能来不来抢，是抢还是砸，完全取决于他正股的竞价怎么样。</strong>正股要是抢竞价往上抢，那转债也自然往上抢；正股要是竞价往下砸，转债也肯定往下砸。</p>
+</blockquote>
+<h2 id="8">8 隔夜赚的是什么钱</h2>
+<p>顺着上一节往下问一个更本质的问题：<strong>你隔夜，你挣的是什么钱？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_50.avif" alt="隔夜的利润来源：正股竞价能否再转强" loading="lazy">
+  <p class="video-caption">📷 隔夜的利润来源：正股竞价能否再转强<br><a href="local?t=890" target="_blank" rel="noopener">回到原视频 (00:14:50)</a></p>
+</div>
+
+<p>讲师的答案很干脆：</p>
+<blockquote>
+<p>转债的利润，你看你隔夜你挣了什么钱，就是这个能不能转强的钱。他不是别的钱，他就是能不能转强的一个钱。</p>
+</blockquote>
+<p>理由在于可转债的价格本身已经包含了预期：</p>
+<blockquote>
+<p>因为可转债本身就已经对于下一天有一个正常的预判了。他本身就把正股下一天的情况预判了一些。但是如果这个正股竞价还能再转强，转债才能高开；如果这个正股它不能竞价转强，转债自然是低开的。</p>
+</blockquote>
+<p>也正因为如此，散户的水平并不需要高估——<strong>这是一次「欺负散户不懂」的套利</strong>：</p>
+<blockquote>
+<p>你也不用过度高估散户的水平。明天你看什么？精华和新华只要开个一字，散户肯定来抢盘龙正股，然后这个转债绝对不会开得差的。</p>
+</blockquote>
+<p>讲师把这条资金链路拆成了两步：</p>
+<ol>
+<li>散户一看精华、新华买不到了，就来抢盘龙<strong>正股</strong>；</li>
+<li>散户一看「盘龙正股都被人抢了」，他也来抢<strong>债</strong>。</li>
+</ol>
+<blockquote>
+<p>所以转债的竞价是个冲动交易嘛，这个我讲过的冲动交易。</p>
+</blockquote>
+<p>于是盘龙是不是一个「T 对股」？讲师的定性是：它起码是一个<strong>有预期的板块里的一个股</strong>。而这个预期，并不来自盘龙自己。</p>
+<h2 id="9">9 迪龙：没有大哥，只能靠自己</h2>
+<p>盘龙讲完，讲师转向第二只涨停债——迪龙。迪龙的处境和盘龙正好相反。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_41.avif" alt="迪龙转债与正股：一个新的概念股，检测新冠方向" loading="lazy">
+  <p class="video-caption">📷 迪龙转债与正股：一个新的概念股，检测新冠方向<br><a href="local?t=941" target="_blank" rel="noopener">回到原视频 (00:15:41)</a></p>
+</div>
+
+<p>迪龙的正股是一个<strong>概念股</strong>，概念还比较新，是从韭菜公社那边发酵出来的，方向是<strong>检测新冠</strong>。讲师对它的日内走势印象很深：这个票当时才涨 5 个点左右，而消息在十点多就已经出来了——「你一上公社一搜，十点多就出来这消息了」。也就是说，5 个点的时候你其实就可以进去套，「研套四个点吧」，后来一路被拉到九个点、快十个点。</p>
+<p>但后面的钱就难讲了。原因不在转债，而在它的<strong>板块位置</strong>：</p>
+<blockquote>
+<p>他必须要开一字呀。他要想竞价转强，他就只能靠自己。他本身这个转债溢价率就挺高的，他只能开一字，靠他自己。明天开不了一字就完了。</p>
+</blockquote>
+<p>这句话把迪龙和盘龙的分野讲清楚了：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>盘龙</th>
+<th>迪龙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>板块位置</td>
+<td>龙N，前面有精华、新华</td>
+<td><strong>没有大哥，自己就是大哥</strong></td>
+</tr>
+<tr>
+<td>竞价转强靠谁</td>
+<td>靠大哥开一字</td>
+<td><strong>只能靠自己开一字</strong></td>
+</tr>
+<tr>
+<td>溢价率</td>
+<td>略高，但妖债属性抵消</td>
+<td>本身就挺高，没法靠属性抵消</td>
+</tr>
+<tr>
+<td>明天必须发生什么</td>
+<td>大哥开一字即可</td>
+<td><strong>自己必须开一字，否则就死</strong></td>
+</tr>
+</tbody>
+</table>
+<p>迪龙的正股封单确实「挺离谱的，四五十万手」，所以尾盘有人抢——但讲师也说了，「我不知道是可能是有人点的吧」，这句带着保留。</p>
+<h2 id="10">10 英特：正股太边缘，溢价率再低也没用</h2>
+<p>第三只涨停债英特，是三只里最弱的。讲师对它的评价只有两个字：<strong>边缘</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_52.avif" alt="英特集团：边缘的互联网医疗股" loading="lazy">
+  <p class="video-caption">📷 英特集团：边缘的互联网医疗股<br><a href="local?t=1012" target="_blank" rel="noopener">回到原视频 (00:16:52)</a></p>
+</div>
+
+<blockquote>
+<p>英特是什么？英特是个边缘的一个互联网医疗股，他很边缘。盘龙他毕竟是医药，他贴着医药近一点，但是这个英特离得远，很多人就关注不到他。</p>
+</blockquote>
+<p>名字里没带「药」字是关键——「因为你一个英特集团他也没带个药字」，所以医药板块的资金根本不会第一眼看到它。但它「确实是个互联网医疗的股」，多多少少还擦上了一点边。</p>
+<p>而更致命的是<strong>英特正股的历史口碑</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_45.avif" alt="英特集团涨停后常炸板，第二天多是大阴线" loading="lazy">
+  <p class="video-caption">📷 英特集团涨停后常炸板，第二天多是大阴线<br><a href="local?t=1065" target="_blank" rel="noopener">回到原视频 (00:17:45)</a></p>
+</div>
+
+<blockquote>
+<p>英特老喜欢坑人了。你看就英特动不动就……他就没一次成功。反正只要是涨停，下一天都是个大阴，还动不动还是炸板，所以很多人就怕了，就不干了。</p>
+</blockquote>
+<p>这就回到了第 2 章那个问题：英特转债溢价率只有 45 个点，不算高，为什么就是起不来？讲师的答案是：</p>
+<blockquote>
+<p>主要这债不行都是正股不行。其实英特的债溢价率不高，45 个点为什么起不来？他正股不行。</p>
+</blockquote>
+<p>但讲师也没有把英特一棍子打死。隔夜的结论是<strong>不会低开</strong>，理由是板块的余温：</p>
+<blockquote>
+<p>说白了英特只能靠自己了，就是这个医药板块多少能带他一下，也能多少带一下。就是你隔的话，我觉得不会低开了……因为毕竟这个医药还是会多少带他一下嘛，他多少差了点边呀。但是肯定带的话是首先带盘龙嘛。</p>
+</blockquote>
+<h2 id="11">11 隔夜的底气从哪来：离大哥有多近</h2>
+<p>把三只债放在一起对照，尾盘拉升幅度的差异就一目了然了：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_47.avif" alt="三只涨停债的隔夜底气对照" loading="lazy">
+  <p class="video-caption">📷 三只涨停债的隔夜底气对照<br><a href="local?t=1127" target="_blank" rel="noopener">回到原视频 (00:18:47)</a></p>
+</div>
+
+<ul>
+<li><strong>盘龙</strong>：顶的底气来自精华和新华两个大哥，<strong>离得近</strong>；</li>
+<li><strong>迪龙</strong>：没有大哥，尾盘资金顶它，等于明天把它当大哥来预判；</li>
+<li><strong>英特</strong>：<strong>太边缘了</strong>，医药板块只能多少带一下，带不动的。</li>
+</ul>
+<p>讲师随即感叹这类机会的稀缺：</p>
+<blockquote>
+<p>所以最近的你像这种机会多好呀，精华、新华这种给你开这么强，这种机会是很难得了。一个月能有一次啊，就基本上，反正两次都很难。</p>
+</blockquote>
+<p>上一次同样的机会是 <strong>11 月 14 日的尚荣转债</strong>，那天特一也是涨停，两只涨停债：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_14.avif" alt="11 月 14 日尚荣、特一的先例：与盘龙没有区别" loading="lazy">
+  <p class="video-caption">📷 11 月 14 日尚荣、特一的先例：与盘龙没有区别<br><a href="local?t=1154" target="_blank" rel="noopener">回到原视频 (00:19:14)</a></p>
+</div>
+
+<blockquote>
+<p>你看跟盘龙没啥区别，都是拉二十，盘龙转债也是都是这样拉。他看的都是板块的龙一，日内龙，日内龙能不能开一字，看板块的梯队，看板块的强弱排序。</p>
+</blockquote>
+<p>也就是说，这套方法并不是为盘龙量身定做的，它是一套<strong>反复出现的板块结构</strong>：日内龙一明天开一字，后排跟风债日内被拉爆、隔夜不低开。</p>
+<h2 id="12">12 第二个问题：宜昌集团与泰林转债的周末发酵</h2>
+<p>第二个群里的问题，问的是另一只债的隔夜逻辑：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_52.avif" alt="第二个提问：宜昌集团周一能否开一字、板块周末能否发酵、泰林转债可否隔夜" loading="lazy">
+  <p class="video-caption">📷 第二个提问：宜昌集团周一能否开一字、板块周末能否发酵、泰林转债可否隔夜<br><a href="local?t=1192" target="_blank" rel="noopener">回到原视频 (00:19:52)</a></p>
+</div>
+
+<blockquote>
+<p>桃哥，我觉得宜昌集团周一能开一字，然后板块我觉得周末会发酵，他哥泰林可以吗？</p>
+</blockquote>
+<p>讲师先给了事后验证：<strong>宜昌集团（宜昌科技）下一天确实开了一字</strong>，泰林转债高开接近四个点。但他强调，即便开不出一字，「隔一个周末，发酵也是没问题的」。</p>
+<p>真正要判断的其实是两件独立的事：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[泰林转债周末隔夜] --&gt; B{宜昌正股周一能否开一字?}
+    A --&gt; C{板块周末能否发酵?}
+    B --&gt;|能| D[自然涨停跨一字&lt;br/&gt;泰林转债肯定高开]
+    B --&gt;|不能| E[泰林转债高开确定性下降]
+    C --&gt;|能| F[散户抢抗原正股&lt;br/&gt;泰林正股竞价转强]
+    F --&gt; G[泰林转债高开]
+    D --&gt; G
+    E --&gt; C
+</code></pre></div>
+
+<p>讲师对这两个条件的判断是分开的：</p>
+<blockquote>
+<p>易昌只要能开个一字，这个就牛了。它是自然涨停跨一字，它的泰林转债肯定是高开嘛。这种理论上的都没有问题。……所以就隔周末你就看水嘛，你觉得能不能发酵的问题。其实易昌开不出一字也没事啊，也没关系。</p>
+</blockquote>
+<p>「看水」即看周末发酵的成色。发酵的方向是<strong>抗原</strong>：</p>
+<blockquote>
+<p>板块周末发酵，这应该是抗原吧。抗原的话，泰林又送钱了。11 月 22 分，我那个同花顺新闻群是不是发了「居家自测两测，CT 值大于 35 还是多少」的。</p>
+</blockquote>
+<p>这条消息直接给了抗原预期，位置就在「你在那个地方进，冲个高呗」。</p>
+<p>至于「宜昌周一能不能开一字」这一问，讲师的答案是<strong>挺难的</strong>，他更看重的是板块发酵：</p>
+<blockquote>
+<p>你觉得他周一能开一字，我觉得还挺难的。主要是板块周末发酵的问题。所以那板块周末发酵，你想他发酵的话，那就很有可能有人来抢泰林的正股，抢抗原的正股。</p>
+</blockquote>
+<p>最后讲师指回前面课程：<strong>第 66 节专门讲过一个进阶问题</strong>，核心正是这一条——</p>
+<blockquote>
+<p>转强关键是在于这个债跟的正股能不能竞价转强的问题，就有没有散户来抢这个正股的竞价，在 9 点 20 到 9 点 25，就可以了。</p>
+</blockquote>
+<h2 id="13">13 第三个问题：胜蓝这类「炒壳」妖债跟正股无关</h2>
+<p>第三个问题问的是胜蓝转债下午为什么涨：</p>
+<blockquote>
+<p>问这个胜蓝转债下午上涨的，到底是对正股下一天高开的预期，还是其他原因？</p>
+</blockquote>
+<p>讲师的回答是：<strong>都不是，因为这类债根本不跟正股</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_36.avif" alt="盛路、横河、精锻、溢利：盘子小的独立妖债" loading="lazy">
+  <p class="video-caption">📷 盛路、横河、精锻、溢利：盘子小的独立妖债<br><a href="local?t=1296" target="_blank" rel="noopener">回到原视频 (00:21:36)</a></p>
+</div>
+
+<blockquote>
+<p>我前面第六节讲过了，盘子小了这些债——横河、精锻、胜蓝、溢利，这些都是妖债。他们都是独立的，他们是炒壳的，跟正股没有关系。壳的意思就是盘子小。妖债、独立债，都是一个意思，他跟他正股没有任何关系。</p>
+</blockquote>
+<p>由此得出一条纪律性的结论：</p>
+<blockquote>
+<p>所以你不能因为胜蓝涨了，你就买他的正股。他是这种游资在小盘子里炒壳的。</p>
+</blockquote>
+<p>那胜蓝凭什么涨？答案还是要绕回正股那套链条：</p>
+<blockquote>
+<p>转债只是一个预判的东西而已，它只是预判正股的竞价能不能转强。能转强，他能拉 18 个点，肯定是拉过了，但是竞价能转强就行。说白了就是欺负散户不懂。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_20.avif" alt="散户的两步冲动：抢不到大哥→抢盘龙正股→再抢债" loading="lazy">
+  <p class="video-caption">📷 散户的两步冲动：抢不到大哥→抢盘龙正股→再抢债<br><a href="local?t=1340" target="_blank" rel="noopener">回到原视频 (00:22:20)</a></p>
+</div>
+
+<ol>
+<li>散户一看精华、新华买不到了，就来抢盘龙<strong>正股</strong>；</li>
+<li>散户一看「盘龙正股都被人抢了」，他也来抢<strong>债</strong>。</li>
+</ol>
+<blockquote>
+<p>冲动交易。转债的竞价是个冲动交易嘛，这个我讲过的。</p>
+</blockquote>
+<p><strong>「转债带正股涨」这个方向已经被彻底否掉。</strong> 讲师说得很绝对：</p>
+<blockquote>
+<p>千万不要考虑转债带正股涨，那已经是……现在不可能了。你要说勇极对吧，勇极原来的话，可能一天涨个 400，那是历史上可能能带正股。现在不可能，现在一天最多涨 20 个点，怎么带正股？绝对不可能的。</p>
+</blockquote>
+<p>「万福」应为<strong>万孚转债</strong>、「经装」应为<strong>中天精装</strong>。</p>
+<p>（编者说明：此处「勇极」为字幕音译，讲师指的是历史上单日涨幅可达 400% 的极端妖债案例，具体标的名称在字幕中无法确认。）</p>
+<h2 id="14-5-9">14 第四个问题：正股只高开 5 个点，转债为什么高开 9 个点</h2>
+<p>群里第四个问题问的是「中天精装正股高开 5 个点，转债怎么高开 9 个多」。这个问题看起来像是在挑刺，讲师的回答却只有四个字：<strong>这太正常了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_35.avif" alt="中天精装（002989）正股日线：正股只高开 5 个点，转债却高开 9 个点" loading="lazy">
+  <p class="video-caption">📷 中天精装（002989）正股日线：正股只高开 5 个点，转债却高开 9 个点<br><a href="local?t=1415" target="_blank" rel="noopener">回到原视频 (00:23:35)</a></p>
+</div>
+
+<blockquote>
+<p>因为转债盘子小，抢得很，对不对。他是最后一环。</p>
+</blockquote>
+<p>理由是<strong>债处在资金链的最后一环</strong>。正股那一环抢起来，很多人觉得「正股我不想买了」「正股买不到了」，他就去抢债。抢的人一多，债的涨幅就被推得比股高出一大截：</p>
+<blockquote>
+<p>很多人就是说，抢就觉得正股不想买，他就去抢债了。所以债很多时候抢的要比股高非常多。</p>
+</blockquote>
+<p>这就是可转债「作为最后一环」的特点。也正因为如此，前面所有关于「转债高开」的讨论都建立在一个前提上——<strong>转债的涨幅是被正股推出来的，而不是它自己去推正股</strong>。第 13 章否掉了「转债带正股涨」，这里补上了另一半：<strong>债比股抢得凶，是链条的末端效应，不是反向带动</strong>。</p>
+<h2 id="15">15 第五个问题：蓝盾能不能做长期</h2>
+<p>第五个问题是「蓝盾转债多少能做长期」。讲师的回答干脆到不留余地：</p>
+<blockquote>
+<p>多少都不能啊，都不好做长期。</p>
+</blockquote>
+<p>理由不在蓝盾自己，而在<strong>它前面排着太多盘子更小的债</strong>。讲师把那张「炒壳，盘子小，妖债，独立债」的表翻出来，指给提问者看：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_40.avif" alt="炒壳、盘子小、妖债、独立债：蓝盾前面排着一长串更小的债" loading="lazy">
+  <p class="video-caption">📷 炒壳、盘子小、妖债、独立债：蓝盾前面排着一长串更小的债<br><a href="local?t=1480" target="_blank" rel="noopener">回到原视频 (00:24:40)</a></p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>转债</th>
+<th style="text-align: right;">100 元时的市值（亿）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横河转债</td>
+<td style="text-align: right;">0.379</td>
+</tr>
+<tr>
+<td>晶瑞转债</td>
+<td style="text-align: right;">0.529</td>
+</tr>
+<tr>
+<td>盛路转债</td>
+<td style="text-align: right;">0.529</td>
+</tr>
+<tr>
+<td>溢利转债</td>
+<td style="text-align: right;">0.542</td>
+</tr>
+<tr>
+<td>广电转债</td>
+<td style="text-align: right;">0.707</td>
+</tr>
+<tr>
+<td>通光转债</td>
+<td style="text-align: right;">0.778</td>
+</tr>
+<tr>
+<td><strong>蓝盾转债</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td>凯发转债</td>
+<td style="text-align: right;">1.16</td>
+</tr>
+<tr>
+<td>万顺转债</td>
+<td style="text-align: right;">1.224</td>
+</tr>
+<tr>
+<td>模塑转债</td>
+<td style="text-align: right;">1.311</td>
+</tr>
+</tbody>
+</table>
+<p>表里那一列数字的含义是「100 元时的市值」——因为可转债的面值代表 100 元时的市值，所以横河转债 100 元的债，市值只有 3790 万，<strong>远远小于股票</strong>，因此「具有极大的潜在炒作价值」。而蓝盾的 1 个亿，在这一串里排在中后段。</p>
+<p>讲师的逻辑是一条非常朴素的排序：</p>
+<blockquote>
+<p>蓝盾的盘子是一呀，在他前面有这么多债呢——盛路，对不对，溢利，你看看，横河。盘子比他小吧，溢利转债盘子也比他小。</p>
+</blockquote>
+<p>所以「我们要买，肯定要买最前面的呀」：</p>
+<blockquote>
+<p>横河都起不来的话，你怎么能指望这个蓝盾能起来呢？这种不要搞啊。</p>
+</blockquote>
+<p>对溢利转债，讲师还额外补了一句警告——「虽然说溢利崩了，别玩这种」。有人看到溢利跌了那么多，想进去「买一把」，讲师的评价是：</p>
+<blockquote>
+<p>这种你就是来赌了，你赌得起吗，你浪费得起那个时间嘛，不要瞎搞。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_05.avif" alt="蓝盾转债多少能做长期：多少都不好做长" loading="lazy">
+  <p class="video-caption">📷 蓝盾转债多少能做长期：多少都不好做长<br><a href="local?t=1505" target="_blank" rel="noopener">回到原视频 (00:25:05)</a></p>
+</div>
+
+<p><strong>这一节是全书唯一一处不谈竞价、只谈排序的地方</strong>，但它和主线是同一套思路：妖债不跟正股，那就要比谁的盘子更小、谁排在更前面；排在后面的标的，连被资金选中的资格都更弱。</p>
+<h2 id="16">16 第六个问题：万孚这一段你有记忆吗</h2>
+<p>第六个问题是「万孚这一段你有记忆吗？」——问的是万孚转债那一大段涨幅是怎么来的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_30.avif" alt="万孚这一段：抗原检测放开带来的突发利好" loading="lazy">
+  <p class="video-caption">📷 万孚这一段：抗原检测放开带来的突发利好<br><a href="local?t=1530" target="_blank" rel="noopener">回到原视频 (00:25:30)</a></p>
+</div>
+
+<p>讲师的回答直接指向一条政策：</p>
+<blockquote>
+<p>因为那个时候新冠形势变化了，抗原检测成为普通手段。国家卫健委放开抗原检测、可以自测。万孚就是做抗原的嘛。</p>
+</blockquote>
+<p>屏幕上贴出的原文是：<strong>新冠病毒防控形势发生改变，抗原检测将成为补充手段。3 月 11 日，国家卫健委印发《新冠病毒抗原检测应用方案（试行）》，放开抗原检测试剂进行自测</strong>，国内新冠检测市场迎来新的增长蓝海；首批获批上市的有南京诺唯赞（688105.SH）等 10 家新冠抗原产品。</p>
+<p>于是这一段走势的因果就完整了：</p>
+<ol>
+<li>抗原自测被放开，<strong>万孚作为抗原检测标的直接受益</strong>；</li>
+<li>资金抢预期，转债被大幅拉升；</li>
+<li>「而且下一天又高开」——因为这是一个<strong>突发的利好</strong>，而不是当天盘中慢慢磨出来的共识。</li>
+</ol>
+<p>这一节和第 12 章的泰林、第 13 章的妖债形成了一个对照：<strong>泰林赚的是「周末发酵」的钱（预期还没兑现，抢的是周末），万孚赚的是「利好已经落地」的钱（消息出来当天抢，隔夜还能高开）。</strong>两者都能隔夜，但依据完全不同。</p>
+<h2 id="17-5-6">17 第七个问题：尚荣 5 月 6 日——韭菜公社周五发，周五涨</h2>
+<p>第七个问题问得更具体：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_35.avif" alt="尚荣这个是第二个交易日前突发重大利好吗" loading="lazy">
+  <p class="video-caption">📷 尚荣这个是第二个交易日前突发重大利好吗<br><a href="local?t=1535" target="_blank" rel="noopener">回到原视频 (00:25:35)</a></p>
+</div>
+
+<blockquote>
+<p>桃哥，尚荣这个是第二个交易日前突发重大利好吗？</p>
+</blockquote>
+<p>讲师的回答是<strong>那肯定对</strong>：</p>
+<blockquote>
+<p>你想想，能莫名其妙高开这么多的，肯定是有原因的呀。</p>
+</blockquote>
+<p>于是他把 5 月 6 日那一段的剧本完整复盘了一遍。屏幕上那一行答案写得很清楚：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_35.avif" alt="5.06 号的完整剧本：韭菜公社 → 周末同花顺 → 周一新概念顶" loading="lazy">
+  <p class="video-caption">📷 5.06 号的完整剧本：韭菜公社 → 周末同花顺 → 周一新概念顶<br><a href="local?t=1595" target="_blank" rel="noopener">回到原视频 (00:26:35)</a></p>
+</div>
+
+<blockquote>
+<p>对：5.06 号 韭菜公社 医疗基建（方舱）概念 icu　5.06 周五　周末 同花顺加新概念　周一新概念顶</p>
+</blockquote>
+<p>拆开看是三步：</p>
+<ol>
+<li><strong>5 月 6 日（周五）</strong>：韭菜公社上有人发「医疗基建（方舱）概念」，还提到 ICU、SEU 病床这些关键词——「那个时候开始建方舱嘛」，当时社区里就在聊这个；</li>
+<li><strong>周末</strong>：同花顺把这个新概念加进了概念库；</li>
+<li><strong>周一</strong>：新概念被顶起来，尚荣医疗跟着顶了个一字。</li>
+</ol>
+<p>讲师把它归纳成一条<strong>产业链的固定动作</strong>：</p>
+<blockquote>
+<p>所以这个时候就是咱们讲的那个：韭菜公社周五发，周五涨；然后周末同花顺认加概念，产业链利用出货。这就是产业链做的嘛。</p>
+</blockquote>
+<p>他强调了一个时间细节来证明「周一开一字」这件事不可能是白来的：</p>
+<blockquote>
+<p>开了个一字呢，你先想他 5 月 6 号是周五吧。你看周五，下一天就已经是 5 月 9 号了。他凭什么开一字，那肯定有原因。要不然他这一个板，那怎么可能开一字。</p>
+</blockquote>
+<p><strong>「莫名其妙的高开一定背后有原因」</strong>——这是本节真正的方法论。凡是找不到原因的大幅高开，要么是你没查，要么是有人在做局；反过来，凡是找到了原因的（方舱概念、ICU 病床、抗原自测），那这个高开就是可以理解、也可以预期的。</p>
+<h2 id="18-16">18 润达：同一天同一套剧本，润达转债高开 16 个点</h2>
+<p>尚荣不是孤例。讲师紧接着指出，<strong>润达医疗走的完全是同一条路径</strong>：</p>
+<blockquote>
+<p>那个时候不光他，润达医疗也是呀。润达医疗也是这样，对吧，这本来还是放量来着，下一天也是顶了个一字嘛。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_20.avif" alt="润达转债：与尚荣同一天同一套剧本，隔夜高开 16 个点" loading="lazy">
+  <p class="video-caption">📷 润达转债：与尚荣同一天同一套剧本，隔夜高开 16 个点<br><a href="local?t=1640" target="_blank" rel="noopener">回到原视频 (00:27:20)</a></p>
+</div>
+
+<p>关键在于<strong>润达转债那一次高开了 16 个点</strong>。同一套「周五韭菜公社发 → 周末同花顺加概念 → 周一新概念顶」的剧本，在正股上只兑现了一个一字，在转债上却兑现了 16 个点的隔夜高开——这正是第 14 章那个「债是最后一环、抢得比股凶」的又一次实证。</p>
+<p>但讲师对这类机会的态度是克制的。他先算了一下账：</p>
+<blockquote>
+<p>只能说他涨到 17 个点的时候，又回落到了 5 个点，你隔一下，那就赚了，发财了。</p>
+</blockquote>
+<p>也就是说，<strong>真正的肉在日内</strong>——从 5 个点冲到 17 个点那一段，而不是隔夜。隔夜拿到的 16 个点高开，是给敢在周五收盘前就预判「周末同花顺会加新概念」的人的奖励；而如果你只是看到涨了 17 个点才追进去，回落到 5 个点再隔夜，那风险就完全不对等了。</p>
+<blockquote>
+<p>但是这种吧，你不好隔呀，你敢隔吗？</p>
+</blockquote>
+<p><strong>「不好隔」的真正原因，是这类利好的兑现依赖一个外部事件（周末同花顺加不加概念），而这个事件在周五收盘时是不确定的。</strong>这与第 4 章盘龙那种「大哥明天必开一字」的确定性，完全是两个量级。</p>
+<h2 id="19">19 妖债不用看溢价率</h2>
+<p>最后一个问题问的是盛路转债：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_45.avif" alt="盛路转债是不是也在尝试走独立：溢价率会不会成为阻碍" loading="lazy">
+  <p class="video-caption">📷 盛路转债是不是也在尝试走独立：溢价率会不会成为阻碍<br><a href="local?t=1665" target="_blank" rel="noopener">回到原视频 (00:27:45)</a></p>
+</div>
+
+<blockquote>
+<p>桃哥，盛路转债是不是也在尝试走独立？它要是成功了，后面是不是也会陆续有跟风效仿？溢价率会不会成为阻碍？</p>
+</blockquote>
+<p>讲师的回答是<strong>不用看溢价率</strong>：</p>
+<blockquote>
+<p>妖债是不用看溢价率的。他盘子小，不用看溢价率的。</p>
+</blockquote>
+<p>这句话和第 2 章那句「溢价率、规模大概了解一下就可以了」是一回事，只是对象换成了妖债：横河、晶瑞、盛路、溢利这些盘子极小的独立债，<strong>溢价率高不高根本不重要</strong>，因为它们的价格由游资在小盘子里的炒作决定，而不是由正股的估值决定。真正需要看溢价率的，是那些盘子大、跟正股跟得紧的普通转债。</p>
+<h2 id="20">20 全课收束：跟风股的竞价转强，只看大哥</h2>
+<p>最后一段，讲师把整节课压回了一句话：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_05.avif" alt="收束：跟风股的竞价能否转强，完全取决于他大哥" loading="lazy">
+  <p class="video-caption">📷 收束：跟风股的竞价能否转强，完全取决于他大哥<br><a href="local?t=1685" target="_blank" rel="noopener">回到原视频 (00:28:05)</a></p>
+</div>
+
+<blockquote>
+<p>最重要的就是把这个看懂，就可以，这很简单呀。他不就是一个跟风股的竞价能不能转强的问题吗？跟风股的竞价能不能转强，不就完全取决于他大哥怎么样。</p>
+</blockquote>
+<p>于是整节课的判断链条被压缩成两行：</p>
+<ul>
+<li><strong>大哥能上一个级别、开个一字</strong> → 跟风股竞价转强，转债高开；</li>
+<li><strong>大哥开不了一字</strong> → 就不行了，因为他是跟风股。</li>
+</ul>
+<p>讲师随即给出了一个非常重要的前提条件——<strong>这套东西不是任何时候都好用</strong>：</p>
+<blockquote>
+<p>那能开一字的话，你平时是不好开的吧。极强周期太容易，这种普通的周期还是要小心一点的，你要看得很准。</p>
+</blockquote>
+<p>极强周期里，开一字是常态，这套逻辑几乎可以无脑用；普通周期里，一字是例外，就必须「看得很准」才敢上。</p>
+<p>而这也解释了为什么盘龙那一笔的资金会那么「稳妥」：</p>
+<blockquote>
+<p>所以资金就很稳妥嘛，都看新华和精华，确实是 OK 了才上的嘛。基本上这个才从八九个点拉到十八个点嘛。你看他上午十点半以前动了嘛，都没那么动，资金也不敢上。</p>
+</blockquote>
+<p>最后，讲师用迪龙作为全课的收尾反例：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_50.avif" alt="迪龙：他自己就是大哥，必须自己开一字" loading="lazy">
+  <p class="video-caption">📷 迪龙：他自己就是大哥，必须自己开一字<br><a href="local?t=1730" target="_blank" rel="noopener">回到原视频 (00:28:50)</a></p>
+</div>
+
+<blockquote>
+<p>像迪龙这种，这种他自己就是大哥的，那就要靠他自己了，他得开个一字。你自己作为大哥，你自己都顶不住，你指望着靠小弟提你点，那怎么可能。</p>
+<p>所以迪龙明天必须要开一字，不然就死。因为资金尾盘顶，那就是明天把它当大哥了，明天要预判他要开一字了。如果明天能开还好，那就肉；开不了，就完了。</p>
+</blockquote>
+<hr />
+<h2 id="_3">全书要点回顾</h2>
+<ol>
+<li><strong>核心命题</strong>：可转债能不能高开，取决于正股能不能在 9:20–9:25 竞价转强（散户抢竞价）。</li>
+<li><strong>盘龙（龙 N）</strong>：别看自己，看大哥精华、新华；双一字买不到 → 散户抢盘龙正股 → 再抢债。</li>
+<li><strong>迪龙（自己是大哥）</strong>：只能靠自己开一字，开不了就死。</li>
+<li><strong>英特（太边缘）</strong>：正股边缘 + 历史口碑差，溢价率再低也起不来；隔夜不会低开，但也带不动。</li>
+<li><strong>广义</strong>：肉都在日内，今天顶多高都无所谓，明天的竞价安全垫来自大哥。</li>
+<li><strong>隔夜赚的是什么钱</strong>：赚的就是「正股竞价还能不能再转强」的钱；转债只是预判正股的工具。</li>
+<li><strong>妖债（横河、晶瑞、盛路、溢利等）</strong>：炒壳、独立，跟正股无关，不用看溢价率，只比盘子大小。</li>
+<li><strong>突发事件型（泰林、万孚、尚荣、润达）</strong>：靠政策或产业链消息发酵，要分清「周末预期」和「已经落地」两种不同的隔夜依据。</li>
+</ol>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡位龙的陷阱：跟风龙「谋反」为什么多半是被利用</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">卡位龙的陷阱：跟风龙「谋反」为什么多半是被利用</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：90 跟风卡位龙被利用</li>
+<li><strong>视频时长</strong>：00:14:39</li>
+<li><strong>核心内容</strong>：跟风卡位龙的完整定义与成立前提；中通客车周期里福达股份「顶一字—倾巢出货」的坑杀链条；补涨龙（特力A）与跟风卡位龙的区别；北京炒家为何彻底放弃卡位龙、只打首板；中国武夷与中交地产的卡位失败案例（板块预期走完＋前龙头一字跌停的负反馈）；天时地利人和三条件；索菱股份被中通客车卡位、浙江建投卡位保利联合、建艺集团卡位湖南发展等正反案例。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面逐处校正。主要校正如下——「复杂股份 / 扶打股份」→<strong>福达股份</strong>（603166）；「珊瑚」→<strong>散户</strong>；「耕风龙 / 耕风骨 / 跟风谷」→<strong>跟风龙 / 跟风股</strong>；「卡维 / 卡卫 / 卡维龙」→<strong>卡位 / 卡位龙</strong>；「补掌龙 / 补涨楼」→<strong>补涨龙</strong>；「特例」→<strong>特力A</strong>（000025，画面左侧窗口标题栏为「特力A（日线·前复权）」）；「锁铃 / 索林」→<strong>索菱股份</strong>（002766）；「中国伍仪 / 五仪 / 武夷 / 五一」→<strong>中国武夷</strong>（000797）；「中教地产 / 中脚」→<strong>中交地产</strong>（000736，画面右侧分时图标题可见）；「浙江箭头 / 浙江剑头」→<strong>浙江建投</strong>（002761）；「建议集团」→<strong>建艺集团</strong>（002789）；「神奇治药」→<strong>神奇制药</strong>（600613）；「公园股份」→<strong>公元股份</strong>（002641）；「电热弹」→<strong>电热毯</strong>；「机墙 / 机箭」→<strong>极强</strong>；「强跑龙」→<strong>抢跑龙</strong>；「手板」→<strong>首板</strong>；「二把」→<strong>二板</strong>；「打脸板」→<strong>打连板</strong>；「劫屁」→<strong>洁癖</strong>；「一字叠听」→<strong>一字跌停</strong>；「付反馈 / 负反会」→<strong>负反馈</strong>；「脱后腿」→<strong>拖后腿</strong>；「分期」→<strong>分歧</strong>；「零盘低开」→<strong>临盘低开</strong>（画面字幕为「临盘低开」）；「杂境价」→<strong>杀竞价</strong>；「穿坑散户」→<strong>专坑散户</strong>；「回车」→<strong>回撤</strong>；「视错区」→<strong>试错区</strong>；「回论区」→<strong>轮动区</strong>；「网站流派」→<strong>战法流派</strong>；「腰骨 / 妖骨」→<strong>妖股</strong>；「谷」→<strong>股</strong>；「卡根锋谷」→<strong>卡跟风股</strong>；「坑伞活」→<strong>坑散户</strong>；「600 / 500 / 400 / 700」在讲涨停板个数时按画面统一记作<strong>6 板 / 5 板 / 4 板 / 7 板</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">什么是跟风卡位龙：讲义上的六条前提</a></li>
+<li><a href="#2">福达股份：被一字顶出来的「假卡位」</a></li>
+<li><a href="#3">跟风卡位龙与补涨龙：两种「卡位」的边界</a></li>
+<li><a href="#4">福达股份的主力「吃独食」：从加速板到倾巢出货</a></li>
+<li><a href="#5">北京炒家的极端选择：只打首板</a></li>
+<li><a href="#6">中国武夷与中交地产：一次教科书式的失败卡位</a></li>
+<li><a href="#7">炒股不能只看这一只票：大盘、板块与负反馈</a></li>
+<li><a href="#8">索菱股份被中通客车卡掉：一次成功的卡位长什么样</a></li>
+<li><a href="#9">名字的玄学与板块预期：别只盯着分时</a></li>
+<li><a href="#10">天时地利人和：跟风卡位龙的三条硬条件</a></li>
+<li><a href="#11">同一个手法，换个时间就是浪费时间</a></li>
+<li><a href="#12">建艺集团卡掉湖南发展：一个卡位成功的完整样本</a></li>
+<li><a href="#13">一课的落点：把「被利用」这件事收回来</a></li>
+</ol>
+<h2 id="1">1 什么是跟风卡位龙：讲义上的六条前提</h2>
+<p>这一课要解决的是当下越来越普遍的一个现象：卡位这套手法已经普及得太厉害，以至于<strong>很容易被主力反过来利用</strong>。</p>
+<p>先看讲义对「跟风的卡位龙／竞争龙」给出的完整定义，画面上的原文是这样几条：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="讲义：跟风的卡位龙／竞争龙，六条前提条件" loading="lazy">
+  <p class="video-caption">📷 讲义：跟风的卡位龙／竞争龙，六条前提条件<br><a href="local?t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<ul>
+<li><strong>大风口行情刚出现</strong>，如果市场买不进超强龙头，跟风套利龙容纳资金需求——龙头登顶时，跟风股们毫无卡位龙头的机会，只是跟着龙头套利。</li>
+<li>龙头拉到高位，<strong>拉升强度变弱、涨停时间推后、放量分歧</strong>，高切低成为可能。</li>
+<li><strong>题材预期还没走完，市场对于题材的逻辑认同，这是重要前提。</strong></li>
+<li>预判龙头将出现分歧，跟风龙日内先涨停，成为板块日内最有强度的股票。</li>
+<li>卡位<strong>不是让龙头死掉</strong>：卡位龙头先涨停也提振龙头、提振板块，龙头后涨停也助攻卡位龙，板块内股票活跃是好事。</li>
+<li>但是如果资金有想法，卡位的跟风龙<strong>有可能谋反取代前龙头的地位</strong>——这种事不多，<strong>被利用</strong>。</li>
+</ul>
+<p><em>(参考时间: 00:00:00)</em> 讲师一开口就点明了这个「被利用」的机制：现在龙头身边有很多「操影」（操纵的影子），相当恶心。所谓卡位，就是当市场公认「那个龙头很强、板块预期很好」的时候，有资金<strong>专门抢在龙头之前涨停</strong>，先卡住你的位置，然后封单顶得比你还强——因为你位置高，不如他好顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_25.avif" alt="五粮液（左）与中通客车（右）日线对照：龙头连板途中，资金开始寻找更低位出口" loading="lazy">
+  <p class="video-caption">📷 五粮液（左）与中通客车（右）日线对照：龙头连板途中，资金开始寻找更低位出口<br><a href="local?t=25" target="_blank" rel="noopener">回到原视频 (00:00:25)</a></p>
+</div>
+
+<p>于是散户看到的是一只「比龙头还强」的票冲进去，结果往往不是卡位成功，而是被里面埋伏的资金当对手盘吃掉。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[龙头很强 + 板块预期好] --&gt; B[资金预判龙头将分歧]
+  B --&gt; C[抢在龙头之前先涨停，卡住位置]
+  C --&gt; D[封单顶得比龙头更死]
+  D --&gt; E{真实意图}
+  E --&gt;|真卡位| F[板块共振，卡位龙与龙头互相助攻]
+  E --&gt;|假卡位| G[高位倾巢出货，散户被埋]
+  F --&gt; H[要求：题材预期未走完 + 龙头不死]
+  G --&gt; I[散户成了主力兑现的对手盘]
+</code></pre></div>
+
+<p>讲义最后那条「被利用」，正是这门课要展开的全部内容：<strong>同样是抢先涨停，有的成了卡位龙，有的只是坑人的工具</strong>。</p>
+<h2 id="2">2 福达股份：被一字顶出来的「假卡位」</h2>
+<p><em>(参考时间: 00:00:21)</em> 最典型、也最恶心的一个例子，就是<strong>中通客车</strong>这一波。</p>
+<p>中通客车是一只很有气质的票，6 板的位置上，它<strong>分歧之后肯定不会直接死</strong>——这是所有卡位资金敢于动手的前提。正因为大家都能算到「龙头不会死」，于是有一些资金提前预判它会出现分歧，去拉了另一只票：<strong>福达股份</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_46.avif" alt="福达股份（左）与中通客车（右）日线对照" loading="lazy">
+  <p class="video-caption">📷 福达股份（左）与中通客车（右）日线对照<br><a href="local?t=46" target="_blank" rel="noopener">回到原视频 (00:00:46)</a></p>
+</div>
+
+<p>福达股份是<strong>直接涨停</strong>的，日期很关键：</p>
+<ul>
+<li><strong>5 月 19 日</strong>，福达股份就已经先涨了；</li>
+<li><strong>5 月 20 日</strong>，中通客车的一字板<strong>还没打开</strong>的时候，福达股份继续往上顶。</li>
+</ul>
+<p>这里讲师补了一句实话：我估计他们自己也没想到中通客车能顶那么久。资金原本只是想抢一个「龙头分歧、我先卡位」的位置，结果中通客车<strong>又不得不多顶了一个一字</strong>，再顶一个一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_03.avif" alt="中通客车 2022 年 5 月 24 日分时：继续涨的时候福达股份还顶一字" loading="lazy">
+  <p class="video-caption">📷 中通客车 2022 年 5 月 24 日分时：继续涨的时候福达股份还顶一字<br><a href="local?t=63" target="_blank" rel="noopener">回到原视频 (00:01:03)</a></p>
+</div>
+
+<p>于是荒诞的一幕出现了：中通客车分歧的时候，福达股份继续顶一字；中通客车继续涨、继续涨的时候，福达股份<strong>还顶一字</strong>。市场看到的是什么？是「福达股份比中通客车还要强」。所有人——包括场外观望的资金——都这么认为了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[5月19日 福达股份先涨停] --&gt; B[5月20日 中通客车一字未开]
+  B --&gt; C[中通客车超预期多顶一字]
+  C --&gt; D[中通分歧时 福达仍顶一字]
+  D --&gt; E[中通继续涨 福达还顶一字]
+  E --&gt; F[市场共识：福达比中通更强]
+  F --&gt; G[次日中通还涨 福达直接出货]
+  G --&gt; H[散户被埋：卡位变成坑杀]
+</code></pre></div>
+
+<p><em>(参考时间: 00:01:13)</em> 下一天，中通客车还在往上涨的时候，福达股份这一次<strong>出货了</strong>——然后就把散户给坑死了。</p>
+<p>这个案例的教育意义在于：卡位资金原本的剧本是「龙头分歧→我先涨停→我变成板块日内最强」，但中通客车超预期连顶，把这个剧本逼到了极端。<strong>一字顶得越死、散户越买不到，等到倾巢的时候，伤害就越大。</strong>「比龙头还强」这个共识，是主力出货最好的掩护。</p>
+<h2 id="3">3 跟风卡位龙与补涨龙：两种「卡位」的边界</h2>
+<p><em>(参考时间: 00:01:20)</em> 先把讨论范围划清楚。前面讲的是<strong>跟风龙、跟风股</strong>——它们的位置都还挺高的，是在这个行情刚出现以后、龙头给了分歧，才有机会进。<strong>这门课讨论的，就是这些跟风龙的卡位。</strong></p>
+<p>而当龙头拉到很高、板块的逻辑已经普及之后，又起来的那种更强的卡位龙，叫<strong>补涨龙</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_44.avif" alt="讲义页：卡位不是让龙头死掉，但资金有想法时跟风龙会谋反" loading="lazy">
+  <p class="video-caption">📷 讲义页：卡位不是让龙头死掉，但资金有想法时跟风龙会谋反<br><a href="local?t=104" target="_blank" rel="noopener">回到原视频 (00:01:44)</a></p>
+</div>
+
+<p>补涨龙有这么几个特征，讲师逐条拆开讲：</p>
+<ul>
+<li>补涨龙的<strong>盘口肯定也要比龙头强</strong>，所以它本质上仍然是一种卡位龙，只是名字叫补涨龙；</li>
+<li>它<strong>一开始是没有的</strong>，它不是跟风龙，它跟得很差；</li>
+<li>是到后面龙头涨得很高、特别高了，资金<strong>又挖掘</strong>出来，发现它也是一个可以补涨的标的，于是它从底部一路往上走。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_12.avif" alt="特力A（左）与中通客车（右）日线：补涨龙在龙头七八个板之后才启动" loading="lazy">
+  <p class="video-caption">📷 特力A（左）与中通客车（右）日线：补涨龙在龙头七八个板之后才启动<br><a href="local?t=132" target="_blank" rel="noopener">回到原视频 (00:02:12)</a></p>
+</div>
+
+<p><em>(参考时间: 00:02:11)</em> 讲师举了画面上这只与中通客车并排对照的标的<strong>特力A</strong>（000025，画面左侧窗口标题栏为「特力A（日线·前复权）」）：它在中通客车的前七八个板<strong>都没有动</strong>，是在中通接近第八个板的时候才开始动，后面盘口一直很强。所以它不是一个跟风龙，<strong>甚至连个跟风都算不上</strong>，是属于资金后面挖掘出来的一只汽车板块补涨龙。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[龙头启动] --&gt; B[跟风股同步跟涨]
+  B --&gt; C[龙头分歧 → 跟风龙抢先涨停]
+  C --&gt; D[跟风卡位龙：位置高，靠抢跑]
+  A --&gt; E[龙头涨到七八板以上]
+  E --&gt; F[板块逻辑普及，资金重新挖掘]
+  F --&gt; G[低位标的自底部连续涨停]
+  G --&gt; H[补涨龙：位置低，靠挖掘]
+  D --&gt; I[共同点：盘口都必须比龙头强]
+  H --&gt; I
+</code></pre></div>
+
+<p><em>(参考时间: 00:02:34)</em> 这跟前面讲的那些跟风股对中通客车的卡位<strong>是不一样的</strong>：那些跟风股一开始、前期就跟中通跟得比较紧；而补涨龙往往是<strong>后面突然挖掘出来的</strong>。位置不同，风险结构也不同——跟风卡位龙是从高位抢跑，补涨龙是从低位被发现。</p>
+<h2 id="4">4 福达股份的主力「吃独食」：从加速板到倾巢出货</h2>
+<p><em>(参考时间: 00:02:51)</em> 回到福达股份。讲师对这只票的主力评价只有四个字：<strong>就缺德</strong>。</p>
+<p>它一开始在盘口上也只能算是中通客车的一个跟风；到后面它<strong>直接加速</strong>，等于赖上中通客车了。这个主力「吃独食」——一下子加速板，然后<strong>开了三个一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_11.avif" alt="福达股份（左）：加速板之后连开三个一字" loading="lazy">
+  <p class="video-caption">📷 福达股份（左）：加速板之后连开三个一字<br><a href="local?t=191" target="_blank" rel="noopener">回到原视频 (00:03:11)</a></p>
+</div>
+
+<p>三个一字的后果是双重的：散户<strong>根本就买不到</strong>；等到后面直接<strong>倾巢</strong>的时候，里面的人一个都跑不掉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_21.avif" alt="福达股份倾巢出货：这说明里面的那些资金急不可耐" loading="lazy">
+  <p class="video-caption">📷 福达股份倾巢出货：这说明里面的那些资金急不可耐<br><a href="local?t=201" target="_blank" rel="noopener">回到原视频 (00:03:21)</a></p>
+</div>
+
+<p><em>(参考时间: 00:03:21)</em> 这说明里面的那些资金也是<strong>急不可耐地想兑现</strong>。讲师的推测很生活化：估计是微信群、或者什么语音群里导着呢，「赶紧走、赶紧走」。于是竞价的时候<strong>直接就核按钮了</strong>。</p>
+<p>本来一开始竞价开得还不错，但资金走得太急，很多人都想抢跑，所以还是核了；走一波吧，就不断地往下按。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[跟风 → 加速板] --&gt; B[连开三个一字]
+  B --&gt; C[散户买不到]
+  C --&gt; D[群内喊「赶紧走」]
+  D --&gt; E[竞价抢跑 → 核按钮]
+  E --&gt; F[倾巢出货]
+  F --&gt; G[散户进不去，进去也被坑死]
+  G --&gt; H[等于杀猪盘：专坑散户]
+</code></pre></div>
+
+<p><em>(参考时间: 00:03:43)</em> 讲师的原话是：这跟杀猪一样了，说白了就是<strong>专坑散户</strong>——散户本来也进不去，进去了也被他坑死了。</p>
+<h2 id="5">5 北京炒家的极端选择：只打首板</h2>
+<p><em>(参考时间: 00:03:52)</em> 于是像<strong>北京炒家</strong>这样的资金，就烦透了这些人，懒得去接了。</p>
+<p>他的做法是：<strong>二板、三板、四板都不接</strong>，什么套利龙他都不买，<strong>他就买首板</strong>。他的理由很直白：「我反正买首板，你坑不到我，你坑我你坑不多。」总之不会像福达股份这样，接了以后直接亏 30 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_51.avif" alt="福达股份（左）与中通客车（右）日线：卡位龙模式被北京炒家彻底放弃" loading="lazy">
+  <p class="video-caption">📷 福达股份（左）与中通客车（右）日线：卡位龙模式被北京炒家彻底放弃<br><a href="local?t=291" target="_blank" rel="noopener">回到原视频 (00:04:51)</a></p>
+</div>
+
+<p><em>(参考时间: 00:04:10)</em> 打首板的好处是能<strong>控制回撤</strong>。所以北京炒家属于走极端了——估计原来打连板被那些资金给坑惨了，后面干脆就有了「洁癖」：<strong>我就只做低位</strong>。反正你这个板块已经高位了是吧，那我就做首板，做那个早盘最先上的，<strong>谁先上我打谁</strong>算了；要么就是做个新题材。</p>
+<p><em>(参考时间: 00:04:33)</em> 讲师说他一开始还不相信有人能只打首板——连板一点都不做、套利的也不做、什么都不做。后来他把这个交给大家，从有图的那一段开始一路翻到最后一个，发现<strong>他真的一个二板以上的都没打过</strong>。</p>
+<p>所以北京炒家这样就相当于<strong>放弃了跟风卡的卡位龙这条路</strong>：他完全不做前排，也就是四板、五板那种「原来是跟风龙、后面把这个龙头给卡掉」的模式，他完全放弃了。</p>
+<p>但他<strong>做首板、补涨也会做</strong>——做的是补涨龙那一类，新挖掘出来的一个板块，他觉得这样可能比较安全。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>跟风卡位龙</th>
+<th>补涨龙 / 首板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位置</td>
+<td>高位（前排四板、五板）</td>
+<td>低位（首板、新挖掘）</td>
+</tr>
+<tr>
+<td>盯什么</td>
+<td><strong>核心标的</strong></td>
+<td><strong>低位的</strong></td>
+</tr>
+<tr>
+<td>风险</td>
+<td>主力倾巢时无处可逃</td>
+<td>回撤可控</td>
+</tr>
+<tr>
+<td>北京炒家</td>
+<td>完全放弃</td>
+<td>只做这一类</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:05:13)</em> 讲师也留了余地：战法流派很多，人家做卡位龙的也有很多发财的，做这种箭头卡位、一波格局上去的也有翻倍的。<strong>这个看自己的理解。</strong> 唯一确定的口径是：做卡位龙，你肯定要盯着<strong>核心标的</strong>；做补涨，就要盯着<strong>低位的</strong>。</p>
+<h2 id="6">6 中国武夷与中交地产：一次教科书式的失败卡位</h2>
+<p><em>(参考时间: 00:05:30)</em> 正好有人问起<strong>中国武夷</strong>和<strong>中交地产</strong>这一对。</p>
+<p>很多人的看法是：中交地产本来是中国武夷的一个<strong>套利龙</strong>。他们觉得中交 6 板的分时可能会比武夷先上板，于是想做一个卡位——做这个「中交卡掉武夷」。<strong>他确实比武夷先上板了。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_53.avif" alt="中国武夷（左）与中交地产（右）：中交先上板" loading="lazy">
+  <p class="video-caption">📷 中国武夷（左）与中交地产（右）：中交先上板<br><a href="local?t=353" target="_blank" rel="noopener">回到原视频 (00:05:53)</a></p>
+</div>
+
+<p>但是卡位成立是有硬前提的，讲师在这里重复了一遍讲义上的三条：</p>
+<ol>
+<li><strong>题材预期还没走完</strong>；</li>
+<li><strong>市场对题材逻辑很认同</strong>；</li>
+<li><strong>龙头不能死</strong>。</li>
+</ol>
+<p>你想，龙头死了对板块是好事吗？不是了。</p>
+<p>而地产这条逻辑本身已经是<strong>炒冷饭</strong>了：今年已经炒了一年地产；武夷又顶了六个板，位置有点高。三月份那一次拉到这就死了，这一次又顶六个，同样有点高，<strong>包括中交也是</strong>。所以市场对这条逻辑可能就不太认了——大家就觉得，这一波拉到顶也就算了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_35.avif" alt="中国武夷（左）与中交地产（右）日线：中交分时很强、也没怎么放量" loading="lazy">
+  <p class="video-caption">📷 中国武夷（左）与中交地产（右）日线：中交分时很强、也没怎么放量<br><a href="local?t=395" target="_blank" rel="noopener">回到原视频 (00:06:35)</a></p>
+</div>
+
+<p><em>(参考时间: 00:06:35)</em> 所以中交地产的分时是很强的，<strong>而且也没怎么放量</strong>；但是武夷很坑——<strong>下一天直接一字跌停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_44.avif" alt="中国武夷前一天涨停、次日一字跌停" loading="lazy">
+  <p class="video-caption">📷 中国武夷前一天涨停、次日一字跌停<br><a href="local?t=404" target="_blank" rel="noopener">回到原视频 (00:06:44)</a></p>
+</div>
+
+<p>武夷作为一个前龙头，开个一字跌停：前一天是一个涨停，下一天开个一字跌停，<strong>这降级可不止一级</strong>。所以他这么一个降级，对于板块其余股票会不会造成一个<strong>杀竞价</strong>？是不是一个坏的变化？导致他们<strong>临盘低开</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_04.avif" alt="中交地产最后也被中国武夷带的临盘低开" loading="lazy">
+  <p class="video-caption">📷 中交地产最后也被中国武夷带的临盘低开<br><a href="local?t=424" target="_blank" rel="noopener">回到原视频 (00:07:04)</a></p>
+</div>
+
+<p><em>(参考时间: 00:07:04)</em> 所以中交本来还可以，<strong>最后也被武夷带了临盘低开</strong>了。而且大家一看，哎呀这个板块预期可能走完了，也不太想买了。后面反正分歧了一个小时吧，<strong>最后还是砸了</strong>——因为武夷这一个一字跌停，<strong>负反馈还是太大了</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[中交地产分时强、未放量，抢先上板] --&gt; B[表面看：卡位中国武夷成功]
+  C[前提：题材预期未走完 + 逻辑被认同 + 龙头不死] --&gt; D{地产逻辑是否成立}
+  D --&gt;|已炒一年、位置偏高| E[市场不认：拉到顶就算了]
+  E --&gt; F[前龙头武夷次日一字跌停]
+  F --&gt; G[降级幅度大 → 杀竞价]
+  G --&gt; H[中交被带临盘低开]
+  H --&gt; I[资金看空板块预期，不再买入]
+  I --&gt; J[分歧一小时后砸盘，卡位失败]
+</code></pre></div>
+
+<p><em>(参考时间: 00:07:23)</em> 所以这时候<strong>不用考虑太多</strong>：板块的前龙头都一字跌停了，其余的股票想起来也很难了。</p>
+<p>到后面，武夷的一字跌停<strong>打开</strong>，又往下走；中交起来了一下就又下来了，还是又下来了，<strong>没有办法</strong>。因为这板块退潮了，这板块的预期基本走完了。今天武夷又是跌了快一个跌停，中交的话<strong>稍有抵抗</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_33.avif" alt="中国武夷一字跌停打开后继续下行，中交地产起来一下又回落" loading="lazy">
+  <p class="video-caption">📷 中国武夷一字跌停打开后继续下行，中交地产起来一下又回落<br><a href="local?t=453" target="_blank" rel="noopener">回到原视频 (00:07:33)</a></p>
+</div>
+
+<h2 id="7">7 炒股不能只看这一只票：大盘、板块与负反馈</h2>
+<p><em>(参考时间: 00:07:55)</em> 所以还是要考虑得<strong>全面一点</strong>：一个是板块预期走完了，其次就是这个武夷很有可能坑人。</p>
+<p>关于中交地产，讲师的结论很直接：无论怎么样——<strong>我们炒股千万不能只看这个股票怎么样，一定要先考虑大盘、先考虑大环境</strong>，还有考虑板块内有没有什么<strong>负反馈</strong>，这些都要看的。</p>
+<p>不是说你中交一个人强就行：第一，本身你也 6 板了，你也拉不到哪去了；第二，还有武夷这个<strong>拖后腿</strong>的，一字跌停，这个就不用再考虑了，他这个负反馈肯定是很大了。</p>
+<p><em>(参考时间: 00:08:25)</em> 讲师在这里讲了一句很能代表他风格的偏好：</p>
+<blockquote>
+<p>我最烦的就是有一个板块，有人核按钮拖后腿。就是像<strong>神奇制药</strong>那一次，核按钮九个点，然后负反馈。我最烦的就是这种。</p>
+</blockquote>
+<p>他最喜欢的板块是什么样？是<strong>大家一起往上走</strong>：龙头也顶得死、也顶得好，跟风龙也做得好，大家没有分歧，龙头也没有分歧，<strong>也不存在什么卡位</strong>——这样的话，大家都赚。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_42.avif" alt="中国武夷（左）与中交地产（右）日线：板块内股票活跃是好事，卡位不是让龙头死掉" loading="lazy">
+  <p class="video-caption">📷 中国武夷（左）与中交地产（右）日线：板块内股票活跃是好事，卡位不是让龙头死掉<br><a href="local?t=522" target="_blank" rel="noopener">回到原视频 (00:08:42)</a></p>
+</div>
+
+<p><em>(参考时间: 00:08:53)</em> 而只有在这种理想结构的后半段，卡位才有一点位置：<strong>龙头分歧完，如果这个板块预期好，后排跟风龙卡一下也没啥。</strong></p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[看一只票之前] --&gt; B[先看大盘与大环境]
+  A --&gt; C[再看板块预期走没走完]
+  A --&gt; D[再看板块内有无负反馈]
+  B --&gt; E{条件齐备}
+  C --&gt; E
+  D --&gt; E
+  E --&gt;|是| F[龙头分歧后，跟风龙卡位才有意义]
+  E --&gt;|否| G[再强的分时也是独木难支]
+</code></pre></div>
+
+<h2 id="8">8 索菱股份被中通客车卡掉：一次成功的卡位长什么样</h2>
+<p><em>(参考时间: 00:09:00)</em> <strong>索菱股份</strong>这个案例，跟前面讲的其实挺像的。</p>
+<p>索菱一开始也是先起来的，然后后面中通客车他们这些汽车股也跟着往上走——索菱也是汽车板块的。索菱是<strong>5 板分歧了</strong>；分歧了以后，<strong>中通客车直接把它卡了</strong>：中通直接就是竞价上板、气质出来了，把索菱卡掉以后，<strong>直接三个一字板</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_22.avif" alt="索菱股份（左）5 板分歧后被中通客车（右）卡掉" loading="lazy">
+  <p class="video-caption">📷 索菱股份（左）5 板分歧后被中通客车（右）卡掉<br><a href="local?t=562" target="_blank" rel="noopener">回到原视频 (00:09:22)</a></p>
+</div>
+
+<p>讲到这里讲师的感叹是：这些股票，哎呀，<strong>龙头真的是走得很漂亮</strong>，确实很漂亮。</p>
+<p><em>(参考时间: 00:09:42)</em> 于是很多人就是因为中通客车、浙江建投这些做卡位以后<strong>成大龙了</strong>，所以就眼红——眼红人家打中通的吃肉啊、五个板。所以后面做卡位的越来越多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="索菱股份与中通客车的位置对照：极强周期才拉得出来" loading="lazy">
+  <p class="video-caption">📷 索菱股份与中通客车的位置对照：极强周期才拉得出来<br><a href="local?t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>但讲师马上把「眼红」按回去：<strong>中通那个时候，毕竟大盘五月份还算一个极强</strong>，对不对，还是要考虑氛围的。浙江建投也是<strong>在 2 月份极强才拉出来的</strong>，而且极强的题材那么好——那个五月份新能源汽车涨得又好，又是一个主线。</p>
+<p>所以能走出来，他也都不是说运气好，<strong>也都有他内在的一个原因</strong>。</p>
+<h2 id="9">9 名字的玄学与板块预期：别只盯着分时</h2>
+<p><em>(参考时间: 00:10:23)</em> 讲到这里，讲师顺着「眼红」的情绪往下聊了一个半开玩笑的话题：<strong>名字</strong>。</p>
+<p>很多人觉得<strong>索菱股份</strong>这个名字不行；而当年<strong>浙江建投</strong>卡掉<strong>保利联合</strong>、<strong>中通客车</strong>在汽车板块里占住「新能源车」最正宗的那个名字，名字就好。于是「卡位龙」这件事在散户嘴里就有点<strong>玄学</strong>了——好像名字好，票就容易走成大龙。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_35.avif" alt="索菱股份与中通客车的名称对照：名字好坏成了玄学" loading="lazy">
+  <p class="video-caption">📷 索菱股份与中通客车的名称对照：名字好坏成了玄学<br><a href="local?t=635" target="_blank" rel="noopener">回到原视频 (00:10:35)</a></p>
+</div>
+
+<p><em>(参考时间: 00:10:38)</em> 但讲师对<strong>中交地产</strong>的判断是：先冷静一点，<strong>不要老去看名字</strong>。名字当然很重要，可它不是决定项：</p>
+<blockquote>
+<p>你要看<strong>板块的预期走没走完</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_55.avif" alt="索菱股份（左）与中通客车（右）日线：成功卡位发生在板块预期没走完的时候" loading="lazy">
+  <p class="video-caption">📷 索菱股份（左）与中通客车（右）日线：成功卡位发生在板块预期没走完的时候<br><a href="local?t=655" target="_blank" rel="noopener">回到原视频 (00:10:55)</a></p>
+</div>
+
+<p>前面那两笔成功的卡位——中通客车、浙江建投——<strong>板块预期肯定是没有走完的</strong>：一个在 5 月的新能源汽车，一个在 2 月的新基建。而房地产这一波<strong>都已经到 12 月份了，都走了一个月了</strong>。</p>
+<p><em>(参考时间: 00:11:00)</em> 讲师给出了一个很有分量的视角：在<strong>五千只股票</strong>的市场里，最终能走出一条大龙、并且还是靠<strong>卡位</strong>走出来的跟风卡位龙，概率低到可以忽略。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[看到一只抢先涨停的跟风股] --&gt; B[先别看名字]
+  B --&gt; C{板块预期走完了吗}
+  C --&gt;|没走完，如5月新能源车、2月新基建| D[卡位有土壤]
+  C --&gt;|走了一个月，如12月地产| E[卡位缺土壤]
+  D --&gt; F[再看龙头会不会死、有无负反馈]
+  E --&gt; G[再强的分时也容易临盘低开]
+  F --&gt; H[才轮到看名字与盘口气质]
+  G --&gt; I[中国武夷式的怎么上去怎么下来]
+</code></pre></div>
+
+<h2 id="10">10 天时地利人和：跟风卡位龙的三条硬条件</h2>
+<p><em>(参考时间: 00:11:13)</em> 结论就落在四个字上：<strong>天时地利人和</strong>。一只跟风卡位龙想真的取代前龙头、变成一条大龙，<strong>必须</strong>同时满足这三样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_25.avif" alt="讲义页：天时地利人和——跟风卡位龙的成立条件" loading="lazy">
+  <p class="video-caption">📷 讲义页：天时地利人和——跟风卡位龙的成立条件<br><a href="local?t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>含义</th>
+<th>落到盘面上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>天时</strong></td>
+<td>大盘所处的位置</td>
+<td>必须处在<strong>极强的周期</strong>里</td>
+</tr>
+<tr>
+<td><strong>地利</strong></td>
+<td>板块的地位</td>
+<td>必须是<strong>当下的主线板块</strong>，且有<strong>很好的预期</strong></td>
+</tr>
+<tr>
+<td><strong>人和</strong></td>
+<td>这只票自己本身优秀</td>
+<td>名字、气质、<strong>盘口的气质</strong>都要非常优秀</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:11:35)</em> 讲师特别强调「人和」这一条里的<strong>盘口气质</strong>——不只是名字好听，而是它涨停的方式、封单的力度、分时的干净程度，都要拿得出手。因为卡位龙是要<strong>出去给市场看的</strong>：</p>
+<blockquote>
+<p>这样才能出得去啊，不然的话<strong>你谁认可你</strong>。</p>
+</blockquote>
+<p><em>(参考时间: 00:11:50)</em> 所以在五千只股票里能出这么一只妖股，<strong>绝不是偶然</strong>。讲师的判断很直白：</p>
+<blockquote>
+<p>现在的 A 股散户<strong>猴精猴精的</strong>，你不给他把逻辑普及上，他不认可，真的不接盘。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_55.avif" alt="中国武夷（左）与中交地产（右）：逻辑不被认可，怎么上去就怎么下来" loading="lazy">
+  <p class="video-caption">📷 中国武夷（左）与中交地产（右）：逻辑不被认可，怎么上去就怎么下来<br><a href="local?t=715" target="_blank" rel="noopener">回到原视频 (00:11:55)</a></p>
+</div>
+
+<p><em>(参考时间: 00:12:01)</em> 于是结果就是像<strong>中国武夷</strong>那样——<strong>怎么上去，怎么下来</strong>，没有任何意义。</p>
+<h2 id="11">11 同一个手法，换个时间就是浪费时间</h2>
+<p><em>(参考时间: 00:12:07)</em> 为了把「天时」讲透，讲师做了一个对照实验：<strong>同样一只票、同样一个手法，换一个月份结果完全不同</strong>。</p>
+<p><strong>浙江建投</strong>选在 <strong>2 月份</strong>——新基建本身就是当时的强主线，这只票自身气质好、名字也好，各种条件都齐，<strong>主力也都喜欢</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="讲义页：5000 股里走出一只跟风卡位龙大龙——天时地利人和齐备" loading="lazy">
+  <p class="video-caption">📷 讲义页：5000 股里走出一只跟风卡位龙大龙——天时地利人和齐备<br><a href="local?t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>如果把它选在<strong>9 月份</strong>呢？讲师的描述几乎是一连串否定：</p>
+<ul>
+<li><strong>大盘那么差</strong>；</li>
+<li>那是一个<strong>试错区</strong>、一个<strong>轮动区</strong>，而且很差；</li>
+<li><strong>没有主线</strong>——那时候勉强算主线的居然是<strong>电热毯</strong>，讲师对此的评价是「炒成一个主线，很丢人了」；</li>
+<li><strong>个股也没啥好个股</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_40.avif" alt="讲义页：天时＝极强周期，地利＝当下主线，人和＝本身优秀、气质" loading="lazy">
+  <p class="video-caption">📷 讲义页：天时＝极强周期，地利＝当下主线，人和＝本身优秀、气质<br><a href="local?t=760" target="_blank" rel="noopener">回到原视频 (00:12:40)</a></p>
+</div>
+
+<p><em>(参考时间: 00:12:48)</em> 这时候起来的<strong>公元股份</strong>，讲师说得很不客气：大盘也不行，也没主线，它是被当成<strong>跨国庆节的妖股</strong>来炒的——炒作的理由仅仅是「要过节了」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_55.avif" alt="公元股份：大盘不行、没主线，只靠跨国庆节的噱头" loading="lazy">
+  <p class="video-caption">📷 公元股份：大盘不行、没主线，只靠跨国庆节的噱头<br><a href="local?t=775" target="_blank" rel="noopener">回到原视频 (00:12:55)</a></p>
+</div>
+
+<p>那结果就可预见了：<strong>你拉起来谁认你啊？</strong> 大家都不接，于是就是 <strong>A 杀</strong>下来。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[同一个卡位手法] --&gt; B{天时}
+  B --&gt;|2月：新基建主线| C[浙江建投走成大龙]
+  B --&gt;|9月：大盘差| D[试错区 / 轮动区]
+  D --&gt; E[无主线，主线只剩电热毯]
+  E --&gt; F[公元股份：靠跨国庆节噱头]
+  F --&gt; G[没人认可 → 不接盘]
+  G --&gt; H[A 杀下来，浪费时间]
+  C --&gt; I[主力喜欢，气质与名字都齐]
+</code></pre></div>
+
+<p><em>(参考时间: 00:13:02)</em> 讲师的原话：<strong>有意思吗？浪费时间。</strong> 这句话可以当作这一课对「无脑跟风卡位」最直接的评语——手法本身没有高低，<strong>是它所处的位置和周期决定了一切</strong>。</p>
+<h2 id="12">12 建艺集团卡掉湖南发展：一个卡位成功的完整样本</h2>
+<p><em>(参考时间: 00:13:07)</em> 最后讲师补了一个今年更典型的卡位案例：<strong>建艺集团</strong>卡掉<strong>湖南发展</strong>。</p>
+<p>湖南发展是<strong>抢跑龙</strong>——但它<strong>抢跑太早了</strong>，所以<strong>分歧也早</strong>。而建艺集团此时还在<strong>低位</strong>，它本来只是<strong>基建板块的一只跟风股</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_20.avif" alt="湖南发展（左）与建艺集团（右）日线：抢跑龙分歧早" loading="lazy">
+  <p class="video-caption">📷 湖南发展（左）与建艺集团（右）日线：抢跑龙分歧早<br><a href="local?t=800" target="_blank" rel="noopener">回到原视频 (00:13:20)</a></p>
+</div>
+
+<p><em>(参考时间: 00:13:36)</em> 位置关系讲得很清楚：<strong>湖南发展都 5 板了，建艺才 4 板刚启动</strong>。建艺原本就是个跟风，跟得并不靠前。</p>
+<p>真正决胜的是 <strong>4 月 29 日</strong>那一天的分时：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_57.avif" alt="4 月 29 日分时对照：湖南发展（左）筹码松动，建艺集团（右）没有松" loading="lazy">
+  <p class="video-caption">📷 4 月 29 日分时对照：湖南发展（左）筹码松动，建艺集团（右）没有松<br><a href="local?t=837" target="_blank" rel="noopener">回到原视频 (00:13:57)</a></p>
+</div>
+
+<ul>
+<li><strong>湖南发展的筹码是动的</strong>——它第六个板<strong>中午有松动</strong>；</li>
+<li><strong>建艺没有松</strong>。</li>
+</ul>
+<p><em>(参考时间: 00:14:02)</em> 筹码松动与否，直接决定了第二天谁说话。加上<strong>大盘周期也好</strong>，于是下一天 <strong>5 月 5 日，建艺集团直接秒上板</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_09.avif" alt="5 月 5 日建艺集团秒上板" loading="lazy">
+  <p class="video-caption">📷 5 月 5 日建艺集团秒上板<br><a href="local?t=849" target="_blank" rel="noopener">回到原视频 (00:14:09)</a></p>
+</div>
+
+<p>而<strong>湖南发展</strong>这一天已经是 <strong>7 板</strong>了——<strong>湖南发展 7 板就被建艺卡掉了</strong>。后面<strong>建艺就扛起了</strong>这个位置。</p>
+<p><em>(参考时间: 00:14:24)</em> 讲师的定性是：建艺集团成了那只<strong>卡跟风股的卡位龙</strong>，而<strong>湖南发展反过来跟着它上</strong>。但他最后仍旧回到同一个结论：</p>
+<blockquote>
+<p>这种的话，你<strong>只有在极强周期才能碰一下</strong>……所以这种还是需要<strong>天时地利人和</strong>的。</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[湖南发展：抢跑龙，抢跑太早] --&gt; B[5板时建艺才4板刚启动]
+  B --&gt; C[建艺：基建跟风股，位置低]
+  C --&gt; D[4月29日：湖南第6板中午筹码松动]
+  D --&gt; E[同一时刻建艺封单不松]
+  E --&gt; F[大盘周期好]
+  F --&gt; G[5月5日 建艺秒上板]
+  G --&gt; H[湖南发展到7板被卡掉]
+  H --&gt; I[建艺扛起，成为卡跟风股的卡位龙]
+  I --&gt; J[湖南发展反过来跟建艺]
+  J --&gt; K[前提仍是：天时地利人和，只在极强周期可碰]
+</code></pre></div>
+
+<h2 id="13">13 一课的落点：把「被利用」这件事收回来</h2>
+<p>把这一课串起来，讲师其实只在讲一件事：<strong>卡位这套手法现在已经普及得太厉害，所以很容易被主力反过来用。</strong></p>
+<p>回顾全片的四个层次：</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>卡位对象</th>
+<th>结果</th>
+<th>决定性因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>福达股份</strong></td>
+<td>中通客车</td>
+<td>卡位变成<strong>坑杀</strong>，倾巢出货</td>
+<td>龙头超预期连顶一字，筹码没人接得住</td>
+</tr>
+<tr>
+<td><strong>中交地产</strong></td>
+<td>中国武夷</td>
+<td>卡位<strong>失败</strong>，被带临盘低开</td>
+<td>板块预期走完＋前龙头一字跌停的负反馈</td>
+</tr>
+<tr>
+<td><strong>浙江建投</strong></td>
+<td>保利联合</td>
+<td>卡位<strong>成功</strong>，成大龙</td>
+<td>2 月极强周期＋新基建主线＋自身气质</td>
+</tr>
+<tr>
+<td><strong>建艺集团</strong></td>
+<td>湖南发展</td>
+<td>卡位<strong>成功</strong>，扛起板块</td>
+<td>极强周期＋筹码不松动＋秒上板</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:14:37)</em> 所以判断一只跟风卡位龙，顺序是固定的：</p>
+<ol>
+<li><strong>先看大盘</strong>——是不是极强的周期（天时）；</li>
+<li><strong>再看板块</strong>——是不是当下主线、预期走没走完（地利）；</li>
+<li><strong>再看板块内有没有负反馈</strong>——前龙头有没有一字跌停、有没有人核按钮拖后腿；</li>
+<li><strong>最后才看这只票自己</strong>——盘口气质、封单松不松、名字（人和）。</li>
+</ol>
+<p>顺序一旦反过来——先看到「它比龙头还强」就冲进去——那大概率是<strong>福达股份</strong>的结局：一字顶得越死，散户越买不到，等到倾巢的时候，伤害就越大。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

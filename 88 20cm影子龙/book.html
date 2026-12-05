@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20cm 影子龙：创业板套利龙的成立条件、选股与买点</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="20cm">20cm 影子龙：创业板套利龙的成立条件、选股与买点</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：88 20cm影子龙</li>
+<li><strong>视频时长</strong>：00:16:39</li>
+<li><strong>核心内容</strong>：以创业板 20% 涨跌幅的套利龙为对象，讲清它成立的三个前提、五个实战案例的选股逻辑与买点，以及跟风龙买不进龙头时的替代路线</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-20cm">先定义：什么是 20cm 影子龙</a></li>
+<li><a href="#2">案例一：预制菜得利斯与国联水产</a></li>
+<li><a href="#3">案例二：东数西算的美利云与依米康</a></li>
+<li><a href="#4">案例三：南威软件与远方信息</a></li>
+<li><a href="#5">案例四：信创里的国脉科技与科创信息</a></li>
+<li><a href="#6">买点之争：等打板，还是竞价就进</a></li>
+<li><a href="#7">案例五：房地产的中国武夷与特发服务</a></li>
+<li><a href="#8">反面教材：第一次特发服务为什么没走成</a></li>
+<li><a href="#9">第二次为什么成了：封单与逻辑同时到位</a></li>
+<li><a href="#10">同一波里的对照：中交地产与南国置业</a></li>
+<li><a href="#11">北神的对照：消息套利 ≠ 跟风套利</a></li>
+<li><a href="#12">为什么资金只能做跟风龙</a></li>
+</ol>
+<h2 id="1-20cm">1 先定义：什么是 20cm 影子龙</h2>
+<h3 id="11-20cm-20">1.1 “20cm”指创业板与科创板的 20% 涨跌幅</h3>
+<p>主板股票的日涨跌幅是 10%，创业板和科创板的注册制股票是 20%，课程里口语化的“20cm”就是后者。它不只是一个更宽的涨停板，而是同一笔资金在同样一次判断正确时，日内能拿到的收益被放大了一倍。</p>
+<p>课件对科创板的实操门槛做了提醒：科创板需要 50 万资金才能开通，所以大多数人的“20cm”实际落在创业板上。也正因为能参与的人更少、日内空间更大，创业板 20cm 才成为套利盘重点研究的对象。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="套利龙、最强跟风龙与影子龙的定义页" loading="lazy">
+  <p class="video-caption">📷 套利龙、最强跟风龙与影子龙的定义页<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<h3 id="12-20cm">1.2 收益账本：20cm 套利占了多大比重</h3>
+<p>课程给出了一组很直观的账本：北京炒家（课上称“北神”）当年 1000 多万的利润里，约有 500 万来自 20cm 套利，占比三到四成。课件用表格把他的做法逐条列了出来——时间、突发事件、对应的板块、买入时点、主要标的、打板后第二天是否一字，最后统计出 10CM 与 20CM 各自的贡献。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_01.avif" alt="北京炒家的消息驱动案例表与 10CM／20CM 统计" loading="lazy">
+  <p class="video-caption">📷 北京炒家的消息驱动案例表与 10CM／20CM 统计<br><a href="video_source.mp4#t=1" target="_blank" rel="noopener">回到原视频 (00:00:01)</a></p>
+</div>
+
+<p>表格透露的方法很朴素：每天晚上把消息过一遍，第二天盯住哪只更强。例如他在周一买了两只数字确权方向的股票，又买了一只抗原方向的股票，全都是前一夜研究出来的题材，而不是盘中临时找逻辑。</p>
+<h3 id="13">1.3 三个前提：龙头绝对强势、日内潜力、板块内唯一</h3>
+<p>课件把 20cm 套利龙的成立条件写得非常硬：</p>
+<ul>
+<li><strong>板块龙头绝对强势</strong>。龙头不强，影子龙没有跟的对象，套利就是无源之水。</li>
+<li><strong>日内潜力大，得真涨停才赚得多</strong>。20cm 的股票只有真的封住 20% 涨停，才和普通 10cm 股票拉开差距；只是冲高几个点，和买主板没有区别。</li>
+<li><strong>板块内的 20cm 就一只最好，辨识度最高</strong>。当整个板块只有一只 20cm，资金不用挑，这只股票的“影子”身份是天然的。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="20cm 套利龙的成立条件" loading="lazy">
+  <p class="video-caption">📷 20cm 套利龙的成立条件<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>课件同时强调，影子龙与跟风龙有本质区别：影子龙是“跟风股里的龙头”，跟随龙头涨跌但始终弱于龙头，龙头没有分歧之前，它没有机会反过来卡位龙头的位置。</p>
+<h2 id="2">2 案例一：预制菜得利斯与国联水产</h2>
+<h3 id="21-300">2.1 板块里唯一的 300，辨识度天然最高</h3>
+<p>年初预制菜行情起来时，龙头是得利斯。课件指出，当时预制菜板块里正好只有一只 300 开头的创业板股票——国联水产，于是它成了整个板块唯一的 20cm 标的。</p>
+<p>这种情况不需要复杂的筛选：板块内 20cm 只有一只，资金想在这个题材上做 20cm 套利，只能选它。辨识度不是靠市值、不是靠题材纯度，而是靠“唯一性”直接给出来的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="得利斯与国联水产的走势对照" loading="lazy">
+  <p class="video-caption">📷 得利斯与国联水产的走势对照<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<h3 id="22-20cm">2.2 跟得紧：高开三四个点，再到 20cm 一字</h3>
+<p>课程复盘的细节是“跟得很紧”：得利斯打出第一个一字板的时候，国联水产同步高开三四个点，说明资金已经在同一时间把这两只股票放在一起定价。随后国联水产封上涨停，次日直接开出一个 20cm 的一字板，再下一天又是大幅高开。</p>
+<p>这一波 20cm 套利之所以赚得凶，是因为预制菜当时炒得足够火，龙头的强度撑得住影子龙连续两天的高开。一旦龙头分歧、题材降温，影子龙的高开就会迅速缩水——这一点在后面的房地产案例里会看到反面教材。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="国联水产次日的分时与高开幅度" loading="lazy">
+  <p class="video-caption">📷 国联水产次日的分时与高开幅度<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="3">3 案例二：东数西算的美利云与依米康</h2>
+<h3 id="31-300">3.1 板块里 300 很多，先比谁开得最好</h3>
+<p>东数西算行情里，龙头是美利云。这个板块与预制菜正相反：300 开头的创业板股票非常多，影子龙不再由“唯一性”决定，而要在一堆 20cm 里挑。</p>
+<p>课程给出的判断依据是竞价：依米康直接高开 10 个点，是板块里开得最好的那只；高开得多，意味着抢筹的人多、分歧小。开盘之后，它也是最坚决、最快封板的一只，随后开出一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="美利云与依米康的走势对照" loading="lazy">
+  <p class="video-caption">📷 美利云与依米康的走势对照<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h3 id="32">3.2 时间卡得好：周五起步、周末发酵、周一加速</h3>
+<p>依米康的第二个优势是时点。它是在周五走出来的，周五启动的题材有整个周末可以发酵，周一直接开一字，等于把两天的情绪一次性兑现。课程用“时间卡得比较好”来形容这种选择。</p>
+<p>再往后，资金看到龙头还在涨，又硬拉了一根加速板，这是明显的贪婪：龙头涨得不错，就再多吃一口。但加速本身也在消耗后续空间。</p>
+<h3 id="33">3.3 高位出货与“最后肯定是崩”</h3>
+<p>课程对这一段的态度非常冷静：市场资金在高位出货，市场居然也接得住，说明情绪还在；可这种结构撑不了太久，“最后肯定是崩”。20cm 的日内空间越大，退潮时向下的速度也越快。</p>
+<p>这也是把 20cm 套利当作“日内交易”而不是“持股逻辑”的原因：赚的是龙头封板那一段的情绪溢价，不是公司价值。</p>
+<h2 id="4">4 案例三：南威软件与远方信息</h2>
+<h3 id="41">4.1 电子身份证：提前一天就要盯到</h3>
+<p>3 月的题材是南威软件带动的电子身份证，对应的 20cm 是远方信息。课程强调，它的高开非常明显、起得很早，所以这类机会必须在前一天就盯到——等到当天开盘再发现，价格已经上去了。</p>
+<p>判断的起点是龙头：南威软件在起首板的时候，就应该把电子身份证这个方向里的 300 全部拉出来看一遍，而不是等影子龙涨停之后再去追问“为什么”。</p>
+<h3 id="42">4.2 操作要点小结</h3>
+<p>远方信息这个案例很短，但它把影子龙套利的“提前量”要求演示得很完整：龙头（南威软件）启动当天，就要把板块内所有 300 开头的股票过一遍；收盘后确定辨识度最高的那只；第二天竞价前守在那里。龙头若继续一字，影子龙的大幅高开是顺理成章的事，等当天再临时找标的，价格早就上去了——这类套利的利润，本质上是从“你比别人提前看到”那一刻开始的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_06.avif" alt="南威软件带动的电子身份证行情与远方信息" loading="lazy">
+  <p class="video-caption">📷 南威软件带动的电子身份证行情与远方信息<br><a href="video_source.mp4#t=246" target="_blank" rel="noopener">回到原视频 (00:04:06)</a></p>
+</div>
+
+<h2 id="5">5 案例四：信创里的国脉科技与科创信息</h2>
+<h3 id="51">5.1 资金为什么想套利：龙头强到买不进</h3>
+<p>10 月的国脉科技是从小冰点里走出来的总龙头，强度极高，封单几百万手。资金看到这么强的龙头肯定想“套一把”，但龙头本身买不进，于是目光自然落到板块内的 20cm 上。10 月 13 日，资金选中了科创信息——同样是一只 300 开头的软件股。它前一天涨得还一般，但资金还是选中了它，因为看着国脉科技起码还有四五个一字可以顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_31.avif" alt="国脉科技的强度与 10 月 13 日的套利时点" loading="lazy">
+  <p class="video-caption">📷 国脉科技的强度与 10 月 13 日的套利时点<br><a href="video_source.mp4#t=271" target="_blank" rel="noopener">回到原视频 (00:04:31)</a></p>
+</div>
+
+<h3 id="52-300">5.2 300 一堆时怎么选：市值、妖股基因、竞价</h3>
+<p>信创板块里不止一只 300，计算机方向的创业板股票本来就非常多。课程给出了一套可操作的筛选流程：</p>
+<ol>
+<li><strong>按市值排序</strong>：把板块内股票按总市值从小到大拉一遍，先看 300 里市值最小的是谁——科创信息正好是里面市值基本最小的一个；</li>
+<li><strong>看辨识度</strong>：科创信息原来也是一只老妖股，资金对它是有记忆的；</li>
+<li><strong>比竞价</strong>：10 月 13 日当天，它竞价开得最好。竞价开得最好说明有人在抢，这种股票一般分时、盘口都会比较强，更容易被选为 20cm 套利龙。</li>
+</ol>
+<p>通达信后来把信创板块扩容，加进来的股票可能有三四十只，股票越多，这套“先筛后比”的流程越不能省。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_01.avif" alt="科创信息的选择逻辑：市值最小、竞价开得最好" loading="lazy">
+  <p class="video-caption">📷 科创信息的选择逻辑：市值最小、竞价开得最好<br><a href="video_source.mp4#t=421" target="_blank" rel="noopener">回到原视频 (00:07:01)</a></p>
+</div>
+
+<h3 id="53">5.3 跟风股与跟风龙之别：依米康、中科信息、创意信息</h3>
+<p>同一波信创行情里，其他 300 的表现可以当对照组：</p>
+<ul>
+<li><strong>依米康</strong>：也是计算机 300，但低开以后冲高只涨了幾個点，只能算跟风股——不是跟风龙，更不是套利龙；</li>
+<li><strong>中科信息</strong>：一天涨 5 个点，下一天跟着涨七八个点，只是跟着国脉科技涨，甚至只是跟着科创信息的跟风，没能成为跟风龙；</li>
+<li><strong>创意信息、赢时胜</strong>：同样只是跟着国脉科技跟风一下，一天才三五个点，可吃的利润有限。</li>
+</ul>
+<p>结论很清晰：跟着涨 ≠ 套利龙。真正的套利龙要开得最好、封得最坚决、涨幅最大，其他 300 只是它的“跟风的跟风”。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_46.avif" alt="中科信息等对照组：只是涨几个点的跟风股" loading="lazy">
+  <p class="video-caption">📷 中科信息等对照组：只是涨几个点的跟风股<br><a href="video_source.mp4#t=346" target="_blank" rel="noopener">回到原视频 (00:05:46)</a></p>
+</div>
+
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕中「1米康」「科状信息」「新创／硬创」等为 ASR 同音错词，按画面统一校正为依米康、科创信息、信创。</li>
+</ul>
+</blockquote>
+<h2 id="6">6 买点之争：等打板，还是竞价就进</h2>
+<h3 id="61">6.1 打板派的做法与它的成本</h3>
+<p>信创板块里 300 的股票太多，很多老师讲的做法是「打板」：一开始不好选，那就谁先上板就买谁。课程对这种做法的评价很直接——等板上再买，你已经差了 20 个点了。</p>
+<p>讲师个人的态度是「这个成本我没法接受」。打板确实让确定性变强了一点，逻辑上也说得通，但代价是把当天 20cm 里最大的一段让给了别人。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_52.avif" alt="信创板块扩容后 20cm 标的众多，打板成本被摊薄" loading="lazy">
+  <p class="video-caption">📷 信创板块扩容后 20cm 标的众多，打板成本被摊薄<br><a href="video_source.mp4#t=472" target="_blank" rel="noopener">回到原视频 (00:07:52)</a></p>
+</div>
+
+<h3 id="62">6.2 讲师的做法：竞价看谁抢得最凶</h3>
+<p>课程给出的替代方案是<strong>提前到竞价和开盘头一分钟</strong>：</p>
+<ol>
+<li><strong>竞价阶段</strong>先看这一堆 300 里谁抢得最厉害，抢得最凶的那只直接买；</li>
+<li>如果竞价没看清，就看开盘后<strong>头一分钟</strong>谁拉得最猛，先进去再说；</li>
+<li><strong>不等上板</strong>。理由是「谁最强、谁分时最强，资金应该是看得到的」——迹象本来就很明显，不需要等涨停来确认。</li>
+</ol>
+<p>判断的依据是三个可以同时看的指标：<strong>分时最强、变速度（拉升速度）还可以、牌子（盘口）也还可以</strong>，三条都过就先上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="科创信息 10 月 13 日的分时与竞价表现" loading="lazy">
+  <p class="video-caption">📷 科创信息 10 月 13 日的分时与竞价表现<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<h3 id="63-20cm">6.3 板块里 20cm 有十来个时的准备：多加自选</h3>
+<p>信创这一波，板块里的 20cm 可能有十来个。课程的建议很朴素但很实在：<strong>多加自选</strong>，多到「没有办法」的程度——因为大哥国脉科技太猛，几百万手封单，20cm 里肯定会走出一只，但你不提前把候选池铺好，盘中是来不及一个个翻的。</p>
+<p>这条与前面 5.2 的筛选流程是配套的：先用市值和辨识度把池子缩小到可看的范围，再在竞价和头一分钟里比强弱。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[龙头极强且买不进] --&gt; B[把板块内 300 全部拉进自选]
+    B --&gt; C[按总市值从小到大排序&lt;br/&gt;圈出市值最小的几只]
+    C --&gt; D[看辨识度：是否老妖股、题材是否纯]
+    D --&gt; E[次日竞价：谁抢得最凶]
+    E --&gt; F{开盘头一分钟&lt;br/&gt;谁拉得最猛}
+    F --&gt;|分时最强+盘口好| G[直接买入，不等上板]
+    F --&gt;|都不强| H[放弃，这波不是 20cm 套利]
+</code></pre></div>
+
+<h2 id="7">7 案例五：房地产的中国武夷与特发服务</h2>
+<h3 id="71-20cm">7.1 房地产板块里唯一的 20cm</h3>
+<p>最近的一个案例是中国武夷。它开出一字，处理得比较好；更关键的是，<strong>房地产这个板块里正好只有一只 20cm——特发服务</strong>，没有别的。</p>
+<p>这又回到了 1.3 里的第三条前提：板块内 20cm 就一只，辨识度最高。资金想在这个题材上做 20cm 套利，没有第二个选择。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="房地产板块唯一的 20cm 标的特发服务" loading="lazy">
+  <p class="video-caption">📷 房地产板块唯一的 20cm 标的特发服务<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<h3 id="72-7-13">7.2 低吸的性价比：7 个点进，当天 13 个点</h3>
+<p>时点是这样的：周一晚上出了一个房地产再融资的消息，中国武夷的封单因此变得很大，第二天这个板块还能继续走。<strong>特发服务开盘直接抢了 15 个点</strong>，这种位置讲师就不太敢追了。</p>
+<p>但课程的思路是等回调：<strong>如果它能回调到七八个点</strong>，那就可以低吸一把。算账很直白——7 个点低吸进去，当天能挣 13 个点；第二天只要资金还愿意顶、还能顶很高，走掉就结束了，套利完成。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="特发服务 11 月 28 日的分时与低吸位置" loading="lazy">
+  <p class="video-caption">📷 特发服务 11 月 28 日的分时与低吸位置<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<h3 id="73">7.3 前提是龙头第二天还能开</h3>
+<p>课程反复强调这个前提：中国武夷第二天<strong>必须还能开出巨量一字</strong>，板块必须还能继续往上走，这样盘中才和第二天是同一个预期，低吸才有性价比。如果龙头第二天就不给强度了，低吸的那 13 个点会很快还回去。</p>
+<p>所以房地产这个案例的结论是：<strong>好选，但仍然要靠龙头的持续强度兜底</strong>。选别的股票可能挣得有限，而特发服务低吸一把还是有性价比的。</p>
+<h2 id="8">8 反面教材：第一次特发服务为什么没走成</h2>
+<h3 id="81">8.1 同样是武夷开一字，强度差了一个量级</h3>
+<p>课程把中国武夷的两次一字放在一起做了对比，这是全课最有价值的一组对照：</p>
+<ul>
+<li><strong>11 月 29 日那次</strong>：封单 <strong>1000 万手</strong>，背后是房地产再融资的明确利好，逻辑所有人都清楚，板块虽然一度分歧、有人离场，但因为武夷和中交的封单太大，资金又“正反归一”回到这个方向；</li>
+<li><strong>上一个周五那次</strong>：武夷平白无故开出一个一字，封单只有 <strong>100多万手</strong>，而且<strong>没有人知道为什么涨</strong>——原因只能在涨幅榜上看到，谁也说不清逻辑。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_56.avif" alt="中国武夷两次一字封单的对比" loading="lazy">
+  <p class="video-caption">📷 中国武夷两次一字封单的对比<br><a href="video_source.mp4#t=656" target="_blank" rel="noopener">回到原视频 (00:10:56)</a></p>
+</div>
+
+<p>同样是“龙头开一字、板块里只有一只 20cm”，结果却完全不同。第一次那一字之后，特发服务竞价高开 4 个点、往上冲，最后收在 8 个点——竞价进去的人当天还能挣 4 个点，但也就到此为止了。</p>
+<h3 id="82">8.2 周末美股暴跌：低开吃掉全部溢价</h3>
+<p>真正让这一波失败的是外盘。课程讲得很直白：那个周末美股暴跌 5 个点，A股第二天跟着低开 1.67 个点，所有股票都是低开，特发服务也不例外。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_10.avif" alt="周末外盘暴跌后 A 股低开，特发服务跟着低开" loading="lazy">
+  <p class="video-caption">📷 周末外盘暴跌后 A 股低开，特发服务跟着低开<br><a href="video_source.mp4#t=730" target="_blank" rel="noopener">回到原视频 (00:12:10)</a></p>
+</div>
+
+<p>结果就是：冲高以后卖的人根本没赚到钱。这不是选股出了问题，而是<strong>20cm 套利的利润全部来自情绪溢价，情绪一旦被外盘打断，溢价立刻消失</strong>。</p>
+<h3 id="83">8.3 封单决定“还能不能再开一个一字”</h3>
+<p>课程对失败的归因非常冷静：最主要的原因还是<strong>中国武夷的封单只有一百多万手</strong>。大家虽然知道他下周一还能开一个一字，但<strong>还能不能再开第二个一字是不确定的</strong>——既然不确定，把特发服务直接顶到 20cm 就“好像还有点难”。</p>
+<p>所以 8.1 里那个“1000 万手 vs 100 多万手”的差别，本质上是<strong>套利空间的差别</strong>：封单越大、逻辑越清晰，市场对龙头后续一字数量的预期越明确，影子龙才敢往上顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_47.avif" alt="第一次一字时特发服务的竞价与收盘" loading="lazy">
+  <p class="video-caption">📷 第一次一字时特发服务的竞价与收盘<br><a href="video_source.mp4#t=707" target="_blank" rel="noopener">回到原视频 (00:11:47)</a></p>
+</div>
+
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕中「五仪」「武医」为 ASR 同音错词，按画面统一校正为中国武夷；「宗教」校正为中交地产。</li>
+</ul>
+</blockquote>
+<h2 id="9">9 第二次为什么成了：封单与逻辑同时到位</h2>
+<p>回到 7.2 的低吸：为什么下一次高开就能停住？课程的答案只有两句——<strong>封单变成 1000 万手了，利好逻辑清楚了</strong>。</p>
+<p>这正好把 1.3 的第一条前提从“定性”变成了“定量”：龙头强不强势，不看涨停板本身，看<strong>封单量级</strong>和<strong>逻辑是否人人皆知</strong>。</p>
+<ul>
+<li>第一次一字：100 多万手 + 无人知道原因 → 特发服务只能冲高到 8 个点；</li>
+<li>第二次一字：1000 万手 + 再融资利好 → 特发服务开盘直接抢 15 个点，回调到 7–8 个点就是低吸位。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_30.avif" alt="再融资利好后板块分歧又重新归一" loading="lazy">
+  <p class="video-caption">📷 再融资利好后板块分歧又重新归一<br><a href="video_source.mp4#t=750" target="_blank" rel="noopener">回到原视频 (00:12:30)</a></p>
+</div>
+
+<p>值得注意的是板块内部的过程：利好刺激之后，板块一度分歧、有人先走了，后来因为武夷和中交的封单太大，资金又回来了。也就是说，<strong>影子龙的强度其实是板块共识强度的镜像</strong>——板块共识重新凝聚的那一刻，就是影子龙最好的买点。</p>
+<h2 id="10">10 同一波里的对照：中交地产与南国置业</h2>
+<h3 id="101-10cm">10.1 中交地产：10cm 龙二，最强的套利龙</h3>
+<p>课程明确指出，这一波里<strong>最强的套利龙其实不是特发服务，而是 10cm 的中交地产</strong>。</p>
+<p>原因在于武夷的第一个一字之后，中交是跟得最紧的板块龙二：武夷开一字，它高开往上走、直接封板，然后就一直封板，因为武夷一直在开一字，它就一路跟着上去了。10cm 的票虽然单日空间只有一半，但它跟得最紧、封得最稳、可参与的时间更长。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_20.avif" alt="中交地产跟随中国武夷一路封板" loading="lazy">
+  <p class="video-caption">📷 中交地产跟随中国武夷一路封板<br><a href="video_source.mp4#t=800" target="_blank" rel="noopener">回到原视频 (00:13:20)</a></p>
+</div>
+
+<h3 id="102">10.2 南国置业等：都涨了，但都不是最强</h3>
+<p>同一板块里的其他跟风股可以当对照组：</p>
+<ul>
+<li><strong>南国置业</strong>：周五武夷涨停它也涨停，竞价时武夷涨停它也涨停，后面地产利好出来它也走了两个一字——<strong>但始终没有中交强</strong>；</li>
+<li>所以课程给的结论很朴素：<strong>最简单的还是中交</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_48.avif" alt="南国置业等跟风股与中交地产的强度对比" loading="lazy">
+  <p class="video-caption">📷 南国置业等跟风股与中交地产的强度对比<br><a href="video_source.mp4#t=828" target="_blank" rel="noopener">回到原视频 (00:13:48)</a></p>
+</div>
+
+<h3 id="103">10.3 特发服务的“远”：它其实不在房地产板块里</h3>
+<p>课程最后点出了一个容易被忽略的细节，也顺手解释了为什么特发服务“不能强套”：</p>
+<ol>
+<li>武夷虽然开了一字，但<strong>逻辑不够明确</strong>，所以大家想套利时，第一时间想到的还是<strong>中交</strong>——因为中交曾经就是武夷的影子股；</li>
+<li><strong>特发服务本身还不在房地产板块里</strong>，它属于<strong>物业服务</strong>板块，离房地产本来就远；</li>
+<li>只有当武夷强到一定程度时，资金才会想到去套它。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_20.avif" alt="特发服务归属物业服务板块，与房地产隔了一层" loading="lazy">
+  <p class="video-caption">📷 特发服务归属物业服务板块，与房地产隔了一层<br><a href="video_source.mp4#t=860" target="_blank" rel="noopener">回到原视频 (00:14:20)</a></p>
+</div>
+
+<p>结论就是课程那句提醒：<strong>不要强套</strong>。一般情况下，影子龙必须是“板块内最近的 20cm”，隔了一层板块的标的，即使涨幅诱人，也要先问一句它到底算不算这个板块的。</p>
+<h2 id="11">11 北神的对照：消息套利 ≠ 跟风套利</h2>
+<h3 id="111">11.1 消息面要“确定”才动手</h3>
+<p>课程在最后回到北京炒家（北神）的做法，作为 20cm 的另一条路线对照：即便是他买 300 的股票，<strong>也得等确定的事件、确定的消息</strong>——他的消息面和操作面都极强，这是前提。</p>
+<p>课件列出的确定消息包括<strong>北交所、俄乌冲突、热管理</strong>等，其中不少还是<strong>周末发酵</strong>的类型：消息在周末扩散，周一直接兑现。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_45.avif" alt="北京炒家案例表里的确定性消息类型" loading="lazy">
+  <p class="video-caption">📷 北京炒家案例表里的确定性消息类型<br><a href="video_source.mp4#t=885" target="_blank" rel="noopener">回到原视频 (00:14:45)</a></p>
+</div>
+
+<h3 id="112">11.2 恒泰艾普、银邦股份：这不是跟风套利</h3>
+<p>课程特别把两只股票单独拎出来：<strong>恒泰艾普和银邦股份不是套利龙</strong>。它们的逻辑是北神晚上看到消息，判断这个题材能发酵、可能持续几天，于是买入——这属于<strong>消息驱动</strong>，而不是跟着龙头做的<strong>跟风套利</strong>。</p>
+<p>同表里的<strong>华辰、鼎汉</strong>才算真正的跟风套利。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_05.avif" alt="恒泰艾普与银邦股份：消息驱动而非跟风套利" loading="lazy">
+  <p class="video-caption">📷 恒泰艾普与银邦股份：消息驱动而非跟风套利<br><a href="video_source.mp4#t=905" target="_blank" rel="noopener">回到原视频 (00:15:05)</a></p>
+</div>
+
+<p>区分这两者的意义在于：消息套利的风险与收益结构和跟风套利完全不同——前者赌的是消息发酵的持续性，后者赌的是龙头封板的强度。混在一起统计，会误以为“20cm 套利”是一种策略，其实它是两种。</p>
+<h2 id="12">12 为什么资金只能做跟风龙</h2>
+<h3 id="121">12.1 龙头买不进，才逼出套利</h3>
+<p>课程最后给出的是整节课最底层的动机：资金做跟风龙<strong>也是没有办法</strong>，因为有些龙头真的买不进。</p>
+<ul>
+<li><strong>消息一字型</strong>：得利斯这种消息刺激出来的一字，谁都买不进；</li>
+<li><strong>小冰点强跑龙</strong>：国脉科技这种，已经“强跑”出去了，只能做套利——南天信息、科创信息这些只能“套套”；</li>
+<li><strong>极弱强跑龙</strong>：保利联合这种，极弱行情里都已经 300 了，后面直接顶一字，基建方向只能找别的去套；</li>
+<li><strong>补涨龙</strong>：中通这类一字进不去的，只能退而求其次找世宝。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_35.avif" alt="各类买不进的龙头：得利斯、国脉科技、保利联合" loading="lazy">
+  <p class="video-caption">📷 各类买不进的龙头：得利斯、国脉科技、保利联合<br><a href="video_source.mp4#t=935" target="_blank" rel="noopener">回到原视频 (00:15:35)</a></p>
+</div>
+
+<p>所以这句是全课的落脚点：<strong>“谁让我们也买不进去，那只能找另外一条龙跟着他坐呗，就当他的可转债坐了。”</strong></p>
+<h3 id="122">12.2 但跟风龙永远是跟风</h3>
+<p>课程同时给了一句保留意见：跟风龙永远是跟风——<strong>但也不一定，有些时候它也能把龙头卡下来</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="补涨龙一字进不去时的替代路线" loading="lazy">
+  <p class="video-caption">📷 补涨龙一字进不去时的替代路线<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<p>这句话把 1.3 里“影子龙不能反过来卡位龙头”的说法加了一个时间条件：<strong>龙头没有分歧之前</strong>，影子龙没有机会；一旦龙头出现分歧、资金开始换位，跟风龙就有了上位的那一小段窗口。</p>
+<div class="highlight"><pre><span></span><code>graph LR
+    A[龙头启动] --&gt; B{买得进吗}
+    B --&gt;|买得进| C[直接做龙头]
+    B --&gt;|一字/封单巨大| D[在板块内找 20cm]
+    D --&gt; E{板块内 20cm 数量}
+    E --&gt;|只有一只| F[唯一性即辨识度&lt;br/&gt;竞价/低吸参与]
+    E --&gt;|十来个| G[按市值+辨识度缩池&lt;br/&gt;竞价比强弱]
+    F --&gt; H[盯龙头封单与逻辑&lt;br/&gt;决定顶不顶得动]
+    G --&gt; H
+    H --&gt;|龙头分歧| I[影子龙也可能卡位]
+</code></pre></div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

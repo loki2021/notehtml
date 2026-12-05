@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平均股价与中证 2000：指数弹性与微盘股观察方法</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="2000">平均股价与中证 2000：指数弹性与微盘股观察方法</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：113.平均股价＝2000</li>
+<li><strong>视频时长</strong>：00:06:24</li>
+<li><strong>核心内容</strong>：平均股价与国证 2000 的近似关系、不同指数的弹性差异，以及微盘股观察组合的构建思路</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">加权与等权：先分清指数在衡量什么</a></li>
+<li><a href="#2-2000-2000">平均股价、国证 2000 与中证 2000</a></li>
+<li><a href="#3">微盘股指数与指数弹性排序</a></li>
+<li><a href="#4">自建微盘股观察组合</a></li>
+</ol>
+<h2 id="1">1 加权与等权：先分清指数在衡量什么</h2>
+<h3 id="11">1.1 上证指数与平均股价的差别</h3>
+<p>上证指数采用加权方式，市值较大的公司对指数影响更大。课程中讨论的平均股价、全 A 类指标则强调等权：每只股票都参与平均涨跌幅的计算，不会因为市值巨大就天然获得更高权重。讲师提到的同花顺全 A、万得全 A、东方财富全 A，都用于表达这一平均股价口径。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="加权与等权指标的差别" loading="lazy">
+  <p class="video-caption">📷 加权与等权指标的差别<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>因此，上证指数和平均股价回答的是两个不同问题：</p>
+<ul>
+<li><strong>加权指数</strong>更关注大市值公司对整体市场的影响。</li>
+<li><strong>等权指标</strong>更贴近大量股票平均而言是上涨还是下跌。</li>
+</ul>
+<h3 id="12-a">1.2 全 A 等权为什么更接近多数股票的体感</h3>
+<p>课件以 5000 多只股票构成的全 A 等权指标为例。沪深 300 只覆盖其中较少的一部分，平均股价的变化主要由数量更多的中小盘股票共同决定，而不是只由权重股决定。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="全A等权与平均股价的关系" loading="lazy">
+  <p class="video-caption">📷 全A等权与平均股价的关系<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<p>这解释了为什么有时指数表现与多数个股表现并不一致：观察市场时，需要先确认所用指标的加权方式与样本范围。</p>
+<h2 id="2-2000-2000">2 平均股价、国证 2000 与中证 2000</h2>
+<h3 id="21">2.1 用市值排序理解近似对应关系</h3>
+<p>课程用市值排序作近似说明：从全部股票中取中间区间的 2000 只，并考虑大市值股票波动相对较小的因素后，国证 2000 所代表的股票群体，在课程录制阶段可以近似用于观察平均股价。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="按市值排序定位中间的2000只" loading="lazy">
+  <p class="video-caption">📷 按市值排序定位中间的2000只<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<p>这里的重点是<strong>近似对应</strong>，不是把两个指数当作完全相同的指标。两者编制规则仍可能不同，课件也提示这种对应关系会随着股票数量变化。</p>
+<h3 id="22">2.2 弹性大不等于只涨不跌</h3>
+<p>课件对中证 2000 与国证 2000 的走势进行叠加比较：中证 2000 反弹时幅度更大，下跌时也更明显，顶部和底部都可能比国证 2000 更极端。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="中证2000与国证2000走势叠加" loading="lazy">
+  <p class="video-caption">📷 中证2000与国证2000走势叠加<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<p>所以“弹性大”描述的是双向波动幅度：上涨阶段可能更有优势，下跌阶段也承担更大的回撤。它不等于方向判断，更不等于收益保证。</p>
+<h3 id="23">2.3 股票数量变化后的观察口径</h3>
+<p>按课程当时的口径，国证 2000 更接近平均股价；如果未来股票数量继续增加，中证 2000 与平均股价的对应程度可能提高。因此课程提前把中证 2000 纳入同一套观察框架。</p>
+<p>讲师在最后进一步收敛了这一口径：<strong>现阶段可把国证 2000 看作平均股价，中证 2000 看作约等于平均股价</strong>；两者走势差距不大，但随着股票数量增加，观察重点可能更偏向中证 2000。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="课程对指数对应关系的说明" loading="lazy">
+  <p class="video-caption">📷 课程对指数对应关系的说明<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<h2 id="3">3 微盘股指数与指数弹性排序</h2>
+<h3 id="31">3.1 微盘股指数的样本位置</h3>
+<p>课件将微盘股指数描述为 A 股市值排名靠后的 200 只或 400 只股票，具体数量取决于平台口径，通常位于全部股票排名的 5000 名以外。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_30.avif" alt="微盘股指数的样本范围" loading="lazy">
+  <p class="video-caption">📷 微盘股指数的样本范围<br><a href="video_source.mp4#t=150" target="_blank" rel="noopener">回到原视频 (00:02:30)</a></p>
+</div>
+
+<p>由于样本市值更小，微盘股指数的弹性又明显大于国证 2000。这里的“弹性”仍然是双向的，不能只看上涨阶段的幅度。</p>
+<h3 id="32">3.2 课程给出的弹性顺序</h3>
+<p>按课件的排序：</p>
+<p><strong>微盘股指数 &gt; 中证 2000 &gt; 国证 2000（平均股价／同花顺全 A）&gt; 中证 1000／中证 500</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="不同指数的弹性排序" loading="lazy">
+  <p class="video-caption">📷 不同指数的弹性排序<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<p>课程还把国证 2000 与中证 500 叠加比较：国证 2000 的反弹幅度更大，下跌时跌幅也更大。这个例子再次说明，排序比较的是弹性，而不是单独比较某一段行情的收益。</p>
+<p>课件同时标注了课程录制时的 ETF 可用性：中证 2000、国证 2000、中证 1000 和中证 500 有对应 ETF，微盘股指数则通过其他方式观察。实际使用时应以当前市场工具为准。</p>
+<h2 id="4">4 自建微盘股观察组合</h2>
+<h3 id="41">4.1 用筛选因子建立样本</h3>
+<p>课程建议用不同筛选因子建立观察样本，而不是只凭印象挑选股票。课件列出的示例包括：</p>
+<ol>
+<li>最小流通市值的 10 只；</li>
+<li>区间跌幅最大的 10 只；</li>
+<li>业绩最好的 10 只。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="微盘股观察组合的筛选示例" loading="lazy">
+  <p class="video-caption">📷 微盘股观察组合的筛选示例<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>后续课件又补充了市值最小、股价最低等筛选角度。讲师在结尾特别说明：市值最小、股价最低是常见的分散观察口径；区间跌幅最大更适用于暴跌行情；业绩最好这个因子在课程方法中一般用得较少。因此，这些因子应按场景选择，而不是同等使用或直接当成固定买入清单。</p>
+<p>除筛选因子外，讲师还建议平时积累自己熟悉、有预期的股票。在极弱或暴跌行情中，部分熟悉的股票可能被错杀，持续跟踪有助于识别这种机会。这里强调的是研究积累，而不是盲目抄底。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="观察组合筛选条件的补充" loading="lazy">
+  <p class="video-caption">📷 观察组合筛选条件的补充<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="42">4.2 把观察指标放回同一框架</h3>
+<p>这套方法可以拆成连续的三步：</p>
+<ul>
+<li>用平均股价或全 A 等权指标观察多数股票的平均表现；</li>
+<li>用国证 2000、中证 2000 和微盘股指数比较不同市值区间的弹性；</li>
+<li>用自建样本补充观察最小市值股票的具体表现。</li>
+</ul>
+<p>三步分别解决“整体怎么样”“哪一组波动更大”“最小市值样本怎么样”，不能相互替代。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A 股一年的第①阶段行情规律：1 月极弱，2 月极强</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a-11-2">A 股一年的第①阶段行情规律：1 月极弱，2 月极强</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：117 a股1年的第1阶段行情规律</li>
+<li><strong>视频时长</strong>：00:08:15</li>
+<li><strong>核心内容</strong>：以同花顺全 A 2018—2024 年各月份涨跌幅统计为依据，把 A 股一年划分为三个阶段，并重点讲解第①阶段“1 月极弱、2 月极强”的历史规律与处理思路</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-a">统计依据：同花顺全 A 的月度涨跌幅</a></li>
+<li><a href="#2-a">A 股一年的三个阶段</a></li>
+<li><a href="#3-1-1">第①阶段之 1 月：极弱月份，月底要防血崩</a></li>
+<li><a href="#4-1-2">第①阶段之 2 月：极强月份，七次反弹七次</a></li>
+<li><a href="#5">两个月份怎么处理</a></li>
+</ol>
+<h2 id="1-a">1 统计依据：同花顺全 A 的月度涨跌幅</h2>
+<h3 id="11-2000-a">1.1 从平均股价、2000 到同花顺全 A</h3>
+<p>讲师开场介绍，这张统计图是他和一位学员一起做的。前面的内容最终都归于“2000”：平均股价可以推出一切，而平均股价又有一个“2000 的延长”，这几者是连起来的，所以能把 2000 研究好就可以了，而且同花顺也只能看 2000。</p>
+<p>课件的这张表，统计对象是<strong>同花顺全 A</strong>指数，讲师强调它“其实也就是 2000”。时间范围是 2018 年到 2024 年，列出的是月 K 线的涨跌幅，也就是每一年、每一个月份的涨跌（2024 年只填到 2 月）。讲课过程中讲师多次切到行情软件，调出<strong>国证 2000</strong> 的日 K 线，并说明表里统计的是月 K 线。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="同花顺全A指数2018—2024年各月份涨跌幅统计表" loading="lazy">
+  <p class="video-caption">📷 同花顺全A指数2018—2024年各月份涨跌幅统计表<br><a href="local?t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12">1.2 月度数据偏粗：三个“显不出”的例子</h3>
+<p>讲师先给这张表打了折扣：数据“并不怎么真实”，因为月度涨跌幅会把月内的剧烈波动抹平。他举了三个例子，课件顶部也用红字做了标注：</p>
+<ul>
+<li><strong>2024 年 2 月</strong>：先跌了 30 个点，又涨了 30 多个点，最后收涨 6 个点（表中为 +6.32%）。中间的波动，在月度数据里是看不出来的。</li>
+<li><strong>2022 年 4 月</strong>：4 月底雪崩，但其实从 4 月 27 日就已经开始反弹——讲师说那天是“我喊你们进那个新能源的一天”。此后连涨 4 天，其中一天 4 个点、又一天两个点，已经反弹了十几个点；即便反弹了这么多，当月仍然跌了 16 个点（表中为 -16.57%），反弹只是把跌幅缩减了一些。课件的标注是“4 月 25—4 月 29 可能已经反弹了 10+”。</li>
+<li><strong>2023 年 10 月底</strong>：同样雪崩，但其实 10 月 24 日就在反弹了，一直反弹到 10 月 30 日，反弹五天、十几个点，所以最后看起来 10 月只跌了一个点（表中为 -1.05%），中间极弱、极强的波动没有显出来。课件标注为“10 月 24—10 月 30 已反弹 10 个点”。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="行情软件中的国证2000日K线：2024年2月先急跌后反弹" loading="lazy">
+  <p class="video-caption">📷 行情软件中的国证2000日K线：2024年2月先急跌后反弹<br><a href="local?t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_22.avif" alt="行情软件中的国证2000日K线：2022年4月底的连续反弹" loading="lazy">
+  <p class="video-caption">📷 行情软件中的国证2000日K线：2022年4月底的连续反弹<br><a href="local?t=82" target="_blank" rel="noopener">回到原视频 (00:01:22)</a></p>
+</div>
+
+<p>所以讲师的结论是：这个数据很粗，但粗略地看没有问题，课件上也写着“粗略看看就好”。他顺带提到，等哪一天可以按“极弱”“极强”来划分、而不是按“热度”划分，也可以再总结一版规律。</p>
+<h3 id="13">1.3 极弱、极强与弱周期月份</h3>
+<p>粗略地看，各月份已经能分出强弱。讲师念了合计行的几个数：1 月合计 -32.73%，4 月合计 -24.20%，10 月合计 -9.23%，1 月、4 月、10 月都很惨，课件把它们列为<strong>极弱</strong>；2 月、5 月和 11 月则都非常好，列为<strong>极强</strong>。剩下的 3 月、6—9 月和 12 月属于<strong>弱周期</strong>，这时候只能用博弈的思路：不要像看连涨连跌那样去看，而是直接去和它博弈。课件对弱周期的备注是“（只能博弈的思路）：低位大阴线次日恐慌点低吸”。</p>
+<p>下表是课件合计行的全部数字和对应的归类：</p>
+<table>
+<thead>
+<tr>
+<th>月份</th>
+<th>1 月</th>
+<th>2 月</th>
+<th>3 月</th>
+<th>4 月</th>
+<th>5 月</th>
+<th>6 月</th>
+<th>7 月</th>
+<th>8 月</th>
+<th>9 月</th>
+<th>10 月</th>
+<th>11 月</th>
+<th>12 月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合计涨跌幅</td>
+<td>-32.73%</td>
+<td>37.50%</td>
+<td>6.61%</td>
+<td>-24.20%</td>
+<td>16.93%</td>
+<td>10.93%</td>
+<td>9.09%</td>
+<td>-8.19%</td>
+<td>-20.75%</td>
+<td>-9.23%</td>
+<td>30.43%</td>
+<td>-4.97%</td>
+</tr>
+<tr>
+<td>课件归类</td>
+<td>极弱</td>
+<td>极强</td>
+<td>弱周期</td>
+<td>极弱</td>
+<td>极强</td>
+<td>弱周期</td>
+<td>弱周期</td>
+<td>弱周期</td>
+<td>弱周期</td>
+<td>极弱</td>
+<td>极强</td>
+<td>弱周期</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-a">2 A 股一年的三个阶段</h2>
+<p>在这些月份规律的基础上，讲师把一年划分为三个阶段：</p>
+<ol>
+<li><strong>第①阶段：1 月、2 月</strong>——1 月极弱，2 月极强；</li>
+<li><strong>第②阶段：3、4 月，5 月</strong>——跨过 3 月、4 月，进入 5 月的极强；</li>
+<li><strong>第③阶段：6—10 月，11 月</strong>——课件标注为“长征月”；用讲师的话说，这是“长征阶段”，要跨过 6 月、7 月、8 月、9 月、10 月，才进入 11 月。</li>
+</ol>
+<p>最后剩下 12 月，12 月一般都不好。课程录制时（录屏日期为 2024 年 4 月 1 日）已经到了第二阶段，正在跨过 3 月、4 月、进入 5 月。接下来讲师进入第一阶段。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_48.avif" alt="课件：A股一年3阶段" loading="lazy">
+  <p class="video-caption">📷 课件：A股一年3阶段<br><a href="local?t=168" target="_blank" rel="noopener">回到原视频 (00:02:48)</a></p>
+</div>
+
+<h2 id="3-1-1">3 第①阶段之 1 月：极弱月份，月底要防血崩</h2>
+<p>第①阶段就是 1 月的极弱和 2 月的极强：1 月很差，2 月却非常好，前后只有两个月，所以这个阶段非常短。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_43.avif" alt="课件：第①阶段1月极弱、2月极强" loading="lazy">
+  <p class="video-caption">📷 课件：第①阶段1月极弱、2月极强<br><a href="local?t=283" target="_blank" rel="noopener">回到原视频 (00:04:43)</a></p>
+</div>
+
+<h3 id="31-2023">3.1 七次崩六次，只有 2023 年例外</h3>
+<p>对 1 月，课件的标题是“股民不容易”：开年第一个月份，就要经历 1 月份这个极弱的月份；1 月底很容易血崩，所以 1 月要做好防守。</p>
+<p>从 2018 年到 2024 年，1 月一共 7 次，历史上崩了 6 次：只有 2023 年的 1 月没有跌，其余 6 次都崩了。按概率来讲，这还是很吓人的。讲课时配合课件上各年 1 月的 K 线小图，逐个回顾了一遍：</p>
+<ul>
+<li><strong>2018 年 1 月</strong>：就是讲师（自称“桃哥”）当初被跌得“三天下不来床”的那一次。他说当时很多人对这句话不当回事，而看过 2024 年 1 月的下跌之后，应该就能感同身受了。</li>
+<li><strong>2019 年 1 月</strong>：也是崩的，崩在 1 月底。</li>
+<li><strong>2020 年 1 月</strong>：也是崩的，而且 2020 年已经发生疫情，崩得更惨。</li>
+<li><strong>2021 年 1 月</strong>：小盘股也是崩的。</li>
+<li><strong>2022 年 1 月</strong>：也是崩的，跌得很厉害，比较出名。</li>
+<li><strong>2023 年 1 月</strong>：是涨的，属于唯一的例外。</li>
+<li><strong>2024 年 1 月</strong>：则是大崩，用讲师的话说“崩得都换村长了”。</li>
+</ul>
+<p>课件右侧的小表列出了各年 1 月和 2 月的涨跌幅：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>2018</th>
+<th>2019</th>
+<th>2020</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 月</td>
+<td>-4.57%</td>
+<td>-2.18%</td>
+<td>0.52%</td>
+<td>-6.48%</td>
+<td>-9.22%</td>
+<td>8.05%</td>
+<td>-18.85%</td>
+<td>-32.73%</td>
+</tr>
+<tr>
+<td>2 月</td>
+<td>-2.28%</td>
+<td>22.40%</td>
+<td>0.08%</td>
+<td>3.12%</td>
+<td>4.57%</td>
+<td>3.29%</td>
+<td>6.32%</td>
+<td>37.50%</td>
+</tr>
+</tbody>
+</table>
+<p>表中 2020 年 1 月为 +0.52%，讲师的说法则是“也是崩的”，课上没有对此展开解释。</p>
+<h3 id="32-3273">3.2 毛数据 -32.73%：从月初拿到月底的代价</h3>
+<p>讲师把 1 月的合计涨跌幅称为“平均股价的毛数据”：-32.73%，而且这已经是把反弹算进去的结果。如果以“极弱”为划分点来看，这个数据就更吓人。</p>
+<p>由此他做了一个反推：如果从 1 月 1 号开始买股票，一直拿到 1 月 31 号，并且坚持 7 年、每年都这么做、拿住不动，结果是“保证腰斩、保证亏麻”。用他的话说，“股市亏钱多简单”——只要 1 月份从 1 月 1 号拿到 1 月底，连续七年，亏钱很简单，一点问题都没有。</p>
+<h2 id="4-1-2">4 第①阶段之 2 月：极强月份，七次反弹七次</h2>
+<h3 id="41-2018-2">4.1 2018 年 2 月：统计为负，实际是反弹</h3>
+<p>过完 1 月进入 2 月，1 月的极弱结束，2 月极强，这同样是个好月份。</p>
+<p>2018 年的 2 月是个特殊例子：表里虽然统计为 -2.28%、是负的，但实际上是反弹的。讲师调出国证 2000 的日 K 线回看：2018 年初一路崩下来，2 月跌得太多，但 2 月后面的反弹非常强烈；虽然还是没能收复前面阴线的跌幅，但行情是有的。课件上的说法是，这属于“1 月底的极弱在 2 月还没解除，解除完反弹”。讲师认为 2024 年这一波与之类似——到了 2 月还在崩，后面同样出现了反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_32.avif" alt="行情软件中的国证2000日K线：2018年2月下跌后的反弹" loading="lazy">
+  <p class="video-caption">📷 行情软件中的国证2000日K线：2018年2月下跌后的反弹<br><a href="local?t=332" target="_blank" rel="noopener">回到原视频 (00:05:32)</a></p>
+</div>
+
+<h3 id="42-375">4.2 七次反弹七次，毛数据 +37.5%</h3>
+<p>2 月份真正做到了 7 次反弹 7 次，毛数据是 +37.5%，用讲师的话说“肉很大”。即使在 2018 年，只要前面 1 月的下跌能躲过去、前面不亏，后面吃 30 点肉问题也不大——2018 年这波反弹并不小。</p>
+<p>随后讲师按课件上各年 2 月的 K 线小图逐个过了一遍：2018 年 2 月是极弱的那一根，跌得确实多，但后面有反弹；2019 年、2020 年的 2 月；2021 年的 2 月也是一个反弹；2022 年的 2 月整体往上走，还不错；2023 年的 2 月；2024 年的 2 月反弹则比较猛。结论是这 7 年的 2 月份都非常好，2 月是一个非常宽松的月份。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_35.avif" alt="课件：2018—2024年各年2月K线对比" loading="lazy">
+  <p class="video-caption">📷 课件：2018—2024年各年2月K线对比<br><a href="local?t=395" target="_blank" rel="noopener">回到原视频 (00:06:35)</a></p>
+</div>
+
+<h2 id="5">5 两个月份怎么处理</h2>
+<h3 id="51-1">5.1 1 月初并非不能做，月底要当心</h3>
+<p>讲师总结，这两个月份并不难处理：1 月的行情稍差一点点，2 月则比较好一点。</p>
+<p>具体到 1 月，月初并不是不能做。从各年 1 月的 K 线看，月初的波动不大，2019 年、2020 年的 1 月也是这样；并不是说 1 月初没有行情，还是有一点的，也不是一点都不能做，只是月底要注意一下。2022 年的 1 月也还有一点行情，2023 年的 1 月也可以做；到了 2024 年的 1 月则明显更差，确实崩得比较厉害。</p>
+<p>总的原则是：1 月反正没什么大的行情，但月底崩的概率非常大——7 次崩 6 次。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_33.avif" alt="课件：2018—2024年各年1月K线对比" loading="lazy">
+  <p class="video-caption">📷 课件：2018—2024年各年1月K线对比<br><a href="local?t=453" target="_blank" rel="noopener">回到原视频 (00:07:33)</a></p>
+</div>
+
+<h3 id="52">5.2 红盘率低时的选择：核心股与纯妖股</h3>
+<p>最后，讲师针对 1 月初“红盘率很低”的情况，在课件上现场敲了两行补充：</p>
+<ul>
+<li><strong>“1 月初 红盘率也低”</strong>：这时候做核心股好一点，比如长白山。</li>
+<li><strong>“红盘率都没了，做纯妖”</strong>：如果红盘率几乎没有了——类似 2024 年那种红盘率非常低的情况——那就要做妖股，也就是纯妖股，例如深振业。</li>
+</ul>
+<p>不过讲师紧接着表示，这种没有逻辑的玩法还是算了，风险很大，“一般人就算了”；他在课件上也补了一句“没逻辑还是算了”。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_13.avif" alt="课件现场补充：红盘率低时做核心股或纯妖股" loading="lazy">
+  <p class="video-caption">📷 课件现场补充：红盘率低时做核心股或纯妖股<br><a href="local?t=493" target="_blank" rel="noopener">回到原视频 (00:08:13)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

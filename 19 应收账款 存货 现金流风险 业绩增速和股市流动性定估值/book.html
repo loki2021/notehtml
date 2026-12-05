@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应收账款、存货与现金流：财报排雷信号和 ROE 简易估值</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="roe">应收账款、存货与现金流：财报排雷信号和 ROE 简易估值</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：19 应收账款 存货 现金流风险 业绩增速和股市流动性定估值</li>
+<li><strong>视频时长</strong>：00:20:29</li>
+<li><strong>核心内容</strong>：三张财务报表的入门读法，应收账款、存货、现金流三类排雷信号，审计报告的五种意见，流动比率，ROE 简易估值法，以及慧博投研、行行查、理杏仁三个研报工具</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">三张财务报表：用"桃子超市"理解记账</a></li>
+<li><a href="#2">应收账款：收入确认规则与排雷信号</a></li>
+<li><a href="#3">存货：资产里容易"消失"的科目</a></li>
+<li><a href="#4">现金流量表：隐藏利润与现金奶牛</a></li>
+<li><a href="#5">审计报告的五种意见</a></li>
+<li><a href="#6-1">流动性风险：流动比率小于 1</a></li>
+<li><a href="#7-roe-pe">简单估值：ROE × PE × 每股净资产</a></li>
+<li><a href="#8">研报工具：慧博投研、行行查与理杏仁</a></li>
+<li><a href="#9">把排雷与估值放回同一框架</a></li>
+</ol>
+<h2 id="1">1 三张财务报表：用"桃子超市"理解记账</h2>
+<p>课程用虚拟的"桃子超市公司"作例子，说明企业每天要填的三张表：利润表代表营业收入、营业利润；资产负债表记录自己有多少资产、外面欠自己多少钱、自己又欠外面多少钱；现金流量表记录开支，花了多少钱、收了多少钱。</p>
+<h3 id="11">1.1 利润表：从营业利润到净利润</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="桃子超市的利润表框架" loading="lazy">
+  <p class="video-caption">📷 桃子超市的利润表框架<br><a href="local?t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>按课件的口径，营业利润的快捷算法是：</p>
+<p><strong>营业利润 = 营业收入 − 营业成本 − 管理费用 − 销售费用 − 财务费用</strong></p>
+<p>其中管理费用最典型的是工资，销售费用最典型的是广告费，财务费用最典型的是贷款利息。营业利润还不是净利润：桃子是"守法爱国"的董事长，要给政府交税，所以<strong>净利润 = 营业利润 − 所得税</strong>。课程认为收入与利润这一层很简单，在行情软件里打开财务指标，三张表都会直接列出来。</p>
+<h3 id="12">1.2 资产负债表：资产 = 负债 + 所有者权益</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="资产负债表科目清单" loading="lazy">
+  <p class="video-caption">📷 资产负债表科目清单<br><a href="local?t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<p>资产负债表是会计上的东西，核心是会计等式<strong>资产 = 负债 + 所有者权益</strong>：投资者投了多少钱（所有者权益）、公司欠了多少债（负债）、公司一共有多少资产，三者必然相等。课件列举的科目包括：</p>
+<ul>
+<li><strong>资产</strong>：现金（最直接的资产）、固定资产（土地、厂房、设备、电脑）、存货（产品、原材料、耗材）、应收账款（别人答应给但还没给的钱，比如干工程的先干活后收钱，计入资产却未必收得回来）、预付款项（如房租，金额通常很小）。</li>
+<li><strong>负债</strong>：应付账款（你答应付给别人但没付的钱，"你要是跑路就别付了"）、借款。</li>
+</ul>
+<p>课程特别提示：存货放在那里，往往就是因为卖不出去，不容易变现；应收账款同样是你账面上的资产，但收回来的不确定性不小。</p>
+<h3 id="13">1.3 现金流量表：经营、投资、筹资三类活动</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="现金流量表的三类活动" loading="lazy">
+  <p class="video-caption">📷 现金流量表的三类活动<br><a href="local?t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<p>现金流量表分三大块：经营活动、投资活动、筹资活动产生的现金流量。课件用桃子超市的业务对号入座：</p>
+<ul>
+<li>低价促销增加营业收入，记入<strong>经营活动</strong>现金流；裁员减薪属于支付给职工的现金，同样记入经营活动。</li>
+<li>用现金购买固定资产属于投资行为，记入<strong>投资活动</strong>现金流。</li>
+<li>向银行借钱使负债增加，记入<strong>筹资活动</strong>现金流。</li>
+</ul>
+<h2 id="2">2 应收账款：收入确认规则与排雷信号</h2>
+<h3 id="21">2.1 发货才记收入</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="发货才记收入的确认规则" loading="lazy">
+  <p class="video-caption">📷 发货才记收入的确认规则<br><a href="local?t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<p>超市卖一瓶水收三块钱，基本是现结；但公司做大后，客户大批量订货往往赊账、不一定付全款。课件给出的规则是：货还没发出去之前，这笔钱不能算入营业收入（课件记作预收、应收性质的科目）；一旦把货发给客户，无论是否收到钱，都要记入营业收入——"发货就记收入"。</p>
+<h3 id="22">2.2 排雷信号：应收账款增速高于营收增速</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="应收账款增速与营收增速的对比信号" loading="lazy">
+  <p class="video-caption">📷 应收账款增速与营收增速的对比信号<br><a href="local?t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>发货记收入的规则存在漏洞：如果发货之后客户又退掉一半，相当于帮忙"刷"了收入，账面收入其实没有那么多。课程给出的识别办法是：发货记入营业收入，客户没付的钱记入应收账款，于是——</p>
+<p><strong>连续几年应收账款增长率 &gt; 营业收入增长率，这家企业很危险。</strong></p>
+<p>这不光是刷单问题：应收账款增长快、营业收入增长慢，说明钱一直没收回来，不管是不是刷单，企业"反正肯定不太对"。</p>
+<h2 id="3">3 存货：资产里容易"消失"的科目</h2>
+<p>存货（产品、原材料、耗材）也记入资产。课程紧接着问：如果存货消失了呢？</p>
+<h3 id="31">3.1 獐子岛：扇贝"绝收"与"游回来"</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="獐子岛扇贝事件课件页" loading="lazy">
+  <p class="video-caption">📷 獐子岛扇贝事件课件页<br><a href="local?t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<p>课件举的第一个例子是大连长海县的上市公司獐子岛：2014 年 10 月 30 日晚间，獐子岛公告称北黄海遭遇几十年一遇的冷水团，2011 年和部分 2012 年播撒的 100 多万亩即将进入收获期的虾夷扇贝绝收，前三季度业绩"大变脸"，由预报盈利变为亏损约 8 亿元，全年预计大幅亏损。而当年 7 月长海县政府官网还刊文称养殖进入收获期、没听到养殖户因冷水团受灾的信息，面对铺天盖地的质疑，深交所责令獐子岛自查。</p>
+<p>课程接着讲了"很逗"的后半段：2022 年 1 月汤加火山喷发引发海啸，市场传闻"太平洋扇贝涌入獐子岛"、当年收益预计增长 100% 以上，1 月 18 日獐子岛封上涨停板，报收 4.26 元，涨幅 10.08%。存货说没就没、说回来就回来，所以课程结论是"这个存货很不靠谱"。</p>
+<h3 id="32-203">3.2 康美药业：203 亿元存货"一夜蒸发"</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_30.avif" alt="康美药业存货蒸发课件页" loading="lazy">
+  <p class="video-caption">📷 康美药业存货蒸发课件页<br><a href="local?t=510" target="_blank" rel="noopener">回到原视频 (00:08:30)</a></p>
+</div>
+
+<p>小公司之外，课程又举大公司康美药业：它曾是 A 股两千亿市值的公司、手里有大量中药类存货。课件引用的新闻标题是"康美药业 203 亿元存货'一夜蒸发'，2020 年预亏再增 100 亿"——公司后来把 2020 年归母净利润预计修订为亏损 244.8 亿元至 299.2 亿元，比此前预计的净亏损 148.5 亿元至 178.2 亿元又多出约 100 亿元。</p>
+<p>对应的排雷信号与应收账款同构：</p>
+<p><strong>连续几年存货增长率 &gt; 营业收入增长率，这家公司很危险。</strong></p>
+<p>课程还提到监管部门对康美的处理：60 万元顶格罚款。讲师评价说，在中国股市能罚 60 万元"已经属于非常高了"——虽然 200 亿存货没了，但按当时的处罚上限就是 60 万；相关责任人后来被追究了刑事责任。康美药业在课件里的信号编号是第②条，与第①条应收账款信号并列为存货维度的排雷口径。</p>
+<h2 id="4">4 现金流量表：隐藏利润与现金奶牛</h2>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="隐藏利润与现金奶牛课件页" loading="lazy">
+  <p class="video-caption">📷 隐藏利润与现金奶牛课件页<br><a href="local?t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<p>第三类信号藏在现金流量表里。课件对比两种情形：</p>
+<ul>
+<li><strong>收钱不发货</strong>：收入不增加、利润不增加，但<strong>现金流增加</strong>；</li>
+<li><strong>发货</strong>：利润和现金流都增加。</li>
+</ul>
+<p>于是企业只要收了钱一直不发货，就能把利润"憋着"——这就是<strong>隐藏利润</strong>。识别信号是第③条：</p>
+<p><strong>现金流净额 &gt; 净利润增速，且高出特别多，说明有隐藏利润。</strong></p>
+<p>课件同时给出"企业现金流"的口径：现金净变化减去现金开支，越大越好；现金流特别大的企业被称为<strong>现金奶牛</strong>，主要就是那些消费品公司。</p>
+<h2 id="5">5 审计报告的五种意见</h2>
+<h3 id="51">5.1 意见类型与"潜台词"</h3>
+<p>年报出来时，审计师会给出意见。课件用一张表把五种意见翻译成大白话：</p>
+<table>
+<thead>
+<tr>
+<th>会计师出具意见</th>
+<th>会计师真实意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准无保留意见的审计报告</td>
+<td>造假迹象未被本人发现</td>
+</tr>
+<tr>
+<td>附带说明的无保留意见审计报告</td>
+<td>黑锅有人背，本人大胆收钱</td>
+</tr>
+<tr>
+<td>保留意见审计报告</td>
+<td>假报表，别看了</td>
+</tr>
+<tr>
+<td>无法出具意见审计报告</td>
+<td>本人拒绝和拙劣的骗子合作</td>
+</tr>
+<tr>
+<td>否定意见审计报告</td>
+<td>本人举报诈骗犯</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_30.avif" alt="审计意见类型对照表" loading="lazy">
+  <p class="video-caption">📷 审计意见类型对照表<br><a href="local?t=690" target="_blank" rel="noopener">回到原视频 (00:11:30)</a></p>
+</div>
+
+<h3 id="52">5.2 财报非标与退市</h3>
+<p>课程提醒：看 ST 股的年报时，经常出现"财报非标"的说法，指的就是除标准无保留意见之外的后四种——附带说明的无保留意见、保留意见、无法出具意见、否定意见。财报非标与退市风险直接挂钩，是排雷时最先要看的一眼。</p>
+<h2 id="6-1">6 流动性风险：流动比率小于 1</h2>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="流动比率课件页" loading="lazy">
+  <p class="video-caption">📷 流动比率课件页<br><a href="local?t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>课程解释"资金断裂"：就是还不上债了。企业借的钱里有一部分短期必须偿还；短期可以立刻变现的资产叫流动资产。第④条排雷信号是：</p>
+<p><strong>流动资产 &lt; 短期负债，风险很大。</strong></p>
+<p>财务指标里的<strong>流动比率 = 流动资产 ÷ 短期负债</strong>可以直接查到。比率小于 1 的企业"极有可能随时暴雷破产"，课程认为房地产企业就是流动性"不咋地"的典型。</p>
+<h2 id="7-roe-pe">7 简单估值：ROE × PE × 每股净资产</h2>
+<h3 id="71">7.1 公式与海天味业示例</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="ROE 简易估值公式" loading="lazy">
+  <p class="video-caption">📷 ROE 简易估值公式<br><a href="local?t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<p>课程的简易估值法只用三个量相乘：</p>
+<p><strong>合理股价 ≈ ROE × 估值市盈率 × 每股净资产</strong></p>
+<p>以海天味业为例：每股净资产 5 元、ROE 为 20%、给 50 倍 PE，则 ROE×PE = 20%×50 = 10，代表愿意给每股净资产 10 倍的价格，合理股价约 50 元。课件强调两点：</p>
+<ul>
+<li><strong>PE 的高低由 ROE 决定</strong>：若 ROE 从 20% 降到 15%，愿意给的 PE 也降到 30，只能给净资产 4.5 倍的价格；</li>
+<li><strong>股价围绕价值变动</strong>，最终取决于多方面环境——极端熊市里跌到 40 倍 PE"很正常"。</li>
+</ul>
+<h3 id="72">7.2 海天味业的股价复盘</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_33.avif" alt="海天味业日K线：152.14 元高点回落" loading="lazy">
+  <p class="video-caption">📷 海天味业日K线：152.14 元高点回落<br><a href="local?t=873" target="_blank" rel="noopener">回到原视频 (00:14:33)</a></p>
+</div>
+
+<p>课程用行情软件里的海天味业（603288）日 K 线复盘：当年 ROE 牛逼的时候（课件口径约 30），PE 曾给到 80，等于愿意给每股净资产 20 多倍的股价，对应 150 元上方的股价高点（图中标注最高价 152.14 元）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="海天味业后来的走势与估值" loading="lazy">
+  <p class="video-caption">📷 海天味业后来的走势与估值<br><a href="local?t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<p>后面则是估值与业绩的双杀：一方面业绩增速确实下降，另一方面全球大放水支撑的高 PE 随着股市流动性转弱而回落，股价跌去约 60%、跌到快 50 元的口径，而当时软件显示的市盈率仍在 50 倍附近。课程由此把变化拆成两个变量：<strong>企业增速下来了，加上股市流动性不再宽裕，估值就压下来了。</strong></p>
+<h3 id="73">7.3 估值的两个变量：企业增速与股市流动性</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_00.avif" alt="课程对估值两个变量的总结" loading="lazy">
+  <p class="video-caption">📷 课程对估值两个变量的总结<br><a href="local?t=960" target="_blank" rel="noopener">回到原视频 (00:16:00)</a></p>
+</div>
+
+<p>课程的结论是：给企业多大估值，ROE（也就是企业的增速）很重要；同时 PE 要按股市流动性来给。很多"玩价投"的人并不会算这些公式，但买得很准——一方面是非常了解企业，知道企业优秀、业绩好、增长率高；另一方面对股市流动性有判断，牛市给高一点的估值，预判到熊市就提前离场。课程引用林园的例子：他不看报表，只说哪个企业品牌最好——片仔癀、茅台这种——照样赚钱。</p>
+<p>按课程的口径，复杂的估值模型"没必要去记"：知道两个影响因素就够了——<strong>企业增速</strong>和<strong>股市流动性</strong>。一方面看企业优不优秀，一方面判断股市处在牛市还是熊市；再难的模型就别看了，"你能判断股市牛熊就可以了"，增速层面"大家心里有杆秤"，白酒里哪个好哪个不好"一眼就看得出来"。</p>
+<h2 id="8">8 研报工具：慧博投研、行行查与理杏仁</h2>
+<h3 id="81">8.1 慧博投研：按热度挑研报</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_00.avif" alt="课件推荐的三类研报工具" loading="lazy">
+  <p class="video-caption">📷 课件推荐的三类研报工具<br><a href="local?t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p>
+</div>
+
+<p>看研报课程推荐<strong>慧博投研</strong>：下载电脑版，搜索关心的行业就能看到研报，界面上会显示热度，建议只看 500K 以上热度的——代表 50 多万人看过，质量相对有筛选。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="慧博投研的研报列表界面" loading="lazy">
+  <p class="video-caption">📷 慧博投研的研报列表界面<br><a href="local?t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<h3 id="82">8.2 行行查：行业数据、竞争格局与行业全景</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="行行查的行业数据界面" loading="lazy">
+  <p class="video-caption">📷 行行查的行业数据界面<br><a href="local?t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<p>第二个工具是<strong>行行查</strong>：登录后可以搜各个行业的数据——信息科技、大数据、5G 这类大板块，以及更细分的行业都收录在内；还能查上市公司 IPO 过会没过会的情况，以及各种对行业做预测的文章。课件演示了《中国眼科行业市场概述》这类报告：常见眼病有哪些、未来发病率多高、能给相关企业带来多大的增长。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_30.avif" alt="行行查的眼科行业报告示例" loading="lazy">
+  <p class="video-caption">📷 行行查的眼科行业报告示例<br><a href="local?t=1110" target="_blank" rel="noopener">回到原视频 (00:18:30)</a></p>
+</div>
+
+<p>课程特别强调<strong>行业全景</strong>功能：点进去先选行业分类（如传统产业），选二级分类（如地产金融下的资产管理），再勾选关注维度。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="行业全景中勾选竞争格局" loading="lazy">
+  <p class="video-caption">📷 行业全景中勾选竞争格局<br><a href="local?t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<p>例如勾选<strong>竞争格局</strong>，平台会给出市占率数据：课件演示的基金公司规模图里，易方达规模最大，华夏、广发紧随其后（图注为 2022 年三季度基金公司规模，来源 Wind、中信证券研究部）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_40.avif" alt="联影医疗在中国 CT 设备市场的市占率" loading="lazy">
+  <p class="video-caption">📷 联影医疗在中国 CT 设备市场的市占率<br><a href="local?t=1180" target="_blank" rel="noopener">回到原视频 (00:19:40)</a></p>
+</div>
+
+<p>还可以点<strong>技术变革</strong>等维度看具体公司数据：课件里 2020 年中国 CT 设备市场的份额图中，联影以 23.23% 的市占率位居第二、仅落后 GE（23.79%），课程评价"这个企业也很牛逼"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_00.avif" alt="医疗器械市场规模预测图表" loading="lazy">
+  <p class="video-caption">📷 医疗器械市场规模预测图表<br><a href="local?t=1200" target="_blank" rel="noopener">回到原视频 (00:20:00)</a></p>
+</div>
+
+<p>行业预测则用来判断赛道还在不在增长：课件引用的医疗器械市场规模预测图显示，2020—2025 年整体复合增速仍约两位数，"他还是预计这个医疗的一个市场是在增长的"。</p>
+<h3 id="83">8.3 理杏仁：财务指标数据库</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="理杏仁查询格力电器财务指标" loading="lazy">
+  <p class="video-caption">📷 理杏仁查询格力电器财务指标<br><a href="local?t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<p>第三个工具是<strong>理杏仁</strong>：可以查询所有股票的所有财务指标——资产负债表、利润表、现金流量表、估值指标都能看，时间范围从 2 年到 20 年可选。课件演示了搜索格力电器后的个股页面。</p>
+<h2 id="9">9 把排雷与估值放回同一框架</h2>
+<p>整节课可以拆成连续的四步：</p>
+<ul>
+<li>先用三张报表的科目定义，理解应收账款、存货、现金流各自记在哪里；</li>
+<li>再记四个排雷信号：应收账款增速＞营收增速、存货增速＞营收增速、现金流净额远超净利润增速、流动资产＜短期负债，外加审计意见类型一眼定"非标"；</li>
+<li>估值只留一个乘法公式（ROE × PE × 每股净资产），变量收敛为企业增速与股市流动性两个；</li>
+<li>具体数据用慧博投研（研报）、行行查（行业全景与竞争格局）、理杏仁（历史财务指标）三个工具补齐。</li>
+</ul>
+<p>课程的立场很明确：识别信号、知道影响因素，比背复杂的模型重要；所有数字均为课件与行情软件截图的课堂示例，不构成任何投资建议。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

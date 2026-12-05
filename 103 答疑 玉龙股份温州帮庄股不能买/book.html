@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温州帮庄股不能买：四种必亏的抄底陷阱与一批答疑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">温州帮庄股不能买：四种必亏的抄底陷阱与一批答疑</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：103 答疑 玉龙股份温州帮庄股不能买</li>
+<li><strong>视频时长</strong>：00:25:02</li>
+<li><strong>核心内容</strong>：用开盘啦回看板块历史涨幅；温州帮庄股的分时「死亡缠绕」与 70%–90% 控盘；庄股崩盘的标准剧本（永悦科技、博通股份、仁东控股、济民制药、摩恩电气）；重组股、重组失败股、次新股、退潮杂毛四类必亏的抄底；注册制与审核制的差别；已落地重组 vs 借壳预期的炒作差别（贵绳股份、物产中大）；交易所重点监控的 10 个交易日与可延长；扫单成交规则、缺口理论、周末发酵、大周期选股、赌不强赎、概念新增时点等答疑。</li>
+<li><strong>编者说明</strong>：本课为答疑课，字幕为语音识别结果，多处股票名称与术语同音错写，已按视频画面与行情软件标题栏逐处校正。主要校正如下——「御龙谷 / 御龙股份」→<strong>玉龙股份</strong>（603729）；「永越科技」→<strong>永悦科技</strong>（603879）；「人东控股 / 人动控股」→<strong>仁东控股</strong>（002647）；「几名制药 / 寄名制药」→<strong>济民制药</strong>（603222）；「伯通股份」→<strong>博通股份</strong>（600455）；「心力金融」→<strong>新力金融</strong>（600318）；「中纲国际 / 中纲」→<strong>中钢国际</strong>（000928）；「保五」→<strong>宝武</strong>（中国宝武钢铁集团，与中钢国际同为上市公司）；「隔离地产」→<strong>格力地产</strong>（600185）；「贵省股份 / 贵省」→<strong>贵绳股份</strong>（600992）；「贵广」→<strong>贵广网络</strong>（600996）；「安奈尔 / NL」→<strong>安奈儿</strong>（002875）；「蓝顿」→<strong>蓝盾转债</strong>；「陶哥」→<strong>桃哥</strong>（讲师自称）；「同娃顺 / 童话顺」→<strong>同花顺</strong>；「韭菜公设」→<strong>韭菜公社</strong>；「刺心 / 刺青股 / 刺星」→<strong>次新股</strong>；「遗领 / 伊利」→<strong>以岭药业</strong>；「新玩药」→<strong>新冠药</strong>；「炫耀仪 / 虚像液」→<strong>血氧仪</strong>；「正盲转来」→<strong>正股转债</strong>；「巨量丰南」→<strong>巨量封单</strong>；「分屎 / 分市」→<strong>分时</strong>；「阴陷」→<strong>阴跌</strong>；「强熟 / 强属」→<strong>强赎</strong>；「仗幅」→<strong>涨幅</strong>；「大鱼缝剧」→<strong>大 A 逢缺必补</strong>；「正盲转来」→<strong>正邦转债</strong>（正邦科技 002157）；「郭联恩节」→<strong>国联股份、恩捷股份</strong>；「原理转捷」→<strong>元力转债</strong>；「部落分」→<strong>熊去氧胆酸</strong>；「中国一样」→<strong>中国医药</strong>（600056）；「1470」→<strong>1 月、4 月</strong>；「深圳这个移动新规」→<strong>深证 A 指</strong>；「淘汰开盘了」→<strong>提问者对讲师的称呼</strong>（桃哥/桃子哥），非术语。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">用开盘啦回看任意一天的历史涨幅</a></li>
+<li><a href="#2-7090">温州帮庄股：分时「死亡缠绕」与 70%–90% 控盘</a></li>
+<li><a href="#3">正常跌停与庄股跌停的区别</a></li>
+<li><a href="#4">庄股崩盘的标准剧本：永悦科技</a></li>
+<li><a href="#5">更多庄股样本：博通股份、仁东控股、济民制药</a></li>
+<li><a href="#6">一个反常信号：前一天还能打开，第二天却一字跌停</a></li>
+<li><a href="#7">第二类必亏：重组股，尤其是重组失败股</a></li>
+<li><a href="#8">第三、四类必亏：次新股与退潮板块的杂毛</a></li>
+<li><a href="#9">注册制与审核制的区别</a></li>
+<li><a href="#10">重组公告怎么读：中钢国际与宝武的案例</a></li>
+<li><a href="#11">已经落地的重组不要玩，要玩就玩「有重组影子的」</a></li>
+<li><a href="#12-10">交易所重点监控：10 个交易日，但交易所可以延长</a></li>
+<li><a href="#13">蓝盾转债与横河转债：完全相反的走势</a></li>
+<li><a href="#14">挂单成交规则：往上扫一定先吃卖一</a></li>
+<li><a href="#15">猪肉股与可转债：正邦转债能买吗</a></li>
+<li><a href="#16-a">「逢缺必补」在 A 股为什么不准</a></li>
+<li><a href="#17">一字跌停的「掏」法：找小弟、找可转债</a></li>
+<li><a href="#18">东北制药封单百万手，医药为什么全崩</a></li>
+<li><a href="#19">重组股能估算收购后的合理价格吗</a></li>
+<li><a href="#20-a-etf">几个零散答疑：业绩雷、深证 A 指、中标利好、恒生科技 ETF</a></li>
+<li><a href="#21">周末发酵：是发酵在人的心里</a></li>
+<li><a href="#22">大级别题材炒作：先找逻辑最正的</a></li>
+<li><a href="#23">赌「不强赎」不是策略</a></li>
+<li><a href="#24">概念新增时点决定买点：血氧仪的案例</a></li>
+</ol>
+<h2 id="1">1 用开盘啦回看任意一天的历史涨幅</h2>
+<p><em>(参考时间: 00:00:01)</em> 有同学问：有没有办法查某个板块的历史记录——比如某一天某个板块涨了多少，或者过去某天的涨幅能不能看到？</p>
+<p>答案是用<strong>开盘啦 App</strong>。打开 App 后点<strong>行情</strong>，行情页面里有一个<strong>历史</strong>入口。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_08.avif" alt="开盘啦 App 行情页的历史入口" loading="lazy">
+  <p class="video-caption">📷 开盘啦 App 行情页的历史入口<br><a href="local?t=8" target="_blank" rel="noopener">回到原视频 (00:00:08)</a></p>
+</div>
+
+<p>点进「历史」以后会让你选时间，选完时间，这一天板块的涨幅就出来了；再点进这个板块，那一天板块内<strong>各只个股的涨幅</strong>也会一并显示出来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="选择日期后可以看到该日板块与个股的涨幅" loading="lazy">
+  <p class="video-caption">📷 选择日期后可以看到该日板块与个股的涨幅<br><a href="local?t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_23.avif" alt="9 月 1 日的板块涨幅列表" loading="lazy">
+  <p class="video-caption">📷 9 月 1 日的板块涨幅列表<br><a href="local?t=23" target="_blank" rel="noopener">回到原视频 (00:00:23)</a></p>
+</div>
+
+<p>这套路径可以概括成一条查询链：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[打开开盘啦 App] --&gt; B[进入「行情」页]
+  B --&gt; C[点击「历史」入口]
+  C --&gt; D[选择指定日期]
+  D --&gt; E[得到该日各板块涨幅]
+  E --&gt; F[点进某个板块]
+  F --&gt; G[得到该日板块内各股涨幅]
+</code></pre></div>
+
+<p>用途很直接：复盘「某一天哪个板块领涨、板块里是谁在涨」，不需要再靠记忆去翻。</p>
+<h2 id="2-7090">2 温州帮庄股：分时「死亡缠绕」与 70%–90% 控盘</h2>
+<p><em>(参考时间: 00:00:30)</em> 第二个问题：玉龙股份为什么跌这么多？</p>
+<p>这个问题讲师说想先吐槽一句：作为桃哥的粉丝，<strong>温州帮的股票看不出来吗</strong>？而且在答疑的第二个问题里就已经讲过这种股票的分时形态。</p>
+<p>判断庄股，看的是<strong>分时线</strong>。温州帮的股，分时走得很「缠绵」——很缓慢、很无力，像<strong>死亡缠绕</strong>一样。B 站上关于「温州帮庄股」的视频不知道出了多少，讲过多少次「温州帮的股买了必亏」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_40.avif" alt="玉龙股份 2022-12-21 分时与永悦科技 2020-06-01 分时对比" loading="lazy">
+  <p class="video-caption">📷 玉龙股份 2022-12-21 分时与永悦科技 2020-06-01 分时对比<br><a href="local?t=40" target="_blank" rel="noopener">回到原视频 (00:00:40)</a></p>
+</div>
+
+<p><strong>温州帮的股票是 A 股里绝对「买了必亏」的品种，没有一点赢的可能。</strong> 它是老庄股，是绝对控盘——控到 <strong>70% 到 90% 的筹码</strong>，货全在它自己手里，手里是<strong>无尽的货</strong>。</p>
+<p>这就是问题的核心：一个筹码高度集中在单一资金手里的股票，<strong>卖方是无尽的</strong>。你什么时候买、买多少，都只是接盘。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_20.avif" alt="庄股的分时：尾盘还有买量在接" loading="lazy">
+  <p class="video-caption">📷 庄股的分时：尾盘还有买量在接<br><a href="local?t=80" target="_blank" rel="noopener">回到原视频 (00:01:20)</a></p>
+</div>
+
+<p>看玉龙股份 12 月 21 日，它是下跌的，但<strong>尾盘还有买量在接</strong>；再看 2020 年 6 月的永悦科技，同样是下跌，同样在对倒。这种量就明显是庄股了——</p>
+<blockquote>
+<p>一个正常跌停的股怎么会这样？</p>
+</blockquote>
+<h2 id="3">3 正常跌停与庄股跌停的区别</h2>
+<p><em>(参考时间: 00:01:31)</em> 把两者放在一起对比，差别非常清晰：</p>
+<ul>
+<li><strong>正常跌停</strong>：跌停之后跟着<strong>无尽的一字跌停</strong>、<strong>无尽的低开实体阴线</strong>，几乎没有像样的承接。</li>
+<li><strong>温州帮庄股</strong>：各种缠绕的分时<strong>一直往上拉</strong>，拉高了以后再<strong>崩掉</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_38.avif" alt="温州帮的股：缠绕分时一直拉，拉高后崩掉" loading="lazy">
+  <p class="video-caption">📷 温州帮的股：缠绕分时一直拉，拉高后崩掉<br><a href="local?t=98" target="_blank" rel="noopener">回到原视频 (00:01:38)</a></p>
+</div>
+
+<p>所以结论是：这种股下跌以后你去<strong>抄底必亏</strong>，不可能赚。因为它会<strong>无尽地下跌</strong>——这不是一句吓人的话，而是筹码结构决定的必然结果。</p>
+<h2 id="4">4 庄股崩盘的标准剧本：永悦科技</h2>
+<p><em>(参考时间: 00:02:07)</em> 拿永悦科技（2020 年的股）把崩盘过程逐日拆一遍，这套剧本在温州帮的股上反复重演：</p>
+<p>第一步，第一天是<strong>跌停</strong>。跌停之后如果你想卖，<strong>还是能卖出去的</strong>——它竟然还「开口子」了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_12.avif" alt="永悦科技：跌停后还能卖出，盘中开口" loading="lazy">
+  <p class="video-caption">📷 永悦科技：跌停后还能卖出，盘中开口<br><a href="local?t=132" target="_blank" rel="noopener">回到原视频 (00:02:12)</a></p>
+</div>
+
+<p>第二步，第二天<strong>一字跌停</strong>，但中间<strong>打开了一下又封死</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_18.avif" alt="一字跌停打开一下又封死" loading="lazy">
+  <p class="video-caption">📷 一字跌停打开一下又封死<br><a href="local?t=138" target="_blank" rel="noopener">回到原视频 (00:02:18)</a></p>
+</div>
+
+<p>第三步，庄家最坏的一手：<strong>临近中午 11 点 29 分开始放量</strong>，让你以为它要打开了，很多人冲进去——然后<strong>又封死</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_25.avif" alt="11 点 29 分放量诱多后再度封死" loading="lazy">
+  <p class="video-caption">📷 11 点 29 分放量诱多后再度封死<br><a href="local?t=145" target="_blank" rel="noopener">回到原视频 (00:02:25)</a></p>
+</div>
+
+<p>第四步，下一天继续<strong>一字跌停</strong>。一字跌停以后都没有量了，庄家<strong>中午又来这一套</strong>，很多散户又进来，又进来又封死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_36.avif" alt="一字跌停无成交，午间再放量诱多" loading="lazy">
+  <p class="video-caption">📷 一字跌停无成交，午间再放量诱多<br><a href="local?t=156" target="_blank" rel="noopener">回到原视频 (00:02:36)</a></p>
+</div>
+
+<p>第五步，重复「打开—封死—中午放量」这个循环，直到第六七个跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_45.avif" alt="循环往复：打开封死、午间放量" loading="lazy">
+  <p class="video-caption">📷 循环往复：打开封死、午间放量<br><a href="local?t=165" target="_blank" rel="noopener">回到原视频 (00:02:45)</a></p>
+</div>
+
+<p>第六步，到第六七个跌停时，终于走出<strong>一根实体的跌停</strong>——看起来像是「转势跌一点」，<strong>也没有用</strong>，接着又是一个实体跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_05.avif" alt="第六七个跌停后出现实体跌停，仍然无效" loading="lazy">
+  <p class="video-caption">📷 第六七个跌停后出现实体跌停，仍然无效<br><a href="local?t=185" target="_blank" rel="noopener">回到原视频 (00:03:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_12.avif" alt="下一天继续下杀" loading="lazy">
+  <p class="video-caption">📷 下一天继续下杀<br><a href="local?t=192" target="_blank" rel="noopener">回到原视频 (00:03:12)</a></p>
+</div>
+
+<p>把这套剧本抽象出来：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[庄股高位崩盘：首个跌停] --&gt; B[盘中「开口子」：还能卖出]
+  B --&gt; C[次日一字跌停，打开一下又封死]
+  C --&gt; D[临近中午 11:29 放量诱多]
+  D --&gt; E[散户冲入 → 再度封死]
+  E --&gt; F[次日后一字跌停，午间再来一次]
+  F --&gt; G[重复「打开—封死—午间放量」循环]
+  G --&gt; H[第六七个跌停后才出实体跌停]
+  H --&gt; I[实体跌停后仍有新的实体跌停]
+  I --&gt; J[无尽下跌，没有底]
+</code></pre></div>
+
+<p>这种股<strong>没有底</strong>——这就是讲师的判断。</p>
+<h2 id="5">5 更多庄股样本：博通股份、仁东控股、济民制药</h2>
+<p><em>(参考时间: 00:03:25)</em> 接着看<strong>博通股份</strong>。这是 2020 年 12 月 16 日的股，年底这种庄<strong>资金有可能断裂</strong>。它跌停的那一刻，分时是很缠绕的线；跌停以后就是一直跌停、一直跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_39.avif" alt="博通股份 2020-12-16 跌停：缠绕的分时线" loading="lazy">
+  <p class="video-caption">📷 博通股份 2020-12-16 跌停：缠绕的分时线<br><a href="local?t=219" target="_blank" rel="noopener">回到原视频 (00:03:39)</a></p>
+</div>
+
+<p>很多人傻，敢抄温州帮的底。抄进来以后，下一天就是一字跌停，再下一天又亏。</p>
+<p>最出名的是<strong>仁东控股</strong>。仁东控股和济民制药这类庄股，<strong>周线都非常明显</strong>：一直往上涨，然后崩掉，然后崩掉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_58.avif" alt="仁东控股周线：一直往上顶，顶完就崩" loading="lazy">
+  <p class="video-caption">📷 仁东控股周线：一直往上顶，顶完就崩<br><a href="local?t=238" target="_blank" rel="noopener">回到原视频 (00:03:58)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_14.avif" alt="仁东控股崩盘后直接跌到新低" loading="lazy">
+  <p class="video-caption">📷 仁东控股崩盘后直接跌到新低<br><a href="local?t=254" target="_blank" rel="noopener">回到原视频 (00:04:14)</a></p>
+</div>
+
+<p>仁东控股是崩得最出名的一个：拉起来以后崩了，崩了以后<strong>直接崩到新低</strong>。它的标准动作是——<strong>先抵一根线</strong>，让你感觉要撑不住了，然后开始<strong>加大下跌的幅度</strong>，尾盘暗死，一直变一直变一直变。讲师强调这套形态在原来的技术课里都讲过。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_22.avif" alt="先抵一根线、随后加大下跌幅度" loading="lazy">
+  <p class="video-caption">📷 先抵一根线、随后加大下跌幅度<br><a href="local?t=262" target="_blank" rel="noopener">回到原视频 (00:04:22)</a></p>
+</div>
+
+<p>玉龙股份也是一样：先一开始走得还像个正常股票的样子，接着就是「死亡缠绕」的线。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_41.avif" alt="玉龙股份的死亡缠绕分时" loading="lazy">
+  <p class="video-caption">📷 玉龙股份的死亡缠绕分时<br><a href="local?t=281" target="_blank" rel="noopener">回到原视频 (00:04:41)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_53.avif" alt="周线一直往上拉，拉到崩" loading="lazy">
+  <p class="video-caption">📷 周线一直往上拉，拉到崩<br><a href="local?t=293" target="_blank" rel="noopener">回到原视频 (00:04:53)</a></p>
+</div>
+
+<h2 id="6">6 一个反常信号：前一天还能打开，第二天却一字跌停</h2>
+<p><em>(参考时间: 00:05:01)</em> 这里有一个可以当<strong>排雷指标</strong>用的反常现象：</p>
+<blockquote>
+<p>哪有一个股票，前一天这个位置还都能打开（能正常成交），下一天还能跌那么多、直接一字跌停？</p>
+</blockquote>
+<p>正常股票不存在这种情况。玉龙股份<strong>没有利空</strong>，它就是个庄股到了年底，12 月 21 日崩了而已——和两年前的仁东控股、济民制药差不多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_09.avif" alt="玉龙股份 12 月 21 日崩盘，并无利空" loading="lazy">
+  <p class="video-caption">📷 玉龙股份 12 月 21 日崩盘，并无利空<br><a href="local?t=309" target="_blank" rel="noopener">回到原视频 (00:05:09)</a></p>
+</div>
+
+<p>所以结论说得非常直白：</p>
+<blockquote>
+<p>不要去碰温州帮的股，<strong>看都不要看一眼</strong>。</p>
+</blockquote>
+<p>现在股市的流动性比过去好一点了，你可能会说「跌这么多了，今天还有可能反转一点点」——不要抱这种幻想。它真的就是无尽地下跌，很可怕。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_34.avif" alt="济民制药：跌停打开之后依旧无尽下跌" loading="lazy">
+  <p class="video-caption">📷 济民制药：跌停打开之后依旧无尽下跌<br><a href="local?t=334" target="_blank" rel="noopener">回到原视频 (00:05:34)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_46.avif" alt="仁东控股：无尽下跌" loading="lazy">
+  <p class="video-caption">📷 仁东控股：无尽下跌<br><a href="local?t=346" target="_blank" rel="noopener">回到原视频 (00:05:46)</a></p>
+</div>
+
+<p>你哪一天抄进去，它都给你跌四五个点。济民制药又跌到六块钱。<strong>你根本没有赢面，买了就一定亏。</strong> 这种庄现在越来越少，但不要去买——温州帮的股都没底。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_06.avif" alt="博通股份：庄股分时，走势明显不正常" loading="lazy">
+  <p class="video-caption">📷 博通股份：庄股分时，走势明显不正常<br><a href="local?t=366" target="_blank" rel="noopener">回到原视频 (00:06:06)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_19.avif" alt="博通股份抄底后次日一字跌停" loading="lazy">
+  <p class="video-caption">📷 博通股份抄底后次日一字跌停<br><a href="local?t=379" target="_blank" rel="noopener">回到原视频 (00:06:19)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_29.avif" alt="低开五个点又杀到跌停，无尽阴跌" loading="lazy">
+  <p class="video-caption">📷 低开五个点又杀到跌停，无尽阴跌<br><a href="local?t=389" target="_blank" rel="noopener">回到原视频 (00:06:29)</a></p>
+</div>
+
+<p><strong>摩恩电气</strong>很经典：这种庄股一直往上涨，走这种缠绕的线，到后面就疯了，一直跌停一直跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_40.avif" alt="摩恩电气：缠绕上涨后连续跌停" loading="lazy">
+  <p class="video-caption">📷 摩恩电气：缠绕上涨后连续跌停<br><a href="local?t=400" target="_blank" rel="noopener">回到原视频 (00:06:40)</a></p>
+</div>
+
+<blockquote>
+<p>这时候千万别抄底，抄底是没有底的。</p>
+</blockquote>
+<h2 id="7">7 第二类必亏：重组股，尤其是重组失败股</h2>
+<p><em>(参考时间: 00:06:55)</em> 除了温州帮庄股，<strong>重组的股票也不是我们玩的</strong>，尤其是<strong>重组失败</strong>的那种。</p>
+<p><strong>新力金融</strong>：本来说要重组，后面又不重组了。接下来的抄底肯定是死——因为它涨就是因为重组才涨的，现在重组都不重组了，你抄底哪有底？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="新力金融：重组预期落空后的下跌" loading="lazy">
+  <p class="video-caption">📷 新力金融：重组预期落空后的下跌<br><a href="local?t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<p><strong>汇通能源</strong>也是本来说要重组的，很多人在里面做。结果后面其实<strong>这一天是没有跌停的</strong>，跌幅才 9.78%；但是<strong>晚上公告说不重组了</strong>，接下来就是四个一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_19.avif" alt="汇通能源：当天跌幅 9.78%，当晚公告终止重组" loading="lazy">
+  <p class="video-caption">📷 汇通能源：当天跌幅 9.78%，当晚公告终止重组<br><a href="local?t=439" target="_blank" rel="noopener">回到原视频 (00:07:19)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_28.avif" alt="次日大幅低开，接连一字跌停" loading="lazy">
+  <p class="video-caption">📷 次日大幅低开，接连一字跌停<br><a href="local?t=448" target="_blank" rel="noopener">回到原视频 (00:07:28)</a></p>
+</div>
+
+<p>所以这一天抄底也是亏的，<strong>一定是亏</strong>，下一天会大幅低开，你赚不了钱。</p>
+<blockquote>
+<p>非常不建议玩重组股，这种钱不是我们能赚的，很难。你万一踩一次雷，就是四个跌停板，何必呢？</p>
+</blockquote>
+<p>讲师用一句老话收尾：<strong>常在河边走，哪有不湿鞋</strong>，早晚的事。</p>
+<h2 id="8">8 第三、四类必亏：次新股与退潮板块的杂毛</h2>
+<p><em>(参考时间: 00:07:56)</em> 第三类是玩<strong>近端次新股</strong>。记住一句话：<strong>抄底次新必亏</strong>。</p>
+<p>新上市的那些次新股，刚上市的时候<strong>估值非常高</strong>。垃圾次新你抄底肯定亏，它会一直跌一直跌；追高的话，你可能会亏得更惨。次新只有<strong>短线审美很好</strong>的人才能玩，这块讲师不多讲，因为之前都讲过了。</p>
+<p><em>(参考时间: 00:08:21)</em> 第四类是<strong>抄底板块退潮的杂毛</strong>。</p>
+<p>逻辑是这样的：一个板块在预期要走完<strong>之前</strong>，杂毛就已经预判到龙头要下跌，于是<strong>先开始下跌了</strong>；等到龙头真的开始跌的时候，杂毛<strong>更要跌</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_28.avif" alt="板块退潮：杂毛先于龙头下跌" loading="lazy">
+  <p class="video-caption">📷 板块退潮：杂毛先于龙头下跌<br><a href="local?t=508" target="_blank" rel="noopener">回到原视频 (00:08:28)</a></p>
+</div>
+
+<p>所以不要去抄底那些「板块预期已经做完」的杂毛，你抄不到底的——天天跌、天天跌，无穷无尽，很烦人。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_44.avif" alt="讲义上整理的四类必亏抄底" loading="lazy">
+  <p class="video-caption">📷 讲义上整理的四类必亏抄底<br><a href="local?t=524" target="_blank" rel="noopener">回到原视频 (00:08:44)</a></p>
+</div>
+
+<p>四类必亏的抄底，可以这样记：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>抄底对象</th>
+<th>必亏的机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>温州帮的庄股</td>
+<td>控盘 70%–90%，卖方无尽，崩盘后无尽下跌</td>
+</tr>
+<tr>
+<td>②</td>
+<td>重组失败股（哪怕成功的）</td>
+<td>风险同样很大，重组就不是给一般人玩的</td>
+</tr>
+<tr>
+<td>③</td>
+<td>近端次新股</td>
+<td>上市估值极高，垃圾次新抄底必亏、追高亏更惨</td>
+</tr>
+<tr>
+<td>④</td>
+<td>板块退潮的杂毛</td>
+<td>杂毛先于龙头下跌，龙头真跌时杂毛跌得更凶</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[抄底的四类必亏标的] --&gt; B[① 温州帮庄股]
+  A --&gt; C[② 重组股/重组失败股]
+  A --&gt; D[③ 近端次新股]
+  A --&gt; E[④ 板块退潮的杂毛]
+  B --&gt; B1[控盘 70%-90%：卖方无尽]
+  B1 --&gt; B2[崩盘后无尽下跌，无底]
+  C --&gt; C1[上涨逻辑=重组预期]
+  C1 --&gt; C2[预期落空 → 四个一字跌停]
+  D --&gt; D1[上市估值极高]
+  D1 --&gt; D2[垃圾次新抄底必亏 追高亏更惨]
+  E --&gt; E1[杂毛先于龙头下跌]
+  E1 --&gt; E2[龙头真跌时杂毛跌更凶 抄不到底]
+</code></pre></div>
+
+<p>一句话总结：<strong>这四类是亏得最快的四种。</strong></p>
+<h2 id="9">9 注册制与审核制的区别</h2>
+<p><em>(参考时间: 00:09:05)</em> 有同学问注册制是什么意思。先看<strong>审核制</strong>：</p>
+<ul>
+<li><strong>交易所</strong>做两件事：<strong>价值判断</strong>（要求公司盈利为正）+ <strong>审核材料形式</strong>；</li>
+<li>两步做完以后，由<strong>证监会注册</strong>。</li>
+</ul>
+<p><strong>注册制</strong>则是：交易所<strong>只审核材料形式</strong>，<strong>不再做价值判断</strong>——也就是公司盈不盈利他不管了。相当于交易所省了一步。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="讲义上整理的审核制与注册制对比" loading="lazy">
+  <p class="video-caption">📷 讲义上整理的审核制与注册制对比<br><a href="local?t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>注册制的<strong>好处</strong>有两条：</p>
+<ol>
+<li>要求企业<strong>披露真实业绩</strong>（因为不再审查了）；</li>
+<li><strong>加强退市</strong>。</li>
+</ol>
+<p>不过讲师对这两点并不买账，直接说「你听听就好了」——理由是我们国家 14.5 亿人，很多事情是讲不明白的、不能跟你讲明白，所以这两点都不用听。</p>
+<p>注册制的<strong>坏处</strong>：</p>
+<ol>
+<li><strong>审核简单导致 IPO 加速</strong>；</li>
+<li><strong>亏损股可以上市</strong>。</li>
+</ol>
+<p>而且讲师指出了一个很现实的副作用：以前亏损公司为了上市还得做假账，<strong>做假账也是要花钱的</strong>，还得请人干这个活；现在注册制允许亏损股上，<strong>大家都不用做假账再费钱了</strong>，人家还不愿意做。</p>
+<p>所以「注册制想落地很难」。但它一旦落地，就意味着<strong>深市主板和沪市主板</strong>都会上一些亏损的股，这会很影响主板——目前只是在<strong>创业板和科创板</strong>里放一些亏损的股。</p>
+<h2 id="10">10 重组公告怎么读：中钢国际与宝武的案例</h2>
+<p><em>(参考时间: 00:10:30)</em> 有同学问：中钢和宝武公告重组，为什么直到 23 号尾盘中钢才涨停？</p>
+<p>先看<strong>中钢国际</strong>的走势：它本身是有一个<strong>小高开</strong>，然后就跌下来了；下一天<strong>尾盘又涨停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_42.avif" alt="中钢国际：先小高开回落，次日尾盘涨停" loading="lazy">
+  <p class="video-caption">📷 中钢国际：先小高开回落，次日尾盘涨停<br><a href="local?t=642" target="_blank" rel="noopener">回到原视频 (00:10:42)</a></p>
+</div>
+
+<p>说实话，这个「下一天尾盘为什么涨停」，讲师也没搞懂。但可以确定的是：<strong>重组消息发出来以后，这个力度不大</strong>——只高开三四个点。</p>
+<p>原因在于<strong>重组双方都是上市公司</strong>：中钢是上市公司，宝武那边也是上市公司。两家都没什么变化，对资产没有什么变化，顶多算个<strong>合作关系</strong>，或者说只是<strong>归属的划分</strong>而已，他们并没有说要摘牌怎么样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_13.avif" alt="讲义要点：两家都是上市公司，变化就不大" loading="lazy">
+  <p class="video-caption">📷 讲义要点：两家都是上市公司，变化就不大<br><a href="local?t=673" target="_blank" rel="noopener">回到原视频 (00:11:13)</a></p>
+</div>
+
+<p>所以重组的<strong>变化大小</strong>，可以这样判断：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[重组的双方结构] --&gt; B[双方都是上市公司]
+  A --&gt; C[一方是上市公司 另一方不是]
+  A --&gt; D[上市公司花钱收购一家公司]
+  B --&gt; B1[资产无实质变化 只是合作关系或归属划分]
+  B1 --&gt; B2[力度小：只高开三四个点]
+  C --&gt; C1[资产整体装进上市公司]
+  C1 --&gt; C2[变化才大]
+  D --&gt; D1[花掉了现金]
+  D1 --&gt; D2[变化也不一定大]
+  B2 --&gt; E[结论：最好两个重组且不花太多钱]
+</code></pre></div>
+
+<p><strong>变化大</strong>的情况是：一家是上市公司，重组的那一家<strong>不是上市公司</strong>——这样资产都算给上市公司了，变化才大。反过来，两家都是上市公司，变化就不大。</p>
+<p>还有一种情况：上市公司<strong>收购</strong>了一家公司去做重组，变化<strong>也不一定大</strong>，因为它花了钱嘛。所以最好是两个重组、而且<strong>不要花太多钱</strong>，这种还好一点。</p>
+<h2 id="11">11 已经落地的重组不要玩，要玩就玩「有重组影子的」</h2>
+<p><em>(参考时间: 00:11:53)</em> 由此得到一条很实用的操作纪律：</p>
+<blockquote>
+<p>我们<strong>不要去研究已经发了重组消息</strong>的股票。已经发了重组消息，那就<strong>已经落地</strong>了——能拉一字就拉一字，拉不了一字，说明不是很大的事，直接就结束了。</p>
+</blockquote>
+<p>像<strong>格力地产</strong>这种拉一堆一字的，那可能说这个消息还好一点；但是<strong>开完以后就跌了</strong>，进去就是接盘，六七十个亿都套死了，也不涨就往下走了。</p>
+<p>所以这种<strong>已经落地的重组不要去玩</strong>，它就跟一个新股一样——相当于一个次新股，<strong>不好赚钱、不是很容易赚钱</strong>，你买很容易亏。</p>
+<p><strong>现在市场炒得猛的是什么？</strong> 是<strong>可能要借壳</strong>这种——也就是<strong>有重组的影子</strong>、<strong>有重组的可能</strong>的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_34.avif" alt="讲义要点：市场炒的是有重组影子的借壳预期" loading="lazy">
+  <p class="video-caption">📷 讲义要点：市场炒的是有重组影子的借壳预期<br><a href="local?t=754" target="_blank" rel="noopener">回到原视频 (00:12:34)</a></p>
+</div>
+
+<p><strong>贵绳股份</strong>这个例子非常典型：贵州一堆酒想上市，可能借壳贵州的股，而贵州的股又不多，所以市场就在<strong>意淫</strong>，就把贵绳股份拉起来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_44.avif" alt="贵绳股份被借壳预期拉起" loading="lazy">
+  <p class="video-caption">📷 贵绳股份被借壳预期拉起<br><a href="local?t=764" target="_blank" rel="noopener">回到原视频 (00:12:44)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_12.avif" alt="贵绳股份：从 10 块顶到 40 块" loading="lazy">
+  <p class="video-caption">📷 贵绳股份：从 10 块顶到 40 块<br><a href="local?t=792" target="_blank" rel="noopener">回到原视频 (00:13:12)</a></p>
+</div>
+
+<p>当年 8、9 月份因为行情很差、市场没得炒，就开始炒这种「要借壳」的。资金从 10 块钱顶到 40 块，一路拉到 9 月中旬——结果<strong>公司直接澄清说没这回事</strong>，那它不会来借壳了，直接就跌了<strong>三个一字跌停</strong>，一直跌，拦不住了。</p>
+<p>所以这就是很好笑的一件事：<strong>这个事就是市场在意淫</strong>。各种庄家发个水军什么的，在股吧里面忽悠散户过来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_31.avif" alt="澄清之后连续一字跌停" loading="lazy">
+  <p class="video-caption">📷 澄清之后连续一字跌停<br><a href="local?t=811" target="_blank" rel="noopener">回到原视频 (00:13:31)</a></p>
+</div>
+
+<p><strong>物产中大</strong>当年也是这样：一开始也是炒可能要借壳、一直往上顶，结果人家公司直接就澄清了没这回事，啪啪啪一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_52.avif" alt="物产中大：澄清后一字跌停，当天成交 50 个亿" loading="lazy">
+  <p class="video-caption">📷 物产中大：澄清后一字跌停，当天成交 50 个亿<br><a href="local?t=832" target="_blank" rel="noopener">回到原视频 (00:13:52)</a></p>
+</div>
+
+<p>这一天这根线<strong>成交了 50 个亿</strong>。</p>
+<p>所以结论是双向的：</p>
+<ul>
+<li>要炒的话，你就炒这种<strong>有可能借壳</strong>的——<strong>还没有重组</strong>、市场幻想它有可能重组的；</li>
+<li>但你也要记住<strong>有风险</strong>：拉到高位，一旦公司澄清说没这回事，你就得吃几个一字跌停。</li>
+</ul>
+<p>更荒诞的是后续：贵绳说自己不借壳以后，市场就去拉了<strong>贵广网络</strong>——「贵绳不借了，那可能就要借贵广了」，就给它拉起来，非常无语。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_33.avif" alt="市场转而拉抬贵广网络" loading="lazy">
+  <p class="video-caption">📷 市场转而拉抬贵广网络<br><a href="local?t=873" target="_blank" rel="noopener">回到原视频 (00:14:33)</a></p>
+</div>
+
+<h2 id="12-10">12 交易所重点监控：10 个交易日，但交易所可以延长</h2>
+<p><em>(参考时间: 00:14:42)</em> 有同学问：深交所的重点监控是 10 个交易日解除吗？比如西安饮食 11 月 18 日被重点监控，到 12 月 2 日解除？上交所的重点监控又多长时间解除？</p>
+<p>讲师看了一下自己整理的表，结论是：<strong>应该都是 10 个交易日</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_47.avif" alt="重点监控名单：进入与退出日期对照表" loading="lazy">
+  <p class="video-caption">📷 重点监控名单：进入与退出日期对照表<br><a href="local?t=887" target="_blank" rel="noopener">回到原视频 (00:14:47)</a></p>
+</div>
+
+<p>从表里能直接验证：</p>
+<ul>
+<li>19 号进池的，<strong>1 月 3 号</strong>就出来了；</li>
+<li>15 号进池的，<strong>29 号</strong>就出来了。</li>
+</ul>
+<p>基本都是两周、10 个交易日，<strong>上交所也是 10 个交易日</strong>。</p>
+<p><strong>但是交易所可以延长。</strong> 最典型的就是<strong>安奈儿</strong>：它一直在被延长监管，从 12 月 5 号一直延长监管到<strong>1 月 11 号</strong>。所以交易所是可以私自延长的。</p>
+<p>这类信息不用自己去查——你打开自己的券商软件，<strong>首页就会提醒你</strong>了。</p>
+<h2 id="13">13 蓝盾转债与横河转债：完全相反的走势</h2>
+<p><em>(参考时间: 00:15:37)</em> 有同学问：为什么今天横河转债和蓝盾转债的走势相差这么多、完全相反，是什么原因造成的？横河是庄家出货了还是纯洗盘？</p>
+<p>讲师对后半个问题（能不能把蓝盾当作横河的接班人、是不是缩量市场导致资金抱团的新产物）没有展开，只给了一句判断：</p>
+<blockquote>
+<p><strong>蓝盾就是有一路资金强拉。</strong></p>
+</blockquote>
+<p>蓝盾转债跌到低价以后，有一路资金可能看上了，<strong>拉了 70 个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_42.avif" alt="蓝盾转债：低价被一路资金强拉 70 个点" loading="lazy">
+  <p class="video-caption">📷 蓝盾转债：低价被一路资金强拉 70 个点<br><a href="local?t=942" target="_blank" rel="noopener">回到原视频 (00:15:42)</a></p>
+</div>
+
+<p>这种机会<strong>不好抓，不是特别好抓</strong>——它就是<strong>谁有钱谁说了算</strong>，不是说你用技术很好去抓的。所以这种你就不要看了。</p>
+<h2 id="14">14 挂单成交规则：往上扫一定先吃卖一</h2>
+<p><em>(参考时间: 00:16:04)</em> 有同学问：如果我用手机买股票或者转债，当时显示的价格是 10 块，但是还是一直在涨，我为了买到它挂了 20 买（夸张一点哈），最后的成交价是 20 吗，还是当时的卖一价格？</p>
+<p>答案是：<strong>只要是往上扫，不管你挂多少钱，都是先扫掉卖一的单子，再扫掉卖二，再扫掉卖三。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_14.avif" alt="往上扫单：先吃卖一，再吃卖二、卖三" loading="lazy">
+  <p class="video-caption">📷 往上扫单：先吃卖一，再吃卖二、卖三<br><a href="local?t=974" target="_blank" rel="noopener">回到原视频 (00:16:14)</a></p>
+</div>
+
+<p>举例：盘口卖一是 1282 手、约 100 多万，你为了立刻成交挂 13 块往上买、挂 10 万——你也是按<strong>卖一的 12.78</strong> 成交的，而不是 13 块。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[挂高价往上扫单] --&gt; B[先吃掉卖一 12.78 的单子]
+  B --&gt; C[再吃卖二]
+  C --&gt; D[再吃卖三]
+  D --&gt; E[成交价按盘口逐档价格 不会按你挂的价格]
+  E --&gt; F[结论：挂高价≠高价成交 只决定能不能立刻成交]
+</code></pre></div>
+
+<p>所以<strong>挂单价格决定的是「能不能立刻成交」，不是「成交价是多少」</strong>。成交价永远按对手方最优档位逐档成交。</p>
+<h2 id="15">15 猪肉股与可转债：正邦转债能买吗</h2>
+<p><em>(参考时间: 00:16:40)</em> 今天的<strong>正邦转债</strong>能买么？</p>
+<p>讲师的判断是：主要是<strong>猪肉没必要隔</strong>。因为猪肉三年都没开出来一个一字，一般猪肉的股<strong>盘子太大</strong>，第二天没有溢价。</p>
+<h2 id="16-a">16 「逢缺必补」在 A 股为什么不准</h2>
+<p><em>(参考时间: 00:16:53)</em> 有同学问：对于<strong>大 A 这种「逢缺必补」</strong>你怎么看？</p>
+<p>讲师表示<strong>不怎么看</strong>这个规律。理由是：<strong>主要是 A 股本身发新股抽血，指数上不去，才这样</strong>——所以看起来「有缺口都补了」，其实是因为它<strong>涨不上去</strong>。</p>
+<p>但这个规律<strong>不是绝对正确的</strong>：2500 点那里<strong>还有个缺口没补</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_02.avif" alt="讲义要点：主要是 A 股发新股抽血，指数上不去" loading="lazy">
+  <p class="video-caption">📷 讲义要点：主要是 A 股发新股抽血，指数上不去<br><a href="local?t=1022" target="_blank" rel="noopener">回到原视频 (00:17:02)</a></p>
+</div>
+
+<p>美股就没有这个毛病——<strong>美股一直涨</strong>。</p>
+<p>所以根子在于：<strong>A 股指数太垃圾了、太有种了</strong>（指太难涨），才会造成这种「看起来缺口都补了」的现象。</p>
+<h2 id="17">17 一字跌停的「掏」法：找小弟、找可转债</h2>
+<p><em>(参考时间: 00:17:20)</em> 有同学问：像<strong>国联股份</strong>、<strong>恩捷股份</strong>这种第一天封单不大的一字跌停，预计明天能打开，那这种情况找什么标的去「掏」呢？</p>
+<p>答案分两种：</p>
+<ul>
+<li><strong>国联股份没法掏</strong>——<strong>他没小弟</strong>；</li>
+<li><strong>恩捷股份</strong>自己本身<strong>就有可转债</strong>，那你就买他的可转债就可以了。</li>
+</ul>
+<p>这就是本系列前面课程里讲过的<strong>可转债</strong>路径：一字跌停打不开的时候，<strong>只能走可转债</strong>这条路。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="讲义要点：国联没法掏（没小弟），恩捷本身有可转债" loading="lazy">
+  <p class="video-caption">📷 讲义要点：国联没法掏（没小弟），恩捷本身有可转债<br><a href="local?t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<h2 id="18">18 东北制药封单百万手，医药为什么全崩</h2>
+<p><em>(参考时间: 00:17:42)</em> 有同学问：今天开盘看到<strong>东北制药</strong>封单百万手，我跑去做了其他医药，结果跌了；而且今天整个医药板块都跌得比较惨，这是为什么呢？</p>
+<p>原因很朴素：<strong>东北制药 2 元一板的退烧药被官媒表扬了</strong>，所以它才涨停；<strong>但是它把别的药干死了</strong>。资金被它一个人吸走，同板块的其他票就崩了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_46.avif" alt="讲义要点：东北制药被官媒表扬才涨停，但把别的药干死了" loading="lazy">
+  <p class="video-caption">📷 讲义要点：东北制药被官媒表扬才涨停，但把别的药干死了<br><a href="local?t=1066" target="_blank" rel="noopener">回到原视频 (00:17:46)</a></p>
+</div>
+
+<p>至于「为什么这两天在没有利空的情况下大盘还是暴跌」，讲师只给了一句：<strong>新能源带的</strong>，这块不再展开。</p>
+<h2 id="19">19 重组股能估算收购后的合理价格吗</h2>
+<p><em>(参考时间: 00:17:57)</em> 有同学问：公司收购重组之类的，<strong>能估算出成功收购后的合理股价吗</strong>？能否按照这个价格制定开板后的交易策略？</p>
+<p>讲师直接否掉：</p>
+<blockquote>
+<p>兄弟你别想了，咱没这个水平，谁都估不了。</p>
+</blockquote>
+<p>理由是：<strong>这东西就跟新股一样，你估不了</strong>。没有必要去估，也没有必要去玩这种——重组、新股没有必要去玩。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_08.avif" alt="讲义要点：估算不了，就像新股你估算不了一样" loading="lazy">
+  <p class="video-caption">📷 讲义要点：估算不了，就像新股你估算不了一样<br><a href="local?t=1088" target="_blank" rel="noopener">回到原视频 (00:18:08)</a></p>
+</div>
+
+<h2 id="20-a-etf">20 几个零散答疑：业绩雷、深证 A 指、中标利好、恒生科技 ETF</h2>
+<p><em>(参考时间: 00:18:22)</em> 「1470 是什么意思」——就是 <strong>1 月、4 月</strong>。这后半段才会出<strong>业绩雷</strong>。</p>
+<p><strong>深圳的移动新规</strong>看的是<strong>深证 A 指的涨幅</strong>，这个在第 101 课讲过。</p>
+<p><em>(参考时间: 00:18:38)</em> 有同学问：能在课里解答一下<strong>中标的利好程度</strong>吗？比如<strong>中交地产中标七十多亿</strong>，能有多大影响？</p>
+<p>答案是：<strong>这是他的正常业务</strong>。房地产就得中标明年才有钱赚，所以<strong>没什么大影响</strong>——这是他最基本该做的事，他不中标那才有鬼了。</p>
+<p><em>(参考时间: 00:18:55)</em> 「恒生 ETF 不是跟美股走的吗，今天为啥走这么强？」</p>
+<p><strong>恒生科技 ETF 跟的是香港恒生科技指数</strong>，不是跟美股走的，你搜一下就知道了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_58.avif" alt="讲义要点：恒生科技 ETF 跟的是香港恒生科技指数" loading="lazy">
+  <p class="video-caption">📷 讲义要点：恒生科技 ETF 跟的是香港恒生科技指数<br><a href="local?t=1138" target="_blank" rel="noopener">回到原视频 (00:18:58)</a></p>
+</div>
+
+<h2 id="21">21 周末发酵：是发酵在人的心里</h2>
+<p><em>(参考时间: 00:19:04)</em> 有同学问：周末发酵是在哪发酵，还是新闻吗？</p>
+<p>答：<strong>在我们内心发酵。</strong> 很多事到了周末会<strong>放大、会加强</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_07.avif" alt="讲义要点：周末发酵在人们心里发酵" loading="lazy">
+  <p class="video-caption">📷 讲义要点：周末发酵在人们心里发酵<br><a href="local?t=1147" target="_blank" rel="noopener">回到原视频 (00:19:07)</a></p>
+</div>
+
+<p>由此得到一条操作路径：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[周五收盘前] --&gt; B[预判周末可能被放大加强的消息]
+  B --&gt; C[提前买入]
+  C --&gt; D[周末发酵：消息在人们心里放大]
+  D --&gt; E[周一高开冲高]
+  E --&gt; F[卖出兑现]
+</code></pre></div>
+
+<p>因为<strong>很多人他不知道这个事</strong>——周五的时候他不知道，到了周末他才想到。所以我们提前买。也就是说，<strong>这个发酵是相当于在人们的心里发酵了</strong>：你在周五就得预判到周末可能哪些消息传得比较火一些、会放大加强得比较大一些。</p>
+<h2 id="22">22 大级别题材炒作：先找逻辑最正的</h2>
+<p><em>(参考时间: 00:19:41)</em> 有同学问：还有一个关于<strong>题材炒作</strong>的问题想问一下。一般大级别的题材炒作，刚开始应该先关注题材的哪些级别的个股呀？比如这轮医药大周期，刚开始好像是<strong>中药涨最猛</strong>，后面主炒<strong>退烧药</strong>等新冠消费药，再后面逐渐延伸到更细的分支如<strong>熊去氧胆酸</strong>，再后面<strong>特效药的原材料</strong>。感觉炒作是越炒越细，最后到今天医药全军覆没。但是如果该板块刚开始炒作走出来的时候，我们应该如何通过盘面去快速识别到应该关注医药的哪个领域？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_46.avif" alt="讲义要点：找逻辑最正的、最容易想到的、盘面反应最好的" loading="lazy">
+  <p class="video-caption">📷 讲义要点：找逻辑最正的、最容易想到的、盘面反应最好的<br><a href="local?t=1186" target="_blank" rel="noopener">回到原视频 (00:19:46)</a></p>
+</div>
+
+<p>讲师给的答案是三条标准同时满足：</p>
+<blockquote>
+<p><strong>找逻辑最正的、最容易想到的、盘面反应最好的。</strong></p>
+</blockquote>
+<p>在这个例子里就是<strong>以岭药业</strong>。因为一开始大家都觉得以岭是<strong>中科院院士</strong>讲的、<strong>对新冠有用</strong>，而且登上了<strong>官方的一个文件</strong>上面。所以那个时候资金先拉的肯定是以岭药业——9 月的时候你看<strong>以岭是涨得最好的</strong>，比较猛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_26.avif" alt="以岭药业 9 月领涨医药" loading="lazy">
+  <p class="video-caption">📷 以岭药业 9 月领涨医药<br><a href="local?t=1226" target="_blank" rel="noopener">回到原视频 (00:20:26)</a></p>
+</div>
+
+<p>讲师用消费品的直觉来类比这个「最容易想到」：</p>
+<blockquote>
+<p>你去买酒，肯定想到茅台；喝奶的话肯定想到伊利。那你像买新冠药，可能那个时候你去盲选的时候，肯定再想你应该还没有把那个逻辑都挖完——那个时候我们也只能说下意识去选最可能、最有用的，那就伊利了。市场盘面反应最好的也是他。</p>
+</blockquote>
+<p>但<strong>以岭在 12 月被证伪了</strong>（药效被证伪）。所以是：<strong>刚开始是他最好</strong>，但是你看 12 月 9 号、12 号，他就不涨了，就切到退烧最猛的<strong>新华制药</strong>了——7 号、8 号、9 号，这都是新华制药在涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_02.avif" alt="12 月 9 日、12 日以岭不涨，切到新华制药" loading="lazy">
+  <p class="video-caption">📷 12 月 9 日、12 日以岭不涨，切到新华制药<br><a href="local?t=1262" target="_blank" rel="noopener">回到原视频 (00:21:02)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_11.avif" alt="新华制药 7、8、9 日连续上涨" loading="lazy">
+  <p class="video-caption">📷 新华制药 7、8、9 日连续上涨<br><a href="local?t=1271" target="_blank" rel="noopener">回到原视频 (00:21:11)</a></p>
+</div>
+
+<p>再往后就是<strong>熊去氧胆酸</strong>；然后后面又是<strong>中国医药</strong>——正好又传消息，说是到了 15 号有一个<strong>特效药可以被卖了</strong>，所以特效药又拉了几天；到了后面就比较乱，<strong>越炒越乱</strong>，最后全军覆没。</p>
+<p>所以方法论是：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[大级别题材刚开始炒作] --&gt; B[盲选：逻辑最正的]
+  B --&gt; C[最容易想到的]
+  C --&gt; D[盘面反应最好的]
+  D --&gt; E[本例：以岭药业 9 月领涨]
+  E --&gt; F[事物不断变化 → 不断修正]
+  F --&gt; G[以岭 12 月被证伪药效]
+  G --&gt; H[切换到退烧药最猛的新华制药]
+  H --&gt; I[熊去氧胆酸 → 中国医药/特效药]
+  I --&gt; J[越炒越细 越炒越乱]
+  J --&gt; K[预期落地 炒作结束 全军覆没]
+</code></pre></div>
+
+<p>所以你最开始的时候盲选嘛，只能说找一些<strong>盘面反应最好的</strong>；后面随着这个事物它的不断变化，你再<strong>不断去修正</strong>它；当然最后等到预期落地了，预期大家就炒完了，也就结束了。</p>
+<p><strong>关键在于你能不能关注到这个题材。</strong> 如果你已经能关注到这个题材了——也就是说你在 9 月份就已经能关注到它——那么哪怕去百度、哪怕去<strong>韭菜公社</strong>搜，你一定能找到一份当时最好的名单。所以你不用去太纠结了，关键是你能不能关注到这个题材；只要你能关注到，选股我觉得不是很难。</p>
+<h2 id="23">23 赌「不强赎」不是策略</h2>
+<p><em>(参考时间: 00:22:29)</em> 有同学问：能分析下<strong>博弈个股强赎这个策略</strong>吗？<strong>元力转债</strong>如果他不强赎买入的话，结果强赎了，今天收盘跌了 12 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_34.avif" alt="元力转债：隔夜赌不强赎，结果强赎" loading="lazy">
+  <p class="video-caption">📷 元力转债：隔夜赌不强赎，结果强赎<br><a href="local?t=1354" target="_blank" rel="noopener">回到原视频 (00:22:34)</a></p>
+</div>
+
+<p>讲师的评价很直接：<strong>这种策略就不靠谱</strong>。因为：</p>
+<ul>
+<li>如果已经<strong>满足强赎条件</strong>的情况下，你晚上隔夜，<strong>溢价率 7%</strong>；</li>
+<li>他宣布<strong>不强赎</strong>，应该会<strong>高开 2 个点</strong>；</li>
+<li>他如果宣布<strong>强赎</strong>，那就<strong>低开 3 个点</strong>。</li>
+</ul>
+<p>但<strong>基本公司都会强赎的</strong>——他没有不强赎的道理，<strong>强赎的话这个债就不用还钱了</strong>。所以去赌他会不会强赎，跟投硬币这种赌博<strong>没有什么区别</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_57.avif" alt="讲义要点：满足强赎时隔夜，宣布强赎低开 3%" loading="lazy">
+  <p class="video-caption">📷 讲义要点：满足强赎时隔夜，宣布强赎低开 3%<br><a href="local?t=1377" target="_blank" rel="noopener">回到原视频 (00:22:57)</a></p>
+</div>
+
+<p>但确实有例外：<strong>特一转债</strong>有一次（11 月 30 日前后）宣布<strong>没有强赎</strong>，下一天<strong>高开了四五个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_34.avif" alt="特一转债：宣布不强赎次日高开四五个点" loading="lazy">
+  <p class="video-caption">📷 特一转债：宣布不强赎次日高开四五个点<br><a href="local?t=1414" target="_blank" rel="noopener">回到原视频 (00:23:34)</a></p>
+</div>
+
+<p>所以建议是：</p>
+<blockquote>
+<p>如果他真的<strong>满足强赎</strong>了、<strong>溢价率还挺高</strong>，你就<strong>不要去隔夜</strong>。要不然他万一宣布强赎，你亏两三个点，没有必要嘛。这个没有什么策略可言，不靠谱。</p>
+</blockquote>
+<h2 id="24">24 概念新增时点决定买点：血氧仪的案例</h2>
+<p><em>(参考时间: 00:23:54)</em> 有同学说：我发现<strong>血氧仪</strong>这种概念，应该提前一天加自选，然后觉得他要涨了提前进股或者转债，<strong>打板的成本太高了</strong>。</p>
+<p>讲师的回应是：<strong>对的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="血氧仪概念：同花顺加概念最慢，周二一早就暴跌" loading="lazy">
+  <p class="video-caption">📷 血氧仪概念：同花顺加概念最慢，周二一早就暴跌<br><a href="local?t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<p>具体时间线是这样的：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上周五午后</td>
+<td><strong>韭菜公社</strong>和<strong>开盘啦</strong>的新概念板块就已经加上<strong>血氧仪</strong>了</td>
+</tr>
+<tr>
+<td>周末</td>
+<td>又发酵了一下</td>
+</tr>
+<tr>
+<td>周一</td>
+<td>高开低走</td>
+</tr>
+<tr>
+<td>周一晚上</td>
+<td><strong>同花顺</strong>才加上这个概念（<strong>加得最慢</strong>）</td>
+</tr>
+<tr>
+<td>周二早上</td>
+<td>同花顺上才显示出血氧仪</td>
+</tr>
+<tr>
+<td>周二一早</td>
+<td>同花顺加上以后<strong>一早就暴跌</strong>，因为已经涨过了</td>
+</tr>
+<tr>
+<td>周三一早</td>
+<td><strong>开始反弹</strong>，板块因为<strong>股票数量少</strong>（一开始只有 9 只）、极容易拉升，板块最后<strong>拉了 11 个点</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[上周五午后 公社/开盘啦已加血氧仪概念] --&gt; B[周末发酵]
+  B --&gt; C[周一 高开低走]
+  C --&gt; D[周一晚 同花顺才加上概念 加得最慢]
+  D --&gt; E[周二早 同花顺显示血氧仪 → 一早暴跌 因已涨过]
+  E --&gt; F[血氧仪仍在炒 股票数量少极易拉升]
+  F --&gt; G[周三早 反弹 板块拉 11 个点]
+</code></pre></div>
+
+<p>所以结论：<strong>前一天同花顺加概念其实加得比较晚了</strong>，然后又大跌了；后一天你要看着<strong>有反弹苗头</strong>，你<strong>盘中自己预判着进</strong>就行了。</p>
+<blockquote>
+<p>其实等他打板的话，实话讲<strong>成本太高</strong>，而且本来也算<strong>轮动的一日游</strong>，对不对？你要进太高的话，万一<strong>炸板</strong>也不好了。</p>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

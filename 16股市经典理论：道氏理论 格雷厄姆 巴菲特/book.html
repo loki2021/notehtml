@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股市经典理论：道氏理论、格雷厄姆与巴菲特</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">股市经典理论：道氏理论、格雷厄姆与巴菲特</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：16.股市经典理论：道氏理论 格雷厄姆 巴菲特</li>
+<li><strong>视频时长</strong>：00:20:40</li>
+<li><strong>核心内容</strong>：投资五大流派概览、道氏理论六大要点、格雷厄姆的捡烟蒂投资法与经典名言、巴菲特十条名言，以及用海鸥住工实例说明筹码理论的局限</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">投资的五大流派</a></li>
+<li><a href="#2">道氏理论：最古老的市场分析基石</a></li>
+<li><a href="#3">格雷厄姆：价值投资的开山鼻祖</a></li>
+<li><a href="#4">巴菲特：用名言看投资风格</a></li>
+<li><a href="#5">筹码理论示例：海鸥住工</a></li>
+<li><a href="#6">本课收尾：五大流派讲到哪了</a></li>
+</ol>
+<h2 id="1">1 投资的五大流派</h2>
+<h3 id="11">1.1 从技术分析到价值投资</h3>
+<p>课程开篇把投资流派划分为五种：</p>
+<ol>
+<li><strong>技术分析派</strong>：靠技术进行价格分析，是现在比较主流的流派；</li>
+<li><strong>宏观投资派</strong>：看宏观环境好不好来决定投资；</li>
+<li><strong>有效投资派</strong>：认为市场是否有效、定价是否有效，其实是流动性的问题——课程举例，当时的港股就不是一个特别有效的市场；</li>
+<li><strong>成长投资派</strong>：投资高增长的赛道，比较看重赛道投资；</li>
+<li><strong>价值投资派</strong>：低价抄底一些好公司。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_05.avif" alt="投资的五大流派课件" loading="lazy">
+  <p class="video-caption">📷 投资的五大流派课件<br><a href="video_source.mp4#t=5" target="_blank" rel="noopener">回到原视频 (00:00:05)</a></p>
+</div>
+
+<h3 id="12">1.2 价值投资与成长投资的分界</h3>
+<p>两种流派的关键词不同：价值投资的关键在于<strong>低价抄底</strong>，成长投资的关键在于<strong>高增长赛道</strong>。课程提醒一个常见误区：很多人是花了高价格、买了一个低增长的公司——这既不叫价值投资，也不叫成长投资。</p>
+<h2 id="2">2 道氏理论：最古老的市场分析基石</h2>
+<h3 id="21">2.1 前三条要点：价格包容一切与三种趋势</h3>
+<p>课程从最古老的技术流派讲起。道氏理论共有 6 条，课件的前三条是：</p>
+<ul>
+<li><strong>第一条：价格包容消化一切因素。</strong> 不管基本面、政策面、消息面还是资金面，都会影响供求关系，直接反映在盘面上，最终导致价格变化。</li>
+<li><strong>第二条：市场具有三种趋势。</strong> 主要趋势如潮汐，是长期趋势；次要趋势如潮汐中的波浪，即主要趋势的回撤，对应中期；短暂趋势如波纹，对应短期。</li>
+<li><strong>第三条：大趋势分为三个阶段。</strong></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_35.avif" alt="道氏理论前三条要点" loading="lazy">
+  <p class="video-caption">📷 道氏理论前三条要点<br><a href="video_source.mp4#t=95" target="_blank" rel="noopener">回到原视频 (00:01:35)</a></p>
+</div>
+
+<h3 id="22-2015">2.2 大趋势的三个阶段与 2015 年的例子</h3>
+<p>课件把大趋势的三个阶段展开为：</p>
+<ol>
+<li><strong>积累阶段</strong>：即熊市末期，"阴极而阳生"——已经跌了很久、跌无可跌，大家虽然都看空，但主力已开始分批吸筹；</li>
+<li><strong>多头上攻阶段</strong>：利好出现，懂技术的散户逐渐入场，价格不断上涨；</li>
+<li><strong>高潮冲刺阶段</strong>：各大媒体发好消息，一大波人积极买入，而底部买入的主力已经开始出货。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="大趋势三个阶段与2015年牛市例子" loading="lazy">
+  <p class="video-caption">📷 大趋势三个阶段与2015年牛市例子<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>课程用 2015 年的牛市做例子：当年人民网发表文章《4000 点才是 A 股牛市的开端》，一大波人积极买入、猛冲到 5000 点，都怕错过千载难逢的赚钱机会，连老板都不开工厂了，拿着钱就来投资——但实际上，底部买入的主力已经开始出货。讲师感叹"2015 年是真的惨"，并提到他在前面课程讲过的自创战法（转写读音为"涛钢"，音）在 2015 年那种连续下跌的行情里也能够规避风险。</p>
+<h3 id="23">2.3 后三条要点：相互验证、量能与反转信号</h3>
+<p>课件的后三条是：</p>
+<ul>
+<li><strong>第四条：各种股票的平均价格必须相互验证。</strong> 即大部分板块共振、大部分股票都涨，才能定义为普涨。</li>
+<li><strong>第五条：交易量必须验证趋势。</strong> 道氏把量能放在技术分析的第二位：当价格顺着大趋势发展时，交易量也应该相应递增。</li>
+<li><strong>第六条：唯有发生了确凿无疑的反转信号之后，才能判断一个既定的趋势已经终结。</strong> 一段大趋势具有惯性，课件举例：头肩形形态确认跌破颈线，才算趋势反转。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="道氏理论后三条要点" loading="lazy">
+  <p class="video-caption">📷 道氏理论后三条要点<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<p>课程认为第六条是精髓：反转信号就是趋势从原来的涨变为跌、或从跌变为涨的确认信号。道氏理论提出于没有电脑的年代，仍是比较经典的市场分析基石。</p>
+<h2 id="3">3 格雷厄姆：价值投资的开山鼻祖</h2>
+<h3 id="31">3.1 华尔街金融教父与捡烟蒂投资法</h3>
+<p>格雷厄姆是价值投资的开山鼻祖、华尔街的金融教父，代表作是《有价证券分析》和《聪明的投资者》。他最著名的是<strong>捡烟蒂投资法</strong>，课件的原话是："价值 1 元钱的股票，1 分钱买。"格雷厄姆在上世纪二十年代就已经很出名，在没有电脑的年代研究出了这套理论，至今仍在使用。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_35.avif" alt="格雷厄姆简介与捡烟蒂投资法课件" loading="lazy">
+  <p class="video-caption">📷 格雷厄姆简介与捡烟蒂投资法课件<br><a href="video_source.mp4#t=275" target="_blank" rel="noopener">回到原视频 (00:04:35)</a></p>
+</div>
+
+<h3 id="32">3.2 案例：中兴通讯被美国制裁</h3>
+<p>课件列的第一个例子是：中兴通讯被美国制裁，下跌 80%，此时买入，后面翻 5 倍。</p>
+<p>课程复盘：中兴通讯原来 40 多元，被美国制裁后业务基本停止，股价一字跌停、一路下跌到 10 元出头。下跌的原因在于机构的估值是定价模型算出来的（讲师概述为 ROE、PE、净资产一类的指标，具体在后面课程讲）——制裁之后模型里中兴通讯已经没有增速、给不了估值，机构只能无脑先卖出再说。但仔细想想，中兴通讯的背景"相当硬"，业务肯定是会恢复的——用讲师的话说，"你但凡查一查，都明白它会恢复"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="中兴通讯被制裁后的暴跌走势" loading="lazy">
+  <p class="video-caption">📷 中兴通讯被制裁后的暴跌走势<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<p>随后股价震荡修复：先翻倍回到 20 多元，中报、年报业绩回来后又涨到 30 元；加上当时市场给科技股的估值比较高（课程提到当时有诺安、5G 主题等科技类基金），最终涨到 56 元，从低点算大约 5 倍。讲师总结：这就是捡烟蒂——趁企业便宜得要死的时候买，然后等它涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="中兴通讯见底后一路修复到56元" loading="lazy">
+  <p class="video-caption">📷 中兴通讯见底后一路修复到56元<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="33">3.3 案例：京东与新城控股</h3>
+<p>课件的另外两个例子：京东因刘强东绯闻事件跌 70%，买入后翻 10 倍；新城控股因董事长猥亵事件腰斩，买入挣 80%。课程还顺带提到伊利股份（转写，音）：2018 年出事时跌到十几块钱，后来也涨到了 50 元，根本没有留下长期影响。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_40.avif" alt="课件上的三个捡烟蒂案例" loading="lazy">
+  <p class="video-caption">📷 课件上的三个捡烟蒂案例<br><a href="video_source.mp4#t=460" target="_blank" rel="noopener">回到原视频 (00:07:40)</a></p>
+</div>
+
+<p>讲师由此感慨：民众的记性很健忘——什么事当时反映得厉害，过一段时间就一点影响都没有，大家就都忘掉了，每次都是这样。</p>
+<h3 id="34">3.4 三大要点：价格与价值、能力圈、安全边际</h3>
+<p>格雷厄姆提出三点：</p>
+<ol>
+<li><strong>价格与价值</strong>：价格是围绕价值波动的；</li>
+<li><strong>能力圈</strong>：要不断提高自己的能力，去判断出价值在哪里；</li>
+<li><strong>安全边际</strong>：在价格远低于价值的时候买入。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_50.avif" alt="格雷厄姆三大要点：价格与价值、能力圈、安全边际" loading="lazy">
+  <p class="video-caption">📷 格雷厄姆三大要点：价格与价值、能力圈、安全边际<br><a href="video_source.mp4#t=530" target="_blank" rel="noopener">回到原视频 (00:08:50)</a></p>
+</div>
+
+<p>课程评价这套框架"相当完美"：因为价格围绕价值波动，价格远低于价值时就创造了机会；通过不断提高能力判断出公司的价值，再在安全边际的位置买入。</p>
+<h3 id="35">3.5 格雷厄姆的四句经典名言</h3>
+<p>课件列了四句名言：</p>
+<ol>
+<li>股票市场并非一个能精确衡量价值的"称重计"，相反它是一个"投票机"。投资的秘诀就是在<strong>价格远远低于内在价值时投资</strong>，并且相信市场趋势会回升。</li>
+<li><strong>牛市是普通投资者亏损的主要原因</strong>——课程解释：追高嘛；格雷厄姆喜欢抄底，不喜欢追高。</li>
+<li>智慧的投资者对只押宝正确一两次没有兴趣——意思是"每一把都要赢"，不是来赌博的。</li>
+<li>对股票价格要斤斤计较，要像超市购物，不要像买化妆品；真正重大的损失，总是在投资者忘了问"多少钱"之后；高增长不等同于高盈利；上涨的股票风险增加而不是减少，下跌的股票风险减少而不是增加。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_40.avif" alt="格雷厄姆四句经典名言课件" loading="lazy">
+  <p class="video-caption">📷 格雷厄姆四句经典名言课件<br><a href="video_source.mp4#t=580" target="_blank" rel="noopener">回到原视频 (00:09:40)</a></p>
+</div>
+
+<p>课程结合当时的行情补充：像医药集采影响下的药明康德、恒瑞医药，那样的业绩怎么可能跌到那种价格，明显就是价格远低于内在价值——讲师称自己这一波很轻松地拿了十几个点，并不担心它往下走。（此为课程当时的观点记录。）</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="讲师以药明康德、恒瑞医药说明价格远低于价值" loading="lazy">
+  <p class="video-caption">📷 讲师以药明康德、恒瑞医药说明价格远低于价值<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<h2 id="4">4 巴菲特：用名言看投资风格</h2>
+<h3 id="41-123">4.1 名言①②③：好公司、等待与退潮</h3>
+<p>巴菲特比格雷厄姆晚一点，课程直接用名言来代表他的投资风格：</p>
+<ol>
+<li><strong>以最低价格投资优异的公司，胜于以优异的价格投资平庸的公司</strong>（课件中英对照，英文原句为 "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price."，其中 a fair price 意为"合理的价格"）。课程点评：巴菲特也是个抄底王——价值投资两人都是抄底，用低价格买好公司。</li>
+<li><strong>投资的好处在于，你不需要对每个扔过来的球挥棒。投资的诀窍就是坐在那里，看着一个个扔过来的球，等待打到你最佳位置的那一个。</strong> 课程解释：市场有很多机会，但有些机会并不一定是好机会；股市有惩罚机制——考试做错题只是不得分，股票做错题是要扣分（亏钱）的，所以一定要等最佳位置。</li>
+<li><strong>毕竟只有退潮的时候，才发现谁在裸泳</strong>——要提高自己抗风险的能力。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="巴菲特名言①②③课件" loading="lazy">
+  <p class="video-caption">📷 巴菲特名言①②③课件<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="42-410">4.2 名言④至⑩：简单的事情反复做</h3>
+<ol>
+<li>如果你发现自己身处一艘不断漏水的船里，换一艘船所需的能量可能比填补漏洞的能量更有效率——课程呼应：方向错了，再努力也没有用；方向对了，躺赢。</li>
+<li>当别人害怕时你要贪婪，当别人贪婪时你要害怕。</li>
+<li>我不会想跳过 7 英尺高的障碍，我会向四周寻找我可以跨过去的 1 英尺高的障碍——7 英尺太高了，普通人都没有七英尺高，找 1 英尺的障碍就够了，因为跨得过去、能赢。</li>
+<li>要取得非凡的成果，没有必要非得做非凡的事情。</li>
+<li>人们总有一种不健康的心理，喜欢把简单的事情复杂化——有些模式明明知道不可能一直赢、有很大风险，还喜欢做，往往就会死得很惨。</li>
+<li>投资规则第一条：永远不要损失；第二条：永远不要忘记第一条。</li>
+<li>很多别人给你讲的事情看起来有机会、有利可图，但你也必须只能做那些能力范围内的事——事实上，我们绝没有可能击倒泰森。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_10.avif" alt="巴菲特名言④至⑩课件" loading="lazy">
+  <p class="video-caption">📷 巴菲特名言④至⑩课件<br><a href="video_source.mp4#t=790" target="_blank" rel="noopener">回到原视频 (00:13:10)</a></p>
+</div>
+
+<p>课程发现第 6、7、8、9、10 条其实都是同一个意思：别做超越自己能力范围的事，找自己模式内的、简单的机会，然后重复做。</p>
+<h3 id="43">4.3 格雷厄姆与巴菲特的共同点</h3>
+<p>课程总结：两人都是抄底——格雷厄姆四句话里全都是抄底（价格远低于价值、牛市让普通投资者亏损、对价格要斤斤计较），他是"捡烟蒂"的人，对价格太计较，"你不跌我不买，打死都不买，我只会捡便宜"；巴菲特也捡便宜，但他更多讲的是等待最佳机会、找 1 英尺的障碍、做简单的事情。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_10.avif" alt="总结：把平凡的事情反复做" loading="lazy">
+  <p class="video-caption">📷 总结：把平凡的事情反复做<br><a href="video_source.mp4#t=970" target="_blank" rel="noopener">回到原视频 (00:16:10)</a></p>
+</div>
+
+<p>归纳成一句话：<strong>必须找那些非常简单的机会，把平凡的事情反复做，然后取得非凡的成果。</strong> 这也和"永远不要亏钱"相呼应——因为亏钱就可能造成很差的结果。</p>
+<h2 id="5">5 筹码理论示例：海鸥住工</h2>
+<h3 id="51">5.1 打开筹码分布</h3>
+<p>课程最后举了筹码理论的一个例子：九月份的股票海鸥住工（002084）。在行情软件的 K 线页面点开"筹"（筹码分布），右侧会出现沿价格分布的筹码峰，还可以切换几种显示形态，课程选了最经典的一种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_10.avif" alt="海鸥住工日K线与筹码分布" loading="lazy">
+  <p class="video-caption">📷 海鸥住工日K线与筹码分布<br><a href="video_source.mp4#t=1030" target="_blank" rel="noopener">回到原视频 (00:17:10)</a></p>
+</div>
+
+<p>课程对照走势讲解：筹码大部分在底部、形成<strong>底部单峰密集</strong>时，代表底部筹码夯实，按筹码理论"可能要涨"；起涨之后筹码都移动到上方，按理论"这位置就该卖了"，但它还在涨；随后跌下来，跌到很深的位置才看到筹码已经全部上移——此时再买就被套了，在这个位置割肉"都亏死了"；等回到低位、筹码重新在底部单峰密集时，按理论是低位可以进，可它还能继续跌。按这张图操作，两头挨打。</p>
+<h3 id="52">5.2 筹码可以被"做假"</h3>
+<p>课程对筹码理论的批评直指其计算方式：筹码分布是用<strong>换手率</strong>计算的——如果在高位主力对敲怎么办？比如涨停板上挂 10 万手自己吃掉，或者通过对倒的方式做出假换手率：其实主力根本没走，筹码图上却显示顶部密集；有些时候主力其实已经走了，你却以为他没走。讲师的结论是：一切这种能计算的指标，主力都是可以骗你的，这种东西建议不要看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="高位对敲可以伪造筹码形态" loading="lazy">
+  <p class="video-caption">📷 高位对敲可以伪造筹码形态<br><a href="video_source.mp4#t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<h3 id="53">5.3 市场越活跃，这类理论越失效</h3>
+<p>课程进一步展开：现在中国股市的流动性很强，多大的盘子，只要够强，都能给你拉几倍（当然盘子小一点更好）；看看韩国股市有多疯狂就知道了——韩国人玩的都是日内、10 分钟 5 分钟的，哪有人用筹码分析。一个国家的股市越不活跃，这种理论就越多；越活跃，这些理论就越没用。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_40.avif" alt="课程结论：筹码分布仅作了解" loading="lazy">
+  <p class="video-caption">📷 课程结论：筹码分布仅作了解<br><a href="video_source.mp4#t=1180" target="_blank" rel="noopener">回到原视频 (00:19:40)</a></p>
+</div>
+
+<p>课程的最终口径是：筹码分布是可以做假的，只要存在可能被骗的模式，就都不推荐；只需要大概知道有这个理论——底部单峰密集代表底部筹码夯实、可能要涨，筹码都移到顶部可能要变盘——就可以了，其实哪有绝对：大 A 的牛股哪一个不是高位换庄之后又继续往上涨？换庄是换庄、蹭概念是蹭概念——有的股票本来是因基建上涨，后面蹭上别的概念又涨了一波，这种也不用筹码来分析。</p>
+<h2 id="6">6 本课收尾：五大流派讲到哪了</h2>
+<p>本课把<strong>价值投资派</strong>讲完了，关键就是低价抄底；技术分析派只讲了最古老的道氏理论。剩下还没讲的四个流派——成长投资派、有效投资派、宏观投资派、技术分析派——在后面的课程继续展开。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

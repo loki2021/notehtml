@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST股的唯一性：小盘"班花"选股与竞价抢筹实战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="st">ST股的唯一性：小盘"班花"选股与竞价抢筹实战</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：63 5月 st唯一性班花可以注意</li>
+<li><strong>视频时长</strong>：00:16:00</li>
+<li><strong>核心内容</strong>：ST股只做质地好的小盘"班花"，盘子第一、质地第二；以前一天放量为前提在集合竞价抢"临盘高开"，并延伸到被ST带崩的可转债埋伏机会</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-st">皇台酒业：小盘ST"班花"的标准样本</a></li>
+<li><a href="#2">大盘子的反例与小盘的更多案例</a></li>
+<li><a href="#3-st">*ST必康：质地好但盘子大，要等抛压释放完</a></li>
+<li><a href="#4-st">差班里的尖子生：ST里为什么反而出"班花"</a></li>
+<li><a href="#5-st">ST带出来的可转债机会</a></li>
+<li><a href="#6-st">大盘子ST的后劲与唯一性总结</a></li>
+</ol>
+<h2 id="1-st">1 皇台酒业：小盘ST"班花"的标准样本</h2>
+<h3 id="11">1.1 五月九日买入一百万皇台的理由</h3>
+<p>课程从一笔公开操作讲起：2022年5月9日，讲师在B站晒出买入一百万元*ST皇台（000995）的单子，"买100万玩玩"。选它的第一步信号是尾盘有量；第二步看股本：1.77亿股、12元附近的股价，算下来总盘子十几个亿、不到20亿——盘子小才玩得动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="*ST皇台（000995）2022年5月9日分时与盘口：尾盘出现明显放量" loading="lazy">
+  <p class="video-caption">📷 *ST皇台（000995）2022年5月9日分时与盘口：尾盘出现明显放量<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>第三个条件是质地：这只ST股质地非常好，属于ST里的"班花"，毕竟是白酒里还不错的股票。课件把这几条写成了明文标准：质地好、ST里的班花（皇台酒）；盘子得小、10亿量级，再大就不好了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="课件要点：ST要选质地好的"班花"（皇台酒），盘子得小、10亿量级" loading="lazy">
+  <p class="video-caption">📷 课件要点：ST要选质地好的"班花"（皇台酒），盘子得小、10亿量级<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<h3 id="12">1.2 盘子必须小：越大越翘不动</h3>
+<p>课件同时写下了反例标准：盘子越大（例如百亿级），即使是放量也多是低开。原因在于筹码太多吃不动：不管盘子是一百亿还是十亿，下一天抢竞价去翘板的都是同一量级的资金，翘不动一百亿的盘子，所以盘子越大、低开越多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="课件要点：盘子越大（如百亿级），即使放量也是低开" loading="lazy">
+  <p class="video-caption">📷 课件要点：盘子越大（如百亿级），即使放量也是低开<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<h3 id="13-915">1.3 竞价里的"好的变化"：从9:15买单到临盘高开</h3>
+<p>所谓"好的变化"是狭义的、股价自身的转机。ST股本来一直跌、压着大量卖单，而前一天已经放量——早盘放、尾盘也放，说明下一天大概率要打开跌停。于是第二天集合竞价会出现一连串可观察的信号：9点15分出现买单，卖单开始撤单；到9点20分压单基本撤光；9点20分到9点25分资金抢竞价，竞价转强，最终临盘高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="课件要点：狭义的"好的变化"——9:15出现买单、卖单开始撤单" loading="lazy">
+  <p class="video-caption">📷 课件要点：狭义的"好的变化"——9:15出现买单、卖单开始撤单<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件要点：竞价全流程——9:15买单出现、9:20压单大部分撤、9:20-9:25抢竞价、转强、临盘高开" loading="lazy">
+  <p class="video-caption">📷 课件要点：竞价全流程——9:15买单出现、9:20压单大部分撤、9:20-9:25抢竞价、转强、临盘高开<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="14">1.4 尾盘进场、次日冲高兑现</h3>
+<p>操作上是前一天尾盘买进去：下一天竞价抢出一个0.5%的高开，很多人一看"终于开板了，还开得这么强"，一把抢到涨停，讲师到涨停直接卖出；随后炸板，炸完又封死，后面还开出一字板。从结果看，皇台随后从12.20元的低点一路拉到20.97元——它之前确实跌得太离谱，毕竟是白酒里还不错的股票，质地好是护城河，但最重要的还是盘子小。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="*ST皇台日线：随后从12.20元低点一路拉到20.97元" loading="lazy">
+  <p class="video-caption">📷 *ST皇台日线：随后从12.20元低点一路拉到20.97元<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h2 id="2">2 大盘子的反例与小盘的更多案例</h2>
+<h3 id="21">2.1 上海机场：放量翘板，次日照样低开</h3>
+<p>大盘子股票只要一直跌停，就不可能高开。上海机场体量大，跌停打开那天量也不小、也有人翘，但如果在放量那天买进，没多少封单，下一天照样低开10个点。盘子越大，抛压按倍数放大——大十倍，很可怕。这种抢竞价的玩法只适合小盘。</p>
+<h3 id="22-st">2.2 ST宜康：十一亿的盘子抢得动</h3>
+<p>讲师同期做的第二只是*ST宜康（000150）：同样尾盘放量，且量不小；关键是股本8.78亿股、股价1块4，盘子约11亿——11亿的盘子就抢得动。下一天高开，换手之后就涨停了。选它的理由同样是质地：宜康是医疗股，2021年炒医美的时候走势很猛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="*ST宜康（000150）日线：1元出头的股价、总市值约12.9亿的迷你盘子" loading="lazy">
+  <p class="video-caption">📷 *ST宜康（000150）日线：1元出头的股价、总市值约12.9亿的迷你盘子<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<h3 id="23-st">2.3 ST龙净：一字跌停遇上好消息</h3>
+<p>第三例是ST龙净（600388），质地也不错。这只环保股当时有点消息：本来是一字跌停，好消息出来后，下杀的时候接一点，一看盘面拐头、回封涨停，下一天继续冲。做过这段行情的人应该都有印象。</p>
+<p>讲师同时划出三条边界：这种玩法仅限ST，普通股票几个跌停去接是找死；别看见ST放量就买，要自己回测；这一波他只做了两只，都是质地比较好的。这种抢竞价拉高走人的打法，第一波拉高往往只有三四个点，对自己基本功的要求特别高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="ST龙净（600388）日线：一字跌停砸出深坑后V型反转，股价翻倍" loading="lazy">
+  <p class="video-caption">📷 ST龙净（600388）日线：一字跌停砸出深坑后V型反转，股价翻倍<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h2 id="3-st">3 *ST必康：质地好但盘子大，要等抛压释放完</h2>
+<h3 id="31">3.1 一百二十亿的盘子不能提前抢</h3>
+<p>*ST必康（002411）同样是好股票——它有一条新能源生产线，也是ST里的班花。但股本15.3亿股、股价8元，乘出来是120亿的盘子。120亿不能像皇台那样提前抢：它的抛压是普通股票的十倍，那一点量根本不算什么，所有人都往外跑是接不住的，必须等它企稳。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="*ST必康（002411）日线：白框标注的底部区域，先等这根阴线走完" loading="lazy">
+  <p class="video-caption">📷 *ST必康（002411）日线：白框标注的底部区域，先等这根阴线走完<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<h3 id="32">3.2 等阴线走完、巨量出现再接</h3>
+<p>具体做法是把这根阴线等完：下一天早盘抛压砸出来，那一天再吸就稳了——当天成交放出巨量，该走的都走了、成交兑现了。之后凭借新能源生产线和班花的身份，好几波拉得非常猛。所以ST也不是不能玩，但一定要玩班花——它本身质地好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="*ST必康：低位放出巨量、封上涨停的这一天，"你看这个量大不大"" loading="lazy">
+  <p class="video-caption">📷 *ST必康：低位放出巨量、封上涨停的这一天，"你看这个量大不大"<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="33">3.3 盘子第一，质地第二</h3>
+<p>讲师反复强调：质地不是第一，盘子才是第一，千万别看错。大盘子股票下跌的力量特别大，难以想象、掏不动；质地好又盘子小，那就太好了；质地好但盘子大，那就等两天，先让抛压释放一下——释放完，后面的动能反而很大。所以每年ST行情他都会关注，但只做两三只班花。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="课件要点回顾：ST不是不能玩，一定要玩班花" loading="lazy">
+  <p class="video-caption">📷 课件要点回顾：ST不是不能玩，一定要玩班花<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="课件要点：质地好＋盘子小，那就太好了" loading="lazy">
+  <p class="video-caption">📷 课件要点：质地好＋盘子小，那就太好了<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h2 id="4-st">4 差班里的尖子生：ST里为什么反而出"班花"</h2>
+<h3 id="41">4.1 每年只做两三只，从未失手</h3>
+<p>讲师每年做ST都赚钱、赚很多，靠的是标准极其严格：只选最好的两三只、最有想象力的，比如必康、皇台这种，从未失手。背后还有一个市场结构原因：有一波资金专门玩ST、别的都不玩。既然这些资金存在，大家其实都没得选、只能选这些，那就挑最好的两只。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="课件要点：每年只关注两三只班花，只挑最好的" loading="lazy">
+  <p class="video-caption">📷 课件要点：每年只关注两三只班花，只挑最好的<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="42">4.2 戴帽前后：从炒不动到抢着炒</h3>
+<p>必康、皇台原来都是普通股票，必康的新能源生产线摆在主板里也炒不动；戴帽以后反而炒动了。这就像好班里的差生，到了差班里就成了尖子生、成了班花。</p>
+<h3 id="43-st">4.3 宁当鸡头：ST里的相对优秀</h3>
+<p>皇台原来在A股里垃圾得不行，白酒板块随便拎一只出来都比它强；可ST里堆的多是空壳，它反而显得好了。原来在凤凰群里排不上号，到了ST里就是当了鸡头。也正因为如此，ST板块每年都会孕育出很多这样的机会。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="课件要点：ST里多是空壳，班花在其中反而显眼" loading="lazy">
+  <p class="video-caption">📷 课件要点：ST里多是空壳，班花在其中反而显眼<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h2 id="5-st">5 ST带出来的可转债机会</h2>
+<h3 id="51-st">5.1 ST蓝盾：提前埋伏蓝盾转债</h3>
+<p>ST蓝盾的正股是一字跌停（20厘米），但它名下有可转债，那就埋伏转债：4月29日买入蓝盾转债，赌的就是下一天开板。次日高开三四个点，回落以后立马冲高——其实只挣一个隔夜钱就可以走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="蓝盾转债（123015）：2022年5月5日分时——高开后回落又立马冲高" loading="lazy">
+  <p class="video-caption">📷 蓝盾转债（123015）：2022年5月5日分时——高开后回落又立马冲高<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<h3 id="52">5.2 妖债逻辑：小盘转债的炒作价值</h3>
+<p>如果级别更高、层次更高一点，还能看懂第二段行情。131元的蓝盾转债，剩余盘子只有六七千万，这属于不理性的下跌：转债的炒作资金这么多，横河转债在500多元、盛路转债也在200多元，蓝盾凭什么该在200以下？于是这一波拉升既有正股竞价转强的关系，也有妖债本身盘子小的炒作价值，后面一路拉到300上方。讲师提醒，可转债的玩法在课程第六节已专门讲过。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="蓝盾转债日线：从131.9元低点一路拉到312.8元，小盘妖债的炒作价值" loading="lazy">
+  <p class="video-caption">📷 蓝盾转债日线：从131.9元低点一路拉到312.8元，小盘妖债的炒作价值<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="53">5.3 科华转债与龙净转债：砸出来的送钱机会</h3>
+<p>ST正股的下跌还会把可转债一起砸出送钱机会。科华4月21日被ST，转债直接砸到94.1元——一个可转债跌到94元，起码在当时就是送钱。龙净转债跌到99.56元，讲师直接掏了，随后拉回128.2元，高开10个点卖出，吃了10个点，相当于送钱。在他看来，可转债能被砸到100元之下，本身就是不理性的下跌，买了以后都是涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="科华转债（128124）日线：正股被ST后砸到94.1元低点，随后V型修复" loading="lazy">
+  <p class="video-caption">📷 科华转债（128124）日线：正股被ST后砸到94.1元低点，随后V型修复<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="龙净转债（110068）日线：跌到99.56元后拉到128.2元，"直接掏了就吃10个点"" loading="lazy">
+  <p class="video-caption">📷 龙净转债（110068）日线：跌到99.56元后拉到128.2元，"直接掏了就吃10个点"<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="54">5.4 十个点的机会为什么看不上</h3>
+<p>2022年5月的行情整体很好，做ST基本不可能赔钱：股票送钱，连带把可转债都砸到90多元，那不是送是什么。不过这类一个月挣10个点的转债机会，讲师一般看不上，因为当时有更好的机会；蓝盾这种想象空间大的他才会做。何况正股被ST之后离退市通常还有一年，不必一见ST的债就怕。做这类机会的关键，是站位和理解一定要足够高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="蓝盾转债2022年5月6日：单日振幅20.79%的妖债波动样本" loading="lazy">
+  <p class="video-caption">📷 蓝盾转债2022年5月6日：单日振幅20.79%的妖债波动样本<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<h2 id="6-st">6 大盘子ST的后劲与唯一性总结</h2>
+<h3 id="61">6.1 舍得：第一根线抛压大，释放完才往上走</h3>
+<p>再往前数，ST过去也有个大妖就是舍得。它市值比较大，所以第一根线抛压大、没止住，又跌了一根线，下一天探底回升，这之后才一路往上走、后劲很大——和必康一个模式：都是本身质地很优秀的股票，先往下猛跌，抛压跌完了，后劲才真正出来。这类股票在ST板块里的基本面排得进前三名。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="*ST必康长周期走势：抛压释放完之后，后劲才真正出来" loading="lazy">
+  <p class="video-caption">📷 *ST必康长周期走势：抛压释放完之后，后劲才真正出来<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h3 id="62">6.2 唯一性、独特性是对比出来的</h3>
+<p>课程最后收束到标题：唯一性、独特性都是跟别的股票、尤其跟其他ST股对比出来的——它在ST里比较特殊，才是班花，才好炒。可能它原来在"学校"里不怎么样，但到了ST这个"差班"里，它确实是班花。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胜率与盈亏比：出手有效率与交易模型的数学推演</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">胜率与盈亏比：出手有效率与交易模型的数学推演</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：64 胜率盈亏比</li>
+<li><strong>视频时长</strong>：00:13:48</li>
+<li><strong>核心内容</strong>：用概率乘法推演低胜率频繁出手必亏、手续费吞噬高胜率利润的真相，论证提高盈亏比远比提高胜率的杠杆更大，最终落脚于建立高胜率＋高盈亏比的交易模型</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">出手的有效率：低胜率的数学现实</a></li>
+<li><a href="#2">高胜率的真实回报：手续费如何吞掉利润</a></li>
+<li><a href="#3">提高盈亏比：比提高胜率更大的杠杆</a></li>
+<li><a href="#4">用交易模型创造高期望</a></li>
+</ol>
+<h2 id="1">1 出手的有效率：低胜率的数学现实</h2>
+<h3 id="11-2024">1.1 胜率20%，出手2次：赢面只有4%</h3>
+<p>课程开篇提出"出手的有效率"问题：先忽略手续费，如果胜率只有 20%，出手 2 次，结局会怎样？答案很直观——输得很惨，连一半的赢面都没有。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课件首页：出手的有效率与"忽略手续费"的推演前提" loading="lazy">
+  <p class="video-caption">📷 课件首页：出手的有效率与"忽略手续费"的推演前提<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>讲师用赌博作类比：玩过题材股的人、玩过老虎机的人，一把很快就玩完；玩刮刮乐、网赌（以快三为主，一分钟一把）的人也一样。玩得时间长的老赌客都非常注重出手的有效率——出手 2 次，第一把输了，第二把即使赢了也只是回本；如果真想赚钱就要加注，一般是加双倍注，而双倍注再输，就"天台见了"。</p>
+<p>从概率上算：胜率 20%、出手 2 次，想赚钱只有"两次都赢"这一种可能，概率是 20%×20%=4%，也就是两次 20% 的事件连续发生。没有第二种可能，因为只要输了一把，下一把挣回来也只是回本，不挣钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="胜率20%出手2次的概率算例：两次都赢仅4%" loading="lazy">
+  <p class="video-caption">📷 胜率20%出手2次的概率算例：两次都赢仅4%<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<h3 id="12-6432">1.2 都输64%、不亏不赚32%</h3>
+<p>两次都输的概率是 80%×80%=64%；不亏不赚的概率用 100% 减去都赢和都输，即 100-64-4=32%。对比之下：两次都输的概率，是不亏不赚概率的两倍，而最终赢钱的概率只有 4%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="两次都输80%×80%=64%、不亏不赚100-64-4=32%的计算" loading="lazy">
+  <p class="video-caption">📷 两次都输80%×80%=64%、不亏不赚100-64-4=32%的计算<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>所以胜率只有 20%——这是新手的胜率——基本不可能赚钱，这也是股市里"刚上来要交学费"的原因。如果侥幸赢了反而更麻烦：后面可能连输十次，概率就是这样，躲不开。大部分人一进来就亏；少数人一进来先挣了，后面亏得更惨。</p>
+<h3 id="13-3040">1.3 30%、40%的胜率同样没有赢面</h3>
+<p>同样的推演可以继续：胜率 30%，出手 3 次，一点赢面都没有；胜率 40%，出手 4 次，也一点赢面都没有——只算连续全赢的概率，0.4×0.4×0.4×0.4≈0.02；把赢 3 把的情况算上也很少，赢 2 把则不赚钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="20%、30%、40%胜率连续出手的赢面推演" loading="lazy">
+  <p class="video-caption">📷 20%、30%、40%胜率连续出手的赢面推演<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<p>这也是为什么弱势的时候要尽量少操作。</p>
+<h3 id="14">1.4 永远没有什么"最后一次交易"</h3>
+<p>很多人说："这是最后一次了，我不再玩了。"但一入股市深似海，你不可能退出，哪有什么最后一次交易？只要还在弱势里、胜率不够，无论以什么胜率跑下去，这就是你的亏损之源。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="一入股市深似海：永远没有什么最后一次交易" loading="lazy">
+  <p class="video-caption">📷 一入股市深似海：永远没有什么最后一次交易<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>但也不能因为亏钱就不交易了：交易需要交易经验、交易细节的积累，用来更好地理解、创建我们的交易模型。</p>
+<h3 id="15">1.5 交学费也要有度</h3>
+<p>建立模型的时候肯定要交学费，但要有度。什么都不会，就拿所有的钱去搞，股市的坑太多，肯定是死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="交易需要经验积累创建模型，交学费也要有度" loading="lazy">
+  <p class="video-caption">📷 交易需要经验积累创建模型，交学费也要有度<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h2 id="2">2 高胜率的真实回报：手续费如何吞掉利润</h2>
+<h3 id="21">2.1 什么是盈亏比</h3>
+<p>前面算的是"赢面"，接下来看胜率与盈亏比的组合。什么叫盈亏比？就是每次盈利与亏损的比例：赚也赚 1 万、赔也是赔 1 万，这叫盈亏比 1 比 1。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_45.avif" alt="盈亏比的定义与胜率60%超短模式的推演前提" loading="lazy">
+  <p class="video-caption">📷 盈亏比的定义与胜率60%超短模式的推演前提<br><a href="video_source.mp4#t=285" target="_blank" rel="noopener">回到原视频 (00:04:45)</a></p>
+</div>
+
+<h3 id="22-6011">2.2 胜率60%、盈亏比1比1：实际基本为负</h3>
+<p>假如一个超短模式，胜率是 60%，每次盈利亏损比例 1 比 1。交易 100 次，手续费损耗也是 100 次——佣金、印花税千分之一、过户费以及其他各种费用。先不考虑手续费：胜 60 次、输 40 次，净赢只有 20 次。问题来了：赢的那 20 次，能磨平 100 次的交易损耗吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="胜率60%、盈亏比1比1：赢的20次磨不平100次交易损耗" loading="lazy">
+  <p class="video-caption">📷 胜率60%、盈亏比1比1：赢的20次磨不平100次交易损耗<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<p>磨不平，实际可能是负的。即使胜率有 60%、盈亏比能做到 1 比 1，胜率 60% 也只有 20 次赚钱。何况一般人也做不到 1 比 1——大部分人是一亏亏个大的，一回本就跑了。</p>
+<h3 id="23-7020">2.3 胜率70%：也只有20%有效</h3>
+<p>假如一个模式胜率是 70%：交易 100 次，胜 70 次、输 30 次，赢的有效次数是 40 次；磨平 100 次的交易损耗（约 20%），最后可能就剩 20 次。所以胜率 70% 的情况下也只有 20 次赚钱，实际上有 20% 就不错了——而且这还是按盈亏比 1 比 1 算的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="胜率70%：磨平100次交易损耗后只剩20次有效" loading="lazy">
+  <p class="video-caption">📷 胜率70%：磨平100次交易损耗后只剩20次有效<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>胜率 70% 是一个多难的目标？可以这样讲：如果没有经过有效的训练，是不可能达到的。至于讲师本人 85%、90% 的胜率，那是靠模式堆出来的，课程后面会讲。</p>
+<h2 id="3">3 提高盈亏比：比提高胜率更大的杠杆</h2>
+<h3 id="31-216080">3.1 盈亏比2比1、胜率60%：净赚80</h3>
+<p>盈亏比如果是 1 比 1，即使胜率达到 70%，有效交易次数扣完手续费也只有 20%——交易 100 次只有 20 次赢。因此提高盈亏比相当重要：尽量保证出手时可以赚得相当多，即使失败也是小亏。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_50.avif" alt="盈亏比1比1时即使胜率70%，实际有效率也只有20%" loading="lazy">
+  <p class="video-caption">📷 盈亏比1比1时即使胜率70%，实际有效率也只有20%<br><a href="video_source.mp4#t=410" target="_blank" rel="noopener">回到原视频 (00:06:50)</a></p>
+</div>
+
+<p>如果盈亏比达到 2 比 1——每次赚 2 万、亏 1 万——胜率 60% 会怎样？胜 60 次、每次赚 2，共 120；亏 40 次、每次亏 1，共 40；最后赚 80。这比盈亏比 1 比 1 的时候（只能赚 20）多了 60，等于盈利翻了 4 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="盈亏比2比1、胜率60%的算例：胜60次赚120，亏40次亏40" loading="lazy">
+  <p class="video-caption">📷 盈亏比2比1、胜率60%的算例：胜60次赚120，亏40次亏40<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<p>扣完约 20% 的手续费，还剩 60；而盈亏比 1 比 1 的时候，扣完基本为负。盈亏比的上升，对整个盈利是一个更大的提升——胜率当然也重要，但盈亏比从 1 比 1 提高到 2 比 1，盈利多了 4 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="盈亏比2比1最后赚80，比1比1时多了60" loading="lazy">
+  <p class="video-caption">📷 盈亏比2比1最后赚80，比1比1时多了60<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<h3 id="32-90116021">3.2 90%胜率1比1盈亏比＝60%胜率2比1盈亏比</h3>
+<p>举个极端的例子：90% 的胜率、盈亏比 1 比 1，赢 90 次、输 10 次，净赢 80；扣掉手续费后是 60。而 60% 胜率、2 比 1 盈亏比，最后也是赚 80、扣完剩 60——两者完全等价。也就是说，90% 的胜率配 1 比 1 的盈亏比，相当于 60% 的胜率配 2 比 1 的盈亏比。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="90%胜率1比1盈亏比相当于60%胜率2比1盈亏比" loading="lazy">
+  <p class="video-caption">📷 90%胜率1比1盈亏比相当于60%胜率2比1盈亏比<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<p>90% 的胜率几乎不可企及，而把盈亏比做到 2 比 1，靠的是"赚要赚得多、亏只小亏"的出手纪律——这就是一定要把盈亏比做好的原因。</p>
+<h3 id="33">3.3 既要高胜率，也要高盈亏比：讲师的实盘数据</h3>
+<p>讲师展示了实盘成绩：做得好的时候盈亏比接近 4 比 1（在 3 到 4 之间），比 2 比 1 强很多；胜率统计上是 75%——而且这还是把买一两手（500 股、1000 股那种练手单）都算进去的结果，实际比 75% 还要高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="既要高胜率也要高盈亏比：讲师实盘胜率75%、盈亏比接近4比1" loading="lazy">
+  <p class="video-caption">📷 既要高胜率也要高盈亏比：讲师实盘胜率75%、盈亏比接近4比1<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<p>所以想把交易做好，一定是既要高胜率、也要高的盈亏比，这样才安全。</p>
+<h2 id="4">4 用交易模型创造高期望</h2>
+<h3 id="41">4.1 炒股是创建交易模型，让模型去跑</h3>
+<p>炒股是建立自己的交易模型，让模型去跑，而不是自己凭感觉去买。高回报的模型自然创造高收益、高期望。这里的"期望"是一个数学概念：用你的概率（胜率）乘以盈亏比算出来的、概率意义上的盈亏，可以理解为理论上的收益，感兴趣可以百度一下"期望"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_35.avif" alt="炒股是创建交易模型，让模型去跑" loading="lazy">
+  <p class="video-caption">📷 炒股是创建交易模型，让模型去跑<br><a href="video_source.mp4#t=635" target="_blank" rel="noopener">回到原视频 (00:10:35)</a></p>
+</div>
+
+<h3 id="42">4.2 高回报模型创造高收益，低回报模型长期亏光</h3>
+<p>高回报的模型自然创造理论上的高期望、高收益；低回报的模型长期自然亏光——回报低到不赚钱还亏，只要时间够长，总是会亏光的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="高回报模型创造高收益高期望，低回报模型长期亏光" loading="lazy">
+  <p class="video-caption">📷 高回报模型创造高收益高期望，低回报模型长期亏光<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<p>水平不够强又长期留在股市里的人呢？一入股市深似海，不可能退出，永远没有最后一次交易：一个月交易一次，两年也有二三十次；胜率只有 40% 的话，出手 4 次都没有赢面，很多人连 40% 都没有。所以只要水平不够强、长期还在玩，就一定会有大量的交易，模型是错的，从概率来讲最后的结果不言而喻。</p>
+<h3 id="43-753191">4.3 胜率75%＋盈亏比3比1：9比1的安全边际</h3>
+<p>高胜率加高盈亏比有多好？假如胜率达到 75%、盈亏比达到 3 比 1——每次赚 3 万、亏 1 万。按胜率 75% 算，玩 4 把是 3 把赚、1 把亏：赢面 3 比 1，盈亏 3 比 1，最后赚 9 万、亏 1 万，整体盈亏达到 9 比 1。这个安全边际非常高，而且这还只是胜率 75% 的情况。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="盈亏比3比1、胜率75%：4把里3把赚1把亏" loading="lazy">
+  <p class="video-caption">📷 盈亏比3比1、胜率75%：4把里3把赚1把亏<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="赚9万亏1万：赢面3比1乘以盈亏3比1，达到9比1" loading="lazy">
+  <p class="video-caption">📷 赚9万亏1万：赢面3比1乘以盈亏3比1，达到9比1<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<p>反过来，如果有人胜率是 30%、盈亏比是 1 比 2（亏的比赚的多），就不用算了：基本是挣 1 万、可能亏四五万。这就属于凭感觉买。</p>
+<h3 id="44">4.4 凭感觉买，弱势不要太相信自己</h3>
+<p>凭感觉买的话，在弱势里不要太相信自己——课程录制阶段的中国股市是天天跌的。可见创建合适的交易模型、让模型去跑是多么重要：炒股最关键的就是建立交易模型，然后长期去跑盈利，最后高回报的模型自然创造高收益、高期望。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

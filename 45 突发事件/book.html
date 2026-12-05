@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>45 突发事件：北京炒家的首板打板模式</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="45">45 突发事件：北京炒家的首板打板模式</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：45 突发事件</li>
+<li><strong>视频时长</strong>：00:30:15</li>
+<li><strong>核心内容</strong>：突发事件驱动的板块龙一缩量板战法，北京炒家全年十四次突发事件打板完整复盘（工业母机、北交所、数字经济、东数西算、俄乌战争、汽车热管理、汽车拆解、Chiplet 芯片法案、华为"捅破天"等），以及随机应变操作、抄底教训、周五买入统计结论与操作要点</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">战法总论：突发事件与缩量板</a></li>
+<li><a href="#2">事件复盘：从工业母机到"捅破天"</a></li>
+<li><a href="#3">随机应变：突发事件之外的几笔</a></li>
+<li><a href="#4">抄底的代价：从大赚到骂街</a></li>
+<li><a href="#5">统计结论与操作要点</a></li>
+<li><a href="#6">结语</a></li>
+</ol>
+<h2 id="1">1 战法总论：突发事件与缩量板</h2>
+<h3 id="11">1.1 突发事件战法的核心要点</h3>
+<p>课程开篇给出突发事件战法的总纲：突发事件指突然发生的重大事件，驱动的板块中<strong>龙一容易当日缩量板、次日跨一字</strong>；该板块第一天其余的股票也相对安全。其中<strong>尤其跨周末更容易发酵</strong>——周五买入，周一一字。如果要抢龙一，最好拥有快速交易通道（通道单）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_15.avif" alt="突发事件战法总论要点" loading="lazy">
+  <p class="video-caption">📷 突发事件战法总论要点<br><a href="video_source.mp4#t=15" target="_blank" rel="noopener">回到原视频 (00:00:15)</a></p>
+</div>
+
+<h3 id="12">1.2 北京炒家与全年数据统计</h3>
+<p>本课复盘的操盘手是<strong>北京炒家</strong>——一位只做突发事件的打板选手。讲课者把他的全部交易数据整理成统计表：2021 年 8 月 19 日工业母机（华辰装备，157 万）、9 月 2 日北交所（鼎汉技术，256 万）、2022 年 1 月 16 日数字经济（浪潮软件，186 万）等一系列记录都在表中，并附有按买入日（周五／周一／周四）统计利润的柱状图。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_45.avif" alt="北京炒家全年打板数据统计表" loading="lazy">
+  <p class="video-caption">📷 北京炒家全年打板数据统计表<br><a href="video_source.mp4#t=105" target="_blank" rel="noopener">回到原视频 (00:01:45)</a></p>
+</div>
+
+<h2 id="2">2 事件复盘：从工业母机到"捅破天"</h2>
+<h3 id="21-2021-8">2.1 工业母机（2021 年 8 月）</h3>
+<p>2021 年 8 月 19 日（周四），国资委在会议中首次重点提及工业母机，并将其置于芯片、新材料、新能源车之前。我国高端机床自给率不足 6%，"卡脖子"问题突出，国产替代逻辑清晰。北京炒家当晚打板<strong>华辰装备</strong>：当日上板，周五直接一字锁仓，周一再开一字后下车，获利 157 万；同批的<strong>创世纪</strong>也在持仓记录中出现，浮盈达 26.5%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_30.avif" alt="工业母机案例：国资委新闻与华辰装备数据" loading="lazy">
+  <p class="video-caption">📷 工业母机案例：国资委新闻与华辰装备数据<br><a href="video_source.mp4#t=150" target="_blank" rel="noopener">回到原视频 (00:02:30)</a></p>
+</div>
+
+<h3 id="22-2021-9">2.2 北交所（2021 年 9 月）</h3>
+<p>2021 年 9 月 2 日晚，证监会官宣设立北交所。北京炒家当天买入创业板的<strong>鼎汉技术</strong>（20 厘米品种）：上板买入，次日直接一字，再开一字，获利 256 万——这笔是全年单笔利润最高的突发事件交易。20 厘米品种上板买入，两个板就有 30 个点的利润空间。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="鼎汉技术K线：北交所案例" loading="lazy">
+  <p class="video-caption">📷 鼎汉技术K线：北交所案例<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<h3 id="23-2022-1">2.3 数字经济（2022 年 1 月）</h3>
+<p>2022 年 1 月 16 日（周日），《"十四五"数字经济发展规划》发布，数字经济在 GDP 中的比重目标明确，新闻上了头条。周一北京炒家买入<strong>浪潮软件</strong>：上板当日是一个缩量板，他集合竞价看到成交几千万的确认信号后，把手上的 500 多万全部买入，随后连续一字，获利 186 万。同批的数字认证、先进数通等 300 开头品种与城地香江也有联动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_45.avif" alt="浪潮软件K线：数字经济案例" loading="lazy">
+  <p class="video-caption">📷 浪潮软件K线：数字经济案例<br><a href="video_source.mp4#t=285" target="_blank" rel="noopener">回到原视频 (00:04:45)</a></p>
+</div>
+
+<h3 id="24-2022-2">2.4 东数西算（2022 年 2 月）</h3>
+<p>2022 年 2 月 17 日，东数西算工程全面启动。北京炒家打板<strong>数据港</strong>获利 45 万；课件同时提到上课中反复讲过的宁波建工案例。做完这笔后，市场没有新的突发事件，他便基本空仓，一直等到 6 月。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_45.avif" alt="东数西算案例课件" loading="lazy">
+  <p class="video-caption">📷 东数西算案例课件<br><a href="video_source.mp4#t=465" target="_blank" rel="noopener">回到原视频 (00:07:45)</a></p>
+</div>
+
+<h3 id="25-2022-2">2.5 俄乌战争（2022 年 2 月）</h3>
+<p>2022 年 2 月底俄乌开战，欧洲天然气价格飙升（课件标注涨幅约 52%）。北京炒家打板<strong>恒泰艾普</strong>（天然气涨价逻辑），第二天开一字，获利 44 万。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="俄乌战争案例：恒泰艾普与天然气" loading="lazy">
+  <p class="video-caption">📷 俄乌战争案例：恒泰艾普与天然气<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="26-2022-67">2.6 汽车热管理与汽车拆解（2022 年 6—7 月）</h3>
+<p>2022 年 6 月，新能源车电池发热问题带火<strong>汽车热管理（水冷）</strong>题材，银轮股份、华峰铝业、银邦股份等集体异动，北京炒家做的是<strong>银邦股份</strong>，获利 70 多万。7 月又迎来<strong>汽车拆解</strong>题材：<strong>天奇股份</strong>打板后连开一字，获利 77 万，宁波精达同批助攻。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_15.avif" alt="汽车热管理与汽车拆解的复盘记录" loading="lazy">
+  <p class="video-caption">📷 汽车热管理与汽车拆解的复盘记录<br><a href="video_source.mp4#t=555" target="_blank" rel="noopener">回到原视频 (00:09:15)</a></p>
+</div>
+
+<h3 id="27-chiplet-2022-8">2.7 Chiplet 与芯片法案（2022 年 8 月）</h3>
+<p>2022 年 8 月 4 日晚，拜登在白宫签署《芯片与科学法案》，Chiplet（芯粒）概念爆发。周五<strong>大港股份</strong>直接上板成为龙一，通富微电等助攻，晶方科技等后排跟涨。龙一一字买不进时，北京炒家打的是<strong>嘉欣丝绸</strong>（有芯片相关业务），随后连开一字，获利 112 万。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="大港股份K线：Chiplet龙头" loading="lazy">
+  <p class="video-caption">📷 大港股份K线：Chiplet龙头<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_30.avif" alt="晶方科技K线：芯片后排助攻" loading="lazy">
+  <p class="video-caption">📷 晶方科技K线：芯片后排助攻<br><a href="video_source.mp4#t=690" target="_blank" rel="noopener">回到原视频 (00:11:30)</a></p>
+</div>
+
+<h3 id="28-2022-9">2.8 华为"捅破天"（2022 年 9 月）</h3>
+<p>2022 年 9 月 2 日（周五），华为在苹果发布会之前官宣 Mate50 的"捅破天"技术——北斗卫星消息。<strong>三维通信</strong>当日上板，263、通宇通讯助攻。北京炒家周五买入三维通信，周一直接一字下车，获利 78 万。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="华为捅破天案例课件：三维通信" loading="lazy">
+  <p class="video-caption">📷 华为捅破天案例课件：三维通信<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_30.avif" alt="三维通信K线" loading="lazy">
+  <p class="video-caption">📷 三维通信K线<br><a href="video_source.mp4#t=870" target="_blank" rel="noopener">回到原视频 (00:14:30)</a></p>
+</div>
+
+<h2 id="3">3 随机应变：突发事件之外的几笔</h2>
+<h3 id="31-2021-12">3.1 三羊马与宝鹰股份（2021 年 12 月）</h3>
+<p>2021 年 12 月的妖股行情中，北京炒家的逻辑是"<strong>炒妖股要炒名字带动物的</strong>"。三羊马（周五上市的次新妖股）开一字后第二天再开一字，他确认后进场，获利 131 万；同样因名字带"鹰"被看中的<strong>宝鹰股份</strong>也按此逻辑操作。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_15.avif" alt="三羊马K线：妖股行情" loading="lazy">
+  <p class="video-caption">📷 三羊马K线：妖股行情<br><a href="video_source.mp4#t=915" target="_blank" rel="noopener">回到原视频 (00:15:15)</a></p>
+</div>
+
+<h3 id="32-2022-4-27">3.2 抄底新能源（2022 年 4 月 27 日）</h3>
+<p>2022 年 4 月 27 日上证指数跌至 2800 点附近，北京炒家把<strong>新能源</strong>直接接了一堆：阳光电源、赣锋锂业、盛新锂能、歌尔股份、韦尔股份、金域医学、宝丰能源，加上创业板 50 指数品种，当天账面即获利 130 万，第二天直接全部下车。这是他"随机应变"的一次大盘底部抄底。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_08.avif" alt="4月27日新能源抄底持仓" loading="lazy">
+  <p class="video-caption">📷 4月27日新能源抄底持仓<br><a href="video_source.mp4#t=968" target="_blank" rel="noopener">回到原视频 (00:16:08)</a></p>
+</div>
+
+<h3 id="33">3.3 买入后突发利好：证通电子与昆药集团</h3>
+<p><strong>证通电子</strong>（2022 年 1 月 21 日周五）：北京炒家打的是数字经济首板，恰好周末公告业绩预增——数字经济与业绩预增双击，随后连续一字，获利 150 万。</p>
+<p><strong>昆药集团</strong>：买入后恰逢公司公告被收购，连吃四个一字板，获利 210 万。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_15.avif" alt="昆药集团K线：买入后被收购连板" loading="lazy">
+  <p class="video-caption">📷 昆药集团K线：买入后被收购连板<br><a href="video_source.mp4#t=1095" target="_blank" rel="noopener">回到原视频 (00:18:15)</a></p>
+</div>
+
+<h3 id="34-2022-2-9">3.4 省广集团（2022 年 2 月 9 日）</h3>
+<p>省广集团兼具 TikTok 概念与业绩预增，北京炒家 2 月 9 日打首板，第二天开一字，获利 106 万。这几笔"随机应变"的共同点是：<strong>赚的是突发事件与个股逻辑的钱，但操作纪律与事件打板完全一致</strong>。</p>
+<h2 id="4">4 抄底的代价：从大赚到骂街</h2>
+<h3 id="41-150">4.1 抄底机构重仓股：白亏 150 万</h3>
+<p>北京炒家并非只会赚钱：他近期抄底机构重仓的超跌股，没想到还能继续跌 10%，四千多万的持仓<strong>白亏 150 万</strong>，只能"我心已死，躺平"。连突发事件高手在非自己模式内的抄底同样会翻车。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_45.avif" alt="抄底机构重仓股亏损吐槽" loading="lazy">
+  <p class="video-caption">📷 抄底机构重仓股亏损吐槽<br><a href="video_source.mp4#t=1185" target="_blank" rel="noopener">回到原视频 (00:19:45)</a></p>
+</div>
+
+<h3 id="42-10-24">4.2 10 月 24 日：大阴线与"时间的朋友"</h3>
+<p>2022 年 10 月 24 日大阴线当天，北京炒家总资产约 4515 万，单日爆亏 106 万，浮亏超过 200 万。他此前"吹了半年时间的朋友"（价值投资），结果买入的白马股全线下跌——课件借此吐槽：水平高如北京炒家，也只等突发事件才出手。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_30.avif" alt="时间的朋友吐槽课件" loading="lazy">
+  <p class="video-caption">📷 时间的朋友吐槽课件<br><a href="video_source.mp4#t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_15.avif" alt="北京炒家10月24日爆亏百万截图" loading="lazy">
+  <p class="video-caption">📷 北京炒家10月24日爆亏百万截图<br><a href="video_source.mp4#t=1275" target="_blank" rel="noopener">回到原视频 (00:21:15)</a></p>
+</div>
+
+<h3 id="43-11-1">4.3 11 月 1 日：新周期与跌停数量指标</h3>
+<p>10 月 24 日当天，明泰铝业、双星新材等 5 只白马股<strong>一字跌停</strong>，把 62 只跌停带了出来——课件强调：一只一字跌停不可怕，可怕的是 62 只一字跌停，白马跌停潮会把整个市场情绪带坏。北京炒家割肉后回了 100 万的血。讲课者随后在上证指数上标注周期：11 月 1 日是<strong>新周期的开始</strong>，并把"一字跌停数量"作为观察指标加到指数上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_00.avif" alt="上证指数周期标记与跌停数量指标" loading="lazy">
+  <p class="video-caption">📷 上证指数周期标记与跌停数量指标<br><a href="video_source.mp4#t=1320" target="_blank" rel="noopener">回到原视频 (00:22:00)</a></p>
+</div>
+
+<h2 id="5">5 统计结论与操作要点</h2>
+<h3 id="51">5.1 全年统计：周五买入的暴利</h3>
+<p>统计表给出的结论：北京炒家买突发事件的利润<strong>基本都是周五贡献的</strong>——周五买入的利润合计 1286 万，周一 200 万，周四 150 万，全年突发事件合计约 1300 多万。表中的 14 笔记录（华辰装备 157、鼎汉技术 256、浪潮软件 186、数据港 45、恒泰艾普 44、银邦股份 70、天奇股份 77、嘉欣丝绸 112、三维通信 78、三羊马 131、阳光电源 130、证通电子 150、昆药集团 210、省广集团 106）累计约 1750 万。仅工业母机加北交所两个事件就 400 万。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_00.avif" alt="全年突发事件统计总表" loading="lazy">
+  <p class="video-caption">📷 全年突发事件统计总表<br><a href="video_source.mp4#t=1500" target="_blank" rel="noopener">回到原视频 (00:25:00)</a></p>
+</div>
+
+<h3 id="52">5.2 操作要点</h3>
+<p>课件总结的操作流程：</p>
+<ol>
+<li><strong>提前关注新闻</strong>——突发事件出来之前就要盯住政策与消息面；</li>
+<li><strong>判断龙一</strong>——事件出现后第一时间判断哪个是板块龙一；</li>
+<li><strong>打板买入</strong>——打板以后基本每天都是开一字，或 20 厘米的大幅高开；</li>
+<li><strong>买不到就空仓</strong>——龙一买不进时空仓等待，或"杂毛也进一点"；</li>
+<li><strong>只做首板</strong>——北京炒家基本不做接力，只做突发事件首板，是"做首板突发事件的大哥"。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_30.avif" alt="操作要点：提前关注新闻" loading="lazy">
+  <p class="video-caption">📷 操作要点：提前关注新闻<br><a href="video_source.mp4#t=1590" target="_blank" rel="noopener">回到原视频 (00:26:30)</a></p>
+</div>
+
+<h3 id="53">5.3 缩量板与秒板：打板的技术细节</h3>
+<p>学员问及浪潮软件为何第二天、第三天还能买时，课件给出解释：打板要打<strong>秒板</strong>，秒板秒的不是板的硬度，而是<strong>确定性</strong>；浪潮软件上板当天是<strong>缩量板</strong>，第二天集合竞价成交几千万确认强度后，把手上的 500 多万全部买入，次日直接一字，随后躺赢——缩量板加竞价确认，是这类操作的核心技术细节。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_45.avif" alt="浪潮软件K线：缩量板与竞价确认" loading="lazy">
+  <p class="video-caption">📷 浪潮软件K线：缩量板与竞价确认<br><a href="video_source.mp4#t=1725" target="_blank" rel="noopener">回到原视频 (00:28:45)</a></p>
+</div>
+
+<h2 id="6">6 结语</h2>
+<p>普通人为什么不赚钱？<strong>管不住自己的手</strong>。北京炒家水平高，本质是管得住手——一年到头就等那么几次突发事件，宁可空仓几个月也不出手。全年 14 次突发事件、约 1750 万利润的背后，是"只做首板、只做龙一、买不到就空仓"的极端纪律。课后可关注其公众号"北京炒家"跟踪实盘，本系列后续还会继续复盘其他游资的操作模式。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

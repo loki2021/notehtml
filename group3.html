@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>③ 1-38 课 · 进阶之路</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg-page: #f6f7f9;
+    --bg-card: #ffffff;
+    --text-primary: #1f2328;
+    --text-secondary: #57606a;
+    --text-muted: #6e7781;
+    --text-faint: #8b949e;
+    --btn-bg: #f0f1f3;
+    --btn-bg-hover: #e4e6ea;
+    --btn-text: #1f2328;
+    --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+    --shadow-card-hover: 0 2px 4px rgba(15,23,42,.05), 0 14px 34px rgba(15,23,42,.10);
+    --grad-0: linear-gradient(135deg,#dbeafe,#e0e7ff);
+    --grad-1: linear-gradient(135deg,#ede9fe,#fce7f3);
+    --grad-2: linear-gradient(135deg,#dcfce7,#dbeafe);
+    --grad-3: linear-gradient(135deg,#fef3c7,#fce7f3);
+    --fg-0: #1d4ed8; --fg-1: #6d28d9; --fg-2: #15803d; --fg-3: #b45309;
+    --corner-bg: #151513;
+    --corner-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-page: #0d1117;
+      --bg-card: #161b22;
+      --text-primary: #e6edf3;
+      --text-secondary: #b1bac4;
+      --text-muted: #8b949e;
+      --text-faint: #6e7681;
+      --btn-bg: #21262d;
+      --btn-bg-hover: #30363d;
+      --btn-text: #e6edf3;
+      --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+      --shadow-card-hover: 0 2px 4px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.6);
+      --grad-0: linear-gradient(135deg,#1e3a8a,#172554);
+      --grad-1: linear-gradient(135deg,#3b0764,#500724);
+      --grad-2: linear-gradient(135deg,#14532d,#172554);
+      --grad-3: linear-gradient(135deg,#451a03,#500724);
+      --fg-0: #93c5fd; --fg-1: #c4b5fd; --fg-2: #86efac; --fg-3: #fcd34d;
+      --corner-bg: #30363d;
+      --corner-fg: #f0f6fc;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page); color: var(--text-primary);
+    font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.7;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 24px 48px; }
+  header h1 { font-size: 1.9em; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 32px; }
+  header p { color: var(--text-secondary); margin: 6px 0 36px; font-size: .95em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--bg-card); border-radius: 16px; padding: 24px 22px 18px;
+    box-shadow: var(--shadow-card);
+    text-decoration: none; color: inherit;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .badge {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .95em;
+  }
+  .b0 { background: var(--grad-0); color: var(--fg-0); }
+  .b1 { background: var(--grad-1); color: var(--fg-1); }
+  .b2 { background: var(--grad-2); color: var(--fg-2); }
+  .b3 { background: var(--grad-3); color: var(--fg-3); }
+  .card h2 { font-size: 1.06em; font-weight: 600; line-height: 1.5; }
+  .meta { color: var(--text-muted); font-size: .82em; }
+  .grow { flex: 1; }
+  .card { position: relative; }
+  .stretch { position: absolute; inset: 0; z-index: 1; }
+  .actions { position: relative; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+  .txt:hover { text-decoration: underline; }
+  .btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text); border-radius: 10px;
+    padding: 7px 14px; font-size: .82em; font-weight: 500; text-decoration: none;
+  }
+  .btn:hover { background: var(--btn-bg-hover); }
+  .read.hb0:hover { background: var(--grad-0); }
+  .read.hb1:hover { background: var(--grad-1); }
+  .read.hb2:hover { background: var(--grad-2); }
+  .read.hb3:hover { background: var(--grad-3); }
+  .empty { color: var(--text-muted); }
+  footer { margin-top: 44px; color: var(--text-faint); font-size: .8em; text-align: center; }
+  .github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out; }
+  @keyframes octocat-wave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-25deg); } 40%, 80% { transform: rotate(10deg); } }
+  @media (max-width: 500px) { .github-corner:hover .octo-arm { animation: none; } .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; } }
+
+  /* 目录分组 */
+  nav.toc { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 8px; }
+  nav.toc a { display:inline-flex; align-items:center; gap:8px; padding:9px 15px;
+    border:1px solid var(--text-faint); border-radius:10px; text-decoration:none;
+    color:var(--text-primary); background:var(--bg-card); font-weight:600; font-size:.92em; }
+  nav.toc a:hover { border-color:var(--text-secondary); }
+  .toc-n { color:var(--text-faint); font-weight:400; }
+  .group { margin-top:34px; scroll-margin-top:20px; }
+  .group-title { font-size:1.35em; margin:0 0 4px; letter-spacing:.2px; color:var(--text-primary); }
+  .group-n { font-size:.62em; color:var(--text-faint); font-weight:400; margin-left:8px; }
+  .group-desc { margin:0 0 14px; color:var(--text-muted); font-size:.88em; }
+
+  /* 落地页分组入口 */
+  .hero { text-align:center; padding:34px 0 8px; }
+  .hero h1 { font-size:2.2em; margin:0 0 8px; letter-spacing:2px; color:var(--text-primary); }
+  .hero p { color:var(--text-secondary); margin:0; font-size:1em; }
+  .toc-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px; margin:38px 0 0; }
+  .toc-card { display:block; text-decoration:none; padding:26px 24px;
+    background:var(--bg-card); border-radius:16px; box-shadow:var(--shadow-card);
+    border:1px solid transparent; transition:transform .15s, box-shadow .15s; }
+  .toc-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-card-hover);
+    border-color:var(--text-faint); }
+  .toc-card .num { font-size:2.4em; font-weight:700; color:var(--text-faint); line-height:1; }
+  .toc-card .ttl { font-size:1.15em; font-weight:700; color:var(--text-primary);
+    margin:12px 0 6px; }
+  .toc-card .desc { font-size:.86em; color:var(--text-muted); min-height:2.4em; }
+  .toc-card .cnt { display:inline-block; margin-top:14px; padding:4px 12px;
+    border-radius:20px; background:var(--bg-page); color:var(--text-secondary);
+    font-size:.82em; }
+  /* 分组页 */
+  .crumb { margin:26px 0 18px; font-size:.9em; color:var(--text-muted); }
+  .crumb a { color:var(--text-secondary); text-decoration:none; }
+  .crumb a:hover { text-decoration:underline; }
+  .ghead { border-bottom:1px solid var(--text-faint); padding-bottom:18px; margin-bottom:8px; }
+  .ghead h1 { font-size:1.7em; margin:0 0 5px; color:var(--text-primary); }
+  .ghead p { margin:0; color:var(--text-muted); font-size:.92em; }
+  .back { display:inline-block; margin-top:26px; padding:9px 16px; border-radius:10px;
+    background:var(--bg-card); border:1px solid var(--text-faint);
+    color:var(--text-primary); text-decoration:none; font-size:.9em; }
+  .back:hover { border-color:var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">进阶之路</a> / ③ 1-38 课</div>
+    <div class="ghead">
+      <h1>③ 1-38 课</h1>
+      <p>百度云可自动按文件名排序，不排太乱 · 32 本</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <a class="stretch" href="1%E8%82%A1%E7%A5%A8%E5%BC%80%E6%88%B7%E5%92%8C%E6%89%8B%E7%BB%AD%E8%B4%B9%EF%BC%88%E7%9B%98%E5%8F%A3%EF%BC%89/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">07</div>
+        <h2>1股票开户和手续费（盘口）</h2>
+        <p class="meta">1股票开户和手续费（盘口） · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="1%E8%82%A1%E7%A5%A8%E5%BC%80%E6%88%B7%E5%92%8C%E6%89%8B%E7%BB%AD%E8%B4%B9%EF%BC%88%E7%9B%98%E5%8F%A3%EF%BC%89/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%E8%82%A1%E7%A5%A8%E6%89%80%E6%9C%89%E4%BA%A4%E6%98%93%E6%8D%9F%E8%80%97%E7%BB%86%E8%8A%82/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">08</div>
+        <h2>1股票所有交易损耗细节</h2>
+        <p class="meta">1股票所有交易损耗细节 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="1%E8%82%A1%E7%A5%A8%E6%89%80%E6%9C%89%E4%BA%A4%E6%98%93%E6%8D%9F%E8%80%97%E7%BB%86%E8%8A%82/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="4%E7%94%BBK%E7%BA%BF%E5%92%8CK%E7%BA%BF%E7%BB%84%E5%90%88%E5%BD%A2%E6%80%81/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">09</div>
+        <h2>4画K线和K线组合形态</h2>
+        <p class="meta">4画K线和K线组合形态 · 更新于 000004</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="4%E7%94%BBK%E7%BA%BF%E5%92%8CK%E7%BA%BF%E7%BB%84%E5%90%88%E5%BD%A2%E6%80%81/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="5%E6%B6%A8%E5%81%9C%E6%9D%BF%E7%9A%84%E5%B0%81%E5%8D%95%E5%92%8C%E6%88%90%E4%BA%A4%E9%87%8F/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">10</div>
+        <h2>5涨停板的封单和成交量</h2>
+        <p class="meta">5涨停板的封单和成交量 · 更新于 000005</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="5%E6%B6%A8%E5%81%9C%E6%9D%BF%E7%9A%84%E5%B0%81%E5%8D%95%E5%92%8C%E6%88%90%E4%BA%A4%E9%87%8F/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="6%E5%8F%AF%E8%BD%AC%E6%8D%A2%E5%80%BA%E5%88%B8%E5%85%A8%E9%83%A8%E7%BB%86%E8%8A%82%E8%AE%B2%E8%A7%A3/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">11</div>
+        <h2>6可转换债券全部细节讲解</h2>
+        <p class="meta">6可转换债券全部细节讲解 · 更新于 000006</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="6%E5%8F%AF%E8%BD%AC%E6%8D%A2%E5%80%BA%E5%88%B8%E5%85%A8%E9%83%A8%E7%BB%86%E8%8A%82%E8%AE%B2%E8%A7%A3/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="7%20%E6%AD%A3%E8%82%A1%E5%92%8C%E5%8F%AF%E8%BD%AC%E5%80%BA%E5%92%8Cmacd%E5%BA%95%E8%83%8C%E7%A6%BB%E7%AD%94%E7%96%91/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">12</div>
+        <h2>7 正股和可转债和macd底背离答疑</h2>
+        <p class="meta">7 正股和可转债和macd底背离答疑 · 更新于 000007</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="7%20%E6%AD%A3%E8%82%A1%E5%92%8C%E5%8F%AF%E8%BD%AC%E5%80%BA%E5%92%8Cmacd%E5%BA%95%E8%83%8C%E7%A6%BB%E7%AD%94%E7%96%91/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="8%20%E6%AD%A3%E8%82%A1%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E5%85%B6%E4%BD%993%E7%A7%8D%E5%88%86%E6%9E%90%E5%92%8C%E5%BF%85%E6%AD%BB%E6%83%85%E5%86%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">13</div>
+        <h2>8 正股巨封一字涨停 其余3种分析和必死情况</h2>
+        <p class="meta">8 正股巨封一字涨停 其余3种分析和必死情况 · 更新于 000008</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="8%20%E6%AD%A3%E8%82%A1%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E5%85%B6%E4%BD%993%E7%A7%8D%E5%88%86%E6%9E%90%E5%92%8C%E5%BF%85%E6%AD%BB%E6%83%85%E5%86%B5/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="9%20%E6%AD%A3%E8%82%A1%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E6%88%90%E5%8A%9F%E6%83%85%E5%86%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">14</div>
+        <h2>9 正股巨封一字涨停 成功情况</h2>
+        <p class="meta">9 正股巨封一字涨停 成功情况 · 更新于 000009</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="9%20%E6%AD%A3%E8%82%A1%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E6%88%90%E5%8A%9F%E6%83%85%E5%86%B5/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="10%20%20%E3%80%901%E5%B9%B420%E4%B8%AA%E7%82%B9%E5%BF%85%E8%83%9C%E6%88%98%E6%B3%95%E3%80%91%E6%AD%A3%E8%82%A1%20%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">15</div>
+        <h2>10  【1年20个点必胜战法】正股 一字跌停</h2>
+        <p class="meta">10  【1年20个点必胜战法】正股 一字跌停 · 更新于 000010</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="10%20%20%E3%80%901%E5%B9%B420%E4%B8%AA%E7%82%B9%E5%BF%85%E8%83%9C%E6%88%98%E6%B3%95%E3%80%91%E6%AD%A3%E8%82%A1%20%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="11%20%E6%AD%A3%E8%82%A1%20%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C%20%E4%B8%A4%E5%A4%A9%E4%B8%89%E5%A4%A9/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">16</div>
+        <h2>11 正股 巨封一字跌停 两天三天</h2>
+        <p class="meta">11 正股 巨封一字跌停 两天三天 · 更新于 000011</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="11%20%E6%AD%A3%E8%82%A1%20%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C%20%E4%B8%A4%E5%A4%A9%E4%B8%89%E5%A4%A9/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="12%20%E6%AD%A3%E8%82%A1%20%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C%20%E5%A4%9A%E5%A4%A9/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">17</div>
+        <h2>12 正股 巨封一字跌停 多天</h2>
+        <p class="meta">12 正股 巨封一字跌停 多天 · 更新于 000012</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="12%20%E6%AD%A3%E8%82%A1%20%E5%B7%A8%E5%B0%81%E4%B8%80%E5%AD%97%E8%B7%8C%E5%81%9C%20%E5%A4%9A%E5%A4%A9/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="13%20%E6%AD%A3%E8%82%A1%E5%8F%AF%E8%BD%AC%E5%80%BA%20%E5%A4%8D%E4%B9%A0%E8%AF%BE%20%E7%90%86%E6%B8%85%E6%80%9D%E8%B7%AF%204%E6%AD%A5%E5%88%86%E6%9E%90%E7%A7%92%E6%9D%80/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">18</div>
+        <h2>13 正股可转债 复习课 理清思路 4步分析秒杀</h2>
+        <p class="meta">13 正股可转债 复习课 理清思路 4步分析秒杀 · 更新于 000013</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="13%20%E6%AD%A3%E8%82%A1%E5%8F%AF%E8%BD%AC%E5%80%BA%20%E5%A4%8D%E4%B9%A0%E8%AF%BE%20%E7%90%86%E6%B8%85%E6%80%9D%E8%B7%AF%204%E6%AD%A5%E5%88%86%E6%9E%90%E7%A7%92%E6%9D%80/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="14%20%E5%AE%BD%E6%8C%87%E6%95%B0%20%E7%BA%A2%E5%88%A9%E7%AD%96%E7%95%A5%E5%9B%A0%E5%AD%90%20%E5%9B%BD%E8%AF%812000/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">19</div>
+        <h2>14 宽指数 红利策略因子 国证2000</h2>
+        <p class="meta">14 宽指数 红利策略因子 国证2000 · 更新于 000014</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="14%20%E5%AE%BD%E6%8C%87%E6%95%B0%20%E7%BA%A2%E5%88%A9%E7%AD%96%E7%95%A5%E5%9B%A0%E5%AD%90%20%E5%9B%BD%E8%AF%812000/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="15%20%E5%9F%BA%E9%87%91ETF%20LOF%20FOF%20QDII/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">20</div>
+        <h2>15 基金ETF LOF FOF QDII</h2>
+        <p class="meta">15 基金ETF LOF FOF QDII · 更新于 000015</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="15%20%E5%9F%BA%E9%87%91ETF%20LOF%20FOF%20QDII/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="16%E8%82%A1%E5%B8%82%E7%BB%8F%E5%85%B8%E7%90%86%E8%AE%BA%EF%BC%9A%E9%81%93%E6%B0%8F%E7%90%86%E8%AE%BA%20%E6%A0%BC%E9%9B%B7%E5%8E%84%E5%A7%86%20%E5%B7%B4%E8%8F%B2%E7%89%B9/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">21</div>
+        <h2>16股市经典理论：道氏理论 格雷厄姆 巴菲特</h2>
+        <p class="meta">16股市经典理论：道氏理论 格雷厄姆 巴菲特 · 更新于 000016</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="16%E8%82%A1%E5%B8%82%E7%BB%8F%E5%85%B8%E7%90%86%E8%AE%BA%EF%BC%9A%E9%81%93%E6%B0%8F%E7%90%86%E8%AE%BA%20%E6%A0%BC%E9%9B%B7%E5%8E%84%E5%A7%86%20%E5%B7%B4%E8%8F%B2%E7%89%B9/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="17%20%E8%B4%A2%E5%8A%A1%E6%8C%87%E6%A0%87PE-TTM%20ROE%20%E6%89%A3%E9%9D%9E%E5%87%80%E5%88%A9%E6%B6%A6/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">22</div>
+        <h2>17 财务指标PE-TTM ROE 扣非净利润</h2>
+        <p class="meta">17 财务指标PE-TTM ROE 扣非净利润 · 更新于 000017</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="17%20%E8%B4%A2%E5%8A%A1%E6%8C%87%E6%A0%87PE-TTM%20ROE%20%E6%89%A3%E9%9D%9E%E5%87%80%E5%88%A9%E6%B6%A6/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="18%20%E9%BB%91%E9%A9%AC%E4%B9%8B%E6%BA%90%EF%BC%9A%E4%BA%A7%E5%93%81%E5%A4%A7%E6%B6%A8%E4%BB%B7%20%E4%BA%A7%E5%93%81%E5%A4%A7%E6%94%BE%E9%87%8F/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">23</div>
+        <h2>18 黑马之源：产品大涨价 产品大放量</h2>
+        <p class="meta">18 黑马之源：产品大涨价 产品大放量 · 更新于 000018</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="18%20%E9%BB%91%E9%A9%AC%E4%B9%8B%E6%BA%90%EF%BC%9A%E4%BA%A7%E5%93%81%E5%A4%A7%E6%B6%A8%E4%BB%B7%20%E4%BA%A7%E5%93%81%E5%A4%A7%E6%94%BE%E9%87%8F/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="19%20%E5%BA%94%E6%94%B6%E8%B4%A6%E6%AC%BE%20%E5%AD%98%E8%B4%A7%20%E7%8E%B0%E9%87%91%E6%B5%81%E9%A3%8E%E9%99%A9%20%E4%B8%9A%E7%BB%A9%E5%A2%9E%E9%80%9F%E5%92%8C%E8%82%A1%E5%B8%82%E6%B5%81%E5%8A%A8%E6%80%A7%E5%AE%9A%E4%BC%B0%E5%80%BC/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">24</div>
+        <h2>19 应收账款 存货 现金流风险 业绩增速和股市流动性定估值</h2>
+        <p class="meta">19 应收账款 存货 现金流风险 业绩增速和股市流动性定估值 · 更新于 000019</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="19%20%E5%BA%94%E6%94%B6%E8%B4%A6%E6%AC%BE%20%E5%AD%98%E8%B4%A7%20%E7%8E%B0%E9%87%91%E6%B5%81%E9%A3%8E%E9%99%A9%20%E4%B8%9A%E7%BB%A9%E5%A2%9E%E9%80%9F%E5%92%8C%E8%82%A1%E5%B8%82%E6%B5%81%E5%8A%A8%E6%80%A7%E5%AE%9A%E4%BC%B0%E5%80%BC/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="20%20%E9%BB%84%E9%87%91%E5%88%86%E5%89%B2%20%E6%B3%A2%E6%B5%AA%E7%90%86%E8%AE%BA%20%E9%A2%88%E7%BA%BF%20%E4%B8%89%E8%A7%92%E5%BD%A2%20%E6%97%97%E5%BD%A2%20%E5%96%87%E5%8F%AD%E5%BD%A2/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">25</div>
+        <h2>20 黄金分割 波浪理论 颈线 三角形 旗形 喇叭形</h2>
+        <p class="meta">20 黄金分割 波浪理论 颈线 三角形 旗形 喇叭形 · 更新于 000020</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="20%20%E9%BB%84%E9%87%91%E5%88%86%E5%89%B2%20%E6%B3%A2%E6%B5%AA%E7%90%86%E8%AE%BA%20%E9%A2%88%E7%BA%BF%20%E4%B8%89%E8%A7%92%E5%BD%A2%20%E6%97%97%E5%BD%A2%20%E5%96%87%E5%8F%AD%E5%BD%A2/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="23%20%E9%85%8D%E8%82%A1%20%E5%AE%9A%E5%A2%9E%E6%8A%BD%E8%A1%80A%E8%82%A1%E6%B5%81%E5%8A%A8%E6%80%A7%20%20%20%20%20%20%20%20%20%20%E6%80%BB%E5%B8%82%E5%80%BC%E5%8D%A0GDP%E7%9A%84%E6%AF%94%E4%BE%8B/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">26</div>
+        <h2>23 配股 定增抽血A股流动性          总市值占GDP的比例</h2>
+        <p class="meta">23 配股 定增抽血A股流动性          总市值占GDP的比例 · 更新于 000023</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="23%20%E9%85%8D%E8%82%A1%20%E5%AE%9A%E5%A2%9E%E6%8A%BD%E8%A1%80A%E8%82%A1%E6%B5%81%E5%8A%A8%E6%80%A7%20%20%20%20%20%20%20%20%20%20%E6%80%BB%E5%B8%82%E5%80%BC%E5%8D%A0GDP%E7%9A%84%E6%AF%94%E4%BE%8B/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="24%20%E5%9F%BA%E6%B0%91%E5%8A%A0%E4%BB%93%E6%8F%90%E4%BE%9BA%E8%82%A1%E6%B5%81%E5%8A%A8%E6%80%A7/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">27</div>
+        <h2>24 基民加仓提供A股流动性</h2>
+        <p class="meta">24 基民加仓提供A股流动性 · 更新于 000024</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="24%20%E5%9F%BA%E6%B0%91%E5%8A%A0%E4%BB%93%E6%8F%90%E4%BE%9BA%E8%82%A1%E6%B5%81%E5%8A%A8%E6%80%A7/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="25%20%E6%96%B0%E8%A1%8C%E4%B8%9A%E8%B5%9B%E9%81%93/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">28</div>
+        <h2>25 新行业赛道</h2>
+        <p class="meta">25 新行业赛道 · 更新于 000025</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="25%20%E6%96%B0%E8%A1%8C%E4%B8%9A%E8%B5%9B%E9%81%93/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="26%20%E6%8C%82%E5%8D%95%E5%BB%B6%E8%BF%9F/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">29</div>
+        <h2>26 挂单延迟</h2>
+        <p class="meta">26 挂单延迟 · 更新于 000026</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="26%20%E6%8C%82%E5%8D%95%E5%BB%B6%E8%BF%9F/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="27%20%E6%AD%A3%E8%82%A1%E7%AC%AC%E4%B8%80%E5%A4%A9%E8%87%AA%E7%84%B6%E6%B6%A8%E5%81%9C%20%E7%AC%AC%E4%BA%8C%E5%A4%A9%E5%BC%80%E4%B8%80%E5%AD%97/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">30</div>
+        <h2>27 正股第一天自然涨停 第二天开一字</h2>
+        <p class="meta">27 正股第一天自然涨停 第二天开一字 · 更新于 000027</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="27%20%E6%AD%A3%E8%82%A1%E7%AC%AC%E4%B8%80%E5%A4%A9%E8%87%AA%E7%84%B6%E6%B6%A8%E5%81%9C%20%E7%AC%AC%E4%BA%8C%E5%A4%A9%E5%BC%80%E4%B8%80%E5%AD%97/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="30%20%E6%AD%A3%E8%82%A1%E8%87%AA%E7%84%B6%E8%B7%8C%E5%81%9C%20%20%E6%9C%89%E6%9E%81%E5%B0%91%E7%9A%84%E4%BE%8B%E5%A4%96/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">31</div>
+        <h2>30 正股自然跌停  有极少的例外</h2>
+        <p class="meta">30 正股自然跌停  有极少的例外 · 更新于 000030</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="30%20%E6%AD%A3%E8%82%A1%E8%87%AA%E7%84%B6%E8%B7%8C%E5%81%9C%20%20%E6%9C%89%E6%9E%81%E5%B0%91%E7%9A%84%E4%BE%8B%E5%A4%96/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="31%20%E5%8F%AF%E8%BD%AC%E5%80%BA%E7%9B%98%E4%B8%AD%202%E7%A7%8D%E6%B6%A8%E6%B3%95%E7%A7%92%E6%B6%A8%EF%BC%88%E8%B7%8C%E5%81%9C%E6%89%93%E5%BC%80%20%E8%87%AA%E7%84%B6%E6%B6%A8%E5%81%9C%EF%BC%89%20%E8%B7%9F%E6%B6%A8/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">32</div>
+        <h2>31 可转债盘中 2种涨法秒涨（跌停打开 自然涨停） 跟涨</h2>
+        <p class="meta">31 可转债盘中 2种涨法秒涨（跌停打开 自然涨停） 跟涨 · 更新于 000031</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="31%20%E5%8F%AF%E8%BD%AC%E5%80%BA%E7%9B%98%E4%B8%AD%202%E7%A7%8D%E6%B6%A8%E6%B3%95%E7%A7%92%E6%B6%A8%EF%BC%88%E8%B7%8C%E5%81%9C%E6%89%93%E5%BC%80%20%E8%87%AA%E7%84%B6%E6%B6%A8%E5%81%9C%EF%BC%89%20%E8%B7%9F%E6%B6%A8/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="32%20%E5%85%88%E6%8E%A5%E8%A7%A6%E4%B8%80%E4%B8%8B%E6%9D%BF%E5%9D%97%E8%B7%9F%E9%A3%8E%E7%9A%84%E6%A6%82%E5%BF%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">33</div>
+        <h2>32 先接触一下板块跟风的概念</h2>
+        <p class="meta">32 先接触一下板块跟风的概念 · 更新于 000032</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="32%20%E5%85%88%E6%8E%A5%E8%A7%A6%E4%B8%80%E4%B8%8B%E6%9D%BF%E5%9D%97%E8%B7%9F%E9%A3%8E%E7%9A%84%E6%A6%82%E5%BF%B5/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="33%20%E5%BC%BA%E5%8A%BF%E5%8A%A9%E6%94%BB%20%E5%A2%9E%E5%8A%A0%E5%BC%BA%E5%BA%A6/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">34</div>
+        <h2>33 强势助攻 增加强度</h2>
+        <p class="meta">33 强势助攻 增加强度 · 更新于 000033</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="33%20%E5%BC%BA%E5%8A%BF%E5%8A%A9%E6%94%BB%20%E5%A2%9E%E5%8A%A0%E5%BC%BA%E5%BA%A6/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="34%20%E6%8D%A2%E6%89%8B%E7%8E%87%E5%A4%A7%E5%B0%8F%20%20%20%E5%BD%B1%E5%93%8D%E4%BD%8E%E5%BC%80%E9%AB%98%E5%BC%80%E7%9A%84%E5%B9%85%E5%BA%A6/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">35</div>
+        <h2>34 换手率大小   影响低开高开的幅度</h2>
+        <p class="meta">34 换手率大小   影响低开高开的幅度 · 更新于 000034</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="34%20%E6%8D%A2%E6%89%8B%E7%8E%87%E5%A4%A7%E5%B0%8F%20%20%20%E5%BD%B1%E5%93%8D%E4%BD%8E%E5%BC%80%E9%AB%98%E5%BC%80%E7%9A%84%E5%B9%85%E5%BA%A6/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="36%20%E9%A2%86%E6%B6%A8%E8%82%A1%E7%AC%AC%E4%B8%80%E5%A4%A9%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E5%85%B6%E4%BD%99%E6%83%85%E5%86%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">36</div>
+        <h2>36 领涨股第一天一字涨停 跟风股其余情况</h2>
+        <p class="meta">36 领涨股第一天一字涨停 跟风股其余情况 · 更新于 000036</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="36%20%E9%A2%86%E6%B6%A8%E8%82%A1%E7%AC%AC%E4%B8%80%E5%A4%A9%E4%B8%80%E5%AD%97%E6%B6%A8%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E5%85%B6%E4%BD%99%E6%83%85%E5%86%B5/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="37%20%E9%A2%86%E6%B6%A8%E8%82%A1%E6%AD%A3%E5%B8%B8%E6%B6%A8%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E7%AC%AC%E4%BA%8C%E5%A4%A9%E6%83%85%E5%86%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">37</div>
+        <h2>37 领涨股正常涨停 跟风股第二天情况</h2>
+        <p class="meta">37 领涨股正常涨停 跟风股第二天情况 · 更新于 000037</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="37%20%E9%A2%86%E6%B6%A8%E8%82%A1%E6%AD%A3%E5%B8%B8%E6%B6%A8%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E7%AC%AC%E4%BA%8C%E5%A4%A9%E6%83%85%E5%86%B5/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="38%20%E9%A2%86%E6%B6%A8%E8%82%A1%E4%B8%80%E5%AD%97%E6%88%96%E8%87%AA%E7%84%B6%E8%B7%8C%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E7%AC%AC%E4%BA%8C%E5%A4%A9%E7%AB%9E%E4%BB%B7%E6%83%85%E5%86%B5/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">38</div>
+        <h2>38 领涨股一字或自然跌停 跟风股第二天竞价情况</h2>
+        <p class="meta">38 领涨股一字或自然跌停 跟风股第二天竞价情况 · 更新于 000038</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="38%20%E9%A2%86%E6%B6%A8%E8%82%A1%E4%B8%80%E5%AD%97%E6%88%96%E8%87%AA%E7%84%B6%E8%B7%8C%E5%81%9C%20%E8%B7%9F%E9%A3%8E%E8%82%A1%E7%AC%AC%E4%BA%8C%E5%A4%A9%E7%AB%9E%E4%BB%B7%E6%83%85%E5%86%B5/book.html">开始阅读</a></div>
+      </div>
+    </div>
+    <a class="back" href="index.html">← 返回分组目录</a>
+    <footer>进阶之路 · ③ 1-38 课</footer>
+  </div>
+</body>
+</html>

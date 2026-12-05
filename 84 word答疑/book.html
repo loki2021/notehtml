@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>84 word答疑：短线技术问题与比特币之问</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="84-word">84 word答疑：短线技术问题与比特币之问</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：84 word答疑</li>
+<li><strong>视频时长</strong>：00:22:14</li>
+<li><strong>核心内容</strong>：围绕连板高度、可转债联动、消费补涨链、连板冰点与高度图的一批短线答疑，并以知乎破产案例和自身原油期货经历，讲清"没有盈利模式就不进场"的边界意识</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">连板高度与位置：低开高开的判断基准</a></li>
+<li><a href="#2-t">交易习惯答疑：软件、做T与补涨龙</a></li>
+<li><a href="#3">转债与正股：联动、脱离与午间决策</a></li>
+<li><a href="#4">概念形成与恐慌传递</a></li>
+<li><a href="#5">消费补涨链：永顺泰与燕塘、阳光</a></li>
+<li><a href="#6">连板冰点与高度图</a></li>
+<li><a href="#7">高度与周期：谁能打出空间</a></li>
+<li><a href="#8">比特币之问：三个破产样本</a></li>
+<li><a href="#9">不碰比特币：盈利模型的边界</a></li>
+<li><a href="#10">冷门但好用：见微数据</a></li>
+</ol>
+<h2 id="1">1 连板高度与位置：低开高开的判断基准</h2>
+<h3 id="11">1.1 高度越高，低开幅度越大</h3>
+<p>答疑从一个关于换手率与反核选择的问题开始，课程答复这部分内容前面已经讲过，不再展开。紧接着的是更常见的一问：'高度越高，低开幅度越大；位置越低，高开幅度越大'里的"高度"，指的是不是股票的相对位置？</p>
+<p>答复是肯定的，而且给出了更具体的口径：<strong>判断高低主要看涨停的连板数</strong>。一只票如果已经走出四五个连板，只要它不是首板，就必须开出一字，转债才好办；断板的股票在高位，也比低位更难再涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_15.avif" alt="答疑文档中的连板高度问题" loading="lazy">
+  <p class="video-caption">📷 答疑文档中的连板高度问题<br><a href="video_source.mp4#t=15" target="_blank" rel="noopener">回到原视频 (00:00:15)</a></p>
+</div>
+
+<h3 id="12">1.2 跌停次日高开：被省略的第五种走势</h3>
+<p>有同学对照课件提出：前面讲可转债时，把自然跌停之后的走势分成四种，觉得不太对——还有一种走势没考虑，那就是正股前一天跌停、第二天高开。</p>
+<p>课程的解释是：这种情形本来就没有必要单独举例。正股前一天跌停、下一天能够高开，一定是竞价被抢了——要么是大盘转好，要么是晚上有利好消息，总之资金在竞价里抢筹。这种时候转债肯定也会跟着抢竞价、同步高开，所以不需要单独列成一种走势。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="可转债跌停次日高开的讨论" loading="lazy">
+  <p class="video-caption">📷 可转债跌停次日高开的讨论<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<h2 id="2-t">2 交易习惯答疑：软件、做T与补涨龙</h2>
+<h3 id="21">2.1 通达信为什么能"双开"</h3>
+<p>有人问：为什么老师的通达信可以开两个窗口？答复是：那并不是同一个软件双开——一个是普通的通达信，另一个是财通证券官网下载的通达信定制版。两个软件来自不同渠道，同时运行并不冲突。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="通达信双开的解答" loading="lazy">
+  <p class="video-caption">📷 通达信双开的解答<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<h3 id="22-t">2.2 长线看多、短线看空，有必要做T吗</h3>
+<p>实际建仓中看好一只票，但上涨过程中短线走势不好——也就是长线看多、短线看空——有必要做T吗？</p>
+<p>课程的态度很直接：如果你短线看得这么明确、又很有把握，那就做个T，做完赶紧接回来，别接飞了。反过来，把握不够，就不必勉强。</p>
+<h3 id="23">2.3 补涨龙：低位起来的进不去</h3>
+<p>有同学担心补涨龙做错了会亏得很惨，问这种打法常用吗。课程答复：补涨龙都是从低位起来的，你都不一定进得去——人家往往直接顶一字，你像这类票根本挤不进去，顶多跟着做做它对应的转债。所以补涨龙的问题不在风险，而在<strong>不追高就没事</strong>。</p>
+<h2 id="3">3 转债与正股：联动、脱离与午间决策</h2>
+<h3 id="31">3.1 新天转债为什么比正股多涨一倍</h3>
+<p>周五新天药业只涨了6%，新天转债却涨了13%——为什么转债脱离了正股？课程答复：这是脱离正股的走法，封单的问题前面已经讲过，细节看新课。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="新天转债涨13%的问题" loading="lazy">
+  <p class="video-caption">📷 新天转债涨13%的问题<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="32">3.2 中午抢转债：预判下午的利好程度</h3>
+<p>中午抢转债，是有点赚就走，还是等下午一点资金抢起来再走？课程给的判断依据是<strong>预判下午利好的程度</strong>：如果利好很大，多等十秒没问题；如果利好一般，就直接走。老师自己的做法是一半时间午盘直接走，只有利好很好才把仓位留到下午——而且留仓的都是看得很准的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="中午抢转债的决策依据" loading="lazy">
+  <p class="video-caption">📷 中午抢转债的决策依据<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h2 id="4">4 概念形成与恐慌传递</h2>
+<h3 id="41">4.1 央企估值回归：突发事件形成概念</h3>
+<p>有同学贡献问题："服务推动央企估值回归合理水平"这件事，属于概念还是突发事件？课程的答复是：<strong>都是</strong>——它本身是一个突发事件，然后形成了国改的概念。突发事件形成概念，这两者并不互斥。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="央企估值回归的概念归类" loading="lazy">
+  <p class="video-caption">📷 央企估值回归的概念归类<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h3 id="42">4.2 集体炸板：恐慌传递的原理</h3>
+<p>集体炸板是什么原理？课程的解释是<strong>恐慌传递</strong>：如果市场上有三个六板高度的股票，其中一个炸板了，而且是天地板——从涨停10%直接跌到地板——你说其余那几只股票的持有人，有没有人害怕、有没有人想跑？肯定有。于是一炸全炸，这就是集体炸板的传导机制。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="集体炸板原理的解答" loading="lazy">
+  <p class="video-caption">📷 集体炸板原理的解答<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h2 id="5">5 消费补涨链：永顺泰与燕塘、阳光</h2>
+<h3 id="51">5.1 麦芽、国改、次新：龙头的审美门槛</h3>
+<p>为什么很多人说燕塘乳业、阳光乳业是永顺泰的补涨？课程先拆了永顺泰的标签：它是做麦芽的——麦芽发酵、啤酒属于消费，消费之上又叠加了国改，而且它还是次新股。次新里面又是国改、又是麦芽的这种标的，就很有可能被炒起来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="永顺泰补涨逻辑的解答" loading="lazy">
+  <p class="video-caption">📷 永顺泰补涨逻辑的解答<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<p>这波消费能涨，就是永顺泰引领的，因为它起得太早、起得最快。课程顺势给出一个门槛判断：<strong>第一个板能参与进永顺泰的人，一定是平时股票审美特别好的人</strong>——早就认识到它的麦芽、消费、国改、次新这几个标签凑在一起很可能发酵。等到后面再参与，全是一字一字往上加速的节奏，你根本进不去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="永顺泰的日K线走势" loading="lazy">
+  <p class="video-caption">📷 永顺泰的日K线走势<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>课件切到永顺泰的日K线：次新股一路连板推升，单日换手率高达56%以上，正是加速阶段的典型形态。</p>
+<h3 id="52">5.2 参与不了龙头，就做跟风套利</h3>
+<p>参与不了永顺泰怎么办？去找同一链条上的其余消费股——乳也是消费，燕塘乳业、阳光乳业因此成为补涨方向。课程把这种做法归为<strong>跟风套利</strong>，影子龙、跟风龙的完整内容后面的课会讲。</p>
+<h2 id="6">6 连板冰点与高度图</h2>
+<h3 id="61">6.1 冰点看收盘，不看开盘</h3>
+<p>有同学问：连板冰点看的是当天开盘还是收盘的数据？如果早上最高只有二板的高度，算不算冰点？</p>
+<p>课程答复：<strong>早上只有二板不算，得收盘才算</strong>。很多股票是到下午才封板的，早上的高度不能作数。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="连板冰点问题的文档位置" loading="lazy">
+  <p class="video-caption">📷 连板冰点问题的文档位置<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<h3 id="62">6.2 高度图往下意味着什么</h3>
+<p>课程的完整答复值得整段记住：不用太关注连板高度图——高度图每一次往下，都代表前排龙头断板了，这时候题材肯定轮动了。没有极强行情、或者没有极强板块，基本都是在轮动；题材好的，题材的龙就多走几块板，然后换下一个，<strong>关键看新闻切换</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="连板冰点答复的完整内容" loading="lazy">
+  <p class="video-caption">📷 连板冰点答复的完整内容<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h2 id="7">7 高度与周期：谁能打出空间</h2>
+<h3 id="71">7.1 能打高度的两种情形</h3>
+<p>课程把"能一直往上打高度"的条件讲得很苛刻：要么出现在极强行情里、走出情绪总龙头；要么是小冰点之后逆势走出的强趋势龙——只有情绪总龙头，才能一直往上打高度。强龙头打完高度之后，后排还可能出现卡位龙、创出更高的高度，但这都需要天时地利人和。其余的，就要靠自身题材足够强——大盘周期不行的时候，必须是很强的题材才能推出高度。</p>
+<h3 id="72">7.2 八月混乱期与绿康生化</h3>
+<p>以2022年8月为例：弱周期里平时高度基本就是四五百（四五板）的水平，没什么意思；绿康生化这类拉起来的，都是一些低位的超跌股——这就是很明显的混乱期：没有主线热点，纯粹的轮动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="八月复盘表格：混乱期的轮动" loading="lazy">
+  <p class="video-caption">📷 八月复盘表格：混乱期的轮动<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<p>课件里的复盘表格逐日记录了那段行情：绿康生化、大港股份等标的与当日红盘数据排成一列，混乱期里每天的热点轮换一目了然。</p>
+<h3 id="73-800">7.3 大港股份的800高度：一条新闻续的命</h3>
+<p>然后出了大港股份。高度图的紫色线冲到600，最终打出了800的高度——按高度图数值除以一百的口径，就是八板级别的空间。它为何能打800？课程的说法很直白：<strong>它也是命好</strong>。</p>
+<p>本来它肯定走不了那么高——第四板的时候，那里本该是一个超级分歧的大烂板，结果恰好撞上拜登签署芯片相关新闻，半导体的消息直接帮它续了一条命，当场秒板。弱周期里的票，都是这样跟着预期、跟着消息炒一场；后面没消息的时候高度全都压到二板，平时三板的票都没有什么用。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="大港股份的日K线" loading="lazy">
+  <p class="video-caption">📷 大港股份的日K线<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<p>课件切到大港股份的日K线：从七块多的底部一路垂直拉升到23块多，中间正是那条"续命"新闻催生的加速段，顶部则是一根放天量的大阴线。</p>
+<p>这时候你心中就该有数了：大盘到底什么样、当下到底有没有主线。都没有的话，凭什么给你往上顶高度？那就只是每天轮动，管它涨跌，没什么意思。</p>
+<h3 id="74">7.4 天顺：上合峰会的埋伏盘</h3>
+<p>天顺股份那一次也是同一个逻辑：上合峰会很多人提前知道、很多人埋伏，等消息兑现，加速顶一下就完了。所以课程总结：能打出来空间高度的，基本都是大盘周期很好——极强行情；要么就是有一个特别牛逼的题材，凭一己之力打出来高度。其余的时间，基本都是在轮动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="大港高度与天顺埋伏的讲解" loading="lazy">
+  <p class="video-caption">📷 大港高度与天顺埋伏的讲解<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="75-200">7.5 冰点200与"保送"</h3>
+<p>课程反复强调不用太关注冰点：高度压到200（二板水平）又怎么样？跟我们没有关系，它只能说明行情很差。你想引出高度，要么大盘转强，要么个股题材出一个很新的东西、引领一波新周期；如果都没有，那就继续轮动。</p>
+<p>高度压到二板的时候，二板股肯定"保送"晋级三板——可那种票我们也买不到，照样跟我没关系。高度图每一次往下，都代表前排龙断板了，这时候题材肯定就轮到新的了。</p>
+<h2 id="8">8 比特币之问：三个破产样本</h2>
+<h3 id="81">8.1 月薪八千，负债两百万</h3>
+<p>有同学问：以老师现在的水平和纪律，考虑过去玩比特币吗？老师先从知乎上搜的几个真实案例讲起。其中一个是妻子的自述：夫妻俩都有稳定工作，公积金加起来一个月近八千，日子安稳；丈夫接触比特币之后，卖房、卖车位，掏空积蓄和工资，最后负债两百万——三十岁，婚姻走到最后一步，她准备出国重新开始。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="知乎比特币破产案例" loading="lazy">
+  <p class="video-caption">📷 知乎比特币破产案例<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="82-312">8.2 钱飞：从四万亿买房到3·12爆仓</h3>
+<p>第二个例子来自知乎上很火的长帖，主人公叫钱飞，常翻一本书——《耐得住寂寞，才能守得住繁华》。</p>
+<p>他的前半段其实是聪明人剧本：2008年金融危机时正在读大学，抓住了四万亿刺激的判断，说服父母以三千一平在学校旁买了两套房，毕业前房价就翻到七千多；进事业单位后，又凭对政府规划的判断再买房再赚。到2020年前后，学区房涨到七万一平——两套房在手，账面上的千万富翁。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="钱飞故事：2008年的买房判断" loading="lazy">
+  <p class="video-caption">📷 钱飞故事：2008年的买房判断<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<p>转折发生在2017年：他接触了比特币。一开始用工资小试身手、小打小闹，很快发现不过瘾，开始投山寨币；这还不够，卖了房子，两百万投进去——亏得毛都不剩。他这才感受到币圈杀人不见血、割韭菜不见刀的残忍，可不服输的性格让他越陷越深：又做通妻子的工作，把一百五十平的房子卖掉折现三百多万，信心满满地杀回去，仿佛已经看到自己变成亿万富翁的样子。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="钱飞卖房投币与合约爆仓" loading="lazy">
+  <p class="video-caption">📷 钱飞卖房投币与合约爆仓<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>千不该万不该——他学会了做合约。<strong>3·12那天，他成了几十亿爆仓金额的构成者之一</strong>。妻子伤心欲绝，所幸他还有父母的房产兜底。故事结尾他自己感慨：如果这几百万全部买比特币、囤起来，该有多好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="钱飞故事的结尾与那本书" loading="lazy">
+  <p class="video-caption">📷 钱飞故事的结尾与那本书<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<h3 id="83">8.3 让你破产的不是炒币，是傻</h3>
+<p>第三个是那篇长帖的结论章节，标题本身就把话挑明了：<strong>让你破产的不是炒币，是傻</strong>。观察这些破产的人，共同特征就是"不懂就干"——什么动物币、山寨币都买，拉都拉不住。</p>
+<p>课程由此提炼出两条：</p>
+<ul>
+<li><strong>愚蠢的事情坚持做，总会付出代价，运气救不了你</strong>；</li>
+<li>人要么赚认知的钱，要么赚运气的钱——币圈赚了钱就跑的人，恰恰因为他们清楚自己赚的是运气。</li>
+</ul>
+<p>至于"考虑玩比特币吗"这个问题，老师的回答很干脆：我还真没考虑过。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="认知的钱与运气的钱" loading="lazy">
+  <p class="video-caption">📷 认知的钱与运气的钱<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h2 id="9">9 不碰比特币：盈利模型的边界</h2>
+<h3 id="91">9.1 原油期货的四点不满</h3>
+<p>要说"不了解的东西不碰"，老师拿自己做过的原油期货、黄金期货举例：三个月下来没赚没亏、小挣一点，核心问题是<strong>找不到盈利模型</strong>。他总结了四点不满。</p>
+<p>第一点不满：日内不平仓的话，它是杠杆交易，隔夜有利息、有隔夜费。股票套住了可以拿着做T，没有隔夜费；原油只有不断地超短。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="原油期货四点不满的文档" loading="lazy">
+  <p class="video-caption">📷 原油期货四点不满的文档<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<p>第二点不满：缺乏参考。股票之间龙头、跟风股开板的梯队很明显，逻辑持续得久可能有卡位龙，逻辑再发散还有低位补涨，龙头也因为小弟不断提振板块而受益。原油呢？不知道该参考谁，只能画趋势线、只能对着原油本身。学过股票的都知道，股票上面还有超越它自身的力量——板块对它的影响、大盘对它的影响；原油的这种规律，不知道。做股票是逻辑交易（炒国改、炒后疫情复苏），原油只是原油，对着K线始终建立不起模型，都是凭感觉做。</p>
+<p>第三点不满：始终不了解原油的基本面，信息缺乏太严重——毕竟是全球交易，缺乏它的交易逻辑。</p>
+<p>第四点不满：不敢上仓位。股票几百万敢买，原油只拿两万做——那时候全部家当也就十万。杠杆交易对技术要求很大，自己又没有盈利策略。</p>
+<h3 id="92-a">9.2 A股的极弱可以预料</h3>
+<p>对比之下，A股的强弱是看得懂的。上半年的极弱行情，第一阶段从3700打到3300，第二阶段3300直接打到2800——这种完全可以预料到：去年新能源暴力上涨，很多蹭概念的股票透支了今年，就能躲开这80%的下跌风险。跌多了反而是送钱——A股又不会关门，国家不会让股市倒闭，真跌多了新闻联播一句话就能拉起来；而且一年里板块总有一堆利好能送钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="新闻联播一句话就能拉起来" loading="lazy">
+  <p class="video-caption">📷 新闻联播一句话就能拉起来<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<h3 id="93">9.3 比特币之上还有看不懂的力量</h3>
+<p>回到比特币，逻辑是同样的：股票能赚钱，不是靠画线，而是理解涨的逻辑、有足够多的经验、足够多的模型、足够了解A股。比特币是真的不了解——首先它自身就不了解，其次它自身之上的逻辑也不了解。比特币上面肯定也有超越它的力量，就像板块和大盘超越个股一样，但这股力量是什么、规律是什么，不知道。如果只是参考比特币画线，万一哪天爆雷——就像A股从3300几天跌到2800那种级别——压错了就完蛋了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="股票赚钱靠逻辑，不是画线" loading="lazy">
+  <p class="video-caption">📷 股票赚钱靠逻辑，不是画线<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="94">9.4 杠杆的诱惑：压对三次就是一个亿</h3>
+<p>课程的算术很清醒：像比特币这种杠杆那么高的交易，拿一百万、上五十倍一百倍的杠杆，压对三次基本就一个亿了。<strong>但又有几个人能压对三次呢？</strong> 普通人都是全仓在做，这样只能活得久一点，跟最后的结果没有任何关系——最后能不能赚钱，看的是有没有盈利模式。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="杠杆压对三次的算术" loading="lazy">
+  <p class="video-caption">📷 杠杆压对三次的算术<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="95">9.5 四十天只有两天没赚钱</h3>
+<p>课程引用了自己的比赛记录：球友杯实盘比赛，众目睽睽之下，四十个交易日只有两天没赚钱，其中一天还只亏0.04%——这个记录到现在没有人打破。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="球友杯四十个交易日的盈亏日历" loading="lazy">
+  <p class="video-caption">📷 球友杯四十个交易日的盈亏日历<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<p>课件切到雪球的复盘页面：两个月的每日盈亏日历上，五月底偶有两三个绿色亏损日，六月几乎清一色红色，正是那段记录的直观呈现。</p>
+<p>之所以提这个，是为了说明<strong>股票是有逻辑的，只要先人一步就能赚钱</strong>；而比特币，"你让我四十天赢三十八天？算了吧，压对三次就够"。股票更容易参考、更简单，比特币肯定比股票难很多——当然老师也承认，这可能是个人偏见。</p>
+<h3 id="96">9.6 结论：稳健者不拼运气</h3>
+<p>最后的结论收得很稳：我比较稳健，不想拼运气；杠杆交易对技术要求很大，我也没有盈利策略，所以我认为我没有能力在比特币上赚钱。</p>
+<p>现在连比特币的基本面都不了解，就没有发言权；一个新东西你要去研究，肯定会走很多弯路——就像股票，我讲起来你听得很简单，你自己研究的时候它是很难的。以后可以研究一下，但现在没做。</p>
+<h2 id="10">10 冷门但好用：见微数据</h2>
+<p>答疑的最后顺带介绍了一个工具——见微数据。它有手机App（应用商店直接能搜到）、电脑可以登网页，也有公众号。这个工具很冷门、不火：发的文章只有几百上千人看，公众号基本没人看。</p>
+<p>但课程特意把它标出来：这个网值得知道一下——因为它能按<strong>关键词检索公告</strong>。你有什么关键词，它就能把相关公告给你找出来，对翻公告做功课的人来说是个利器。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="见微数据的公告检索界面" loading="lazy">
+  <p class="video-caption">📷 见微数据的公告检索界面<br><a href="video_source.mp4#t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

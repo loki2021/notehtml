@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>61 午后再进套山顶，午前进领先身位</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="61">61 午后再进套山顶，午前进领先身位</h1>
+<blockquote>
+<p>课程：桃子零基础秒杀股市（B站ID 100万股桃）
+阶段：转债篇 第 61 讲 午后再进套山顶，午前进领先身位（2026-12-04 完成初稿）
+时长：20 分 26 秒 | 关键词：午盘隔夜、涨速榜、可转债套利、领先身位、午后脉冲、一阶段二阶段、T+1 不能套利、封单要看价格
+说明：数据与案例均以视频画面为准整理；口述与画面不一致时以画面为准；不构成投资建议。</p>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#_2">本讲主线</a></li>
+<li><a href="#_3">一、上午就能看出的亏钱效应：指数红、个股绿</a></li>
+<li><a href="#t-t">二、上午做 T 优于"靠分时做 T"</a></li>
+<li><a href="#_5">三、中字头涨停之后：用涨速榜找可转债套利</a></li>
+<li><a href="#_6">四、领先身位：一阶段的钱与二阶段的钱</a></li>
+<li><a href="#_10">五、消息驱动的午盘机会：越早想通越好</a></li>
+<li><a href="#_15">六、午后脉冲的卖出纪律</a></li>
+<li><a href="#t1">七、股票 T+1：别想着靠跟风股套利</a></li>
+<li><a href="#_16">八、看封单必须先看价格</a></li>
+<li><a href="#_17">本讲纪律小结</a></li>
+</ol>
+<h2 id="_2">本讲主线</h2>
+<p>一句话：<strong>利好要在午盘前（11:30 收盘前）就反应、就进场，午后再进基本是山顶。</strong></p>
+<p>本讲用一个完整的当日复盘串起三层意思：</p>
+<ol>
+<li><strong>上午就能看出下午的亏钱效应</strong>——恩捷股份一字跌停带崩赛道，指数还红着但个股已经全绿，这时候该做的是上午"先踢出来、下午接回"，而不是靠分时做 T。</li>
+<li><strong>中字头涨停之后，用涨速榜找可转债套利</strong>——中国联通 11:10 涨停，同概念的可转债不用自己猜，翻涨速榜第一名的北方转债就知道；越早进场，身位越靠前。</li>
+<li><strong>"隔午盘"等于隔夜</strong>——午盘前的钱是一阶段，午盘后的脉冲是二阶段；两个阶段都吃不到，成本就落在山顶。</li>
+</ol>
+<p>后面再用伊平转债、绿茵转债、恒大概念文科转债、俄乌军工转债、华通转债等案例反复验证同一条纪律，并补两个"不能做"的反面：股票 T+1 不能靠跟风股套利；看封单必须先看股价。</p>
+<h2 id="_3">一、上午就能看出的亏钱效应：指数红、个股绿</h2>
+<p>先看当天的盘面结构。创业板跌了两个点，上证还是红的——这说明涨的是中字头（中国银行这类），而个股非常惨、基本都是绿的，深证也跌了 1.2%。原因是两个"一字跌停"：天鹅股份（河岸牛）直接开了一字跌停，加上电气设备（光伏）这条线上的恩捷股份也开了一字跌停，赛道整体被影响。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="当日大盘：上证红、创业板与深证下跌，个股普跌" loading="lazy">
+  <p class="video-caption">📷 当日大盘：上证红、创业板与深证下跌，个股普跌<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<p>大盘本来还是不错的，但到了尾盘，黄线明显顶不住了——权重护盘、个股杀跌，这种背离就是亏钱效应扩散的信号。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="尾盘黄线走弱，权重与个股背离" loading="lazy">
+  <p class="video-caption">📷 尾盘黄线走弱，权重与个股背离<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<p><strong>关键结论：下午的亏钱效应，其实一早就能看出来。</strong> 恩捷是"灵蝶股"（龙头级的能量），一只这样的票开一字跌停，对黄线的影响必然很大。你不用等下午，看到它一字跌停、赛道跟着死，就知道今天赛道肯定非常惨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_20.avif" alt="恩捷股份一字跌停对赛道与黄线的影响" loading="lazy">
+  <p class="video-caption">📷 恩捷股份一字跌停对赛道与黄线的影响<br><a href="video_source.mp4#t=80" target="_blank" rel="noopener">回到原视频 (00:01:20)</a></p>
+</div>
+
+<p>所以像京运通这类同板块的票，早盘只低开 0.3、很快就被打下来，中间有抵抗，但没办法——方向一开始就定了。行业性的杀跌是可以提前预见的。</p>
+<h3 id="_4">极弱月份与"全面雷崩"</h3>
+<p>极弱一般出现在 1 月底、4 月底、7 月底、10 月底（7 月底相对少一些）。判断它会不会带出"全面雷崩"，看的是：有没有一只像恩捷这样能量很大的龙头股出事。有，那黄线受影响就比较大；只要你自己知道该往哪个方向操作，就够了，不必去猜指数的精确位置。</p>
+<h2 id="t-t">二、上午做 T 优于"靠分时做 T"</h2>
+<p>既然明知道恩捷已经这样了，<strong>上午如果有冲高就可以踢一踢</strong>，尤其是个股可以先踢出来，等后面下杀再接回。</p>
+<p>很多人想的是"用分时去做 T"——这是很不靠谱的一种思路：你有可能做对几次小的，但终究会错过一个大的。靠分时做 T 的问题在于它没有方向判断，一旦遇到真正的单边，错的那一次就把前面全亏回去。</p>
+<p>更确定的做法是<strong>基于结构判断做 T</strong>：如果你知道尾盘小盘股会下跌一下，就上午先踢出来、尾盘再接回，确定性高得多。举例来说，一只票早盘还有上升，但最终仍然被赛道拖累——那么早盘就是一个卖点，这样踢一次能踢出四个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_35.avif" alt="早盘仍有上升、随后被赛道拖累的个股分时" loading="lazy">
+  <p class="video-caption">📷 早盘仍有上升、随后被赛道拖累的个股分时<br><a href="video_source.mp4#t=95" target="_blank" rel="noopener">回到原视频 (00:01:35)</a></p>
+</div>
+
+<p>所以做 T 是很讲究"择时"的：平时做 T 可能做不太大，但在很大的机会出现时，可以做出很大的利润。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="做 T 的择时：早盘卖点与尾盘接回" loading="lazy">
+  <p class="video-caption">📷 做 T 的择时：早盘卖点与尾盘接回<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h2 id="_5">三、中字头涨停之后：用涨速榜找可转债套利</h2>
+<p>当天上证主板全是中字头在涨，中国联通涨停。11 点 10 分联通涨停以后，很多人开始找套利机会——但他们又比较怂，不敢去买铁建这类正股，怕进去被套，于是想通过可转债套利。</p>
+<p>问题来了：<strong>你能想到国企有什么转债吗？</strong> 一般人肯定想不到，脑中只有"参股国企"这种模糊概念。这时候正确动作不是自己硬想，而是<strong>打开同花顺的可转债指数，看涨速榜</strong>（手机端看"涨速宝"，电脑端更方便）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_15.avif" alt="可转债指数与涨速榜：北方转债排在第一" loading="lazy">
+  <p class="video-caption">📷 可转债指数与涨速榜：北方转债排在第一<br><a href="video_source.mp4#t=255" target="_blank" rel="noopener">回到原视频 (00:04:15)</a></p>
+</div>
+
+<p>涨速榜上排第一的是北方转债 —— 北方国际，一想，这好像是国企；榜上还有中钢转债、交建转债，就这几个。所以国企概念最近的自然就是北方了。<strong>这个答案不需要你动脑子，榜单直接给你。</strong></p>
+<h2 id="_6">四、领先身位：一阶段的钱与二阶段的钱</h2>
+<p>同一个消息，进场时点决定你吃几段利润。</p>
+<p><strong>最成功的情况</strong>：你一开始就知道北方国际，一开始就买，然后到 11:30 —— 这是<strong>一阶段</strong>，也就是"午盘前的钱"，你已经赚到了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="北方转债午盘前后的分时：午盘前小幅、午盘后脉冲" loading="lazy">
+  <p class="video-caption">📷 北方转债午盘前后的分时：午盘前小幅、午盘后脉冲<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>看当天的北方转债：联通涨停后，它过了好几分钟（大约 10 分钟）才开始涨，11 点 20 分才启动；到 29 分、30 分又拉了两个点。然后<strong>隔了一个午盘，突然就涨到 11 个点</strong> —— 你隔这一下子，很快就能挣五个点，因为冲的人很多。</p>
+<p><strong>这就是二阶段的钱</strong>：隔午盘之后的脉冲。它相当于午盘后的一个集合竞价——成交同样很多。午盘前可能是 100 块钱，午盘后的开盘可能就 103 块了。</p>
+<p><strong>补救的情况（偷鸡）</strong>：你一开始不知道，但看涨速榜知道了，而且更多人还不知道——因为 11 点 30 分以前大家都不知道。虽然你没能在 11 点半之前买，但 11 点 29 分你总知道了吧？这时可以隔一个午盘：下午还有人冲，反正下午还有人冲，<strong>隔个午盘也当隔夜了</strong>。虽然不是真隔夜，但隔一个午盘也有一个多小时，运气好时午盘前还能吃一个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_15.avif" alt="北方转债 11:29–11:30 拉高与午盘后开盘" loading="lazy">
+  <p class="video-caption">📷 北方转债 11:29–11:30 拉高与午盘后开盘<br><a href="video_source.mp4#t=375" target="_blank" rel="noopener">回到原视频 (00:06:15)</a></p>
+</div>
+
+<p><strong>最失败的情况</strong>：一开始不知道，11 点 30 分以前（一阶段）也没买。这样一阶段的午盘钱吃不到，二阶段也吃不到——因为午盘后的开盘价已经和午盘前不一样了。一二都吃不到，你已经错过七八个点了。</p>
+<p><strong>更失败的</strong>：一开始不知道，中午研究（或者看群），最后得出一个结论"下午再去"——那基本就是山顶，反正没什么肉。</p>
+<p>所以当天北方转债的操作路径是：反应快的，从负的做到正四；反应慢一点的，看看涨速榜，午盘前运气好还能吃一两个点，午盘后还有几个点，走就行了；至于后面怎么走，那是他们的事，不用管。<strong>A 股就是这个样子的，你也不用太指望什么踏空——真涨了，跟你没关系。</strong></p>
+<h3 id="_7">午后的爆单也有延迟</h3>
+<p>午后的爆单同样有延迟，往往要延迟几秒——虽然没有早盘那么可怕（早盘是最可怕的），但最起码也得两三秒。想想那些有通道的大户，一单就扫两个点，甚至一个点他起码会扫；这样一来，最后买的人就会挂在山顶。</p>
+<h3 id="_8">实盘：伊平转债</h3>
+<p>再看另一个成交明细。4 月 29 日 11 点 29 分 50 秒买入伊平转债，132 买的，13 点 00 分挂单卖出，138 元卖的 —— 132 万直接变成 138 万，将近 5 个点（不到 5 个点）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="伊平转债 4 月 29 日 11:29:50 买入、13:00 卖出成交明细" loading="lazy">
+  <p class="video-caption">📷 伊平转债 4 月 29 日 11:29:50 买入、13:00 卖出成交明细<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>它同样是午盘前买的。11 点 29 分还提了一个点，午后直接变 11.52 —— 涨了四个多点，那就卖掉。<strong>他们中午最后研究的结果还是"得买"，那我既然午盘前买了，就至少领先了一个身位。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="伊平转债午盘前后的分时涨幅" loading="lazy">
+  <p class="video-caption">📷 伊平转债午盘前后的分时涨幅<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="_9">实盘：绿茵转债</h3>
+<p>绿茵转债是 11 点 29 分 57 秒买的，买了 98 万。这次还买高了一点——一单扫，扫高了一个点，因为我以为上面有压单，结果上面没有，一单扫穿，扫高了一个点。但下午 13 点 01 秒卖出，卖了 119，还是挣了一万多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_35.avif" alt="绿茵转债 5 月 18 日 11:29:57 买入 98 万、13:01 卖出 119 万" loading="lazy">
+  <p class="video-caption">📷 绿茵转债 5 月 18 日 11:29:57 买入 98 万、13:01 卖出 119 万<br><a href="video_source.mp4#t=635" target="_blank" rel="noopener">回到原视频 (00:10:35)</a></p>
+</div>
+
+<p>绿茵是 5 月 18 日的票，午盘前其实已经涨得很厉害了，午盘后再拉一下——你想想它位置多高了，能守得住吗？包括北方转债也是，当天冲到那么高的位置，一个脉冲太高，直接冲了午盘前、午盘后，很快就冲到顶，<strong>真的是不太容易守住的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_05.avif" alt="绿茵转债 5 月 18 日分时：午盘前已大涨" loading="lazy">
+  <p class="video-caption">📷 绿茵转债 5 月 18 日分时：午盘前已大涨<br><a href="video_source.mp4#t=665" target="_blank" rel="noopener">回到原视频 (00:11:05)</a></p>
+</div>
+
+<h2 id="_10">五、消息驱动的午盘机会：越早想通越好</h2>
+<h3 id="_11">恒大概念：文科转债</h3>
+<p>11 点 20 分，深圳市政府报告提出"稳妥处置恒大集团的债务风险"。这时候恒大概念肯定要动，那么谁有可转债？——文科园林。4 月 11 日文科园林肯定会涨，而且中午肯定很多人看到新闻还想冲，觉得恒大的债务可能要解决了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="4 月 11 日恒大债务消息与文科园林走势" loading="lazy">
+  <p class="video-caption">📷 4 月 11 日恒大债务消息与文科园林走势<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<p>看 4 月 11 日的分时：午盘前先拉了一下，临盘（午盘）又开始拉，到午后甚至有一刻涨停了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="文科园林 4 月 11 日分时：午盘前启动、午后一度涨停" loading="lazy">
+  <p class="video-caption">📷 文科园林 4 月 11 日分时：午盘前启动、午后一度涨停<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>再看对应的文科转债：午盘前你就得进去，进去以后后面的脉冲是相当大的——从 108 冲到 118，脉冲了 10 个点。分时图上都显示不出来（涨 10 个点那一刻），但你隔这一下子，最起码就有 5 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="文科转债 108 冲 118，午盘后脉冲 10 个点" loading="lazy">
+  <p class="video-caption">📷 文科转债 108 冲 118，午盘后脉冲 10 个点<br><a href="video_source.mp4#t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>但如果你是通过中午研究一顿、才发现是文科，再去接——那一阶段最开始拉升的钱（文科园林拉的）你没有，午盘到开盘以后的那 5 个点你也没有，你的成本基本就在午盘后的山顶。这种消息它怎么能够持续？所以基本就是亏。</p>
+<p><strong>结论：这种真的不能午后再买。</strong></p>
+<h3 id="_12">俄乌冲突：军工转债</h3>
+<p>再举个更典型的例子。俄乌冲突是上午的事：上午说赫尔松那边被炮击、听到了炮击声、后面基辅拉响警报，到 10 点多快 11 点时，说全面战争开始了。那你说那个时候，午盘中这件事肯定要发酵，他们肯定要冲军工债。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_15.avif" alt="2 月 24 日俄乌冲突消息与军工转债" loading="lazy">
+  <p class="video-caption">📷 2 月 24 日俄乌冲突消息与军工转债<br><a href="video_source.mp4#t=795" target="_blank" rel="noopener">回到原视频 (00:13:15)</a></p>
+</div>
+
+<p>军工转债随便找，应急转债最好。只要你午盘隔进去，午盘后"啪"就脉冲到 8 个点——午盘前两个点，直接脉冲到 8 个点，6 个点就有了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_55.avif" alt="应急转债 2 月 24 日午盘后脉冲 8 个点" loading="lazy">
+  <p class="video-caption">📷 应急转债 2 月 24 日午盘后脉冲 8 个点<br><a href="video_source.mp4#t=835" target="_blank" rel="noopener">回到原视频 (00:13:55)</a></p>
+</div>
+
+<p>包括三交转债，2 月 23 日、24 日，午盘后的一个脉冲就直接涨了 3 个点，原来还是负的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="三交转债 2 月 24 日午盘后脉冲 3 个点" loading="lazy">
+  <p class="video-caption">📷 三交转债 2 月 24 日午盘后脉冲 3 个点<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<p><strong>所以这种你千万不能等到中午再研究，最起码在午盘前一定要想通、要进去。</strong></p>
+<h3 id="_13">为什么午盘前的钱是"确定的"</h3>
+<p>下午那些挂单的人，都会挂个高一块、高两块、高五毛去抢——他们觉得能高两元抢到就不错了，所以一般不担心出不去。<strong>但我们为什么不在午盘前就进去呢？</strong></p>
+<p>而且你看当天北方国际的正股，分时也是这样：一笔上去，其实还封死了半分钟，但在分时图上显示是"炸了"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_50.avif" alt="北方国际正股分时：一笔拉上涨停、分时显示炸板" loading="lazy">
+  <p class="video-caption">📷 北方国际正股分时：一笔拉上涨停、分时显示炸板<br><a href="video_source.mp4#t=890" target="_blank" rel="noopener">回到原视频 (00:14:50)</a></p>
+</div>
+
+<p>这跟当初文科园林的原理有什么区别呢？也是恒大债务处理，正股也是一个涨停，图上也是显示分时炸了，其实也封了半分钟，还是炸了。</p>
+<p>所以这种情况下，<strong>最好的是午盘前第一个阶段就能立马反应过来</strong>；反应不过来，那就赶紧看涨速榜。如果你断定这个消息午盘后真的会有非常多的人来抢，午盘前就进去——11 点哪怕 29 分 30 秒，先进一些。这样午盘后就砸他们的脉冲就可以了，比较安全。</p>
+<h3 id="_14">农业消息：华通转债</h3>
+<p>昨天还有一个农业消息，华通转债也是。11 点好像有一个农业的消息，它也是这样：午盘前大概在四五个点，然后开始抢了一下；下午开始冲，冲的也不是很多，就到九个点。但他后面又往上涨了 —— 这个你就别管了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="华通转债：午盘前 4–5 个点、午后冲到 9 个点" loading="lazy">
+  <p class="video-caption">📷 华通转债：午盘前 4–5 个点、午后冲到 9 个点<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<p>你只要 11 点、只要午盘前能进去，能赚一段稳定的钱就可以了。至于别的，这不是我们应该考虑的。</p>
+<p><strong>如果真的有某个午盘前的重大利好，不要去想着中午再研究了。</strong> 想套 T+0 的钱，就看看涨速榜算了，赚段稳定的钱；中午研究的话太晚了。</p>
+<h2 id="_15">六、午后脉冲的卖出纪律</h2>
+<p>午后脉冲如果你对它没啥把握，<strong>12 点 50 分你就挂砸</strong>，或者哪怕挂得更早一点也没事，你就砸出去。</p>
+<p>如果你相当有把握——就是说开盘以后还能涨 5 到 10 秒——那你再等；没有把握的话，就落在玩家就 OK。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_20.avif" alt="午后脉冲与回落：把握不足时 12:50 挂单卖出" loading="lazy">
+  <p class="video-caption">📷 午后脉冲与回落：把握不足时 12:50 挂单卖出<br><a href="video_source.mp4#t=1040" target="_blank" rel="noopener">回到原视频 (00:17:20)</a></p>
+</div>
+
+<p>因为午后的脉冲完了以后，很有可能是立马回落；所以午后你去追，在这个位置追的话，那是相当危险了。<strong>总之就是安全第一。</strong></p>
+<p>同时也不要看到什么"午盘前涨速榜快了"你就进——<strong>这个事件还是必须要有，中午会很多人讨论、并且去抢，这种才值得</strong>，它的利润也非常大。</p>
+<h3 id="90-10">90% 的利润来自 10% 的时间</h3>
+<p>股市大部分的利润，90% 的利润来自于 10% 的时间。就今天北方为例，就是 11 点 20 到下午 1 点；后面那些时间都是垃圾时间。</p>
+<p><strong>如果连这 10 分钟的这 12 个点都挣不到钱的话，那怎么能够指望在后面的绞肉机里面能够赚到钱？</strong> 一二阶段一个都反应不过来，在绞肉机里面亏钱的可能性就更大了，基本就是亏。</p>
+<h2 id="t1">七、股票 T+1：别想着靠跟风股套利</h2>
+<p>有同志问到股票上的问题，例子是天地在线。它跌停，然后打开了——这个时候它没有可转债，所以没法套利。如果有可转债的话，看到有一点点单子要撬就先进了，打开的那一刻转债肯定是秒涨四五个点。但它没有可转债，你就不能套利。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_15.avif" alt="天地在线跌停打开后的分时与日线" loading="lazy">
+  <p class="video-caption">📷 天地在线跌停打开后的分时与日线<br><a href="video_source.mp4#t=1095" target="_blank" rel="noopener">回到原视频 (00:18:15)</a></p>
+</div>
+
+<p>那能不能买正股套利？不行——你买它，它万一又跌停怎么办？那你今天又亏钱。<strong>股票是 T+1</strong>，T+1 你就得做"买了就涨的"，也别想着靠什么做 T 赚钱。</p>
+<p>它的跟风股是视觉中国。天地在线打开的时候，视觉中国也打开了，但是怎么样？天地在线稍微走弱，视觉中国就封死了。而天地在线最后都回封了——那你想它今天不得低开 5 个点吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_50.avif" alt="天地在线与跟风股视觉中国的联动" loading="lazy">
+  <p class="video-caption">📷 天地在线与跟风股视觉中国的联动<br><a href="video_source.mp4#t=1130" target="_blank" rel="noopener">回到原视频 (00:18:50)</a></p>
+</div>
+
+<p>所以不要想着靠什么股票去套利，什么跌停板打开，那个不靠谱：股票跟股票的相关性那么弱，而且 T+1 本身相关性就弱，你买了就得隔天，本身它隔天就得低开。</p>
+<p><strong>如果你有信心，就直接买这只股；不要想着去买另外的跟风股。</strong> 如果你对这只股票没有信心，那它既然最后还会回封，它的跟风股只会更弱。这样的例子还有很多，不再举了。</p>
+<h2 id="_16">八、看封单必须先看价格</h2>
+<p>还有同志问：恩捷为什么十几万手封单就有这么大的影响？</p>
+<p><strong>答案：它的价格贵。</strong> 它是 140 元的价格——140 元是不是顶 3 块钱的股票？接近 50 倍。也就是说，它相当于 3 元的股票有 1000 万手封单，这个大不大？相当大了。金额上看也有 30 个亿，同样相当大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_45.avif" alt="恩捷股份日线与盘口：140 元高价股" loading="lazy">
+  <p class="video-caption">📷 恩捷股份日线与盘口：140 元高价股<br><a href="video_source.mp4#t=1185" target="_blank" rel="noopener">回到原视频 (00:19:45)</a></p>
+</div>
+
+<p>再看它的成交：平时一天下来成交才 7 万手，而今天的封单就达到了 22 万手，还算是不小的。当然这种也很少见，一般高价股这么低的成交很少，所以这个比较例外。</p>
+<p><strong>所以看封单一定要看价格。</strong></p>
+<h2 id="_17">本讲纪律小结</h2>
+<ol>
+<li><strong>下午的亏钱效应上午就能看出来</strong>——龙头一字跌停、指数红而个股绿，就是信号；极弱月份是 1、4、7、10 月底。</li>
+<li><strong>别靠分时做 T</strong>，靠结构判断做 T：上午先踢、尾盘接回。</li>
+<li><strong>利好要在午盘前想通并进场</strong>：11 点哪怕 29 分 30 秒先进一些，午盘后砸别人的脉冲。</li>
+<li><strong>找不到转债就看涨速榜</strong>（同花顺可转债指数 → 涨速榜 / 手机涨速宝），不要自己硬想。</li>
+<li><strong>一阶段是午盘前的钱，二阶段是午盘后脉冲的钱</strong>；两个都吃不到，成本就在山顶。</li>
+<li><strong>午后脉冲没把握就 12:50 挂砸</strong>，有把握才等开盘后 5–10 秒；安全第一。</li>
+<li><strong>股票 T+1 不能套利</strong>，更不能买跟风股。</li>
+<li><strong>看封单先看股价</strong>，高价股的小手数等于低价股的巨量封单。</li>
+</ol>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

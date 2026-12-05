@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>106 ETF方向、概念与债</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="106-etf">106 ETF方向、概念与债</h1>
+<blockquote>
+<p>视频时长: 1:43:19
+视频来源: B站ID股桃零基础秒杀股市（2022年10月课，行情案例截至2023年1月）
+课程主题: ETF投资方向（行业/窄基/宽基）、概念逻辑与短线术、可转债跨级别法则、重组落地与ST渡劫
+说明: 本电子书忠实转述课程内容，仅为课程笔记整理，不构成任何投资建议</p>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#_2">一、投资的三个方向：行业、概念、可转债</a></li>
+<li><a href="#a80">二、行业：A股80万亿市值的结构</a></li>
+<li><a href="#_3">三、行业走势：同涨同跌与业绩增速</a></li>
+<li><a href="#etf50300">四、宽基ETF：上证50、创业板与沪深300</a></li>
+<li><a href="#etf_1">五、实战题：先定方向再选ETF</a></li>
+<li><a href="#_10">六、概念：第二条投资线</a></li>
+<li><a href="#_13">七、短线概念术：身位、补涨与卡位</a></li>
+<li><a href="#_18">八、可转债：从属正股的绝对法则</a></li>
+<li><a href="#_24">九、重组落地与业绩预增：不研究的独立走势</a></li>
+<li><a href="#_28">十、高位利好与低位利空</a></li>
+<li><a href="#st">十一、ST渡劫与课程收尾</a></li>
+</ol>
+<h2 id="_2">一、投资的三个方向：行业、概念、可转债</h2>
+<p>应学员要求，本节课把ETF的分类系统讲一遍。课程开篇先给出方法论：投资应该把全部可选方向先列出来，再互相比一比，最后选出最优的那个，而不是孤立地只盯着一个标的。</p>
+<p>投资主要有两个方向，另加一个补充方向：</p>
+<ul>
+<li><strong>行业（大票）</strong>：由行业里前几名的大股票决定，客观存在、不会消失、不受小票影响。在某个行业大票上亏的钱，还有可能从同样一批大票上赚回来。</li>
+<li><strong>概念（小票）</strong>：由新闻事件凭空产生，一直在变、也会消失，基本涉及小票。概念预期一旦结束，这个概念就过期消失，亏的钱只能等下一个新概念（不同的股票）才可能转回来。</li>
+<li><strong>可转债</strong>：也算一个投资方向，后面单独展开。</li>
+</ul>
+<p>先回顾上一节课讲过的数字概念。新闻是有时效性的：东数西算是2022年2月的概念，炒了半个月一个月就过气了，概念本该消失，只是同花顺把板块留了下来；再往前的人工智能、人脸识别、智慧城市，都是不知多少年前的过气概念；信创是2022年10月的，近一点但也不是最近的；最近的是数字经济——12月份出了个文件，说数字经济未来要占GDP多少，吹了一下才炒起来。随便拉一只计算机的股都挂着一堆概念，但里面大部分都过气了；随便拉一只河北的股票都带雄安新区概念，也是过气概念。当下炒的肯定是数字经济，能叠一个国资云（国资背景）的还算不错，其余华为概念、智能交通这类叠加没什么用。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_10.avif" alt="英飞拓：数字经济概念的灵魂龙头（上节课案例回顾）" loading="lazy">
+  <p class="video-caption">📷 英飞拓：数字经济概念的灵魂龙头（上节课案例回顾）<br><a href="video_source.mp4#t=130" target="_blank" rel="noopener">回到原视频 (00:02:10)</a></p>
+</div>
+
+<h2 id="a80">二、行业：A股80万亿市值的结构</h2>
+<h3 id="37">传统行业37万亿：老蓝筹的三块</h3>
+<p>A股总市值约80万亿。其中<strong>传统行业（=老蓝筹=核心资产=超级品牌）约37万亿</strong>，分三块，大势相同、只是涨多涨少：</p>
+<ul>
+<li><strong>金融20万亿</strong>：银行+保险+证券+地产。银行=招商银行+四大行占90%市值；保险=平安、人寿、太保占90%以上；证券=中信、东财、建投等前几名占90%；房地产=万科、保利等前几名占90%。</li>
+<li><strong>消费10万亿</strong>：酒+家电占90%，茅台和五粮液两只就占35%。</li>
+<li><strong>医药7万亿</strong>：恒瑞、药明康德、迈瑞医疗、联影、爱尔眼科+CRO（大医药研发公司）占90%。</li>
+</ul>
+<p>课程强调：<strong>行业的价值，就是占行业90%市值的前几公司的业绩增速、成长性</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_10.avif" alt="课件：A股80万亿市值与传统行业37万亿的结构" loading="lazy">
+  <p class="video-caption">📷 课件：A股80万亿市值与传统行业37万亿的结构<br><a href="video_source.mp4#t=430" target="_blank" rel="noopener">回到原视频 (00:07:10)</a></p>
+</div>
+
+<h3 id="etf">六个行业指数与对应ETF</h3>
+<p>涉及6个行业指数和ETF（中证金融/金融ETF忽略）。ETF跟踪行业指数，等于买行业前几的大票，这类行业指数也叫窄指数（窄基）：</p>
+<table>
+<thead>
+<tr>
+<th>行业指数</th>
+<th>ETF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中证银行</td>
+<td>银行ETF</td>
+</tr>
+<tr>
+<td>证券公司</td>
+<td>证券ETF</td>
+</tr>
+<tr>
+<td>保险主题</td>
+<td>保险主题LOF</td>
+</tr>
+<tr>
+<td>国证地产</td>
+<td>房地产ETF</td>
+</tr>
+</tbody>
+</table>
+<p>另有中证消费（消费ETF、酒ETF，业绩增速10%+）和中证医药/300医药（医药ETF，业绩增速10%+）。</p>
+<h2 id="_3">三、行业走势：同涨同跌与业绩增速</h2>
+<h3 id="_4">消费与医药：业绩增速决定长期走势</h3>
+<p>把中证消费指数叠加300医药对比：消费板块一直往上走，而医药在2021年初见顶，医药ETF指数从约20300点一路跌到9100点左右，之后反弹到12000一带。消费、医药的业绩增速有10%以上，所以长期往上走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="中证消费叠加300医药：走势对比" loading="lazy">
+  <p class="video-caption">📷 中证消费叠加300医药：走势对比<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="_5">金融四指数：高度重合的"大盘走势"</h3>
+<p>把中证银行、保险主题叠上证券公司、国证地产四个指数：高度重合、同涨同跌，基本就是传统行业的大盘走势。金融的业绩增速不行，所以长期横盘震荡。</p>
+<p>再把中国平安叠加招商银行：走势高度重合；把贵州茅台也叠进来，大体走势也一样——这就是老蓝筹（机构票、基金票）的同质性。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="金融四个行业指数叠加：同涨同跌" loading="lazy">
+  <p class="video-caption">📷 金融四个行业指数叠加：同涨同跌<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_45.avif" alt="平安、招商银行与茅台叠加：老蓝筹抱团同走势" loading="lazy">
+  <p class="video-caption">📷 平安、招商银行与茅台叠加：老蓝筹抱团同走势<br><a href="video_source.mp4#t=825" target="_blank" rel="noopener">回到原视频 (00:13:45)</a></p>
+</div>
+
+<h3 id="_6">医药与证券对比</h3>
+<p>医药指数叠上证券公司：证券走势"太水了"长期趴着，医药跌透了又有反弹。基民加仓是给A股提供流动性的，新股发行是抽血的；医药板块业绩总账还可以，是三季报里唯一出现业绩正反馈的方向。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_10.avif" alt="医药与证券走势对比" loading="lazy">
+  <p class="video-caption">📷 医药与证券走势对比<br><a href="video_source.mp4#t=970" target="_blank" rel="noopener">回到原视频 (00:16:10)</a></p>
+</div>
+
+<h3 id="_7">新能源：大一统方向</h3>
+<p>新能源车指数、光伏产业指数、新能源指数、汽车指数叠加对比：走势基本一模一样，高度重合。成分都是大盘股：宁德时代、比亚迪（电池），阳光电源、隆基绿能（光伏），亿纬锂能、天齐锂业、赣锋锂业（锂），天赐材料、德方纳米、恩捷股份、星源材质、科达利、中伟股份、天华超净……新能源本身就是"大一统"，概念和行业指数傻傻分不清（光伏设备、新能源车），小盘股高度重合，不用全看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_15.avif" alt="新能源车、光伏与汽车指数叠加：高度重合的大一统" loading="lazy">
+  <p class="video-caption">📷 新能源车、光伏与汽车指数叠加：高度重合的大一统<br><a href="video_source.mp4#t=1395" target="_blank" rel="noopener">回到原视频 (00:23:15)</a></p>
+</div>
+
+<h3 id="_8">科技与周期：一般不投</h3>
+<p>科技类（计算机、传媒、半导体、通信、苹果链/消费电子）有对应ETF：通信ETF、半导体ETF、消费电子ETF、计算机ETF、传媒ETF、游戏动漫ETF——叠加起来走势都差不多、涨幅有限。周期类（煤炭、钢铁、石油、港口、农业、军工）走独立走势，看的是产品价格；养殖ETF（猪周期）、豆粕ETF是独立品种。这些方向一般不投。普通投资者的操作策略就是定投宽指基金。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_15.avif" alt="通信ETF与半导体ETF叠加：科技方向走势平庸" loading="lazy">
+  <p class="video-caption">📷 通信ETF与半导体ETF叠加：科技方向走势平庸<br><a href="video_source.mp4#t=1515" target="_blank" rel="noopener">回到原视频 (00:25:15)</a></p>
+</div>
+
+<h2 id="etf50300">四、宽基ETF：上证50、创业板与沪深300</h2>
+<h3 id="_9">窄基与宽基清单</h3>
+<ul>
+<li><strong>窄基（纯行业基金）</strong>：消费ETF、医药ETF、新能源ETF、光伏ETF。</li>
+<li><strong>宽基</strong>：上证50ETF、创业板ETF、中证500ETF、沪深300ETF、上证指数ETF、深证指数ETF。</li>
+<li><strong>传统行业</strong>：消费ETF、医药ETF、上证50ETF；<strong>新能源</strong>：新能源ETF、光伏ETF、创业板ETF、中证500ETF；<strong>两个综合</strong>：沪深300ETF、上证指数ETF、深证指数ETF。</li>
+</ul>
+<p>ETF方向主要就这两个：传统行业与新能源。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="课件：窄基与宽基ETF清单" loading="lazy">
+  <p class="video-caption">📷 课件：窄基与宽基ETF清单<br><a href="video_source.mp4#t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<h3 id="50">创业板≈新能源，上证50≈老蓝筹</h3>
+<p>创业板指数叠加中能车ETF高度重合，所以创业板就是新能源方向；上证50成分是老蓝筹，约等于消费方向。创业板和科创50走势没啥差别，再叠中证500、中证1000也类似。把创业板叠上证50：2021年出现交叉——那一年新能源涨、老蓝筹跌，谁领涨投谁的方向就选谁。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_30.avif" alt="创业板指数叠加新能源车ETF：高度重合" loading="lazy">
+  <p class="video-caption">📷 创业板指数叠加新能源车ETF：高度重合<br><a href="video_source.mp4#t=1890" target="_blank" rel="noopener">回到原视频 (00:31:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_30.avif" alt="创业板、科创50与中证500对比" loading="lazy">
+  <p class="video-caption">📷 创业板、科创50与中证500对比<br><a href="video_source.mp4#t=1950" target="_blank" rel="noopener">回到原视频 (00:32:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_15.avif" alt="创业板与上证50叠加：2021年的交叉" loading="lazy">
+  <p class="video-caption">📷 创业板与上证50叠加：2021年的交叉<br><a href="video_source.mp4#t=1995" target="_blank" rel="noopener">回到原视频 (00:33:15)</a></p>
+</div>
+
+<h3 id="300">沪深300与深证成指：综合方向</h3>
+<p>沪深300走势居中：一半传统行业（约37万亿）、一半新能源（约35万亿），买上证指数ETF相当于一半资金买传统行业、一半买新能源。沪深300ETF最适合"躺平"（不用选方向）。几个宽指的历史大位要背下来：上证50从4100跌到过2200；创业板3500跌到2100；沪深300从6000下到3500一带。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_30.avif" alt="沪深300与深证成指：两个综合方向" loading="lazy">
+  <p class="video-caption">📷 沪深300与深证成指：两个综合方向<br><a href="video_source.mp4#t=2130" target="_blank" rel="noopener">回到原视频 (00:35:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_39_45.avif" alt="宽指历史大位：上证50、创业板、沪深300的顶底" loading="lazy">
+  <p class="video-caption">📷 宽指历史大位：上证50、创业板、沪深300的顶底<br><a href="video_source.mp4#t=2385" target="_blank" rel="noopener">回到原视频 (00:39:45)</a></p>
+</div>
+
+<h2 id="etf_1">五、实战题：先定方向再选ETF</h2>
+<p>课件给了一道选择题：<strong>锂矿价格一直下跌，上证指数跌回3030点，你未来看好A股、基民加仓、上证重回3300点，可投哪个ETF？</strong></p>
+<p>答题思路是先定方向：锂矿价格一直下跌，直接排除新能源方向（宁德时代、比亚迪、阳光电源、光伏、汽车整车都会跌），银行中字头护盘。<strong>可投方向：传统行业为最优，两个综合为次</strong>——即消费ETF、医药ETF、上证50ETF，目标空间20%。指数从3030到3300约10%的收益概率，加上ETF的净值波动，够一轮操作。ETF就这么多方向，先列出来、比一比、选最优。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_40_30.avif" alt="课件：ETF实战选择题与答案" loading="lazy">
+  <p class="video-caption">📷 课件：ETF实战选择题与答案<br><a href="video_source.mp4#t=2430" target="_blank" rel="noopener">回到原视频 (00:40:30)</a></p>
+</div>
+
+<h2 id="_10">六、概念：第二条投资线</h2>
+<p>课间回答了学员提问（当下的行情算什么"牛"、超短选手如何看盘面、如"北京炒家"这类选手抄老蓝筹被套十几个点的经历等），随后进入概念部分。</p>
+<h3 id="_11">赚指数不赚钱：题材和指数不是一条线</h3>
+<p>指数涨而账户没赚钱，说明做的是概念短线——不买行业大票、不买行业ETF、也不买宽基ETF，买的是题材股。以岭药业就是典型：9月香港放开以后它开始涨，而那时上证指数还处于极大的下跌段；贵州茅台一直下跌时，以岭在上涨。11月指数到底，题材还在涨，两边共振上行。等放开之后发现以岭治不了新冠，以岭开始一直跌，而茅台还在往上涨。有人腰斩位置抄底以岭，指数涨了，手里的以岭还在跌——题材概念和指数，从来不是一条线。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_47_00.avif" alt="以岭药业与贵州茅台叠加：题材与指数两条线" loading="lazy">
+  <p class="video-caption">📷 以岭药业与贵州茅台叠加：题材与指数两条线<br><a href="video_source.mp4#t=2820" target="_blank" rel="noopener">回到原视频 (00:47:00)</a></p>
+</div>
+
+<h3 id="_12">概念的分类</h3>
+<p>概念同样分方向：<strong>消费医药行业的概念</strong>（金融那边一般不出概念）、<strong>新能源行业的概念</strong>、<strong>数字行业的概念</strong>（数字市值太小，考虑指数时不看它，但概念层面必须考虑）、<strong>事件的概念</strong>（例如要开某个大会，或者谁要借壳——注意是"要借壳"的朦胧期。西凤酒要上市、要借谁？这种朦胧美是可以炒的；一旦借壳落地，就别看了）。</p>
+<p>当下的格局：新冠药概念已死（新冠都快结束了）；大消费复苏概念，西安饮食灵魂领衔；数字概念，英飞拓灵魂领衔（数字经济）。这两个都已经很高了，资金肯定往新能源行业的概念去吹——吹出了电机概念，通达动力领衔。上周讲的时候它还是二板，现在已经翻倍。<strong>资金永远往阻力最小的地方走</strong>：通达动力相对于西安饮食、英飞拓五六倍的高度，明显偏低，所以资金选它。如果三条概念线都涨高了，就不好炒了，只能来回轮动，很难赚钱——要么出新概念，要么老概念退潮、跌透、出清。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_49_33.avif" alt="课件：概念分类与当下三条概念线" loading="lazy">
+  <p class="video-caption">📷 课件：概念分类与当下三条概念线<br><a href="video_source.mp4#t=2973" target="_blank" rel="noopener">回到原视频 (00:49:33)</a></p>
+</div>
+
+<h2 id="_13">七、短线概念术：身位、补涨与卡位</h2>
+<h3 id="_14">涨停时间与身位</h3>
+<p>涨跌幅10%的限制下，<strong>涨停时间就是身位</strong>：日内自然涨停最早的股是日内龙一；一字板不算自然涨停（9:25的一字直接排除在比较之外）；跟风股可以用"比自然涨停早晚"做参照。概念持续性一般4-5天会出现分歧。案例：2023年1月，电机概念由比亚迪电机消息引爆，通达动力一字涨停（叠加利好发酵）；众业达9:31:36才涨停，身位已在15名开外；英联股份9:49:45，更靠后。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_57_10.avif" alt="涨停时间与身位：众业达、通达动力案例" loading="lazy">
+  <p class="video-caption">📷 涨停时间与身位：众业达、通达动力案例<br><a href="video_source.mp4#t=3430" target="_blank" rel="noopener">回到原视频 (00:57:10)</a></p>
+</div>
+
+<h3 id="_15">补涨股：灵魂龙头与跟风</h3>
+<p>灵魂龙头涨出高度后会出现补涨股。西安饮食是本轮大消费复苏的灵魂（五六倍高度）；全聚德12月21日的板属于补涨性质。而到了指数上涨阶段，这些大消费复苏的补涨股反而天天跌：人人乐、中兴商业（二板强度接近10%、五板被监管）、麦趣尔都是这一类——指数涨、补涨股跌，因为资金从高位概念撤出。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_01_55.avif" alt="补涨股案例：全聚德" loading="lazy">
+  <p class="video-caption">📷 补涨股案例：全聚德<br><a href="video_source.mp4#t=3715" target="_blank" rel="noopener">回到原视频 (01:01:55)</a></p>
+</div>
+
+<h3 id="_16">卡位：争谁最先涨停</h3>
+<p>课件整理的卡位法则：</p>
+<ol>
+<li>同板块股票活跃是好事，代表资金愿意参与这个板块。</li>
+<li>卡位=争谁日内最先涨停。昨天后涨停的跟风股今天先涨停，今日就由它当日内龙一领涨板块（例：A昨天10点涨停、今天9:50涨停；B昨天9:50涨停、今天10点涨停——A完成卡位）。</li>
+<li>卡位龙一般指前排几只跟风股卡位龙一，而不是高位出现的低位首板补涨股。</li>
+<li>龙1开板分歧时，前排跟风股可能先涨停完成卡位，接替老龙一的"灵魂地位"。经典案例：浙江建投接替保利联合、中通客车接替索菱股份。此时龙一板位可能七八板、跟风只有三四板，板位不同，这种叫卡位更合适。</li>
+<li>异动新规以后，资金选股谨慎、逻辑较正，卡位基本没再出现：西安饮食、以岭药业、英飞拓、安奈儿这样的灵魂龙头，无人能撼动。</li>
+<li>小技巧：3只股、不同板块、同为三板，看谁能晋级四板打开高度——这是竞争/PK关系（"看自己"）。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_05_12.avif" alt="课件：卡位龙法则（浙江建投、中通客车案例）" loading="lazy">
+  <p class="video-caption">📷 课件：卡位龙法则（浙江建投、中通客车案例）<br><a href="video_source.mp4#t=3912" target="_blank" rel="noopener">回到原视频 (01:05:12)</a></p>
+</div>
+
+<h3 id="_17">集合竞价只有两种方向</h3>
+<p>9:20到9:25往上抢的，股价一直上升；9:20到9:25往下砸的，股价一直下降——只有这两种方向。</p>
+<h2 id="_18">八、可转债：从属正股的绝对法则</h2>
+<h3 id="_19">先看市值：跨级别带不动大盘股</h3>
+<p>自然涨停的日内龙一，第二天能开一字，这就是跨级别，跨级别的力量可以带跟风股的竞价往上走，保证跟风股的转债不低开。但要注意市值：自然涨停第一个市值只有20亿，而跟风涨停的股是200亿、800亿的大盘子，肯定开不出一字，隔夜它的转债不可能，盘中也带不动——20亿的股带不动200亿、800亿的股。所以炒股一定要看同花顺里的市值。课程举例：东方盛虹市值约1000亿（现价14.69元，市值971亿）——"有同志问我东方盛虹的债能不能隔夜，我说你想啥呢，1000亿市值的债你隔他干啥"；太极股份约200亿（涨停34.08元，市值201.7亿，太极转债171.394元、溢价率10.74%）也太大，这类大市值债不做。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_09_00.avif" alt="大市值债不做：东方盛虹与太极股份" loading="lazy">
+  <p class="video-caption">📷 大市值债不做：东方盛虹与太极股份<br><a href="video_source.mp4#t=4140" target="_blank" rel="noopener">回到原视频 (01:09:00)</a></p>
+</div>
+
+<h3 id="20">三次新规：从"妖债"到±20%</h3>
+<p>可转债历史上有三次新规，讲师都经历过。2022年8月之前，转债单日最高还能涨57%——佳力转债就有两天情况完全相同（正股下一天都能开一字板），那时虽已两次新规、加了两个停牌，也没挡住它涨到57%。2022年五六月份妖债很过分：每天涨，从100元很快涨到400元，单日能涨48个点。2022年8月新规之后：涨跌幅最高只能20%，停牌全部取消，集合竞价的花样也没了，"没那么多花花道了"。过去转债有很多技巧（一次临停前怎么样、二次临停后怎么样、集合竞价第一次、第二次怎么样），新规后全部作废。有些人四五月份看着转债火、去拜师学艺花了很多钱，结果新规一出全白学；淘股吧里玩转债的后辈有做到百万级的，新规后比较绝望。而讲师本人在转债一代新规之前两年就开始做了——债的本质没变，变的只是规则。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_10_00.avif" alt="佳力转债：2022年8月新规前的单日涨幅" loading="lazy">
+  <p class="video-caption">📷 佳力转债：2022年8月新规前的单日涨幅<br><a href="video_source.mp4#t=4200" target="_blank" rel="noopener">回到原视频 (01:10:00)</a></p>
+</div>
+
+<h3 id="_20">债的本质：完全从属正股</h3>
+<p>债和板块内的两只股不同：两只股只是板块内的相关关系，相关性很弱；而可转债完全从属于正股（它可以转换成股票）。所以只要正股的K线能跨级别，债就OK，能产生第二天竞价9:20-9:25的抢竞价：①一字跌停能打开；②自然涨停能跨到一字涨停。例如正股今天一字跌停、明天能打开，那今天尾盘隔夜它的债，下一天就会有强竞价的高开。</p>
+<p>新规后债遵循绝对的法则：<strong>债的今天已经预测了明天，只有跨级别，明天竞价才会抢</strong>。</p>
+<h3 id="k">正股K线的三种情况</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_13_30.avif" alt="课件：转债跨级别绝对法则" loading="lazy">
+  <p class="video-caption">📷 课件：转债跨级别绝对法则<br><a href="video_source.mp4#t=4410" target="_blank" rel="noopener">回到原视频 (01:13:30)</a></p>
+</div>
+
+<p>课件原文整理：</p>
+<ul>
+<li><strong>正股一字涨停</strong>：明天只需维持同级别（同强度）的一字，债能高开5%（因为买不到正股）；维持不了，债日内就从15%跳到8%，明天低开-5%~-10%。</li>
+<li><strong>正股一字跌停</strong>：明天必须打开一字跌停。这时可以隔自己的债，或者好小弟的债（被他一字带自然跌停的），吃高开——同样是跨级别产生的力量。</li>
+<li><strong>正股自然涨停的债</strong>：日内做两波。</li>
+<li><strong>日内第一波</strong>：越早进越好，涨停前进，吃的是正股涨停那一刻转债的冲动交易脉冲，吃到就先砸出来。</li>
+<li><strong>日内第二波</strong>：看准明天满足其一，可再接回来吃，转债日内可拉20%：①他自己能开一字→明天债高开8%；②第一个自然涨停的大哥能跨一字→明天债不低开（小几十万封单可跨下一天百万级封单→明天债不低开）。</li>
+<li><strong>隔夜判断</strong>：他自己能开一字→隔夜吃8%；靠大哥跨级别带→不隔夜（隔夜也就能不低开、高开0.5%上下，没啥肉）。</li>
+</ul>
+<h3 id="13">案例：佳力转债（1月3日，数字经济）</h3>
+<p>1月3日数字经济板块爆发：安妮股份开一字带的板块，佳力图是自然涨停最早的股（9:32涨停，缩量板缩得很厉害，后排助攻四五十只）。佳力图自己能开一字，所以佳力转债日内拉了20%，第二天高开8%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_18_00.avif" alt="佳力转债：1月3日数字经济案例" loading="lazy">
+  <p class="video-caption">📷 佳力转债：1月3日数字经济案例<br><a href="video_source.mp4#t=4680" target="_blank" rel="noopener">回到原视频 (01:18:00)</a></p>
+</div>
+
+<h3 id="14pet">案例：英联转债（1月4日，PET铜箔）</h3>
+<p>英联股份2023年1月4日PET铜箔概念：前一天自然涨停，次日开了一字（晚上添加了PET铜箔概念）。因为它跨级别、可以抢竞价，英联转债抢了个很牛的高开七八个点——前一天已经涨了很多，第二天还能高开。如果他自己开不了一字、跨不了级别：作为板块第一个涨停的都开不出一字，涨了以后就跳水，隔夜还得低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_20_00.avif" alt="英联股份与英联转债：跨级别抢竞价" loading="lazy">
+  <p class="video-caption">📷 英联股份与英联转债：跨级别抢竞价<br><a href="video_source.mp4#t=4800" target="_blank" rel="noopener">回到原视频 (01:20:00)</a></p>
+</div>
+
+<h3 id="1212">案例：盘龙转债（12月12日，大哥带）</h3>
+<p>特一药业是11月14日的例子；盘龙药业12月12日：正常涨停、太后排，下一天肯定开不了一字。但他的大哥新华制药是秒板，而且港股涨了四五十个点，很明显下一天要开一字。所以盘龙转债因为有大哥带，竞价不低开、还高开了1个点，日内拉了个小20。自己开不了一字时，就看比他涨停早的自然涨停第一个能不能跨级别开一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_22_00.avif" alt="盘龙药业与新华制药：大哥跨级别带转债" loading="lazy">
+  <p class="video-caption">📷 盘龙药业与新华制药：大哥跨级别带转债<br><a href="video_source.mp4#t=4920" target="_blank" rel="noopener">回到原视频 (01:22:00)</a></p>
+</div>
+
+<h3 id="_21">板块爆发看债：三种情况</h3>
+<p>新板块爆发一堆股时看债，盘子都是小盘。涨停时间分层：9:15开一字的、9:30涨停的、9:40涨停的、9:50涨停的、10点涨停的（后面还有20只不列）：</p>
+<ol>
+<li><strong>9:15开一字涨停的有债</strong>：他必须下一天开一字，转债日内可20%，下一天竞价高开5%。</li>
+<li><strong>9:30涨停的有债</strong>：他是日内自然涨停最早的股（日内涨停第二个，因为前面还有一字）。如果他自己可以开一字，日内可20%，第二天高开8%——佳力图（转债103元）就是1月3日的例子。</li>
+<li><strong>10点涨停的有债</strong>：是自然涨停第4名、日内涨停第5个。(1)他如果自己可以开一字，日内可20%，第二天高开8%；(2)9:30涨停的自然涨停龙1可以跨级别，则日内可拉20%，第二天可不低开——今飞凯达（转债106元）就是市场资金预判错误的例子。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_24_00.avif" alt="课件：板块爆发看债的三种情况" loading="lazy">
+  <p class="video-caption">📷 课件：板块爆发看债的三种情况<br><a href="video_source.mp4#t=5040" target="_blank" rel="noopener">回到原视频 (01:24:00)</a></p>
+</div>
+
+<h3 id="_22">今飞凯达复盘：资金预判错误</h3>
+<p>今飞凯达1月6日9:46:48才涨停，身位15名开外，封单挺大（是好事），但身位太靠后、自己开一字很难。他前面那一天有十几个涨停：通达动力1月6日开的是一字，通达电气也是接近一字（秒板），众业达也是秒板。资金觉得前排这么多股总得有一个开一字、能跨级别带今飞不低开，所以今飞转债那一天拉了20个点。结果周一开出来：众业达才高开5个点，联泓新科也就高开了六七个点——<strong>没有一个跨级别的</strong>。今飞转债直接低开了3个点，拉红给了走的机会，后面又跳水。这次属于资金都看错了：他们觉得前排20多个助攻总有一个能跨，结果一个也没有。今飞这次以后，没人再信新能源赛道的溢价了——通达动力自己才五六万手封单（资金本来赌它能开百万级封单，而且新能源那天冲高后又跳水了）。</p>
+<p>同花顺涨停聚焦（涨停强度里的首次涨停时间排序）里1月6日那页：通达动力09:25一字、联泓新科09:30秒板、通达电气09:30:03秒板、东方盛虹09:31、众业达09:31:36、鑫铂股份、钧达股份、鹿山新材、清源股份、爱旭股份、茂化实华、鼎际得、芯能科技、同兴环保、今飞凯达09:46:48（15名开外）、东旭蓝天、英联股份09:49:45。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_27_00.avif" alt="同花顺涨停聚焦：1月6日首次涨停时间排序" loading="lazy">
+  <p class="video-caption">📷 同花顺涨停聚焦：1月6日首次涨停时间排序<br><a href="video_source.mp4#t=5220" target="_blank" rel="noopener">回到原视频 (01:27:00)</a></p>
+</div>
+
+<h3 id="_23">华丰股份与华体转债</h3>
+<p>今飞这次以后影响到后面的华丰股份：他一涨停，大家根本不信他能跨级别，事实上他真开不出、搞了个低开，华丰转债一开始拉升了十几个点后面直接跳水——后排只有一两个跟风小弟的转债，谁愿意买，无非情绪好的时候顶一下。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_28_45.avif" alt="华丰股份：低开与转债跳水" loading="lazy">
+  <p class="video-caption">📷 华丰股份：低开与转债跳水<br><a href="video_source.mp4#t=5325" target="_blank" rel="noopener">回到原视频 (01:28:45)</a></p>
+</div>
+
+<p>跨不了级别就得跳水、就得低开，现在转债遵循绝对的法则，法则是铁的，不遵循必死。过去玩转债玩得不错的，现在死得很惨，就是没适应。对比华体科技：7月22日涨停、早盘涨停比较猛，下一天肯定开不了一字，但过去华体转债可以一下子冲到20——过去只要正股一涨停你买转债，就比较好赚钱。现在不行：佳力转债一开始就涨三四个点（也可能自己溢价率高，资金不动），资金都是等着看准了"明天能开一字"，才开始慢慢拉，慢慢拉到20。所以现在做转债，看得准的人反而有更好的进场机会——日内是大肉，隔夜也是大肉；过去是抢单，现在给你机会进场。</p>
+<p>新规后转债变得很简单，技巧只剩两个：①<strong>涨停前做轮动</strong>——板块你觉得能涨，进它的债，套个10%左右的利，能涨停最好（涨停那一刻还有冲动交易脉冲，吃掉先砸出来）；②<strong>涨停后做二波</strong>——取决于前面讲的两个条件。隔夜必须他自己能开一字；靠大哥带的只能不低开，不要隔。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_30_15.avif" alt="华体转债：过去秒冲20与现在慢慢拉" loading="lazy">
+  <p class="video-caption">📷 华体转债：过去秒冲20与现在慢慢拉<br><a href="video_source.mp4#t=5415" target="_blank" rel="noopener">回到原视频 (01:30:15)</a></p>
+</div>
+
+<h2 id="_24">九、重组落地与业绩预增：不研究的独立走势</h2>
+<p>课件要点：重组借壳落地后的涨跌，一般没必要研究——独立难猜。重组落地类似于新股上市：股份发生了变化，不管好消息坏消息都不要接，因为它已经落地了；真有本事就在重组前拿货（那得搞内幕）。它和板块内其余股也没有关系。冷门板块业绩预增的一字涨停，同样没必要研究；传统情绪周期=最高板的变化，统计最高板时要把重组借壳落地的一字涨停和业绩预增的一字涨停剔除——那是内幕哥才知道的事。7月异动新规以后断板变多，对概念的提早预判、轮动必须从全局出发。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_32_31.avif" alt="课件：重组落地与业绩预增的注意事项" loading="lazy">
+  <p class="video-caption">📷 课件：重组落地与业绩预增的注意事项<br><a href="video_source.mp4#t=5551" target="_blank" rel="noopener">回到原视频 (01:32:31)</a></p>
+</div>
+
+<h3 id="_25">格力地产：复牌后的独立走势</h3>
+<p>一个格力地产突然就重组了，没有人知道，谁停牌前买到是运气好。复牌后接的人"死了老惨了"：开板后下一天割肉20个点就没了，走着走着又往下走。K线形态：停牌前约6.5元，12月初复牌直接一字涨停7.16元，连续一字板封到13.89元，开板放巨量后回落到10.4元一带——一字板期间买不进，开板放巨量接货的人被套。有同志问"它复牌了，能不能买个同板块的股"——没有关系，人家重组是人家自己股份变了，人家走独立走势，关其余兄弟什么事。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_33_00.avif" alt="格力地产：重组复牌后的独立走势" loading="lazy">
+  <p class="video-caption">📷 格力地产：重组复牌后的独立走势<br><a href="video_source.mp4#t=5580" target="_blank" rel="noopener">回到原视频 (01:33:00)</a></p>
+</div>
+
+<h3 id="_26">重组失败：一字跌停的飞刀</h3>
+<p>重组失败跌得更狠：东方集团重组后来跟他没关系了，跌了四个一字跌停，去接（掏）的人还不是亏——预期一点都没有了；跌得特别多了才可能稍微企稳，一开始就接这个飞刀肯定死。汇通能源10月份3个一字跌停，掏第四个的照样被埋。有同志说军工重组，领益智造早盘秒板——你根本反应不过来。成飞重组消息出来时有人说成飞集成可以关注，最后成飞集成不光没涨，还跌了两个一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_34_05.avif" alt="东方集团：重组失败连续一字跌停" loading="lazy">
+  <p class="video-caption">📷 东方集团：重组失败连续一字跌停<br><a href="video_source.mp4#t=5645" target="_blank" rel="noopener">回到原视频 (01:34:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_34_53.avif" alt="领益智造：军工重组传闻的秒板" loading="lazy">
+  <p class="video-caption">📷 领益智造：军工重组传闻的秒板<br><a href="video_source.mp4#t=5693" target="_blank" rel="noopener">回到原视频 (01:34:53)</a></p>
+</div>
+
+<h3 id="_27">业绩预增的一字板：没有表演价值</h3>
+<p>电子城业绩预增一字板，没有表演价值（买不进、开板就是兑现）；东尼电子尾盘上板（2023年1月9日），同样是冷门业绩预增，短线资金反应不过来。美凯龙现在重组了、一字涨停上去——"涨他的去吧"，独立走势不参与。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_36_00.avif" alt="东尼电子：业绩预增尾盘上板" loading="lazy">
+  <p class="video-caption">📷 东尼电子：业绩预增尾盘上板<br><a href="video_source.mp4#t=5760" target="_blank" rel="noopener">回到原视频 (01:36:00)</a></p>
+</div>
+
+<h2 id="_28">十、高位利好与低位利空</h2>
+<h3 id="_29">高位利好未必有用</h3>
+<p>出利好一定要考虑股价是否已经透支。例如一个股因为概念一已经翻倍了，此时概念一炒完了，又出来个概念二：概念一已经过气、这个股本该跌，和概念二的利好是矛盾的（一个让它跌、一个让它涨），股就可能被带下去。已经涨得很高的过气股，别的利好也没什么用了。</p>
+<h3 id="_30">低位利空未必跌</h3>
+<p>出利空要考虑是否已经提前跌透。大医药集采跌了80%，医药ETF指数从20300跌到9100；此时再出集采消息，医药指数无非早盘低开一下就往上走了——都跌成这样了，业绩增速10%+，还怕那点集采？"你踩吧，随便踩，我都已经这样了"。凯莱英从400跌到100；博腾股份是基金股，从100多跌到30多；泰格医药从200跌到70。跌到这个位置，踩不踩无所谓了，哪天不踩了就上来。高位利空确实把医药股带下来、带得很惨，但带到快2018年的位置，谁还怕？医药业绩增长长期稳定，跌到这种位置就有点过了——<strong>还是要看位置</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_39_50.avif" alt="泰格医药：从200元跌到70元的低位利空免疫" loading="lazy">
+  <p class="video-caption">📷 泰格医药：从200元跌到70元的低位利空免疫<br><a href="video_source.mp4#t=5990" target="_blank" rel="noopener">回到原视频 (01:39:50)</a></p>
+</div>
+
+<h2 id="st">十一、ST渡劫与课程收尾</h2>
+<h3 id="_31">行业极度稀有的"班花"来渡劫</h3>
+<p>前面讲过的可注意的ST：行业极度稀有、稀有到ST板块前1的"班花"，是来渡劫的。皇台是白酒行业（消费股在ST里极度稀有）：业绩不太好、披ST跌了一下，立马就是反弹，12块钱涨到20——人家就是来ST渡个劫的，成了ST反而更稀有。必康有锂电池生产线，同样是行业极度稀有。别碰数字股：ST里边一半是数字股（互联网、传媒股，本来就没业绩，都是垃圾股）——数字股不是来渡劫的，是马上要死了、要退市的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_40_40.avif" alt="课件：ST渡劫——皇台白酒与必康锂电池" loading="lazy">
+  <p class="video-caption">📷 课件：ST渡劫——皇台白酒与必康锂电池<br><a href="video_source.mp4#t=6040" target="_blank" rel="noopener">回到原视频 (01:40:40)</a></p>
+</div>
+
+<h3 id="_32">收尾要点</h3>
+<p>投资的三个方向到此都讲完了：债（可转债）遵循跨级别绝对法则，不跨级别就白搭；想玩ETF的，方向也就这么多。行业指数近五年的走势要看一看，包括课件里标黄的那些股。另外两点注意：①"自然涨停"指非一字板的涨停，是比自然涨停时间早晚的比较，一字板不算；②以后买股票的时候看一下盘子——有的股盘子800亿，涨停时间很早也开不出一字，盘子太大了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_42_10.avif" alt="课件收尾：标黄股与注意事项" loading="lazy">
+  <p class="video-caption">📷 课件收尾：标黄股与注意事项<br><a href="video_source.mp4#t=6130" target="_blank" rel="noopener">回到原视频 (01:42:10)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

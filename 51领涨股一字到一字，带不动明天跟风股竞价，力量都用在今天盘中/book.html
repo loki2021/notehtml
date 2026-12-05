@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正股一字的带动半径：可转债全跟，股票只跟到盘中</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">正股一字的带动半径：可转债全跟，股票只跟到盘中</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：51领涨股一字到一字，带不动明天跟风股竞价，力量都用在今天盘中</li>
+<li><strong>视频时长</strong>：00:16:37</li>
+<li><strong>核心内容</strong>：正股下一天能否开出"同强度一字"，决定了它对可转债和跟风股的带动能力有何不同——转债盘中与次日竞价都能被带动，跟风股只有跨级别（自然涨停→一字）才带得动竞价，一字到一字就只剩盘中的正反馈</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，书中的专有名词一律按课件与行情软件画面校正，包括：正股（字幕作"证股/正古/正骨"）、可转债（"转载/转件/转来"）、封单（"风难/疯单"）、领涨股（"领掌股/领长/凌涨谷"）、跟风股（"跟风谷/更风古"）、竞价（"净价/镜价"）、日丰股份与日丰转债（"日风股分/日风转载"）、今飞凯达与今飞转债（"金飞开达/金飞转债"）、联诚精密与联诚转债（"连城精秘/连城转载"）、佳力图与佳力转债（"加利图/加历转债"）、丰山集团与丰山转债（"风山集团/封山"）、安凯客车（"安海客车/安海科学"）、三湘印象（"三香印象/三项机"）、招商蛇口（"招商舌口/招商社会"）、神奇制药（"神奇治药"）、五粮液（"五辆"）。字幕中"育相"一词无法确认对应标的，书中未采用。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">正股一字对可转债的带动：只要"同强度"就带得动</a></li>
+<li><a href="#2">转债给出的另一种机会：把"打板"换成"预判次日强度"</a></li>
+<li><a href="#3">股票之间相关性弱：只有领涨股"跨级别"才带得动</a></li>
+<li><a href="#4">一字到一字：为什么带不动跟风股的次日竞价</a></li>
+<li><a href="#5">预期仍是好的：只是"带不动"，不是"不帮"</a></li>
+</ol>
+<h2 id="1">1 正股一字对可转债的带动：只要"同强度"就带得动</h2>
+<h3 id="11">1.1 结论先行：不用管前一天是自然涨停还是一字</h3>
+<p>这一课接在"正股与转债"之后讲。前面已经讲过：只要正股下一天能开出<strong>同强度的一字</strong>，强度就维持住了。那么顺着这条往下推——当天的盘中和下一天的竞价，对转债来说都是好的预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课件总览页：正股一字对转债的带动与股票相关性的差别" loading="lazy">
+  <p class="video-caption">📷 课件总览页：正股一字对转债的带动与股票相关性的差别<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>关键在于，<strong>不用管前一天是自然涨停还是一字</strong>。哪怕前一天就是一字，只要下一天还能开出同强度的一字，维持住了强度，转债这边就依然是好的预期。</p>
+<p>所以讲师给出的第一条操作口径是：不用管前一天盘中转债涨了多少，只要正股下一天能开同强度一字，<strong>不论是盘中还是竞价，正股都能把转债带得动高开</strong>。课件上把这句话写成两行——"即使当天盘中转债涨的再多，下一天竞价，正股依然会带转债开个临盘高开"，以及"盘中、竞价都带的动高开"。</p>
+<h3 id="12-10">1.2 日丰转债：正股正常涨停，转债次日仍高开 10 个点</h3>
+<p>第一个例子是日丰转债。讲师先提到宁建转债，随即切到日丰股份与日丰转债的日线图。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_05.avif" alt="日丰转债日线图（128145，2022年5月17日）" loading="lazy">
+  <p class="video-caption">📷 日丰转债日线图（128145，2022年5月17日）<br><a href="video_source.mp4#t=65" target="_blank" rel="noopener">回到原视频 (00:01:05)</a></p>
+</div>
+
+<p>日丰股份这一天是<strong>正常涨停</strong>（自然涨停），下一天开出一个一字。而日丰转债呢？前一天盘中已经涨了那么多——讲师强调"涨了这么多，175 了都"——下一天正股开一字，转债<strong>依然给它高开了 10 个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_12.avif" alt="日丰转债日线：前一天盘中已涨到175一带" loading="lazy">
+  <p class="video-caption">📷 日丰转债日线：前一天盘中已涨到175一带<br><a href="video_source.mp4#t=72" target="_blank" rel="noopener">回到原视频 (00:01:12)</a></p>
+</div>
+
+<p>这就是"可怕"的地方：<strong>只要这个正股够牛，转债是不管盘中还是竞价都能给带得动的</strong>。</p>
+<h3 id="13">1.3 今飞转债与联诚转债：预期一致，就会被带动</h3>
+<p>第二个例子是今飞凯达与今飞转债。今飞凯达当天也只是一个<strong>正常涨停</strong>，下一天开盘（竞价）开出一个一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="今飞转债分时图与日线（128056，2022年5月18日）" loading="lazy">
+  <p class="video-caption">📷 今飞转债分时图与日线（128056，2022年5月18日）<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<p>讲师指着分时图说：你看，他盘中的预期和下一天竞价的预期是一样的。所以只要他下一天能开个一字，前一天转债涨了 34 个点，下一天一样高开 10 个点，很可怕。</p>
+<p>第三个例子是联诚精密与联诚转债。联诚精密同样是一个正常涨停，下一天开了一个一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="联诚转债日线走势" loading="lazy">
+  <p class="video-caption">📷 联诚转债日线走势<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>联诚转债这一天"多离谱"：前一天涨了 17 个点——讲师直言"这明显就是有人在瞎做"——下一天又涨了 20 多个点，就因为正股开了一字，依然是高开了 12 个点。</p>
+<p><strong>结论</strong>：正股带转债，只要你预期对，都是带得动你的，因为他们相关性太强了。</p>
+<h3 id="14-57">1.4 佳力转债：最离谱的例子——前一天拉 57 个点，次日照旧高开</h3>
+<p>讲师说这是"最离谱的例子"。佳力转债前一天涨了 57 个点，就是因为正股开一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="佳力转债日线，2022年2月21日佳力图开一字" loading="lazy">
+  <p class="video-caption">📷 佳力转债日线，2022年2月21日佳力图开一字<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>时间线讲得很清楚：2 月 21 日佳力图开了一个一字，并且下一天还是同强度的一字。于是有一波资金在佳力转债上"无所谓"地猛拉，前一天实际猛拉到了接近 60 个点、57 个点；下一天因为佳力图又开了同强度的一字，佳力转债依然高开，接近七八个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="佳力转债分时图（113599，2022年2月21日）" loading="lazy">
+  <p class="video-caption">📷 佳力转债分时图（113599，2022年2月21日）<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>讲师还补了一段心理博弈：很多人觉得下一天佳力图开不了一字了，那就砸它呗——结果佳力图下一天又开同强度一字，依然给转债弄了个高开。"就很猛，非常猛。"</p>
+<p>所以这条规律被反复强调：<strong>只要他能开同强度的一字，这个转债你别管他前一天拉多少，下一天都能带得动。相关性很强。拉 60 个点依然能带得动。</strong></p>
+<h2 id="2">2 转债给出的另一种机会：把"打板"换成"预判次日强度"</h2>
+<h3 id="21">2.1 转债数量在扩张，机会会越来越多</h3>
+<p>讲师顺手给了一个行业判断：现在转债有 500 多只，再过两年起码一千只。到时候中国特别经常会出现哪一个股票被收购、有利好，转债就会动。所以这东西现在越来越多了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_58.avif" alt="可转债涨幅榜：当日转债整体表现" loading="lazy">
+  <p class="video-caption">📷 可转债涨幅榜：当日转债整体表现<br><a href="video_source.mp4#t=178" target="_blank" rel="noopener">回到原视频 (00:02:58)</a></p>
+</div>
+
+<p>也就是说，转债这个池子本身在变大，可供"预判次日正股强度 → 用转债套利"的标的会越来越多。</p>
+<h3 id="22">2.2 丰山集团与丰山转债：把预期一层层往前推</h3>
+<p>当天的实例是丰山集团。讲师点开丰山集团的日线，指出<strong>今天丰山集团是开了一字</strong>，今天的封单是 1.5 亿，"还凑合吧"，反正挺多人还是看好明天能开一字的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="丰山集团日线（603810），当日一字涨停" loading="lazy">
+  <p class="video-caption">📷 丰山集团日线（603810），当日一字涨停<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>于是这些人就去买了丰山转债。丰山转债一开始还跌到了 13 个点，后面尾盘还是收涨挺多——这就说明很多人还挺看好它的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="丰山转债日线（113646），盘中一度跌13个点后尾盘收涨" loading="lazy">
+  <p class="video-caption">📷 丰山转债日线（113646），盘中一度跌13个点后尾盘收涨<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<p>由此引出本课最核心的思维模型：<strong>今天的盘中看什么？看明天丰山集团这个正股开盘竞价的预期。</strong> 当天的盘中，盯的是下一天这个竞价的预期。</p>
+<p>顺着这条链往下推：</p>
+<ol>
+<li>如果丰山集团这个正股明天能开个同强度的一字、别弱，那丰山转债<strong>肯定是大幅度高开</strong>；</li>
+<li>至于开盘以后——讲师直言"开盘以后肯定估计得跳（回落）"。为什么？因为即使丰山集团能开个一字出来，一旦到了明天的盘中，<strong>明天的盘中看的就是后天的竞价预期了</strong>，而丰山要开三个一字就很难了；</li>
+<li>所以明天最好的结果是：如果丰山还能开个同样的一字，转债竞价能确定高开，但竞价以后就要看再加一天的预期了；</li>
+<li>只要丰山不能开三个一字，那下一天的预期就是坏了，这样的话明天的盘中和下一天的竞价都会跌。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="丰山集团日线：判断下一天能否再开一字" loading="lazy">
+  <p class="video-caption">📷 丰山集团日线：判断下一天能否再开一字<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<h3 id="23">2.3 这比打板简单——但你看得出来吗</h3>
+<p>讲师把话说明白：转债的规律是比较简单的，剩下的就是研究这些正股。你其实只要明白转债的规则，就是看丰山集团，下一天你就猜他能不能一字——<strong>这不就考验你打板的水平吗</strong>？</p>
+<p>但这比平时打板还要更进一步：平时打板是你上板打的，你也不知道丰山好不好、会不会炸；现在是让你盯一天，你就猜他下一天能不能一字。只要你能看出来他现在能一字，你这个转债就赚钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_55.avif" alt="丰山集团：预判下一天够不够强" loading="lazy">
+  <p class="video-caption">📷 丰山集团：预判下一天够不够强<br><a href="video_source.mp4#t=415" target="_blank" rel="noopener">回到原视频 (00:06:55)</a></p>
+</div>
+
+<p>所以转债提供了一种<strong>另外的机会</strong>：有些股票你买不到了（已经封死在一字上），但是你可以通过预测他下一天够不够强，来用转债套利。</p>
+<p>至于难度，讲师给的判语很直接——"这比打板简单，但是你能看出来吗？"</p>
+<h2 id="3">3 股票之间相关性弱：只有领涨股"跨级别"才带得动</h2>
+<h3 id="31">3.1 从转债切到股票：相关性是分水岭</h3>
+<p>讲完转债，讲师把同一套逻辑往股票上套，立刻遇到了阻力：<strong>股票之间相关性弱，不像转债相关性那么强</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_05.avif" alt="课件：股票之间相关性弱，只有领涨股跨级别才带得动" loading="lazy">
+  <p class="video-caption">📷 课件：股票之间相关性弱，只有领涨股跨级别才带得动<br><a href="video_source.mp4#t=425" target="_blank" rel="noopener">回到原视频 (00:07:05)</a></p>
+</div>
+
+<p>于是规则被改写成两条：</p>
+<ul>
+<li><strong>只有领涨股能跨级别</strong>——所谓跨级别，指的是从<strong>自然涨停到一字</strong>。这种跨级别，对跟风股来说，当天的盘中和下一天的竞价都是好预期，<strong>且能带得动</strong>。因为他跨级别了，还是带得动的。</li>
+<li>而"一字到同强度一字"的情况则完全不同（这是第 4 章要讲的）。</li>
+</ul>
+<p>课件上把这一条写得很清楚："所以 只有领涨股 跨级别 自然涨停→一字，对跟风股 当天盘中和下一天竞价 都有好预期，<strong>且能带的动</strong>"。</p>
+<h3 id="32-5-17">3.2 中通客车 5 月 17 日自然涨停→一字，带动安凯客车</h3>
+<p>第一个例子是中通客车。5 月 17 日中通客车是自然涨停，下一天跨到一字去了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_50.avif" alt="安凯客车日线（000868），5月17日盘中表现" loading="lazy">
+  <p class="video-caption">📷 安凯客车日线（000868），5月17日盘中表现<br><a href="video_source.mp4#t=470" target="_blank" rel="noopener">回到原视频 (00:07:50)</a></p>
+</div>
+
+<p>那安凯客车呢？5 月 17 日盘中安凯客车"是不是都还是有动作、还不错吧，都是有点算争气"——即当天盘中已经被带动起来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="安凯客车日线：次日因中通客车开一字而高开" loading="lazy">
+  <p class="video-caption">📷 安凯客车日线：次日因中通客车开一字而高开<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<p>而且下一天因为中通客车开了一字，所以安凯客车也开了个高开。跨级别带得动。</p>
+<h3 id="33-1000-5">3.3 三湘印象：缩量涨停→巨量一字，把 1000 亿市值的招商蛇口带高开 5 个点</h3>
+<p>第二个例子是三湘印象。他是一个正股，你看是一个<strong>缩量涨停</strong>，下一天又是周五、周末一发酵，很容易开巨量一字吧——果然开了一个<strong>巨量一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="招商蛇口日线与分时（001979，2022年11月14日）" loading="lazy">
+  <p class="video-caption">📷 招商蛇口日线与分时（001979，2022年11月14日）<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<p>于是像招商蛇口这种股，本来前一天就涨了很多了，还放量——一般情况下这种下一天都得低开了。但是因为三湘印象太猛了，<strong>招商蛇口这个 1000 亿市值的股票，竟然被带了五个点</strong>，开盘冲到 5 个点。</p>
+<p>讲师由此收口：所以就是股票这种，<strong>你只要领涨股能跨级别，从自然涨停到一字，那还是都带的动的</strong>。</p>
+<h3 id="34">3.4 用茅台做极端类比</h3>
+<p>为了说明"跨级别"这件事本身有多好理解，讲师举了一个极端例子：<strong>你就像茅台，如果它前一天自然涨停，下一天开个一字涨停，你说五粮液能不高开吗？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_03.avif" alt="课件：领涨股跨级别带动跟风股的类比" loading="lazy">
+  <p class="video-caption">📷 课件：领涨股跨级别带动跟风股的类比<br><a href="video_source.mp4#t=543" target="_blank" rel="noopener">回到原视频 (00:09:03)</a></p>
+</div>
+
+<p>这个很容易理解。但是——"肯定也有情况带不动的，对不对？我就是要讲带不动的情况。"</p>
+<h2 id="4">4 一字到一字：为什么带不动跟风股的次日竞价</h2>
+<h3 id="41">4.1 带不动的是竞价，而不是盘中</h3>
+<p>先把前面那一半复述一遍：盘中、竞价，转债是都带得动的——只要能开一字或者同强度，即使前一天是自然还是一字都不用管，即使是一字到一字，只要能同强度都能带得动；佳力图前一天涨了 57 个点，下一天不一样带动了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="课件：回到"一字到同强度一字"的情形" loading="lazy">
+  <p class="video-caption">📷 课件：回到"一字到同强度一字"的情形<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>但是<strong>股票这一边，是有情况带不动的</strong>。既然盘中和竞价里总有一个带不动，讲师直接给出答案：<strong>肯定是竞价带不动</strong>。</p>
+<p>理由是时序：竞价是后一天了。如果前一天的盘中都带不动，那你还指望能带竞价吗？也就是因为股票这些相关性比较弱，<strong>如果第一天是一字、下一天还是同强度一字的话，他就带不动那个竞价了——因为盘中就已经反映完了。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="课件：相关性弱导致盘中已反映完毕" loading="lazy">
+  <p class="video-caption">📷 课件：相关性弱导致盘中已反映完毕<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>把这句话拆开讲：</p>
+<ul>
+<li>即使对跟风股来说，当天的盘中和下一天的竞价<strong>都是好预期</strong>，因为他也没有减弱；</li>
+<li>但是跟风股盘中拉了以后，领涨股下一天的竞价就基本带不动跟风股的高开了，因为相关性太弱了；</li>
+<li>你也就只能把盘中稍微带一带他，你想再带他一个高开，真的就透支了、真的不行了。因为这个盘中拉升就有点"偷偷透支"了，就带不动他下一天跟风股竞价的高开了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="课件：跟风股盘中拉升透支" loading="lazy">
+  <p class="video-caption">📷 课件：跟风股盘中拉升透支<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<p>所以讲师给出一条可以直接照着用的判断：</p>
+<blockquote>
+<p>如果你看到一个股票一字涨停，那基本上他的小弟，竞价就已经开得很高了。盘中的话如果再来那么一点点正反馈，基本就透支了。下一天即使他开一字，反正高开是高开不了了——高开是高开不动。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="课件：只能带动盘中" loading="lazy">
+  <p class="video-caption">📷 课件：只能带动盘中<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<h3 id="42">4.2 归纳成一张对照表</h3>
+<p>把两条路径并排，本课的核心结论就是：</p>
+<table>
+<thead>
+<tr>
+<th>领涨股的情形</th>
+<th>对可转债</th>
+<th>对跟风股（当天盘中）</th>
+<th>对跟风股（下一天竞价）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然涨停 → 一字（跨级别）</td>
+<td>带得动</td>
+<td>好预期，带得动</td>
+<td>好预期，带得动</td>
+</tr>
+<tr>
+<td>一字 → 同强度一字（未跨级别）</td>
+<td><strong>依然带得动</strong></td>
+<td>好预期，盘中有正反馈</td>
+<td>预期仍是好的，但<strong>带不动高开</strong></td>
+</tr>
+</tbody>
+</table>
+<p>用讲师自己的话说：只要是能跨级别的，你别管是转债还是股票，他都带得动的；但是第一天是一字、第二天是同强度的一字，转债肯定还是带得动——转债那么"连体化"（高度绑定）——股票这一边就只能带动一点盘中了。</p>
+<p>盘中的这个带动是什么性质？<strong>是一个正反馈</strong>：拉一拉、给个正反馈，然后就透支了。</p>
+<h3 id="43">4.3 面对"明天还能开一字"的提问：想买就盘中找低点</h3>
+<p>这一条直接对应实操。讲师模拟了一个提问：</p>
+<blockquote>
+<p>"涛哥，这个板块有一个股票开了个一字，下一天还能开一字啊，我尾盘能不能隔夜（就买）？"</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_55.avif" alt="课件：盘中正反馈带动拉升透支" loading="lazy">
+  <p class="video-caption">📷 课件：盘中正反馈带动拉升透支<br><a href="video_source.mp4#t=715" target="_blank" rel="noopener">回到原视频 (00:11:55)</a></p>
+</div>
+
+<p>回答是：你要买、你真看好，你就<strong>盘中</strong>——你盘中找个低点去进。因为盘中还是先反映给盘中，再反映给下一天的竞价。那你想，你盘中人都拉那么高了，你想在隔夜竞价、你下一天还指望着能带动吗？带不动了。</p>
+<p>讲师也留了余地：当然，对他肯定还是有下一天同强度一字、肯定对这个股票还有点帮助，<strong>但是真的带不动跟风高开了</strong>。</p>
+<h3 id="44">4.4 中通客车再封一字，安凯客车基本就没高开过</h3>
+<p>回到中通客车与安凯客车这个实例，把"带不动"演示一遍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_35.avif" alt="安凯客车日线：前一天已经涨了很多" loading="lazy">
+  <p class="video-caption">📷 安凯客车日线：前一天已经涨了很多<br><a href="video_source.mp4#t=755" target="_blank" rel="noopener">回到原视频 (00:12:35)</a></p>
+</div>
+
+<p>后面即使中通客车再封一字，<strong>安凯客车基本都没高开过</strong>，因为前一天就涨了很多了。你看这一天，因为中通客车又封死，盘中还能带一带；但是下一天的话，竞价又是一个低开——实在是带不动。</p>
+<p>但这里还有一层反复，讲师特意点出来：晃一晃一看中通客车封得那么死、下一天还可能开同强度一字，<strong>所以盘中又带起来了</strong>。你只能指望他带带盘中了。当然他后面自己走加速了，那就自己走吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_05.avif" alt="安凯客车日线：别指望通过一个大哥再带动竞价" loading="lazy">
+  <p class="video-caption">📷 安凯客车日线：别指望通过一个大哥再带动竞价<br><a href="video_source.mp4#t=785" target="_blank" rel="noopener">回到原视频 (00:13:05)</a></p>
+</div>
+
+<p>于是把这条经验写成一句提醒：你就别指望能通过一个大哥——第一天开一字，第一个一字就已经把跟风股带得高开了三个点了——那你就别指望他下一天还能再带他高开了，这个很难的。<strong>能带来盘中</strong>，就不让他直接垮回来到绿（翻绿），还是能给他就有点正反馈的；但是下一天你就真别指望了。</p>
+<h3 id="45">4.5 领涨股跨级别才带得动：神奇制药、精华制药</h3>
+<p>所以讲师最后收成一句可执行的判据：<strong>你就做这种自然涨停到跨一字了，你只要能预判到就不稳（那就稳了）。</strong></p>
+<p>股票这种，经典的就是三湘印象这类，还有神奇制药——你只要能预判到他下一天能开个<strong>巨量一字</strong>，那他还能带得动，因为他跨了一个级。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="神奇制药日线（600613）：缩量涨停后接巨量一字" loading="lazy">
+  <p class="video-caption">📷 神奇制药日线（600613）：缩量涨停后接巨量一字<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>但是你再往上想通过这种"一字到一字"把竞价带起来，就真的有点天真了，带不动，只能说带来盘中了，盘中还可能给点正反馈。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="神奇制药日线：盘中给点正反馈" loading="lazy">
+  <p class="video-caption">📷 神奇制药日线：盘中给点正反馈<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<p>就像原来的精华制药一样：你看他大哥不是带他吗？大哥带他，只能说给他一个盘中的正反馈，尾盘给他个正反馈；但是你想把他带高开，你看很难，也带不动他高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_35.avif" alt="精华制药日线（002349）：大哥只能给盘中正反馈" loading="lazy">
+  <p class="video-caption">📷 精华制药日线（002349）：大哥只能给盘中正反馈<br><a href="video_source.mp4#t=875" target="_blank" rel="noopener">回到原视频 (00:14:35)</a></p>
+</div>
+
+<p>所以这一课专门就是讲这一点：<strong>一字到一字这种情况，你就别指望他还能再带竞价了。</strong></p>
+<h2 id="5">5 预期仍是好的：只是"带不动"，不是"不帮"</h2>
+<h3 id="51">5.1 竞价不拖后腿，甚至略偏好看</h3>
+<p>课程最后补了一个容易被误读的点。前面说"带不动竞价"，容易被听成"下一天竞价是利空"，讲师专门澄清：<strong>你记住，只要还能开同强度的一字，他对跟风股的盘中、下一天竞价都是好的预期，都是好的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="课件：竞价不拖后腿甚至偏好" loading="lazy">
+  <p class="video-caption">📷 课件：竞价不拖后腿甚至偏好<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<p>具体到什么程度？</p>
+<ul>
+<li>下一天竞价他也就<strong>不拖后腿</strong>；</li>
+<li><strong>甚至还是偏好的</strong>；</li>
+<li><strong>只是带不动了</strong>。</li>
+</ul>
+<p>原因是股票之间相关性确实还是弱一点：前一天已经盘中把跟风的带了一下了，竞价就是我即使对你有好意气，我也只是说不拖后腿，甚至给你一点偏好——反正就是前一天已经在盘中帮了你很多了，<strong>竞价就真的是帮不动你了，不是不帮，也想帮，相关性确实弱。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="课件：前一天盘中已经带了一下" loading="lazy">
+  <p class="video-caption">📷 课件：前一天盘中已经带了一下<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="52-1000">5.2 招商蛇口的回落：1000 亿的盘子不会听小盘股的号令</h3>
+<p>最后回到招商蛇口这个例子，把"帮了、但带不动"落到盘面上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="招商蛇口日线与分时：冲高后回落" loading="lazy">
+  <p class="video-caption">📷 招商蛇口日线与分时：冲高后回落<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<p>因为自然涨停到一字的三湘印象，把它带到高开那么多、冲了五个点，<strong>后面直接就回落了，各种回落</strong>。也就是三湘印象即使下一天还能开个一字，也只能保证招商蛇口"说个负面点，是不跌的"——不至于太惨，也算护了他一下。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_25.avif" alt="招商蛇口分时：1000亿盘子的股" loading="lazy">
+  <p class="video-caption">📷 招商蛇口分时：1000亿盘子的股<br><a href="video_source.mp4#t=985" target="_blank" rel="noopener">回到原视频 (00:16:25)</a></p>
+</div>
+
+<p>讲师还补了一句参照：如果按房地产那天走，招商其实本来该跌的更多，所以这时候三湘印象已经算帮了招商蛇口了。<strong>但是他确实透支太多了</strong>，因为他毕竟是一个 1000 亿盘子的股，他不可能太听从一个小盘股——小二三十亿——的号令的。这个地方其实能开那么高，<strong>都是散户冲动了</strong>，到后面一样就恢复了。</p>
+<h3 id="53">5.3 一句话总结</h3>
+<p>本课把"一字板的带动半径"讲成了两条并行的规律：</p>
+<ul>
+<li><strong>对可转债</strong>：正股下一天能不能开同强度一字，是唯一的判断点。不用管前一天是自然涨停还是一字、不用管转债盘中已经涨了多少，只要同强度一字维持住，盘中与次日竞价都带得动——转债与正股相关性极强，这是"连体化"的。</li>
+<li><strong>对跟风股</strong>：只有领涨股<strong>跨级别</strong>（自然涨停→一字）才带得动当天盘中和下一天竞价；一旦是一字到同强度一字，因为盘中已经把预期反映完、相关性又弱，就<strong>只剩下盘中的正反馈</strong>，下一天竞价"不拖后腿、甚至略偏好"，但高开是带不动的。</li>
+</ul>
+<p>因此操作上的落点也很清楚：真看好，就在<strong>盘中找低点</strong>介入，别把希望寄托在下一天的竞价高开上。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顶部的区间与底部的精准：A股顶底判断的不对称逻辑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a">顶部的区间与底部的精准：A股顶底判断的不对称逻辑</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：57 顶部预测大概区间易，预测具体某天难</li>
+<li><strong>视频时长</strong>：00:12:05</li>
+<li><strong>核心内容</strong>：为什么底部能靠「领跌股一字跌停打开」精确判断、顶部却只能判断一个区间；A股「涨难跌易」背后的市值与流动性账；浙商证券一字涨停领涨的唯一案例；顶部只求不亏、底部精准抓肉的操作策略；一级到四级的题材级别与 2022 年各段行情难度复盘。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与数字与画面不符，已按视频画面逐处校正。主要校正如下——「这场证券」→<strong>浙商证券</strong>（601878，画面左上角标题栏可见）；「巨量丰南」→<strong>巨量封单</strong>；「领掌板块 / 领掌股」→<strong>领涨板块 / 领涨股</strong>；「一字掌庭」→<strong>一字涨停</strong>；「机枪」→<strong>极强</strong>；「行动员」→<strong>新能源</strong>；「天气里」→<strong>天齐锂业</strong>；「东树西算 / 东树西森」→<strong>东数西算</strong>；「工业母鸡」→<strong>工业母机</strong>；「架头 / 架头风」→<strong>抱团 / 抱团风</strong>；「极弱调打」→<strong>极弱毒打</strong>；「文件盐包」→<strong>文件研报</strong>；「归比掉 Crison」→<strong>规避掉亏损</strong>；「茅台 2006」→<strong>茅台 2600</strong>（画面字幕为「茅台2,600」）；「碎纹 3200 跌到 0800」→<strong>3200 跌到 2800</strong>（画面为 2022 年 4 月上证指数低点 2863.65）；「专业证券」→<strong>浙商证券</strong>；「红牌率」等本课未出现。</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">底部为什么能精确判断：领跌股一字跌停是最高级别的信号</a></li>
+<li><a href="#2">上涨唯一的一次「一字领涨」：浙商证券的案例</a></li>
+<li><a href="#3">涨难跌易的底层账：股票供给、市值与流动性</a></li>
+<li><a href="#4">判断顶部区间的实操口径</a></li>
+<li><a href="#5">顶部是靠阳线长出来的：抱团瓦解的四次极弱</a></li>
+<li><a href="#6">顶部只求不亏，底部精准抓肉</a></li>
+<li><a href="#7">行情是有级别的：一级到四级</a></li>
+<li><a href="#8-2022">2022 年各段行情的难度复盘：难的是哪一段</a></li>
+</ol>
+<h2 id="1">1 底部为什么能精确判断：领跌股一字跌停是最高级别的信号</h2>
+<p>有同学问：能不能通过套公式确定股市的顶部？先不讲顶部，先看底部是怎么形成的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_10.avif" alt="上证指数日线：领跌股一字跌停连绵出现的位置" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：领跌股一字跌停连绵出现的位置<br><a href="video_source.mp4#t=10" target="_blank" rel="noopener">回到原视频 (00:00:10)</a></p>
+</div>
+
+<p>底部的成因，是那些领跌的股票<strong>不再跌了</strong>。具体表现为：市场上出现一堆一字跌停的个股，而且这些个股还能继续再跌好几个一字。这种连续的、极致的下跌，对整个股市产生了一种「黑洞效应」——流动性被这些一字跌停的票吸走，其余个股被拖累着一起往下。</p>
+<p>于是底部就出现了：等这些领跌的票跌透了、跌到不再跌了，股市自然就不跌了，接下来就是涨。</p>
+<p>所以问题就转化成：股市什么时候到底？<strong>领涨的板块不涨了</strong>，大盘就到底了——这是对称的说法。但真正的关键在于：领跌的板块，我们凭什么能确定它到底了？</p>
+<p>答案是一字跌停。一字跌停是最高级别的下跌形态，它一旦被<strong>打开</strong>（不再是一字，即盘中有了正常的成交与换手），级别就降了，就直接变成正常走势了。正因为领跌股是以一字跌停这种「有明确级别」的方式下跌，我们才好判断它到底了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_55.avif" alt="一字跌停是最高级别：打开即降级" loading="lazy">
+  <p class="video-caption">📷 一字跌停是最高级别：打开即降级<br><a href="video_source.mp4#t=55" target="_blank" rel="noopener">回到原视频 (00:00:55)</a></p>
+</div>
+
+<p>这里有一条清晰的因果链：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[领跌股连续一字跌停] --&gt; B[黑洞效应：流动性被吸走]
+  B --&gt; C[大盘被拖累下跌]
+  A --&gt; D[一字跌停=最高级别下跌形态]
+  D --&gt; E[一字被打开 → 级别降级为正常走势]
+  E --&gt; F[领跌股不再领跌]
+  F --&gt; G[大盘底部成立，转为上涨]
+</code></pre></div>
+
+<p>底部之所以「容易」，是因为它有一个<strong>可判定的级别事件</strong>——一字跌停打开。这是本课要用来和顶部对照的第一个支点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_05.avif" alt="领涨的那些却不是一字涨停" loading="lazy">
+  <p class="video-caption">📷 领涨的那些却不是一字涨停<br><a href="video_source.mp4#t=65" target="_blank" rel="noopener">回到原视频 (00:01:05)</a></p>
+</div>
+
+<p>但对称的另一边就完全不同了：领涨的那些，都是一字涨停吗？</p>
+<p><em>(参考时间: 00:01:09)</em> 摊开 A 股的历史，你告诉我哪一次是靠某只个股一字涨停把行情领起来的？很少。更根本的是，A 股本身就是<strong>涨难跌易</strong>——下跌是很容易的，上涨是极难的。</p>
+<h2 id="2">2 上涨唯一的一次「一字领涨」：浙商证券的案例</h2>
+<p>先看下跌这一侧的例子。每次极弱行情的幅度都很惊人：这一次的下跌，是从 3200 点一线跌到 2800 点一线，三四百个点；再看这一段，也有两三百个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_22.avif" alt="2022 年 4 月上证指数低点 2863.65：一次极弱的三四百点" loading="lazy">
+  <p class="video-caption">📷 2022 年 4 月上证指数低点 2863.65：一次极弱的三四百点<br><a href="video_source.mp4#t=82" target="_blank" rel="noopener">回到原视频 (00:01:22)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_32.avif" alt="另一段极弱：两三百个点" loading="lazy">
+  <p class="video-caption">📷 另一段极弱：两三百个点<br><a href="video_source.mp4#t=92" target="_blank" rel="noopener">回到原视频 (00:01:32)</a></p>
+</div>
+
+<p>而 A 股唯一一次算是「以一字带动上涨」的，是<strong>浙商证券</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="浙商证券日线：2020 年 7 月 6 日巨量封单一字" loading="lazy">
+  <p class="video-caption">📷 浙商证券日线：2020 年 7 月 6 日巨量封单一字<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<p>浙商证券作为一只 500 亿市值的股票，在 2020 年 7 月 6 日开出<strong>巨量封单的一字涨停</strong>，带领大盘上涨。它打开一字大概是 7 月 8 日，7 月 9 日又加速了一波。所以大盘基本上在 7 月 9 号就到顶了——因为 7 月 8 号一字被打开了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_10.avif" alt="浙商证券打开一字之后：7 月 8 日打开、7 月 9 日加速" loading="lazy">
+  <p class="video-caption">📷 浙商证券打开一字之后：7 月 8 日打开、7 月 9 日加速<br><a href="video_source.mp4#t=130" target="_blank" rel="noopener">回到原视频 (00:02:10)</a></p>
+</div>
+
+<p>这就是顶部判断在「一字领涨」这种特殊形态下的可行路径：领涨股的一字涨停打开 → 级别降级 → 领涨动能衰竭 → 大盘见顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="上证指数 2018—2022：3701.69 一线的压力" loading="lazy">
+  <p class="video-caption">📷 上证指数 2018—2022：3701.69 一线的压力<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>但要清醒地认识到，这种机会在 A 股<strong>极其罕见</strong>。中国股市怎么可能给一只权重股开连续几个一字涨停？别做这个梦了，很难的。中国股市也就做这一次梦，以后不要再想做这种梦了。</p>
+<p>那一次之所以能成立，是因为几个条件同时凑齐：</p>
+<ul>
+<li>流动性真的特别好；</li>
+<li>新闻也一直在吹（政策面、消息面持续配合）；</li>
+<li>正好也突破了压力线，资金不断进场。</li>
+</ul>
+<p>于是才出现了那么一次「类似于极弱行情反过来」的走势。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_47.avif" alt="把极弱行情反过来，就是 2020 年 7 月这一段" loading="lazy">
+  <p class="video-caption">📷 把极弱行情反过来，就是 2020 年 7 月这一段<br><a href="video_source.mp4#t=167" target="_blank" rel="noopener">回到原视频 (00:02:47)</a></p>
+</div>
+
+<p>你看这段行情，是不是就是把「极弱」反过来？道理是一样的。所以不要做这种春秋大梦了——如果中国股市都是以这种方式上涨，那就没人赔钱了。恰恰相反，中国股市的上涨非常艰难，下跌确实非常容易。</p>
+<h2 id="3">3 涨难跌易的底层账：股票供给、市值与流动性</h2>
+<p>为什么上涨这么难？先把供给端说清楚。文件研报上都写了，我们的一个目标是发上 15000 只股票，现在才 5000 多只，还要发这么多，去给实体经济融资。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_05.avif" alt="研报口径：目标发到 15000 只股票，现在才 5000 多只" loading="lazy">
+  <p class="video-caption">📷 研报口径：目标发到 15000 只股票，现在才 5000 多只<br><a href="video_source.mp4#t=185" target="_blank" rel="noopener">回到原视频 (00:03:05)</a></p>
+</div>
+
+<p>再看需求端——流动性这把账。从 2018 年底算起，那是公募（也就是支付宝基金）打开最好的位置，当时大约 40 万亿；涨到这个位置是 90 万个亿，不到 100 万个亿，已经多出 60 万个亿市值了。</p>
+<p>而 2015 年那轮牛市，也不过是 20 万亿市值到 50 万亿市值，涨了 30 万亿市值。也就是说，我们从 2018 年底到 2021 年这一段的行情，<strong>已经多出两倍于 2015 年上涨的市值</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="上证指数 2014—2022：5178.19 与 1849.65 的两轮周期" loading="lazy">
+  <p class="video-caption">📷 上证指数 2014—2022：5178.19 与 1849.65 的两轮周期<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>差别在哪里？在于股票数量。那时候股票很少，只有 1000 多只；我们现在是 5000 只股。所以结论是：我们的公募、私募已经把血都流干了，所能提供的流动性，才仅仅把上涨拉到 3700 点。</p>
+<p>这已经真的是史诗级的流动性了——A 股从来没有出现过这么好的流动性。但即使这样，也只拉到 3700 点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_20.avif" alt="上证指数 2021—2022：3700 点之上与 100 万亿市值" loading="lazy">
+  <p class="video-caption">📷 上证指数 2021—2022：3700 点之上与 100 万亿市值<br><a href="video_source.mp4#t=260" target="_blank" rel="noopener">回到原视频 (00:04:20)</a></p>
+</div>
+
+<p>这些各种原因，前面的视频也都讲过了。所以你了解 A 股的话，自然也不难判断它现在的位置：它在 3700 点、100 万亿的市值，它怎么撑得住呢？到底有多少泡沫呀？</p>
+<p>也正因为如此，很轻松地就各种产生极弱行情。大极弱，这可是 400 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_34.avif" alt="2022 年这一整块下跌中，一个极弱就占了快一半" loading="lazy">
+  <p class="video-caption">📷 2022 年这一整块下跌中，一个极弱就占了快一半<br><a href="video_source.mp4#t=274" target="_blank" rel="noopener">回到原视频 (00:04:34)</a></p>
+</div>
+
+<p>你看这一整块的下跌，其中一个极弱就占了快一半，很可怕。所以 A 股判断顶真的不难——它反正 3700 点是真过不去了。</p>
+<h2 id="4">4 判断顶部区间的实操口径</h2>
+<p>指数层面的顶判断完，剩下的就是判断<strong>领涨板块</strong>。这一段我们要讲的是：判断大盘什么时候到底，你要判断出来领涨板块什么时候到底——但领涨板块的上涨，却不是以一字涨停的方式上涨的。中国股市只有这一次（浙商证券），是以这种真正「一字即极强」的方式上涨的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="判断领涨板块什么时候到顶" loading="lazy">
+  <p class="video-caption">📷 判断领涨板块什么时候到顶<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>所以我们想通过判断「领涨股的一字涨停打开」来判断大盘，这条路在 A 股基本走不通。浙商证券那个位置是特例：这里到底了，后面可能要走弱；反过来，它前面那么强，后面一旦浙商证券领不动了，后面就是夸夸夸暴跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_19.avif" alt="浙商证券领不动之后，大盘就是连续的暴跌" loading="lazy">
+  <p class="video-caption">📷 浙商证券领不动之后，大盘就是连续的暴跌<br><a href="video_source.mp4#t=319" target="_blank" rel="noopener">回到原视频 (00:05:19)</a></p>
+</div>
+
+<p>但拜托，你就不要再想这个了——我们中国股市的上涨不是以这种方式上涨的，下跌呢，却<strong>也是以这种方式下跌</strong>的。雷是容易出的，大好事那是不容易出现的，那是基本不可能。</p>
+<p>这里有一个非常实用的对照：上涨和下跌对「领涨/领跌市值」的要求完全不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_48.avif" alt="下跌 100 亿、200 亿市值就能引领；上涨需要三四五百亿" loading="lazy">
+  <p class="video-caption">📷 下跌 100 亿、200 亿市值就能引领；上涨需要三四五百亿<br><a href="video_source.mp4#t=348" target="_blank" rel="noopener">回到原视频 (00:05:48)</a></p>
+</div>
+
+<p>如果说是下跌的话，可能 100 亿市值的股票、200 亿市值的股票都能引领了；但是说想上涨，那还是需要一个三四百亿、五百亿的。因为上涨确实很难。</p>
+<p>所以 A 股这个地方，能给你一个非常好的行业赛道（新行业）以及像这种旧行业里长期的预期，都真的是烧高香了。平时的常态就是震荡走势——走 2019 年这种，包括我们今年这种，都是一样的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_18.avif" alt="2020 年末与 2021 年初：基金最好卖的年份" loading="lazy">
+  <p class="video-caption">📷 2020 年末与 2021 年初：基金最好卖的年份<br><a href="video_source.mp4#t=378" target="_blank" rel="noopener">回到原视频 (00:06:18)</a></p>
+</div>
+
+<p>去年那一轮真的是流动性最好的一段：2020 年末和 2021 年初，那是基金最好的一个年份了，基本每周都能卖出来 600 亿、700 个亿的基金。现在肯定是不行了。</p>
+<p>所以现在还是一个<strong>技术走势</strong>。但技术走势就技术走势吧——你看我们超跌之后做了极弱，我们吃肉；你看这几根线非常好，这种攻击的强度也很好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_40.avif" alt="超跌极弱之后的反抽：攻击强度很好的几根阳线" loading="lazy">
+  <p class="video-caption">📷 超跌极弱之后的反抽：攻击强度很好的几根阳线<br><a href="video_source.mp4#t=400" target="_blank" rel="noopener">回到原视频 (00:06:40)</a></p>
+</div>
+
+<p>那就做，我们就把自己这一个月做好就可以。别的这种顶部什么的，大概心里有个数就行了。</p>
+<p>然后领涨板块，你判断什么时候到顶——<strong>你想具体到某一天也很难</strong>。我觉得谁都判断不了说具体哪一天到顶。所以只能大概判断一个<strong>顶部区</strong>。因为见顶以后流动性还不错，你不要太贪，基本都会给你一个顶部区，然后后面的弱周期不要回撤就可以了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_05.avif" alt="只能大概判断一个顶部区：见顶后流动性还不错" loading="lazy">
+  <p class="video-caption">📷 只能大概判断一个顶部区：见顶后流动性还不错<br><a href="video_source.mp4#t=425" target="_blank" rel="noopener">回到原视频 (00:07:05)</a></p>
+</div>
+
+<h2 id="5">5 顶部是靠阳线长出来的：抱团瓦解的四次极弱</h2>
+<p>我们炒股还是炒个确定性吧。正是因为它的上涨是一种<strong>阳线上涨</strong>——阳线是一根一根堆出来的，谁也没法去预测哪一根阳线是顶部。如果都是像这种、能走一个真正的一字极强行情倒好了，但其实我们也都知道，未来不会以这种方式上涨，只会以这种方式下跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_45.avif" alt="上证指数 2021 年高点 3731.69：抱团风的起点" loading="lazy">
+  <p class="video-caption">📷 上证指数 2021 年高点 3731.69：抱团风的起点<br><a href="video_source.mp4#t=465" target="_blank" rel="noopener">回到原视频 (00:07:45)</a></p>
+</div>
+
+<p>我记得这种位置还起了个<strong>抱团风</strong>，那时候很多人都吹什么张坤之类的。我那时候就特别警告了，在 B 站专门讲了：抱团一定瓦解。理由就是那两条——A 股不可能永远有那么好的流动性，而且市值也已经达到很大了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_10.avif" alt="抱团瓦解：从高点一路雪崩" loading="lazy">
+  <p class="video-caption">📷 抱团瓦解：从高点一路雪崩<br><a href="video_source.mp4#t=490" target="_blank" rel="noopener">回到原视频 (00:08:10)</a></p>
+</div>
+
+<p>最后就是雪崩了。我觉得从这儿到这儿真的害了一大批人：买基金的，被各种极弱毒打。这个地方极弱一次，把他的抱团干死了；新能源虽然起来了，但抱团的股真的没怎么涨；这又干死一次；然后后面又一次极弱，真的是干崩啊，直接给消费那种都干腰斩了吧，很可怕啊。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_26.avif" alt="消费被干到腰斩：又一次极弱" loading="lazy">
+  <p class="video-caption">📷 消费被干到腰斩：又一次极弱<br><a href="video_source.mp4#t=506" target="_blank" rel="noopener">回到原视频 (00:08:26)</a></p>
+</div>
+
+<p>所以我觉得，顶部因为是靠阳线长出来的——茅台 2600，对吧——那我们顶部就预测一个大概的顶部区就可以，让它伤不到我，我只要不亏就行了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_40.avif" alt="茅台 2600：顶部是靠阳线堆出来的" loading="lazy">
+  <p class="video-caption">📷 茅台 2600：顶部是靠阳线堆出来的<br><a href="video_source.mp4#t=520" target="_blank" rel="noopener">回到原视频 (00:08:40)</a></p>
+</div>
+
+<p>然后底部的话，我们精准地抓一抓，这样的话我们吃肉更准确。我们炒股不就是规避掉亏损、吃掉这个盈利嘛。</p>
+<h2 id="6">6 顶部只求不亏，底部精准抓肉</h2>
+<p>所以结论很直接：<strong>规避掉亏损，靠顶部区域预判就可以了</strong>；而盈利要靠底部多抓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_56.avif" alt="规避亏损：顶部区域预判即可" loading="lazy">
+  <p class="video-caption">📷 规避亏损：顶部区域预判即可<br><a href="video_source.mp4#t=536" target="_blank" rel="noopener">回到原视频 (00:08:56)</a></p>
+</div>
+
+<p>理由是收益的不对称：你像顶部预测得再准，顶部区域已经形成，你也挣不了大肉了。那个位置其实保证自己别亏就行；然后就是底部抓更多的肉，这样更好。</p>
+<p>原理其实很简单，就是判断领涨的到底。<strong>新能源</strong>这个地方到底就到底了——但那也是事后视角：你说新能源后来都涨了多少了，都涨到 150 多了（天齐锂业）。我们只能以一种<strong>后视镜</strong>的视角一看：哦，天齐锂业也都 150 了，那肯定到底了，那就到底了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="新能源见底：后视镜视角里的底部" loading="lazy">
+  <p class="video-caption">📷 新能源见底：后视镜视角里的底部<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>那没有办法喽，谁也不可能说吃到天齐锂业的 150 吧，我觉得一般人也拿不到那个位置。所以很有可能我反正就提前走了，我在这一天、这个系列的位置走的，后面就是这个上涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_50.avif" alt="天齐锂业 150 元：一般人也拿不到的位置" loading="lazy">
+  <p class="video-caption">📷 天齐锂业 150 元：一般人也拿不到的位置<br><a href="video_source.mp4#t=590" target="_blank" rel="noopener">回到原视频 (00:09:50)</a></p>
+</div>
+
+<p>把这两条放在一张图上，本课的核心方法就清楚了：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[底部：领跌股一字跌停打开] --&gt; B[级别降级 → 可判定]
+  B --&gt; C[精准抓底，吃大肉]
+  D[顶部：阳线一根根堆出来] --&gt; E[无级别事件 → 不可判定具体某天]
+  E --&gt; F[只预判顶部区间，保证不亏]
+  C --&gt; G[盈亏策略：规避亏损 + 吃到盈利]
+  F --&gt; G
+</code></pre></div>
+
+<p>一句话概括：<strong>底部靠信号，顶部靠区间</strong>。</p>
+<h2 id="7">7 行情是有级别的：一级到四级</h2>
+<p>我是做题材、做突发事件的，所以更关心预期的级别。那时候有机器人概念什么的。这个预期的级别可以这样分：</p>
+<ul>
+<li><strong>一级</strong>：新行业赛道，级别最高、最好；</li>
+<li><strong>二级</strong>：旧赛道里的超强新预期；</li>
+<li><strong>三级</strong>：大的突发事件，那种概念很大的——就是「北京炒家」做的那些，比如东数西算、北交所，还有工业母机，就是内容很大的新闻、大的事件，什么「华为捅破天」那个也算；它往往是很牛逼的人物讲的、很牛逼的话；</li>
+<li><strong>四级</strong>：普通的，就是技术预测、各个板块，或者小事、小的，这种都四级。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_02.avif" alt="一级预期：新行业赛道" loading="lazy">
+  <p class="video-caption">📷 一级预期：新行业赛道<br><a href="video_source.mp4#t=602" target="_blank" rel="noopener">回到原视频 (00:10:02)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_16.avif" alt="三级：东数西算这类容量很大的突发事件" loading="lazy">
+  <p class="video-caption">📷 三级：东数西算这类容量很大的突发事件<br><a href="video_source.mp4#t=616" target="_blank" rel="noopener">回到原视频 (00:10:16)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_26.avif" alt="工业母机：内容很大的新闻事件" loading="lazy">
+  <p class="video-caption">📷 工业母机：内容很大的新闻事件<br><a href="video_source.mp4#t=626" target="_blank" rel="noopener">回到原视频 (00:10:26)</a></p>
+</div>
+
+<p>我们尽量是往高级做。但是如果没有高级，那你也就只能靠周期了吧——用极弱或极强去预测。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_45.avif" alt="四级：技术走势与普通小题材" loading="lazy">
+  <p class="video-caption">📷 四级：技术走势与普通小题材<br><a href="video_source.mp4#t=645" target="_blank" rel="noopener">回到原视频 (00:10:45)</a></p>
+</div>
+
+<p>如果也不是极弱极强，也没有个高级的行情，那这行情就没法做了呀。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[一个可做的行情] --&gt; B{有一级 / 二级 / 三级预期?}
+  B -- 有 --&gt; C[直接进：级别越高越好]
+  B -- 没有 --&gt; D{处于极弱或极强周期?}
+  D -- 是 --&gt; E[靠周期做：极弱抄底 / 极强追涨]
+  D -- 否 --&gt; F[这段行情没法做，空仓等待]
+</code></pre></div>
+
+<h2 id="8-2022">8 2022 年各段行情的难度复盘：难的是哪一段</h2>
+<p>把上面这套级别框架套到 2022 年这一年的行情上，就能看出哪一段难做、哪一段好做。</p>
+<p>像今年这种位置都还有行情的：年初的东数西算、3—4 月的上海疫情，这还能炒。也就这一段难一些——但它也是极弱呀，对吧；这里有极强，这里有概念。主要就这一段难一点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_11.avif" alt="2022 年上证指数全年：3424.84 与 2885.09" loading="lazy">
+  <p class="video-caption">📷 2022 年上证指数全年：3424.84 与 2885.09<br><a href="video_source.mp4#t=671" target="_blank" rel="noopener">回到原视频 (00:11:11)</a></p>
+</div>
+
+<p>再往后，8 月、9 月这一段比较难：题材也有什么电热毯那种，但<strong>容量不是很大</strong>，不值得做。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_24.avif" alt="8—9 月：电热毯这类小容量题材" loading="lazy">
+  <p class="video-caption">📷 8—9 月：电热毯这类小容量题材<br><a href="video_source.mp4#t=684" target="_blank" rel="noopener">回到原视频 (00:11:24)</a></p>
+</div>
+
+<p>再往后的话就好做了。因为 9 月底医药的放开预期就有了，有了一个高级的板块，我们就先进去做吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="9 月底：医药放开预期带来高级板块" loading="lazy">
+  <p class="video-caption">📷 9 月底：医药放开预期带来高级板块<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<p>对吧，所以我一直喊要等到极强来——那不更长吗？很猛啊，相当的猛啊。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_45.avif" alt="等到极强来：攻击的持续性更猛" loading="lazy">
+  <p class="video-caption">📷 等到极强来：攻击的持续性更猛<br><a href="video_source.mp4#t=705" target="_blank" rel="noopener">回到原视频 (00:11:45)</a></p>
+</div>
+
+<p>所以人还是不要太贪啊，不要想着每天都去赚，行情都是有级别的。那种低级别的行情，你想去追求很高的收益，还是小心反而被它吃了。<strong>安全第一</strong>啊。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[2022 年行情分段] --&gt; B[年初：东数西算 / 上海疫情 → 可做]
+  A --&gt; C[4 月前后：极弱 → 难做但可抄]
+  A --&gt; D[8—9 月：电热毯等小容量题材 → 不值得做]
+  A --&gt; E[9 月底：医药放开预期 → 高级板块，好做]
+  E --&gt; F[等到极强来，收益更猛]
+  D --&gt; G[低级别行情贪高收益 → 反被吃掉]
+  F --&gt; H[结论：安全第一，不要太贪]
+  G --&gt; H
+</code></pre></div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

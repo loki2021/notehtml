@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从连板龙到情绪周期表：读懂 A 股最高连板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a">从连板龙到情绪周期表：读懂 A 股最高连板</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：72 市场最高连板情绪周期表</li>
+<li><strong>视频时长</strong>：00:11:49</li>
+<li><strong>核心内容</strong>：A 股涨跌幅限制如何造出「连板高度」这个情绪指标；连板龙（空间龙／高度龙／情绪龙／周期龙）的一组同义口径；为什么连板高度不能横向比、只能相对昨天看（炒作周期与进退）；空间龙晋级与断板对市场的影响；用 Excel 逐日记录涨停板数量、标色成「情绪周期表」的完整做法；表格版连板高度与堆积折线图的三种呈现；连板股数量、红盘率等后续情绪数据。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面逐处校正。主要校正如下——「极态股份／吉泰股份」→<strong>集泰股份</strong>（11 板，画面「涨停复盘 2022-06-24」列表首行）；「浙江市堡」→<strong>浙江世宝</strong>（10 板）；「脸板／联版／连碗／联盟股」→<strong>连板</strong>；「连版融／连版龙」→<strong>连板龙</strong>；「若洲期／弱洲级」→<strong>弱周期</strong>；「大兵典」→<strong>大冰点</strong>；「专家效应」→<strong>赚钱效应</strong>；「国卖」→<strong>国脉</strong>；「上河峰会」→<strong>上合峰会</strong>；「红牌率」→<strong>红盘率</strong>；「XL」→<strong>Excel</strong>；「入课」→<strong>录课</strong>；「激活了这些股票的政府」→<strong>激活了这些股票的涨幅</strong>。另外，第 4 页课件原文为「弱周期 8 板高度也不如极强的 3 板高度情绪高」，字幕中的「800／200／10 百」等数字以画面为准。</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">连板龙与连板高度：一组同义词的统一口径</a></li>
+<li><a href="#2-2022-6-24">把名词落到实例上：2022 年 6 月 24 日的涨停排序</a></li>
+<li><a href="#3">连板高度不能横向比：炒作周期与相对进退</a></li>
+<li><a href="#4">相对昨天看：空间龙的晋级与断板</a></li>
+<li><a href="#5">为什么要逐日记录：周期会重复出现</a></li>
+<li><a href="#6">表格怎么搭：从数量统计到色块填涂</a></li>
+<li><a href="#7">成品长什么样：浅蓝、深蓝与紫色</a></li>
+<li><a href="#8">第二种呈现：连板高度表格与堆积折线图</a></li>
+<li><a href="#9">不止连板高度：连板股数量与红盘率</a></li>
+</ol>
+<h2 id="1">1 连板龙与连板高度：一组同义词的统一口径</h2>
+<p>A 股有一项独特的制度：<strong>日度涨跌幅限制</strong>。它同时限制了单日上涨的幅度和下跌的幅度——一天最多只能涨 10%（或 20%），于是「一天涨满」就变成一件有明确刻度的事。<em>(参考时间: 00:00:01)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_15.avif" alt="课件首屏：A 股独特的涨跌幅制度与连板龙定义" loading="lazy">
+  <p class="video-caption">📷 课件首屏：A 股独特的涨跌幅制度与连板龙定义<br><a href="video_source.mp4#t=15" target="_blank" rel="noopener">回到原视频 (00:00:15)</a></p>
+</div>
+
+<p>正因为涨幅被限制住了，一只股票想要翻倍，就必须<strong>一天接一天地涨停</strong>。连续涨停的数量，于是成了一个可以直接读出来的市场指标。</p>
+<p>我们把市场当下<strong>连续涨停数量最多</strong>的那只股票，笼统地叫做<strong>连板龙</strong>。这个称呼在市场上有很多种说法，讲师列了一长串：</p>
+<ul>
+<li><strong>连板</strong>、<strong>空间</strong>、<strong>高度</strong>、<strong>情绪</strong>、<strong>周期</strong>——这些词都可以加上「龙」字：<strong>连板龙、空间龙、高度龙、情绪龙、周期龙</strong>；</li>
+<li>名字想更长一点也可以：<strong>空间高度龙、连板空间龙、连板周期龙、情绪周期龙、高度周期龙</strong>，随便组合，意思完全一样。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="连板龙的各种叫法：空间龙、高度龙、情绪龙、周期龙" loading="lazy">
+  <p class="video-caption">📷 连板龙的各种叫法：空间龙、高度龙、情绪龙、周期龙<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<p>它们指的都是同一件事：<strong>涨停数量最多的那一只股票</strong>。<em>(参考时间: 00:00:59)</em></p>
+<p>而这只股票<strong>连续涨停的数量</strong>，就叫做<strong>连板高度</strong>。<em>(参考时间: 00:01:03)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_13.avif" alt="7 连板即市场连板高度为 7" loading="lazy">
+  <p class="video-caption">📷 7 连板即市场连板高度为 7<br><a href="video_source.mp4#t=73" target="_blank" rel="noopener">回到原视频 (00:01:13)</a></p>
+</div>
+
+<p>举个最直接的例子：假如今天市场上最高的那只股票是 <strong>7 连板</strong>，那么今天市场的连板高度就是 <strong>7</strong>。</p>
+<p>跟「连板龙」一样，「连板高度」也有同样的一组同义写法：<strong>连板高度、情绪高度、空间高度、涨停高度、周期高度、连板空间高度</strong>……前面这些词随便往这个位置放，都是一个意思——<strong>代表涨停数量最多</strong>。<em>(参考时间: 00:01:22)</em></p>
+<p>把这层命名关系画出来会更清楚：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[A 股日度涨跌幅限制] --&gt; B[一天最多涨 10%/20%]
+  B --&gt; C[翻倍只能靠连续涨停]
+  C --&gt; D[涨停数量最多的个股 = 连板龙]
+  C --&gt; E[它的连续涨停数量 = 连板高度]
+  D --&gt; F[空间龙 / 高度龙 / 情绪龙 / 周期龙]
+  E --&gt; G[空间高度 / 情绪高度 / 涨停高度 / 周期高度]
+</code></pre></div>
+
+<p>名词虽然多，但<strong>口径只有一个</strong>。真正要小心的地方在于：这个数字怎么读、能不能直接横向比较——这是本课接下来要解决的核心问题。</p>
+<h2 id="2-2022-6-24">2 把名词落到实例上：2022 年 6 月 24 日的涨停排序</h2>
+<p>光讲名词容易悬空，讲师直接打开了一份涨停复盘表来做实例。<em>(参考时间: 00:01:44)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_49.avif" alt="课件第 3 页调出「涨停复盘」工具：连板天梯页面正在展开" loading="lazy">
+  <p class="video-caption">📷 课件第 3 页调出「涨停复盘」工具：连板天梯页面正在展开<br><a href="video_source.mp4#t=109" target="_blank" rel="noopener">回到原视频 (00:01:49)</a></p>
+</div>
+
+<p>这是 <strong>2022 年 6 月 24 日</strong>的涨停板排序。表格按连板数量从上往下排，最上面那一行就是当天的最高连板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_58.avif" alt="11 板：集泰股份" loading="lazy">
+  <p class="video-caption">📷 11 板：集泰股份<br><a href="video_source.mp4#t=118" target="_blank" rel="noopener">回到原视频 (00:01:58)</a></p>
+</div>
+
+<ul>
+<li><strong>11 板</strong>的那一只是<strong>集泰股份</strong>，代表它已经连续 11 个涨停了；</li>
+<li><strong>10 板</strong>的是<strong>浙江世宝</strong>，连续 10 个涨停；</li>
+<li>往下依次是 6 板、5 板、4 板、3 板、2 板——2 板就是连续两个涨停，3 板是三个涨停，4 板四个，5 板已经连续五个涨停。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_04.avif" alt="10 板：浙江世宝" loading="lazy">
+  <p class="video-caption">📷 10 板：浙江世宝<br><a href="video_source.mp4#t=124" target="_blank" rel="noopener">回到原视频 (00:02:04)</a></p>
+</div>
+
+<p>那么回到第 1 章的口径：这一天的连板龙、空间龙、高度龙、情绪龙、周期龙，应该就是<strong>集泰股份</strong>——它是连续 11 个涨停的那一只，肯定是当天的<strong>高度龙</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_20.avif" alt="当天的高度龙：集泰股份 11 板" loading="lazy">
+  <p class="video-caption">📷 当天的高度龙：集泰股份 11 板<br><a href="video_source.mp4#t=140" target="_blank" rel="noopener">回到原视频 (00:02:20)</a></p>
+</div>
+
+<p>当然，10 板的<strong>浙江世宝</strong>也非常不错，讲师把它定位为<strong>集泰的影子龙</strong>——它不是最高的那一个，但紧跟在最高的那一个后面，属于同一波情绪里的第二梯队。<em>(参考时间: 00:02:34)</em></p>
+<p>更值得注意的是数量：<strong>在集泰股份打出 11 板之后，市场上连板股票的数量非常多，达到了惊人的接近 30 只</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_43.avif" alt="集泰股份 11 板之后，连板股数量接近 30 只" loading="lazy">
+  <p class="video-caption">📷 集泰股份 11 板之后，连板股数量接近 30 只<br><a href="video_source.mp4#t=163" target="_blank" rel="noopener">回到原视频 (00:02:43)</a></p>
+</div>
+
+<p>30 只连板股同时在场，这个数量是相当多的了。它对应的市场状态是：<strong>赚钱效应拉满，市场情绪处于一个高潮</strong>。<em>(参考时间: 00:02:51)</em></p>
+<p>这一天的结构可以这样拆开看：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[2022-06-24 涨停排序] --&gt; B[11 板 集泰股份 = 高度龙/空间龙]
+  A --&gt; C[10 板 浙江世宝 = 集泰的影子龙]
+  A --&gt; D[6/5/4/3/2 板梯队]
+  B --&gt; E[连板股数量接近 30 只]
+  C --&gt; E
+  D --&gt; E
+  E --&gt; F[赚钱效应拉满 → 市场情绪高潮]
+</code></pre></div>
+
+<p>这里要记住两层信息：<strong>高度龙是单点</strong>（集泰股份），<strong>连板股数量是面</strong>（接近 30 只）。前者告诉你空间打到了哪里，后者告诉你这个空间是不是有群众基础——两者合起来，才是「情绪」。</p>
+<h2 id="3">3 连板高度不能横向比：炒作周期与相对进退</h2>
+<p>那么问题来了：<strong>连板高度为 5 的市场，一定比连板高度为 3 的市场活跃吗？</strong></p>
+<p>直觉会说「当然」，因为前面看到 11 板那天市场是很活跃的。<em>(参考时间: 00:02:56)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_01.avif" alt="连板高度 5 一定比连板高度 3 活跃吗" loading="lazy">
+  <p class="video-caption">📷 连板高度 5 一定比连板高度 3 活跃吗<br><a href="video_source.mp4#t=181" target="_blank" rel="noopener">回到原视频 (00:03:01)</a></p>
+</div>
+
+<p>但讲师的答案是：<strong>肯定不一定</strong>。<em>(参考时间: 00:03:12)</em></p>
+<p>理由是<strong>炒作周期不同</strong>。设想连板高度只有 3 的那天，市场正处于<strong>极强周期</strong>——也就是<strong>极弱刚刚结束、极强刚刚到来</strong>的时候。极强刚到的那一刻，市场的连板高度必然是非常低的，因为上一轮极弱把空间砸到底了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_16.avif" alt="连板 3 出现在极强周期：极弱刚结束、极强刚到" loading="lazy">
+  <p class="video-caption">📷 连板 3 出现在极强周期：极弱刚结束、极强刚到<br><a href="video_source.mp4#t=196" target="_blank" rel="noopener">回到原视频 (00:03:16)</a></p>
+</div>
+
+<p>但你不能说连板高度低，市场情绪就一定差——恰恰相反，<strong>极强周期的情绪是「秒天秒地」的</strong>。<em>(参考时间: 00:03:33)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_36.avif" alt="极强周期的情绪：秒天秒地" loading="lazy">
+  <p class="video-caption">📷 极强周期的情绪：秒天秒地<br><a href="video_source.mp4#t=216" target="_blank" rel="noopener">回到原视频 (00:03:36)</a></p>
+</div>
+
+<p>极强的时候，前面讲过的那种情绪强度是非常强大的：它能<strong>激活这些股票的涨幅，接近四倍、五倍</strong>，非常可怕。<em>(参考时间: 00:03:52)</em></p>
+<p>于是就有了讲师给的那条硬对比：</p>
+<blockquote>
+<p><strong>弱周期 8 板的高度，也不如极强 3 板的高度情绪高。</strong></p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_01.avif" alt="弱周期 8 板不如极强 3 板" loading="lazy">
+  <p class="video-caption">📷 弱周期 8 板不如极强 3 板<br><a href="video_source.mp4#t=241" target="_blank" rel="noopener">回到原视频 (00:04:01)</a></p>
+</div>
+
+<p>再极端一点：<strong>弱周期里 10 板的高度，都未必能比得上极强周期里 3 板的高度</strong>。<em>(参考时间: 00:04:04)</em></p>
+<p>这就是为什么不能只拿连板高度做横向比较——<strong>它背后所属的炒作周期不一样，结论就完全不一样</strong>。而讲到极端的弱周期，那就是<strong>大冰点</strong>了。<em>(参考时间: 00:04:12)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_13.avif" alt="弱周期极端处：大冰点" loading="lazy">
+  <p class="video-caption">📷 弱周期极端处：大冰点<br><a href="video_source.mp4#t=253" target="_blank" rel="noopener">回到原视频 (00:04:13)</a></p>
+</div>
+
+<p>第二个理由是<strong>进步与退步</strong>。<em>(参考时间: 00:04:21)</em></p>
+<ul>
+<li>如果<strong>昨天</strong>的高度是 <strong>10</strong>，<strong>今天掉到 5</strong>——相对于昨天，这是<strong>倒退</strong>；</li>
+<li>如果<strong>昨天</strong>的连板高度是 <strong>2</strong>，<strong>今天晋级到 3</strong>——相对于昨天，这是<strong>进步</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_26.avif" alt="昨天 10 今天 5 是倒退；昨天 2 今天 3 是进步" loading="lazy">
+  <p class="video-caption">📷 昨天 10 今天 5 是倒退；昨天 2 今天 3 是进步<br><a href="video_source.mp4#t=266" target="_blank" rel="noopener">回到原视频 (00:04:26)</a></p>
+</div>
+
+<p>所以不能单纯拿连板高度去直接横向比较，那样<strong>太片面</strong>了。真正要看的两件事是：</p>
+<ol>
+<li><strong>大的炒作周期</strong>——同一个数字，在极强周期和弱周期里含义完全不同；</li>
+<li><strong>进步和退步</strong>——今天相对于昨天是进步，市场情绪还可以；如果是退步，那可能就是一次<strong>大退潮</strong>。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_52.avif" alt="炒作周期很重要，进步与退步也要看" loading="lazy">
+  <p class="video-caption">📷 炒作周期很重要，进步与退步也要看<br><a href="video_source.mp4#t=292" target="_blank" rel="noopener">回到原视频 (00:04:52)</a></p>
+</div>
+
+<p>一句话概括这一章的方法论：<strong>不能绝对地看问题，还是要相对地看。</strong> <em>(参考时间: 00:05:06)</em></p>
+<h2 id="4">4 相对昨天看：空间龙的晋级与断板</h2>
+<p>既然连板高度要相对地看，那就<strong>相对于昨天看就 OK 了</strong>。<em>(参考时间: 00:05:12)</em></p>
+<p>对<strong>空间龙</strong>来说，相对于昨天只有两种状态：</p>
+<ul>
+<li><strong>晋级涨停</strong>——今天又涨停了，相对于昨天<strong>又多了一个涨停板</strong>；</li>
+<li><strong>断板</strong>——今天<strong>没有收涨停板</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_21.avif" alt="空间龙晋级涨停，肯定比断板好" loading="lazy">
+  <p class="video-caption">📷 空间龙晋级涨停，肯定比断板好<br><a href="video_source.mp4#t=321" target="_blank" rel="noopener">回到原视频 (00:05:21)</a></p>
+</div>
+
+<p>两者比较，<strong>晋级肯定是要比断板好的</strong>。空间龙继续涨停，总比它不收涨停要好得多。理由很直白：它的名字就叫空间龙、高度龙，<strong>它对市场的影响相当大</strong>。<em>(参考时间: 00:05:34)</em></p>
+<p>但讲师马上补了一个更根本的条件：<strong>市场还是要有一个足够的赚钱效应，资金才愿意打出更高的空间</strong>。<em>(参考时间: 00:05:48)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_50.avif" alt="有足够的赚钱效应，资金才愿意打出更高的空间" loading="lazy">
+  <p class="video-caption">📷 有足够的赚钱效应，资金才愿意打出更高的空间<br><a href="video_source.mp4#t=350" target="_blank" rel="noopener">回到原视频 (00:05:50)</a></p>
+</div>
+
+<p>这句话把因果关系摆正了：不是空间龙想涨多高就能涨多高，而是<strong>先要有赚钱效应，资金才有动力去封更高的板</strong>。赚钱效应是因，高度是果。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[市场赚钱效应足够] --&gt; B[资金愿意打出更高的空间]
+  B --&gt; C[空间龙/高度龙晋级涨停]
+  C --&gt; D[连板高度抬升]
+  D --&gt; E[相对昨天：进步]
+  C --&gt; F{空间龙今天收涨停吗}
+  F -- 收涨停 --&gt; G[晋级：多一个涨停板，对市场好]
+  F -- 未涨停 --&gt; H[断板：空间龙熄火]
+  H --&gt; I[相对昨天：退步 → 可能大退潮]
+</code></pre></div>
+
+<p>所以我们研究<strong>连板周期、空间周期、高度周期、情绪周期</strong>都是有必要的——它们其实是同一个东西的不同叫法，而这个东西决定了上面这条因果链能不能转起来。<em>(参考时间: 00:05:59)</em></p>
+<h2 id="5">5 为什么要逐日记录：周期会重复出现</h2>
+<p>研究的方法很朴素：<strong>把每天所有涨停的股票都记录到 Excel 表格里</strong>。这样我们就能得到股票的<strong>连板空间高度情绪周期</strong>。<em>(参考时间: 00:06:08)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_17.avif" alt="把每天所有涨停的股票记录到 Excel，得到连板空间高度情绪周期" loading="lazy">
+  <p class="video-caption">📷 把每天所有涨停的股票记录到 Excel，得到连板空间高度情绪周期<br><a href="video_source.mp4#t=377" target="_blank" rel="noopener">回到原视频 (00:06:17)</a></p>
+</div>
+
+<p>为什么这件事值得做？因为<strong>历史上的王朝兴替、连板龙，也是随着时间重复、周期式地出现的</strong>；市场的情绪也是如此。<em>(参考时间: 00:06:23)</em></p>
+<p>讲师给的类比是：<strong>万事万物都是有循环、有周期的</strong>。他直接引用了百度百科里那张周期示意图——那也是周期式地随时间变动。<em>(参考时间: 00:06:34)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_41.avif" alt="万事万物都有循环有周期：周期式随时间变动" loading="lazy">
+  <p class="video-caption">📷 万事万物都有循环有周期：周期式随时间变动<br><a href="video_source.mp4#t=401" target="_blank" rel="noopener">回到原视频 (00:06:41)</a></p>
+</div>
+
+<p>这个类比的作用是给「情绪周期」找一个合法性依据：情绪不是随机噪音，它和王朝兴替、自然节律一样，呈现<strong>周期式的反复</strong>。既然是周期，那它就是<strong>可以被记录、被统计、被事后复盘</strong>的——这正是接下来要做表格的原因。</p>
+<p>于是记录的工具链就清楚了：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[每天的涨停股清单] --&gt; B[逐日录入 Excel]
+  B --&gt; C[统计各连板数量的个股数]
+  C --&gt; D[得到连板高度/情绪周期]
+  D --&gt; E[周期重复出现 → 可复盘、可预判]
+</code></pre></div>
+
+<h2 id="6">6 表格怎么搭：从数量统计到色块填涂</h2>
+<p>第一步是<strong>先用数量来表达</strong>。<em>(参考时间: 00:06:49)</em></p>
+<p>在 Excel 里，横向是日期，纵向是连板数。每一格里填的<strong>不是股票名字，而是这个连板数上有多少只股票</strong>：</p>
+<ul>
+<li>写 <strong>1</strong>，就代表 <strong>1 板</strong>的数量；</li>
+<li>写 <strong>2</strong>，代表 <strong>2 板</strong>的数量；</li>
+<li>写 <strong>3</strong>，代表 <strong>3 板</strong>的数量；</li>
+<li>依次往上，<strong>5 板</strong>的数量、<strong>6 板</strong>的数量……把每一个连板数对应的个股数量都标出来。<em>(参考时间: 00:06:56)</em></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_59.avif" alt="Excel 中按连板数统计的个股数量" loading="lazy">
+  <p class="video-caption">📷 Excel 中按连板数统计的个股数量<br><a href="video_source.mp4#t=419" target="_blank" rel="noopener">回到原视频 (00:06:59)</a></p>
+</div>
+
+<p>这里有一个非常关键的细节：<strong>空缺的位置要补一个零</strong>。<em>(参考时间: 00:07:10)</em></p>
+<p>为什么要补零？讲师说得很直接：<strong>为了做图的方便</strong>。如果某一天根本没有 5 板的股票，那一格就空着；但空着的话，后面画图时这一段就会断掉，曲线和色块都不连续。补上 0，图形就是完整的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_14.avif" alt="空缺位置补零，方便做图" loading="lazy">
+  <p class="video-caption">📷 空缺位置补零，方便做图<br><a href="video_source.mp4#t=434" target="_blank" rel="noopener">回到原视频 (00:07:14)</a></p>
+</div>
+
+<p>数量和零都填好之后，下一步是<strong>给这些位置标上颜色</strong>——比如统一用蓝色，把有数据的格子都标出来。<em>(参考时间: 00:07:20)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_28.avif" alt="把有数据的位置标上颜色" loading="lazy">
+  <p class="video-caption">📷 把有数据的位置标上颜色<br><a href="video_source.mp4#t=448" target="_blank" rel="noopener">回到原视频 (00:07:28)</a></p>
+</div>
+
+<p>这样一来，<strong>市场的高度是不断变化的</strong>这一点，就直接变成了一张图上的高低起伏。<em>(参考时间: 00:07:44)</em></p>
+<p>最后是版面安排，这一步对可读性影响很大：</p>
+<ul>
+<li><strong>日期放在下面</strong>，这样方便去看；</li>
+<li><strong>连板高度写在上面</strong>（从一板到十一板，越高越靠上）；</li>
+<li>讲师说明自己录课时把表格<strong>放大</strong>了，用手机看的同学可以<strong>缩小</strong>一下再看。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_49.avif" alt="版面安排：上面是连板高度，下面是日期" loading="lazy">
+  <p class="video-caption">📷 版面安排：上面是连板高度，下面是日期<br><a href="video_source.mp4#t=469" target="_blank" rel="noopener">回到原视频 (00:07:49)</a></p>
+</div>
+
+<p>整个搭建流程其实只有四步：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[步骤一：填数量] --&gt; A1[每个连板数对应多少只股票]
+  A1 --&gt; B[步骤二：空缺补零]
+  B --&gt; B1[保证图形连续，方便做图]
+  B1 --&gt; C[步骤三：标颜色]
+  C --&gt; C1[把有数据的格子涂色]
+  C1 --&gt; D[步骤四：排版面]
+  D --&gt; D1[上面写连板高度，下面放日期]
+  D1 --&gt; E[成品：情绪周期表]
+</code></pre></div>
+
+<h2 id="7">7 成品长什么样：浅蓝、深蓝与紫色</h2>
+<p>来看成品。讲师在成品里用的是<strong>分级配色</strong>，而不是单色。<em>(参考时间: 00:08:05)</em></p>
+<ul>
+<li><strong>1 到 3 板</strong>标成<strong>浅蓝</strong>；</li>
+<li><strong>4 到 6 板</strong>标成<strong>深蓝</strong>；</li>
+<li><strong>7 到 9 板</strong>标成<strong>紫色</strong>；</li>
+<li>能到达 <strong>10 板</strong>以上的就<strong>不再标了</strong>——因为到那个程度，基本就是极强了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_12.avif" alt="成品：1—3 板浅蓝、4—6 板深蓝、7—9 板紫色" loading="lazy">
+  <p class="video-caption">📷 成品：1—3 板浅蓝、4—6 板深蓝、7—9 板紫色<br><a href="video_source.mp4#t=492" target="_blank" rel="noopener">回到原视频 (00:08:12)</a></p>
+</div>
+
+<p>这套配色的好处是<strong>一眼就能读出强度</strong>：浅蓝是常态，深蓝是开始有戏，紫色是高潮。你不需要去数数字，看颜色深浅就知道这一天的空间打到了哪里。</p>
+<p>具体到 2022 年这一段表格上的名字：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_32.avif" alt="表格上的连板龙：天鹅股份与国脉" loading="lazy">
+  <p class="video-caption">📷 表格上的连板龙：天鹅股份与国脉<br><a href="video_source.mp4#t=512" target="_blank" rel="noopener">回到原视频 (00:08:32)</a></p>
+</div>
+
+<ul>
+<li>最近的高度是由<strong>天鹅股份</strong>打开的；</li>
+<li>再往前面的高度，是<strong>国脉</strong>打开的。<em>(参考时间: 00:08:36)</em></li>
+</ul>
+<p>把表格<strong>缩略</strong>一下看整体趋势，结论就更明显了。<em>(参考时间: 00:08:45)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_52.avif" alt="缩略后的情绪周期表：紫色段落的分布" loading="lazy">
+  <p class="video-caption">📷 缩略后的情绪周期表：紫色段落的分布<br><a href="video_source.mp4#t=532" target="_blank" rel="noopener">回到原视频 (00:08:52)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_01.avif" alt="紫色段落：7 到 9 板的高度，情绪非常好" loading="lazy">
+  <p class="video-caption">📷 紫色段落：7 到 9 板的高度，情绪非常好<br><a href="video_source.mp4#t=541" target="_blank" rel="noopener">回到原视频 (00:09:01)</a></p>
+</div>
+
+<p>能出现<strong>紫色</strong>（7 到 9 板）的那一段，市场情绪<strong>非常好</strong>，肯定是一波非常强、非常完整的大周期。<em>(参考时间: 00:09:04)</em></p>
+<p>反过来，<strong>大部分时间都停在三板、四板的位置，那肯定是不行的</strong>——那说明空间打不开，资金赚不到钱。<em>(参考时间: 00:09:18)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_22.avif" alt="大部分时间停在三板四板的位置：行情不行" loading="lazy">
+  <p class="video-caption">📷 大部分时间停在三板四板的位置：行情不行<br><a href="video_source.mp4#t=562" target="_blank" rel="noopener">回到原视频 (00:09:22)</a></p>
+</div>
+
+<p>讲师拿最近这一段做了个对照：先是<strong>国脉打了一波</strong>，然后<strong>天鹅打了一波</strong>，行情就还可以，肯定很多人都赚到了。<em>(参考时间: 00:09:24)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_28.avif" alt="国脉打了一波，天鹅打了一波" loading="lazy">
+  <p class="video-caption">📷 国脉打了一波，天鹅打了一波<br><a href="video_source.mp4#t=568" target="_blank" rel="noopener">回到原视频 (00:09:28)</a></p>
+</div>
+
+<p>但<strong>在这一段，可以很明显地看到行情是很差的</strong>。<em>(参考时间: 00:09:33)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_36.avif" alt="这一段行情明显很差" loading="lazy">
+  <p class="video-caption">📷 这一段行情明显很差<br><a href="video_source.mp4#t=576" target="_blank" rel="noopener">回到原视频 (00:09:36)</a></p>
+</div>
+
+<p>更具体地说：<strong>8 月、9 月这中间唯一的一个「小子」就是天顺</strong>，而那还是<strong>上合峰会</strong>刺激出来的。也就是说，这段时间里你<strong>两板上不去车，基本也就没啥机会了</strong>。<em>(参考时间: 00:09:41)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="8—9 月唯一的小子：天顺（上合峰会刺激）" loading="lazy">
+  <p class="video-caption">📷 8—9 月唯一的小子：天顺（上合峰会刺激）<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<p>把读表的口诀整理出来：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[看颜色分级] --&gt; B[浅蓝 1-3 板：常态]
+  A --&gt; C[深蓝 4-6 板：开始有戏]
+  A --&gt; D[紫色 7-9 板：高潮，强周期]
+  A --&gt; E[10 板以上不标色：极强]
+  B --&gt; F[长期停在三板四板 → 行情不行]
+  D --&gt; G[紫色成片出现 → 完整强周期，可做]
+  F --&gt; H[连板高度低且色块稀 → 两板上不去车，无机会]
+</code></pre></div>
+
+<p>小结这一章的方法价值：<strong>这种记录是比较全面的</strong>——它把每天的高度、数量、节奏都留在了同一张表上，事后复盘时不用再回头翻行情软件。<em>(参考时间: 00:09:52)</em></p>
+<h2 id="8">8 第二种呈现：连板高度表格与堆积折线图</h2>
+<p>除了「按连板数统计数量 + 标色」这种做法，<strong>也可以换另外一种方式</strong>：把市场每天的<strong>连板高度全部都写出来</strong>，把<strong>日期</strong>也写出来，然后用 Excel 形成一张表格。<em>(参考时间: 00:09:57)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_02.avif" alt="连板高度逐日列表：日期 + 当日最高连板" loading="lazy">
+  <p class="video-caption">📷 连板高度逐日列表：日期 + 当日最高连板<br><a href="video_source.mp4#t=602" target="_blank" rel="noopener">回到原视频 (00:10:02)</a></p>
+</div>
+
+<p>讲师把表格<strong>放大</strong>了一下，因为<strong>有很多人是在手机上看</strong>的。<em>(参考时间: 00:10:09)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_13.avif" alt="放大后的连板高度表" loading="lazy">
+  <p class="video-caption">📷 放大后的连板高度表<br><a href="video_source.mp4#t=613" target="_blank" rel="noopener">回到原视频 (00:10:13)</a></p>
+</div>
+
+<p>这张表格一形成，<strong>它就代表了市场的一个高度</strong>——而且比色块表更直白，因为它保留了具体数字：</p>
+<ul>
+<li>这个位置是<strong>国脉的 8 板</strong>；</li>
+<li><strong>天顺的 7 板</strong>；</li>
+<li><strong>天鹅的 11 板</strong>。</li>
+</ul>
+<p>这样都比较清楚。<em>(参考时间: 00:10:20)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_23.avif" alt="国脉 8 板、天顺 7 板、天鹅 11 板" loading="lazy">
+  <p class="video-caption">📷 国脉 8 板、天顺 7 板、天鹅 11 板<br><a href="video_source.mp4#t=623" target="_blank" rel="noopener">回到原视频 (00:10:23)</a></p>
+</div>
+
+<p>有了这张数据表，就可以直接做图了。讲师用的是 Excel 里的<strong>堆积折线图</strong>。<em>(参考时间: 00:10:28)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="Excel 插入堆积折线图" loading="lazy">
+  <p class="video-caption">📷 Excel 插入堆积折线图<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>堆积折线图<strong>有好多种形式</strong>，讲师依次试了三种：</p>
+<ol>
+<li><strong>第一种形式</strong>——比较直观；<em>(参考时间: 00:10:37)</em></li>
+<li><strong>带圈圈的那一种</strong>——数据点都带标记，<strong>看着还有点乱</strong>；<em>(参考时间: 00:10:42)</em></li>
+<li><strong>纯折线图的形式</strong>——也是一个<strong>相对直观</strong>的呈现。<em>(参考时间: 00:10:50)</em></li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_38.avif" alt="堆积折线图形式一：比较直观" loading="lazy">
+  <p class="video-caption">📷 堆积折线图形式一：比较直观<br><a href="video_source.mp4#t=638" target="_blank" rel="noopener">回到原视频 (00:10:38)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_45.avif" alt="带圈圈的那种形式：看着有点乱" loading="lazy">
+  <p class="video-caption">📷 带圈圈的那种形式：看着有点乱<br><a href="video_source.mp4#t=645" target="_blank" rel="noopener">回到原视频 (00:10:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_54.avif" alt="折线图形式：相对直观" loading="lazy">
+  <p class="video-caption">📷 折线图形式：相对直观<br><a href="video_source.mp4#t=654" target="_blank" rel="noopener">回到原视频 (00:10:54)</a></p>
+</div>
+
+<p>从这张折线图上还能直接读出一段行情的判断：<strong>从 7 月末一直到 10 月初，行情都是很差的</strong>。<em>(参考时间: 00:11:00)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_04.avif" alt="折线图上 7 月末到 10 月初：行情非常差" loading="lazy">
+  <p class="video-caption">📷 折线图上 7 月末到 10 月初：行情非常差<br><a href="video_source.mp4#t=664" target="_blank" rel="noopener">回到原视频 (00:11:04)</a></p>
+</div>
+
+<p>关于工具，讲师交代了一句实话：<strong>你要是有一个 WPS 会员，那就能有更多的那种图的类型</strong>；他自己用的是<strong>免费版、最低配</strong>。<em>(参考时间: 00:11:10)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_14.avif" alt="免费版 Excel 的图表类型：最低配" loading="lazy">
+  <p class="video-caption">📷 免费版 Excel 的图表类型：最低配<br><a href="video_source.mp4#t=674" target="_blank" rel="noopener">回到原视频 (00:11:14)</a></p>
+</div>
+
+<p>三种呈现放在一起比一下：</p>
+<table>
+<thead>
+<tr>
+<th>呈现方式</th>
+<th>做法</th>
+<th>读起来的感觉</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>色块表（数量 + 配色）</td>
+<td>每个连板数统计个股数，空缺补零，按 1—3/4—6/7—9 板分色</td>
+<td>信息最全，能看出梯队厚度</td>
+</tr>
+<tr>
+<td>连板高度表</td>
+<td>只记当天的最高连板 + 日期</td>
+<td>最直白，保留具体数字（如国脉 8 板、天顺 7 板、天鹅 11 板）</td>
+</tr>
+<tr>
+<td>堆积折线图</td>
+<td>用上表的数字直接做图</td>
+<td>趋势最直观，能一眼看出 7 月末到 10 月初行情很差</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9 不止连板高度：连板股数量与红盘率</h2>
+<p>讲师回到做这件事的初衷：<strong>我们统计这些数据，就是为了更好地研究股市的数据、股市的情绪</strong>。<em>(参考时间: 00:11:21)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_25.avif" alt="统计数据是为了研究股市的数据与情绪" loading="lazy">
+  <p class="video-caption">📷 统计数据是为了研究股市的数据与情绪<br><a href="video_source.mp4#t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p>
+</div>
+
+<p>但他同时给了一个明确的边界：<strong>也不只有连板股的高度</strong>。衡量市场情绪，还有很多同样重要的数据——</p>
+<ul>
+<li><strong>连板股的数量</strong>（这一天的梯队有多厚）；</li>
+<li><strong>红盘率</strong>（今天有多少股票是红的）；</li>
+<li><strong>等等等等</strong>，这些数据也都是很重要的。<em>(参考时间: 00:11:31)</em></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_38.avif" alt="连板股数量与红盘率等情绪数据" loading="lazy">
+  <p class="video-caption">📷 连板股数量与红盘率等情绪数据<br><a href="video_source.mp4#t=698" target="_blank" rel="noopener">回到原视频 (00:11:38)</a></p>
+</div>
+
+<p>本课的落点是<strong>继续往前研究这些数据的变动</strong>：把高度、数量、红盘率这些指标逐日记录下来，看它们<strong>怎么变</strong>——变本身就是情绪周期的形态。<em>(参考时间: 00:11:44)</em></p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[市场情绪的数据化] --&gt; B[连板高度：本课主讲]
+  A --&gt; C[连板股数量：梯队厚度]
+  A --&gt; D[红盘率：普涨还是普跌]
+  B --&gt; E[逐日记录成表]
+  C --&gt; E
+  D --&gt; E
+  E --&gt; F[研究这些数据的变动]
+  F --&gt; G[还原情绪周期的形态]
+</code></pre></div>
+
+<p>回看整节课，核心其实就三句话：</p>
+<ol>
+<li><strong>连板高度是 A 股涨跌幅限制的产物</strong>，它有连板龙/空间龙/高度龙/情绪龙/周期龙一整组同义口径；</li>
+<li><strong>它只能相对昨天看，不能横向比</strong>——要先看炒作周期（弱周期 8 板不如极强 3 板），再看进步与退步；</li>
+<li><strong>把它逐日记录、标色、画图</strong>，情绪周期就会自己浮现出来，成为一张可读可复盘的表。</li>
+</ol>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

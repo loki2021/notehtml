@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>领涨股一字或自然跌停：跟风股第二天的竞价情况</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">领涨股一字或自然跌停：跟风股第二天的竞价情况</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：38 领涨股一字或自然跌停 跟风股第二天竞价情况</li>
+<li><strong>视频时长</strong>：00:12:27</li>
+<li><strong>核心内容</strong>：领涨股 A 出现一字跌停或自然跌停后，按 A 第二天的五种开盘情形推演跟风股 B 的第一天杀伤与第二天竞价；结合 2022 年贵州茅台、歌尔股份、北方华创、中通客车、彩虹股份、伊利股份等真实案例，总结出两种足以毁灭整个板块的跌停形态</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1-a-b">总纲：A 与 B 是相关关系，不是从属</a></li>
+<li><a href="#2-a-b">A 第一天一字跌停：五种情形下 B 的命运</a></li>
+<li><a href="#3">案例一：贵州茅台一字跌停，白酒跟风股被毁灭</a></li>
+<li><a href="#4">案例二：歌尔股份巨量一字跌停，立讯精密被带崩</a></li>
+<li><a href="#5-a-b">A 第一天自然跌停：四种情形对 B 的影响</a></li>
+<li><a href="#6">案例三：自然跌停如何毁灭板块</a></li>
+<li><a href="#7">总结：两种能毁灭板块的跌停</a></li>
+</ol>
+<h2 id="1-a-b">1 总纲：A 与 B 是相关关系，不是从属</h2>
+<h3 id="11-a-b">1.1 研究对象：A 跌停之后，B 的第一天与第二天</h3>
+<p>本课研究板块内的两只股票：<strong>A 是领涨股，B 是跟风股</strong>。A 与 B 之间是"相关"关系——同板块、同题材、走势互相影响——但<strong>不是从属关系</strong>。此前课程讲过从属关系的例子：可转债从属于正股，正股一字跌停时，可转债直接跌 20 个点、跌 15~16 个点都很正常；而与 A 只构成相关关系的 B 股票，跌 10 个点（跌停）同样很正常，最坏的情况就是被 A 直接带到跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课件总纲：A 第一天一字跌停后的五种情形" loading="lazy">
+  <p class="video-caption">📷 课件总纲：A 第一天一字跌停后的五种情形<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>课程把 A 第一天一字跌停之后、第二天的开盘演绎分成五种情形：</p>
+<ol>
+<li>第二天继续巨量封单的一字跌停；</li>
+<li>第二天封单小的一字跌停；</li>
+<li>第二天大幅度低开；</li>
+<li>第二天小幅度低开；</li>
+<li>第二天高开。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="课件标注：B 与 A 是相关关系、不是从属" loading="lazy">
+  <p class="video-caption">📷 课件标注：B 与 A 是相关关系、不是从属<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<p>研究这五种情形，是为了回答两个问题：<strong>B 的第一天会被毁灭到什么程度；B 的第二天竞价会怎么开</strong>——低开几个点，还是不低开。</p>
+<h3 id="12">1.2 人性：涨难跌易</h3>
+<p>推导的底层逻辑是人性——<strong>涨难、跌易</strong>。恐慌在相关股票之间的传染，远比乐观情绪的扩散来得快。一字跌停自带"毁天灭地"的效应，A 直接跌 15~20 个点很正常；B 作为相关关系的股票，跌 10 个点很正常，最坏直接被带到跌停。</p>
+<h2 id="2-a-b">2 A 第一天一字跌停：五种情形下 B 的命运</h2>
+<h3 id="21-1b">2.1 情形①：次日继续巨量封单一字跌停——B 基本跌停</h3>
+<p>A 第一天巨量封单一字跌停、第二天还是巨量封单一字跌停，这是最极端的组合：<strong>基本确定 B 第一天就跌停</strong>（毁灭级），而且 <strong>B 的第二天还要低开 1~3 个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="课件：情形①，B 下一天也要低开 1~3 个点" loading="lazy">
+  <p class="video-caption">📷 课件：情形①，B 下一天也要低开 1~3 个点<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<h3 id="22-23-b">2.2 情形②③：次日小封单一字或大幅低开——同样毁灭 B</h3>
+<p>如果 A 第二天开的是封单小的一字跌停，或者只是大幅度低开，结论不变：<strong>一样会毁灭 B</strong>——B 第一天照样被毁灭，<strong>B 的第二天还要低开</strong>（课件给出的参考幅度是低开 1~5 个点）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="课件：B 下一天低开幅度的参考区间（1~5 个点）" loading="lazy">
+  <p class="video-caption">📷 课件：B 下一天低开幅度的参考区间（1~5 个点）<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="课件：A 一字跌停后第二天大幅低开，B 下一天也要低开" loading="lazy">
+  <p class="video-caption">📷 课件：A 一字跌停后第二天大幅低开，B 下一天也要低开<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<h3 id="23-4b">2.3 情形④：次日小幅度低开——B 次日未必低开</h3>
+<p>A 第二天只是小幅度低开时，对 B 依然是毁灭性的（先把它下杀一下），但因为 A 的低开幅度有限，<strong>B 的第二天未必低开</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="课件：情形④小幅低开，B 下一天未必低开" loading="lazy">
+  <p class="video-caption">📷 课件：情形④小幅低开，B 下一天未必低开<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h3 id="24-5">2.4 情形⑤：次日高开——理论上存在，实际不考虑</h3>
+<p>最后一种理论情形：A 第一天一字跌停、第二天居然高开。此时 A 的利空基本释放完毕，对 B 也会先下杀一下，随后 B 可能尾盘拉回、第二天甚至高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="课件：情形⑤高开的示意" loading="lazy">
+  <p class="video-caption">📷 课件：情形⑤高开的示意<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>但课程明确指出：<strong>第一天一字跌停，第二天凭什么高开？</strong>这种"破天荒拯救世界"级别的组合基本遇不到，只是为了理论完整才讲一下，实操中不用考虑。<strong>前四种情形都会把 B 毁灭掉</strong>。</p>
+<h3 id="25">2.5 五种情形速查</h3>
+<table>
+<thead>
+<tr>
+<th>A 第二天的开盘</th>
+<th>B 第一天</th>
+<th>B 第二天竞价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 继续巨量封单一字跌停</td>
+<td>基本确定跌停</td>
+<td>低开 1~3 个点</td>
+</tr>
+<tr>
+<td>② 封单小的一字跌停</td>
+<td>被毁灭</td>
+<td>还要低开（参考 1~5 个点）</td>
+</tr>
+<tr>
+<td>③ 大幅度低开</td>
+<td>被毁灭</td>
+<td>还要低开</td>
+</tr>
+<tr>
+<td>④ 小幅度低开</td>
+<td>先被毁灭一下</td>
+<td>未必低开</td>
+</tr>
+<tr>
+<td>⑤ 高开</td>
+<td>先下杀、尾盘拉回</td>
+<td>可能高开（基本遇不到）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3 案例一：贵州茅台一字跌停，白酒跟风股被毁灭</h2>
+<h3 id="31-5">3.1 茅台一字跌停当天：五粮液秒跌停、汾酒低开 5 个点</h3>
+<p>2022 年 10 月末白酒暴跌那一天，贵州茅台一字跌停，板块内的跟风股集体被毁灭：</p>
+<ul>
+<li><strong>五粮液</strong>：同日开盘就低开，随后秒跌停——被茅台带的；</li>
+<li><strong>山西汾酒</strong>：同日低开约 5 个点，然后慢慢跌停；</li>
+<li><strong>泸州老窖</strong>：此前已经跌了很多、位置很低，仍被茅台硬带至快跌停。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_30.avif" alt="案例讲解中的泸州老窖行情界面" loading="lazy">
+  <p class="video-caption">📷 案例讲解中的泸州老窖行情界面<br><a href="video_source.mp4#t=150" target="_blank" rel="noopener">回到原视频 (00:02:30)</a></p>
+</div>
+
+<p>当一个板块的领涨股 A 走到一字跌停时，基本会把 B 毁灭掉——而且要注意，哪怕是"第二天小幅度低开"的情形，也都把它们毁灭了。反过来推：如果茅台第二天还是巨量封单的一字跌停，五粮液是不是还得再跌停？是的。</p>
+<h3 id="32">3.2 跌得最惨的泸州老窖：次日反而高开</h3>
+<p>第二天茅台打开一字跌停时，跌得最惨的泸州老窖反而高开了——<strong>因为跌得太惨（超跌），一字跌停打开时反而更容易高开</strong>，这正是前面课程讲过的"一字跌停打开、超跌跟风股高开"的模式。但前一日茅台确实把它毁灭得很惨：<strong>一字跌停的毁天灭地效应非常可怕</strong>。</p>
+<h2 id="4">4 案例二：歌尔股份巨量一字跌停，立讯精密被带崩</h2>
+<h3 id="41">4.1 一字跌停当天：大盘没怎么跌，立讯照样被带死</h3>
+<p>再看最近的案例：<strong>歌尔股份</strong>业绩暴雷后巨量一字跌停。当时很多人照样去买<strong>立讯精密</strong>，觉得"歌尔跌停对立讯没有影响"——一样有影响，<strong>下一天影响同样这么大</strong>。</p>
+<p>歌尔一字跌停当天，<strong>大盘其实没怎么跌，但立讯精密是真的被带死了</strong>，直接被带出一根大阴线；消费电子板块其余的股票也都是一样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="立讯精密被歌尔带出大阴线的走势" loading="lazy">
+  <p class="video-caption">📷 立讯精密被歌尔带出大阴线的走势<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="42-45">4.2 第三个跌停打开：立讯高开 4~5 个点，功劳主要在大盘</h3>
+<p>歌尔股份<strong>第三个跌停打开</strong>的那天，立讯精密恢复了一个高开——<strong>高开了四五个点</strong>，直接把前一天的大阴线高开收回。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="歌尔股份打开跌停当天的盘口" loading="lazy">
+  <p class="video-caption">📷 歌尔股份打开跌停当天的盘口<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="立讯精密高开收回前一天大阴线" loading="lazy">
+  <p class="video-caption">📷 立讯精密高开收回前一天大阴线<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<p>但这里要看得清醒：立讯精密同时也受<strong>大盘</strong>影响——那天<strong>大盘高开了约两个点，既帮了歌尔股份、也帮了立讯精密</strong>。歌尔第三个跌停打开对立讯当然也有用，但<strong>能开那么高，主要原因是大盘</strong>。B 与 A 只是相关关系，B 受大盘的影响才是最主要的。</p>
+<h2 id="5-a-b">5 A 第一天自然跌停：四种情形对 B 的影响</h2>
+<h3 id="51">5.1 次日巨量一字跌停：缩量加速 + 降级别，毁灭级</h3>
+<p>A 第一天是自然跌停（非一字）、第二天开出巨量封单一字跌停——这种 A 一般是什么情况？<strong>一般是缩量跌停（缩量加速跌停）</strong>，说明这只股强度极高、调整到位。但正因为如此，它往下跨了一步、<strong>降了一个级别</strong>：此前课程讲过，自然涨停后往上升一个级别能把板块带得很牛；反过来降级别，同样可怕——B 第一天一般直接低开 3~5 个点，<strong>仍是毁灭级</strong>（好一点的情况是不跌停），<strong>B 的第二天一样被毁灭、还要低开 1~5 个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="课件：缩量加速跌停、降级别，B 下一天也要低开 1~5 个点" loading="lazy">
+  <p class="video-caption">📷 课件：缩量加速跌停、降级别，B 下一天也要低开 1~5 个点<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="52-b-13">5.2 次日小封单一字：B 次日低开 1~3 个点</h3>
+<p>A 自然跌停后第二天开小封单一字跌停：<strong>一样会毁灭 B</strong>，B 的第二天低开 1~3 个点差不多。</p>
+<h3 id="53-b-b">5.3 次日大幅低开：毁灭 B，但 B 未必低开</h3>
+<p>A 自然跌停、第二天大幅度低开：对 B 同样是毁灭，<strong>但 B 的第二天未必就低开</strong>——因为 A 与 B 只是相关关系。换到从属关系（比如可转债），那就必然低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="课件：自然跌停后大幅低开，B 下一天未必低开" loading="lazy">
+  <p class="video-caption">📷 课件：自然跌停后大幅低开，B 下一天未必低开<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h3 id="54-b">5.4 次日小幅低开：B 基本不会低开</h3>
+<p>A 自然跌停、第二天只是小幅度低开：<strong>B 的第二天基本不会低开</strong>。</p>
+<p>小结：自然跌停的四种次日情形里，前两种（巨量一字、小封单一字）依然毁灭 B；后两种（大幅低开、小幅低开）当天对 B 也是毁灭性冲击，但 B 的次日竞价未必再低开——杀伤的关键在于 <strong>A 有没有降级别</strong>。</p>
+<h2 id="6">6 案例三：自然跌停如何毁灭板块</h2>
+<h3 id="61-8">6.1 北方华创缩量跌停加速：半导体指数单日跌 8 个点</h3>
+<p>2022 年 10 月 10 日，<strong>北方华创</strong>（半导体设备龙头）<strong>缩量跌停加速</strong>——按前面课程的标准：缩量跌停，强度极高、调整到位。<strong>下一天有开一字跌停的预期</strong>（虽然实际没开出来），但对板块呢？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_30.avif" alt="北方华创缩量跌停加速的走势" loading="lazy">
+  <p class="video-caption">📷 北方华创缩量跌停加速的走势<br><a href="video_source.mp4#t=510" target="_blank" rel="noopener">回到原视频 (00:08:30)</a></p>
+</div>
+
+<p>看半导体指数当天：开盘直接暴跌 8 个点。个股更惨：例如<strong>拓荆科技</strong>当天跌了 18 个点，<strong>比主板跌停还厉害</strong>（科创板 20% 的涨跌幅空间）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="半导体指数当天的暴跌" loading="lazy">
+  <p class="video-caption">📷 半导体指数当天的暴跌<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<p>结论：<strong>一旦板块内有一只股跌停、且下一天有大幅低开或一字跌停的预期，对板块特别可怕、最吓人</strong>。</p>
+<h3 id="62">6.2 中通客车天地板：汽车板块被带崩</h3>
+<p>妖股<strong>中通客车</strong>从天上被打下来——高位天地板，且被监管。<strong>下一天有开一字跌停的预期</strong>，那汽车板块肯定也完了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_30.avif" alt="中通客车 2022 年 7 月 19 日的天地板分时" loading="lazy">
+  <p class="video-caption">📷 中通客车 2022 年 7 月 19 日的天地板分时<br><a href="video_source.mp4#t=570" target="_blank" rel="noopener">回到原视频 (00:09:30)</a></p>
+</div>
+
+<p>看跟风的<strong>安凯客车</strong>（2022 年 7 月 19 日）：本来走势还挺好，当天被中通带的直接完了（跌停），<strong>下一天又是一个低开</strong>——因为中通开了个一字跌停，把它带了低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="安凯客车 7 月 20 日的低开分时" loading="lazy">
+  <p class="video-caption">📷 安凯客车 7 月 20 日的低开分时<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<h3 id="63">6.3 彩虹股份缩量跌停次日一字：电热毯跟风股被带低开</h3>
+<p>电热毯概念前期连板的"彩虹"系个股<strong>彩虹股份</strong>：2022 年 10 月 19 日<strong>缩量跌停</strong>，<strong>下一天开出一字跌停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="彩虹股份 10 月 19 日的分时" loading="lazy">
+  <p class="video-caption">📷 彩虹股份 10 月 19 日的分时<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>同概念的<strong>海鸥住工</strong>：10 月 19 日被彩虹带得跌停；彩虹次日开一字跌停，海鸥住工也被带得<strong>低开将近 3 个点</strong>；直到再下一天彩虹打开跌停，海鸥住工跟着<strong>高开</strong>了一下——又是"一字跌停打开、跟风股高开"的那个模式。</p>
+<h3 id="64">6.4 伊利股份跌停：食品板块整体被带下来</h3>
+<p><strong>伊利股份</strong>跌停（2022 年 10 月末业绩暴雷），<strong>下一天肯定大幅度低开</strong>——直接把整个食品板块带下来。伊利跌停那天，连<strong>贵州茅台</strong>也因为它的再度影响又跌了。伊利对板块内奶类等食品股的影响非常大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="伊利股份的走势" loading="lazy">
+  <p class="video-caption">📷 伊利股份的走势<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<h2 id="7">7 总结：两种能毁灭板块的跌停</h2>
+<h3 id="71">7.1 杀伤力最大的两种组合</h3>
+<p>课程最后总结，真正杀伤力大到能<strong>毁灭整个板块</strong>的只有两种：</p>
+<ol>
+<li><strong>一字跌停 + 下一天还是一字跌停</strong>（巨量封单）——对板块基本是毁灭整个板块；</li>
+<li><strong>缩量（正常）跌停</strong>——因为它下一天的预期基本就是<strong>大幅度低开</strong>，这样也会毁灭一个板块。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="课件总结页：两种毁灭板块的跌停" loading="lazy">
+  <p class="video-caption">📷 课件总结页：两种毁灭板块的跌停<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>一字跌停的本质是<strong>往下跨了一个级别</strong>，它自带"下一天继续崩"的预期——所以正是这两种形态能"毁天灭地"、毁灭板块。</p>
+<h3 id="72">7.2 收尾</h3>
+<p>至此，<strong>领涨股 A 与跟风股 B</strong> 这套 A、B 对应关系的内容就讲完了。课程默认你前面已经学好了，后续例子不再逐一展开。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

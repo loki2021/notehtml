@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基民加仓提供A股流动性：从抽血与买盘的对冲看A股的底气</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="aa">基民加仓提供A股流动性：从抽血与买盘的对冲看A股的底气</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：24.基民加仓提供A股流动性</li>
+<li><strong>视频时长</strong>：00:27:14</li>
+<li><strong>核心内容</strong>：对比 2018 与 2022 年 A 股和港股在汇率贬值下的低点表现，说明 A 股流动性已超过港股；拆解上方抽血力量与下方新增买盘；辨析基金份额与规模；用公募份额十年扩张估算基金带来的约 10 万亿增量资金；拆解"赚钱效应—追仓—被动加仓—腰斩"的赛道循环，复盘 2021 年抱团巅峰与瓦解案例；最后以医药主题基金规模稳住为例，说明基民是 A 股的压舱石</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">引入：别只盯着上方的压力线</a></li>
+<li><a href="#2-2018-2022a">2018 对比 2022：环境更恶劣，A股低点反而抬高</a></li>
+<li><a href="#3">资金面框架：上方抽血与下方买盘</a></li>
+<li><a href="#4-10">公募份额的十年扩张与约 10 万亿增量</a></li>
+<li><a href="#5">赛道循环：追仓、被动加仓与小腰斩</a></li>
+<li><a href="#6-2021">2021 年初的发行热与抱团巅峰</a></li>
+<li><a href="#7">抱团瓦解的案例：腰斩之后再腰斩</a></li>
+<li><a href="#8">发行冰点与净增量：基民是压舱石</a></li>
+<li><a href="#9">医药板块的推演与全课结论</a></li>
+<li><a href="#_2">附：本课涉及的转写校正与存疑</a></li>
+</ol>
+<h2 id="1">1 引入：别只盯着上方的压力线</h2>
+<h3 id="11">1.1 上节课那条长期连线</h3>
+<p>上一课把 6124 点和 5178 点两个历史大顶连成了一条长期下降压力线。课程承认这条线"肯定有用"，是"最重要的一条线"之一：A 股早晚要么向上突破它，要么等它降下来再突破。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="上证长期走势与两条大顶连线" loading="lazy">
+  <p class="video-caption">📷 上证长期走势与两条大顶连线<br><a href="local?t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>但按这条线的斜率往下等，需要很多年才能等到足够低的位置，所以本课不再展开这条线，转而讨论一个更现实的问题：A 股的量能和支撑到底怎么样。</p>
+<h3 id="12">1.2 上有压力，下也有支撑</h3>
+<p>课程给出的提醒是：不要老盯着上方的压力位。到了上方肯定有压力，但到了下方同样有支撑。讲师指着成交量栏强调"现在 A 股的量还是可以的"，以此作为市场并没有那么绝望的证据。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="上证日线：长期三角形与当前量能" loading="lazy">
+  <p class="video-caption">📷 上证日线：长期三角形与当前量能<br><a href="local?t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<h2 id="2-2018-2022a">2 2018 对比 2022：环境更恶劣，A股低点反而抬高</h2>
+<h3 id="21">2.1 两组数据</h3>
+<p>课件列出了两组低点对比：</p>
+<ul>
+<li>2018 年：人民币汇率贬到 7.1 附近，上证指数最低 2440 点；</li>
+<li>2022 年：汇率一度贬到 7.4 附近，环境比 2018 年更恶劣，上证最低只有 2865 点附近。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="课件：2018 与 2022 年汇率与低点对比" loading="lazy">
+  <p class="video-caption">📷 课件：2018 与 2022 年汇率与低点对比<br><a href="local?t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<p>同期的港股则是另一个方向：2018 年恒生指数最低约 24540 点，2022 年最低约 14597 点，两次低点差了一万点。课程由此归纳："环境更恶劣，A 股低点抬高，港股崩溃。"</p>
+<h3 id="22-a">2.2 结论：A股流动性变好，超过港股</h3>
+<p>不能把港股的崩溃简单归因于外资流出或富豪移民——内地同样面临资金外流压力，但 A 股顶住了。课程结论是：A 股的流动性已经变好，超过了港股，这正是 2022 年比 2018 年更差的环境里，A 股仍能稳在 3000 点附近的原因。这个现象是本课的出发点：A 股的流动性优势到底从哪里来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件：A股流动性变好超过港股" loading="lazy">
+  <p class="video-caption">📷 课件：A股流动性变好超过港股<br><a href="local?t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="3">3 资金面框架：上方抽血与下方买盘</h2>
+<h3 id="31">3.1 上方抽血的力量</h3>
+<p>课程回顾了让指数下降的力量：</p>
+<ol>
+<li><strong>新股抽血</strong>：新股上市募资形成流通盘，会从老股票、老股民那里抢资金，每只新股大约抢走几万元级别的存量资金；</li>
+<li><strong>解禁减持抽血</strong>：上市三年后大股东、董事长可以卖，股民不接盘股价就下跌；</li>
+<li><strong>不可抗力</strong>：天灾人祸之类，不纳入模型。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="课件：抽血力量与新增买盘框架" loading="lazy">
+  <p class="video-caption">📷 课件：抽血力量与新增买盘框架<br><a href="local?t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h3 id="32">3.2 下方新增买盘：三类人</h3>
+<p>看买盘时，课程先把机构、私募剔除，只看个体资金，来源是三类人：</p>
+<ol>
+<li><strong>新基民</strong>：2017、2018 年支付宝等平台能买基金之后，出现了大量新基民；</li>
+<li><strong>失望的老基民转股民</strong>：发现基金经理不作为、搞老鼠仓，对基金失望，卖基金转成自己炒股；</li>
+<li><strong>新股民</strong>。</li>
+</ol>
+<h3 id="33">3.3 基金份额与基金规模的区分</h3>
+<p>分析基民行为前，课件先厘清两个容易混淆的概念：</p>
+<ul>
+<li><strong>份额</strong>：类似股票的股数。总份额增加代表基民加仓，减少代表基民减仓；份额与股市涨跌无关，无论行情涨跌，申购多一份份额就多一份；</li>
+<li><strong>规模</strong>：代表基金的市值。它受两重影响——股市上涨规模增加、下跌规模减少；份额增加规模也增加、份额减少规模也减少。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="课件：份额与规模的定义" loading="lazy">
+  <p class="video-caption">📷 课件：份额与规模的定义<br><a href="local?t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<h3 id="34-70-40">3.4 市值结构：70 万亿市值，40 万亿流通</h3>
+<p>当时 A 股总市值约 70 万亿元，其中约 40 万亿是流通盘。课程提醒：多数散户是"进去就出来"的超短玩法，追涨杀跌的资金既不算多头也不算空头。而公募、私募基金管理规模合计已突破 44 万亿（公募基金当时已到 26 万亿以上），也就是说流通盘里相当大一部分——课程估计接近一半——是公募、私募的偏股型和混合型产品在买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="课件：70 万亿市值与 40 万亿流通" loading="lazy">
+  <p class="video-caption">📷 课件：70 万亿市值与 40 万亿流通<br><a href="local?t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h2 id="4-10">4 公募份额的十年扩张与约 10 万亿增量</h2>
+<h3 id="41-2014-2015">4.1 上证流动性的来源：成交量已远超 2014-2015 年之前的常态</h3>
+<p>课程插入了长期走势对比：GDP 相比 2014、2015 年并没有多太多，但股市成交量比过去大得多，只是没有疯牛行情顶峰那么大。下跌里也总有反弹和结构性行情，不再像过去那样"一熊五六年"。流动性好，与公募私募的存在有直接关系。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="上证长期走势与成交量对比" loading="lazy">
+  <p class="video-caption">📷 上证长期走势与成交量对比<br><a href="local?t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="42-10-245">4.2 公募份额合计：从 10 万亿份到 24.5 万亿份</h3>
+<p>课件用一张"公募基金份额合计与份额增长率"的组合图展开：2017 年公募份额约 10 万亿份，此后逐年抬升。图上标注的份额增长率：2012 年 21%、2013 年 0%、2014 年 40%、2015 年 85%（峰值）、2016 年 15%、2017 年 24%、2018 年 16%、2019 年 7%、2020 年 26%、2021 年 27%、2022 年前三季度 12%。到 2022 年三季度，总份额已接近 25 万亿份，约为 2017 年的 2.5 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="公募基金份额合计与增长率（2012-2022Q3）" loading="lazy">
+  <p class="video-caption">📷 公募基金份额合计与增长率（2012-2022Q3）<br><a href="local?t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<p>课程强调两点：其一，这些增速远大于同期 GDP 增速；其二，2017 年那 10 万亿份里还包含国家队和机构的存量，而后面这几年的增量大部分来自个人投资者——所以基民实际的扩张幅度不止 2.5 倍。</p>
+<h3 id="43-2010-2017">4.3 拉长看：2010-2017 年份额几乎没动</h3>
+<p>另一张"偏股型公募基金份额年度变动"图（股票型+偏股混合型）把时间拉得更长：2010-2017 年，偏股型公募的份额变动真的不大，甚至多年为净赎回；2018 年起才持续转正，2020 年是增量最大的一年，2021 年次之，2022 年按前三季度折算全年仍然为正、但明显弱于前两年。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="偏股型公募基金份额年度变动（2010-2022）" loading="lazy">
+  <p class="video-caption">📷 偏股型公募基金份额年度变动（2010-2022）<br><a href="local?t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="44-20">4.4 权益口径：私募加公募合计不到 20 万亿</h3>
+<p>再看权益类的绝对规模（图 3，来源为中基协与券商测算）：私募证券投资基金持有股票仓位约 7 万亿不到，权益类公募基金（股票型+混合型）约 10 万亿不到，两者合计不到 20 万亿规模，对应的正是那 40 万亿流通盘中的重要买方。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="私募证券基金与权益类公募基金存续规模" loading="lazy">
+  <p class="video-caption">📷 私募证券基金与权益类公募基金存续规模<br><a href="local?t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="45-10">4.5 估算：基金五年带来约 10 万亿增量</h3>
+<p>课程的推算：份额扩张 2.5 倍，意味着这五年基金流入股市的钱"起码有十万个亿"。而且这是纯基民的口径，还没算"失望的老基民转股民"带来的资金。这就是为什么 2022 年这样惨烈的下跌里，反弹"说起来就起来"：一方面公募私募在下跌中会加仓，另一方面股民里估计有一半是从玩基金过来的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="上证日线：下跌中的反弹力量" loading="lazy">
+  <p class="video-caption">📷 上证日线：下跌中的反弹力量<br><a href="local?t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h2 id="5">5 赛道循环：追仓、被动加仓与小腰斩</h2>
+<h3 id="51">5.1 因果链</h3>
+<p>课件第 6 页给出了一条完整因果链（原文口径）：</p>
+<p>某板块基金产生赚钱效应 → 大量基民小仓位追仓 → 基金经理被动加仓，基金继续上涨 → 大量小赚基民继续追仓 → 基金经理继续被动加仓，基金继续上涨 → 大量小赚基民疯狂爆量追仓 → 基金经理继续被动加仓，基金疯狂上涨 → PE 基金持仓估值过高，聪明人类似国家队偷偷砸盘，基金接盘 → 基民加仓多头力量 &lt; 砸盘力量 → 基金持仓暴跌 → 基民被套，情绪低迷 → 小腰斩。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="课件：基金导致A股赛道更疯狂涨过头的因果链" loading="lazy">
+  <p class="video-caption">📷 课件：基金导致A股赛道更疯狂涨过头的因果链<br><a href="local?t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>链条的关键在"被动加仓"：基民的钱涌进来，基金经理收到钱就必须按策略买进去，买自己持仓的股票，于是越买越涨、越涨越有人买。学员中买半导体基金的人，自认为"投资了半导体、支持了国家事业"——确实支持了，也可能被企业坑了钱。</p>
+<h3 id="52">5.2 循环的终结</h3>
+<p>循环的尽头是估值：持仓 PE 被推到过高，"聪明钱"（课程以国家队为例）开始悄悄砸盘，而基金被动接盘。总有一天基民加仓的多头力量小于砸盘力量，趋势反转，基金持仓暴跌，基民被套、情绪低迷。涨过头本身说明"涨得多"，总比不涨强；但涨过头的另一面就是被套后的小腰斩——这是早晚的事。讲师自述这个逻辑在几年前就想通了，并在 2021 年的视频里讲过"抱团早晚会瓦解，他们绝对不是铁板一块"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="课件：因果链的收尾——暴跌、被套与小腰斩" loading="lazy">
+  <p class="video-caption">📷 课件：因果链的收尾——暴跌、被套与小腰斩<br><a href="local?t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h2 id="6-2021">6 2021 年初的发行热与抱团巅峰</h2>
+<h3 id="61-2000">6.1 一周发行 2000 亿</h3>
+<p>课件展示了新发基金规模图（Wind 数据）：2021 年 1 月有一周卖出了约 2000 亿的基金，是全图最尖的峰值。基金经理收到钱必须加仓，"没办法，他就得加进来"，于是把大盘从 3300-3400 点一路拉到 3700 多点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="新发基金规模：2021年初的发行峰值" loading="lazy">
+  <p class="video-caption">📷 新发基金规模：2021年初的发行峰值<br><a href="local?t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="62-2600-3">6.2 茅台：涨到 2600 元、市值约 3 万亿</h3>
+<p>这波行情的代表是贵州茅台：股价最高涨到 2600 元附近，市值约 3 万亿元，"每天开盘涨到尾盘"，PE 被拉到"按计算器算，买茅台要七八十年才能回本"的程度。基金经理一按下单键，可能一个单子同时买 50 只股；茅台一涨基民又加，循环往复。课程反问：茅台再稳定，也不能把钱都砸给它。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="贵州茅台日线与分时回放" loading="lazy">
+  <p class="video-caption">📷 贵州茅台日线与分时回放<br><a href="local?t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="63-40-90">6.3 牧原：从 40 多到 90 多</h3>
+<p>另一个例子是牧原股份：从 40 多元涨到 90 多元，"早盘涨到尾盘，不管怎么走都能封得死"，同样是典型的机构单边拉升行情。课程把这类行情统称为大市值抱团股的疯狂行情。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="牧原股份日线：单边拉升的抱团行情" loading="lazy">
+  <p class="video-caption">📷 牧原股份日线：单边拉升的抱团行情<br><a href="local?t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<h3 id="64">6.4 当时的舆论：机构一致看多蓝筹</h3>
+<p>课件引用了 2021 年 1 月 13 日证券时报文章《近 2000 亿巨头又涨停！今年就该抱紧蓝筹？》及附带的机构观点：国泰君安称涨停股集中于大市值公司；银河证券称基本面、政策、资金面均形成支撑，A 股将延续上涨趋势；中金公司称不必担忧抱团解散的影响。讲师的评论是："谁要是信了他们的话，那就完了"——在他看来，国家队从几块钱拿到五十多块，不可能不卖。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="课件：2021年1月证券时报文章与机构观点" loading="lazy">
+  <p class="video-caption">📷 课件：2021年1月证券时报文章与机构观点<br><a href="local?t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h2 id="7">7 抱团瓦解的案例：腰斩之后再腰斩</h2>
+<h3 id="71-49-13">7.1 三一重工：从 49 元到 13 元</h3>
+<p>三一重工从 2019 年的 10 元附近起步，2021 年初见顶 49.25 元。课程指出：中国 GDP 很难再像过去那样高增长，三一重工的增速必然下行，不值 50 倍 PE。高位区一天换手接近 5%、成交上百亿，"谁在卖谁在买不言而喻"。此后先跌到 23 元附近，反弹一次，再急跌到 13 元上下——腰斩之后再腰斩，拍摄时股价约 14.9 元。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="三一重工日线：49.25元见顶后的两段下跌" loading="lazy">
+  <p class="video-caption">📷 三一重工日线：49.25元见顶后的两段下跌<br><a href="local?t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<h3 id="72-665-6">7.2 三六零：从 66.5 元到 6 元多</h3>
+<p>三六零从 66.5 元的高点跌到 6 元多，跌幅约九成。课程用它说明"腰斩抄底没问题"这种想法的风险：你以为抄的是底，其实还能再腰斩。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="三六零日线：66.5元跌到6元多" loading="lazy">
+  <p class="video-caption">📷 三六零日线：66.5元跌到6元多<br><a href="local?t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<h3 id="73-4358-4">7.3 中公教育：从 43.58 元到 4 元多</h3>
+<p>中公教育曾是基金抱团的重仓股，"天天吹它未来有多牛"，结果从 43.58 元跌到 4 元多。课程总结这一组案例：很多大蓝筹、当年的抱团股都走了同样的路径。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="中公教育日线：抱团重仓股的崩塌" loading="lazy">
+  <p class="video-caption">📷 中公教育日线：抱团重仓股的崩塌<br><a href="local?t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<h3 id="74">7.4 风控教训</h3>
+<p>课程由此强调风控原则：要保证一切风险都被规避，不能有一丝侥幸；原来挣的几倍，只要有侥幸，后面都可能亏光。资金越大，越要保证买入的确定性极大——几百万亏掉一个腰斩，不是工资能补回来的。股民亏钱的常见路径，正是"觉得腰斩了抄底没问题，结果又腰斩"。</p>
+<h2 id="8">8 发行冰点与净增量：基民是压舱石</h2>
+<h3 id="81">8.1 发行从高潮到冰点</h3>
+<p>课件用一张月度基金发行规模图（2018 年 1 月至 2022 年 8 月）展示发行节奏：2018 年起基金卖得不错，2020 年中卖到最高潮（单月发行规模创出全图峰值），2021 年维持高位，2022 年则明显低迷。讲师补充 2022 年的细节：上证指数下跌后基金情绪低迷，四五月份发行直接到达冰点，基金几乎卖不出去；期间只有新能源基金在 7、8 月卖得好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="月度新发基金规模（2018-2022）" loading="lazy">
+  <p class="video-caption">📷 月度新发基金规模（2018-2022）<br><a href="local?t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<h3 id="82">8.2 但净增量一直为正</h3>
+<p>拉长看的关键结论：即使到了最惨的年份，基民的净增量仍一直是增加的——份额还在增加，即使有老基民亏损离场转成股民，基民整体仍是净增多。</p>
+<h3 id="83">8.3 医药基金样本：腰斩了，规模却稳住</h3>
+<p>课程用医药主题基金作样本（Wind 数据）：规模前 30 名的纯医药基金在 2018 年只有不到 1000 亿，2021 年高峰约 4000 亿；2022 年三季度医药股已经腰斩不止、医疗指数基本跌回 2018 年水平，但基金规模仍稳在约 3500 亿——腰斩的行情里规模不缩，说明有人在加仓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="公募医药主题基金规模合计（2012Q1-2022Q3）" loading="lazy">
+  <p class="video-caption">📷 公募医药主题基金规模合计（2012Q1-2022Q3）<br><a href="local?t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<p>基民的钱由此被课程称为 A 股的"压舱石"：上证每次到低点，基民都在加仓，每年加个一两万亿；股民接不住的新股，基民也会接。这正是 2022 年汇率环境比 2018 年更差、A 股却仍稳在 3000 点的原因——比港股强就强在多了基民、以及基民转股民的这部分资金。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="上证日线：多出的10万亿买盘" loading="lazy">
+  <p class="video-caption">📷 上证日线：多出的10万亿买盘<br><a href="local?t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<h2 id="9">9 医药板块的推演与全课结论</h2>
+<h3 id="91">9.1 越跌越加的医药</h3>
+<p>课程的推演：基民最喜欢买医药医疗类基金，医药跌得多了，基民不断加仓就能"加出个铁底"，板块会一直活跃——因为基民的钱近乎无限，钱交给基金经理，攒够了两三个星期就能爆拉一根阳线。讲师以自己持有的医药基金为例，成本已通过加仓摊低到低位区间，属于其个人操作示例（本笔记仅转述，不构成任何操作建议），其原话是"再往下跌就是送钱了"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_30.avif" alt="中证医药指数：14891跌至9773后的反弹" loading="lazy">
+  <p class="video-caption">📷 中证医药指数：14891跌至9773后的反弹<br><a href="local?t=1530" target="_blank" rel="noopener">回到原视频 (00:25:30)</a></p>
+</div>
+
+<h3 id="92">9.2 上有压力，下有基民</h3>
+<p>对未来的态度：现在基金卖得不好、情绪稍低迷都正常，但不用绝望。上面有发新股等压力是客观存在的；到了下面，基民会帮着接住——A 股的下方支撑说实话还挺强劲。一旦再次出现赚钱效应，基民会继续追仓，基金经理继续被动加仓，行情就会好起来。</p>
+<h3 id="93">9.3 结论：垃圾性与流动性并存</h3>
+<p>课件最后补上了本课的双面结论：A 股有它的"垃圾性"——上证涨幅可能有限；但它的流动性又是充裕的，成交活跃，资金面比港股好得多。应对思路是"避开它的垃圾性，找到它活跃的地方，不能被抽血"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_00.avif" alt="课件：垃圾性——上证涨幅有限，流动性却充裕" loading="lazy">
+  <p class="video-caption">📷 课件：垃圾性——上证涨幅有限，流动性却充裕<br><a href="local?t=1620" target="_blank" rel="noopener">回到原视频 (00:27:00)</a></p>
+</div>
+
+<h2 id="_2">附：本课涉及的转写校正与存疑</h2>
+<ul>
+<li>转写中"机民/積民/积民"均为"基民"，"加厂"为"加仓"，"专机效应"为"赚钱效应"，"小舱尾追舱"为"小仓位追仓"，"疯狂爆料追仓"为"疯狂爆量追仓"，"屁翼"为 PE，"石仓"为"持仓"，"公母/私母"为"公募/私募"，"新灯源"为"新能源"，"恒锐"为"恒瑞"，"沐源/墓園"为"牧原"，"中共教育"为"中公教育"，"拉极性"为"垃圾性"，"洋线"为"阳线"，"保牌/报警蓝筹"为"抱紧/抱团蓝筹"，均按课件与行情画面校正。</li>
+<li>存疑一处：21:07 处转写作"商人指数讲完了"，按上下文（其后讲"下跌以后基金情绪低迷、四五月份发行到冰点"，对应 2022 年 1-4 月上证下跌与基金发行冰点）判断应为"上证指数"，本笔记按此处理。</li>
+<li>三一重工下跌路径（先跌至 23 元附近、反弹后再急跌至 13 元）为转写口述与 K 线图（高点 49.25 元、拍摄时约 14.9 元）相互印证的结果；转写中"1 亿中工/0.75 中工"等口径无法还原，未采用。</li>
+</ul>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

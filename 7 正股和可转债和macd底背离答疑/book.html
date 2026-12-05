@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正股与可转债的联动推演：从一字涨停到 MACD 底背离答疑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="macd">正股与可转债的联动推演：从一字涨停到 MACD 底背离答疑</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：7. 正股和可转债和macd底背离答疑</li>
+<li><strong>视频时长</strong>：00:35:12</li>
+<li><strong>核心内容</strong>：以 A（正股）、B（可转债）的从属关系为起点，推导「连续两天巨量封单一字涨停」下 B 的临盘高开、多空分歧与套利路径，配起步股份、森特股份、宁波建工三个实战案例；后半段答疑 MACD，讲清 DIF 白线、底背离只代表下跌速率放缓、EMA 参数的由来与超跌反弹的本质。</li>
+<li><strong>说明</strong>：本书为课程内容的忠实整理与术语校正版，所有观点均为课程口径，不构成任何投资建议。</li>
+<li><strong>术语校正</strong>：依据课件与语境统一校正转写同音词——巨量封单、可转债、临盘高开、集合竞价、空方/多方、底背离、EMA、森特股份/森特转债、东数西算等。</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-ab">从单只股票到 A/B 从属模型</a></li>
+<li><a href="#2-b">情形一：连续两天巨量封单一字涨停下的 B</a></li>
+<li><a href="#3-2020-9">实战案例一：起步股份与起步转债（2020 年 9 月）</a></li>
+<li><a href="#4-2021-3">实战案例二：森特股份与森特转债（2021 年 3 月）</a></li>
+<li><a href="#5-2022">实战案例三：宁波建工与「东数西算」（2022 年）</a></li>
+<li><a href="#6-macd-dif">MACD 答疑（一）：只看 DIF 白线</a></li>
+<li><a href="#7-macd">MACD 答疑（二）：底背离到底说明什么</a></li>
+<li><a href="#8-macd-ema">MACD 答疑（三）：参数由来、EMA 与缠论</a></li>
+<li><a href="#9">本节小结与后续安排</a></li>
+</ol>
+<h2 id="1-ab">1 从单只股票到 A/B 从属模型</h2>
+<h3 id="11">1.1 股市的道理，要从最简单的情形推起</h3>
+<p>讲师开场说，世间万物都有其道理，股市也有。但要推出这个道理，必须从最简单处入手：股市有 5000 只股票、相互影响，先取一只来研究，单只股票的涨跌取决于自身指标。课程到这里为止只讲过数据处理——成交量、K 线、简单盘口与买卖方法；业绩增长率、板块、估值等留待后面。</p>
+<p>一只不行就研究两只。两只标的之间的关系有「相互影响」与「从属」两种，从属更简单：假设 B 从属于 A 的走势，B 完全跟随 A，A 完全不受 B 影响——B 涨多少都不影响 A。这样只要穷举 A 的所有走势，就能推出 B 的走势，再找盈利机会。为研究方便，本节暂不考虑 B 的涨跌幅限制。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课件第1页：从一只股票到 A、B 两只标的的从属假设" loading="lazy">
+  <p class="video-caption">📷 课件第1页：从一只股票到 A、B 两只标的的从属假设<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<h3 id="12">1.2 涨停跌停，以及「极端中的极端」</h3>
+<p>单只股票最典型、最极端的走势是涨停与跌停。极端中的极端，是<strong>巨量封单一字涨停</strong>与<strong>巨量封单一字跌停</strong>。判断涨停强度看两个技术指标：成交量越小越好、封单越大越好。所以巨量封单一字涨停代表涨势最强，巨量封单一字跌停代表跌势最凶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_50.avif" alt="课件：涨停强度的两个维度——成交量与封单" loading="lazy">
+  <p class="video-caption">📷 课件：涨停强度的两个维度——成交量与封单<br><a href="video_source.mp4#t=170" target="_blank" rel="noopener">回到原视频 (00:02:50)</a></p>
+</div>
+
+<h3 id="13">1.3 第二天集合竞价的四种开盘情形</h3>
+<p>假设第一天 A 为巨量封单无量一字涨停，接下来只看第二天集合竞价的开盘价（连续竞价放到后面），一共四种情况：</p>
+<ol>
+<li>第二天继续巨量封单一字涨停开盘；</li>
+<li>竞价封单变小，但仍维持一字涨停开盘；</li>
+<li>高开；</li>
+<li>低开。</li>
+</ol>
+<p>本节只推第一种。先用一张流程图看整体分支：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[第一天A：巨量封单一字涨停] --&gt; B{第二天集合竞价开盘价}
+    B --&gt; C1[① 继续巨量封单一字涨停]
+    B --&gt; C2[② 封单变小但仍一字涨停]
+    B --&gt; C3[③ 高开]
+    B --&gt; C4[④ 低开]
+    C1 --&gt; D[本节推导：B的临盘高开与套利路径]
+    C2 --&gt; E[后续课程展开]
+    C3 --&gt; E
+    C4 --&gt; E
+</code></pre></div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="课件：第二天集合竞价的四种开盘情形与本节范围" loading="lazy">
+  <p class="video-caption">📷 课件：第二天集合竞价的四种开盘情形与本节范围<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<h2 id="2-b">2 情形一：连续两天巨量封单一字涨停下的 B</h2>
+<h3 id="21-915925-a-b">2.1 9:15—9:25：买不到 A 的人转去买 B</h3>
+<p>前提明确：第一天 A 巨量封单无量一字涨停，第二天仍以巨量封单一字涨停开盘。先看第一天 9:15 到 9:25 的集合竞价。一部分散户看到 A 的巨量封单一字，觉得壮观，但根本买不到——没有人卖，单排不上。此时他们知道 B 完全跟随 A，于是「借 B 去买 A」：在 9:15—9:25 挂单买入 B。9:25 结束，B 往往大幅高开。</p>
+<p>这里的竞价属于<strong>临盘竞价</strong>而非预期内竞价，因为巨量封单一字带来了「好的变化」，所以是<strong>临盘高开</strong>。这是整个模型的第一块基石。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="课件：9:15—9:25 买不到 A 的资金转向 B，形成临盘高开" loading="lazy">
+  <p class="video-caption">📷 课件：9:15—9:25 买不到 A 的资金转向 B，形成临盘高开<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<h3 id="22">2.2 开盘之后：空方筹码有限，多方购买欲望无限</h3>
+<p>9:30 进入连续竞价，B 是涨是跌取决于多空双方谁占优势。</p>
+<ul>
+<li><strong>空方是谁</strong>：前一天就持有 B 的散户。他们突然发现 B 涨了 10 个点甚至十几个点，赚了大钱，自然有兑现的欲望。讲师用一句股谚概括：「只要赚钱了，卖出总不是错的。」正因为这句话，有的股票被收购、明摆着要涨十倍、几十个涨停，第一个涨停的量往往还不小——360 收购那天就是如此，卖三五千万的都有。很多人并不关心消息本身，只是看见涨就卖。这就是空方的逻辑。</li>
+<li><strong>多方是谁</strong>：另一部分聪明的散户。他们知道 A 第二天还会巨量封单一字涨停。以被收购为例，即便按最保守估算，两个涨停的累计涨幅也至少 20%（10% 再涨 10% 实为 21%，课程取 20% 的整数）。而 B 开盘时通常只涨 10% 左右，明显低估——因为 A 还要涨，B 一定跟。</li>
+</ul>
+<p>于是关键判断出现了：<strong>空方的筹码是有限的，而多方的购买欲望是无限的</strong>。发现 A 巨量封单一字的人越来越多，想卖的人却总是那批、卖完就没了。最差的情况，是空方把筹码全部抛售，只影响半个小时到一个小时的走势；看多的人源源不断，之后多方仍会不断买入拉升。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="课件：空方筹码有限、多方购买欲望无限，分歧后多方拉升至尾盘" loading="lazy">
+  <p class="video-caption">📷 课件：空方筹码有限、多方购买欲望无限，分歧后多方拉升至尾盘<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<h3 id="23">2.3 最差与最好：两种极端走势</h3>
+<p>课程把第一天 B 的走势画成两种极端：</p>
+<ul>
+<li><strong>最差情况</strong>：开盘高开约 10%，空方砸盘，持续半小时到一个半小时，砸约 8%；到中午前后开始拉，下午一直拉到尾盘。此时在砸下来的位置买入也不会亏。</li>
+<li><strong>最好情况</strong>：开盘多方就以泰山压顶之势吃掉空方所有筹码，并且继续拉；开盘买入同样不会亏。</li>
+</ul>
+<p>结论是：<strong>只要能确定 A 连续两天巨量封单一字涨停，B 就创造了一种「绝对盈利机会」</strong>——最差等分歧砸完再买，最好开盘就买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="课件：最差先砸后拉、最好开盘吃掉全部筹码的两种路径" loading="lazy">
+  <p class="video-caption">📷 课件：最差先砸后拉、最好开盘吃掉全部筹码的两种路径<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<h3 id="24">2.4 第二天竞价：又一次临盘高开</h3>
+<p>第一天买进 B 的人，尾盘要不要卖？第二天 9:15—9:25，A 仍以巨量封单一字涨停开盘，昨天没买 B 的人后悔了。9:15 第一分钟大家还在观望，B 高开不多；到了 9:21 左右，看到 A 依然是巨量封单，着急的人开始抢：「明天会不会还是巨量封单？买吧买吧。」一人出一万，几千人就是几千万买盘；原本想卖的人一看这么强，也先别卖了、再拿一拿。于是 B 再次临盘高开，9:25 之后开盘价非常高。</p>
+<p>课件把这个机制复述了一遍，可作为通用判据：9:15 开盘时开得并不高，但因为 9:21 相对 9:15 出现了「好的变化」，多方预期转好、买入热情突然变大，巨大买盘不惜代价吃掉一档又一档卖单，最终 9:25 高开。这就是<strong>集合竞价的弱转强</strong>，也叫<strong>临盘高开</strong>，关键在「临盘相对开场好的变化」。</p>
+<h3 id="25">2.5 结论、适用范围与一个重要区别</h3>
+<p>在上述假设下，当 A 连续两天巨量封单一字涨停时，B 的最差情况是：第一天先临盘高开，多空分歧半个到一个半小时，空方砸完之后多方拉到尾盘；第二天又是一次临盘高开。所以只要能确定连续两天一字，就等分歧结束再买。</p>
+<p><strong>哪些 B 完全从属于 A、却不影响 A？</strong>课程给出两类：</p>
+<ol>
+<li><strong>ETF 跟踪指数</strong>：指数影响基金，基金不能影响指数；</li>
+<li><strong>可转债</strong>：转债涨得再好也是跟随正股。</li>
+</ol>
+<p>但要注意一个关键区别：<strong>股票与股票之间是相互影响的</strong>。假如 A 先涨停、B 后涨停，B 对 A 有促进作用——茅台涨停之前五粮液先涨停，五粮液对茅台就有助攻。而<strong>可转债无论涨跌，对正股都没有促进作用</strong>。所以「A 涨停后 B 涨停，说明 A 更强」这个推论只适用于股票之间，不能套到可转债上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_05.avif" alt="课件：连续两天巨量封单一字下 B 的完整推演结论；ETF 与可转债两类从属标的" loading="lazy">
+  <p class="video-caption">📷 课件：连续两天巨量封单一字下 B 的完整推演结论；ETF 与可转债两类从属标的<br><a href="video_source.mp4#t=845" target="_blank" rel="noopener">回到原视频 (00:14:05)</a></p>
+</div>
+
+<h2 id="3-2020-9">3 实战案例一：起步股份与起步转债（2020 年 9 月）</h2>
+<h3 id="31-70">3.1 公告与前提：70% 溢价收购</h3>
+<p>2020 年 9 月 15 日、17 日，起步股份发布消息：公司股份将被转让，溢价约 70%，也就是有人以 70% 的溢价收购。讲师的判断很直接：下一天必然是巨量封单一字涨停，再下一天也是——因为是 70% 收购。那么它的可转债会怎么走？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_35.avif" alt="起步股份日K：收购公告后的巨量封单一字涨停" loading="lazy">
+  <p class="video-caption">📷 起步股份日K：收购公告后的巨量封单一字涨停<br><a href="video_source.mp4#t=875" target="_blank" rel="noopener">回到原视频 (00:14:35)</a></p>
+</div>
+
+<h3 id="32-11">3.2 第一天：临盘高开 → 砸盘 → 11 点后拉升</h3>
+<p>9 月 17 日正股一字涨停，很多人还不知道消息。转债因正股一字而临盘高开、开得很高；但前一天持有转债的散户赚了钱要砸，多方此时还很松散，只有一部分聪明人买在被套的位置。这些聪明人知道后面至少还有四五个涨停——起步即便按 60% 甚至 50% 算，也还有四个涨停；而此时起步转债才涨 6%。所以多方一定会继续进攻，空方筹码卖光就没了。</p>
+<p>大约 11 点整开始不断拉升，中午一开盘就拉了 14%——中午很多多头想明白了「还得涨」。第一天收盘正是课程讲的最弱形态：<strong>先砸后拉</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="起步转债第一天的分时：高开后下杀，11点起持续拉升" loading="lazy">
+  <p class="video-caption">📷 起步转债第一天的分时：高开后下杀，11点起持续拉升<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="起步转债盘中拉升细节：从 6% 附近向上突破" loading="lazy">
+  <p class="video-caption">📷 起步转债盘中拉升细节：从 6% 附近向上突破<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<h3 id="33">3.3 第二天、第三天：模型重复套用</h3>
+<p>第二天集合竞价高开 10%：因为正股又是巨量封单一字，临盘产生了好的变化。继续套模型——假设第三天开盘仍是巨量封单一字，就还能再套一次：</p>
+<ul>
+<li><strong>第二天</strong>：开盘一批昨天赚钱的多头砸盘，砸完之后看多的人接手，从 6% 一路拉到 20% 左右；下一天仍是一字，于是再高开 10%。</li>
+<li><strong>第三天</strong>：昨天获利的人更多、砸盘更猛，砸了约 2%；但很多人赌它继续涨，尾盘又开始抢。</li>
+</ul>
+<p>三根 K 线累计接近一倍，讲师称这种情况「非常暴力」。整个案例的每一步都在重复同一条链：<strong>正股一字 → 转债临盘高开 → 空方有限 → 多方拉回 → 次日再高开</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_35.avif" alt="起步转债第二天：高开10%后砸盘，多头再次拉回" loading="lazy">
+  <p class="video-caption">📷 起步转债第二天：高开10%后砸盘，多头再次拉回<br><a href="video_source.mp4#t=1055" target="_blank" rel="noopener">回到原视频 (00:17:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="起步转债连续三天的日K：累计接近一倍" loading="lazy">
+  <p class="video-caption">📷 起步转债连续三天的日K：累计接近一倍<br><a href="video_source.mp4#t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<h2 id="4-2021-3">4 实战案例二：森特股份与森特转债（2021 年 3 月）</h2>
+<h3 id="41-60">4.1 隆基股份收购，溢价 60%</h3>
+<p>2021 年 3 月 5 日，森特股份被隆基股份收购。隆基是光伏行业的知名公司，市场对森特后续发展看好；收购溢价 60%，讲师按此推算「保底五个涨停」。第一天正股无量巨量封单一字涨停，封单约 1000 万手。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_05.avif" alt="森特股份：收购公告后的封单与一字涨停盘口" loading="lazy">
+  <p class="video-caption">📷 森特股份：收购公告后的封单与一字涨停盘口<br><a href="video_source.mp4#t=1145" target="_blank" rel="noopener">回到原视频 (00:19:05)</a></p>
+</div>
+
+<h3 id="42">4.2 四天高开的循环</h3>
+<ul>
+<li><strong>第一天</strong>：森特转债直接高开 30%，形成很强的临盘高开效应。随后多空分歧约半小时，砸到最低 23%；但森特被隆基收购、要涨 60% 甚至更多，23% 显然低估，多头不断买入，最后收在 33%（涨了 10 个点）。</li>
+<li><strong>第二天</strong>：仍是一字，继续临盘高开约 5%，再度分歧，分歧完多头继续拉。因为第一天已涨 33%、第二天又涨 4%，分歧比第一天大，很多人不敢买了。</li>
+<li><strong>第三天</strong>：依然巨量封单一字，直接高开 7.8%（口播 7%），砸得更厉害；分歧完多头还是拉。</li>
+<li><strong>第四天</strong>：森特又高开 4%。</li>
+</ul>
+<p>一字连续了四次，直到下一天开盘封不住一字，才转为低开——那属于后面要讲的第四种情况。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_50.avif" alt="森特转债第一天：高开30%、下杀至23%后拉回33%" loading="lazy">
+  <p class="video-caption">📷 森特转债第一天：高开30%、下杀至23%后拉回33%<br><a href="video_source.mp4#t=1190" target="_blank" rel="noopener">回到原视频 (00:19:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_35.avif" alt="森特转债日K：第三天直接高开7.8%，分歧后继续拉升" loading="lazy">
+  <p class="video-caption">📷 森特转债日K：第三天直接高开7.8%，分歧后继续拉升<br><a href="video_source.mp4#t=1235" target="_blank" rel="noopener">回到原视频 (00:20:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_20.avif" alt="森特转债分时：讲师提示每天隔夜的操作节奏" loading="lazy">
+  <p class="video-caption">📷 森特转债分时：讲师提示每天隔夜的操作节奏<br><a href="video_source.mp4#t=1280" target="_blank" rel="noopener">回到原视频 (00:21:20)</a></p>
+</div>
+
+<h3 id="43-2020">4.3 批量样本：2020 年疫情的口罩与防护服</h3>
+<p>A 股每年都会出现这类机会。2020 年疫情时，很多口罩股、防护服股连续八个九个一字涨停，它们的转债全部涨疯。当时的固定动作是：每天隔夜，或者早盘卖一卖再接回来，很多人那段时间翻了几倍。模型并不稀缺，稀缺的是想到它的人。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_50.avif" alt="课件：从个案到批量——同类一字涨停下的转债机会" loading="lazy">
+  <p class="video-caption">📷 课件：从个案到批量——同类一字涨停下的转债机会<br><a href="video_source.mp4#t=1310" target="_blank" rel="noopener">回到原视频 (00:21:50)</a></p>
+</div>
+
+<h2 id="5-2022">5 实战案例三：宁波建工与「东数西算」（2022 年）</h2>
+<h3 id="51-600">5.1 国策助攻与 600 万手封单</h3>
+<p>国家发布「东数西算」，属于国策级消息，市场非常重视，一批股票巨量封单一字涨停。宁波建工在消息出来前一天就已经涨停——不管因为什么，这一天一字之后本身身位靠前，又遇上国家消息助攻，第二天封单达到惊人的 <strong>600 万手</strong>。当时它的市值才三四十亿，这个封单量级几乎相当于要把公司买下来。讲师强调：几百万手封单往往能连续好几个涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_05.avif" alt="宁波建工：东数西算消息后的600万手封单与一字涨停" loading="lazy">
+  <p class="video-caption">📷 宁波建工：东数西算消息后的600万手封单与一字涨停<br><a href="video_source.mp4#t=1325" target="_blank" rel="noopener">回到原视频 (00:22:05)</a></p>
+</div>
+
+<h3 id="52">5.2 连续四天的临盘高开与分歧演变</h3>
+<ul>
+<li><strong>第一天</strong>：临盘高开后先下杀约 5%，多头不断拉升，只拉到 25%。</li>
+<li><strong>第二天</strong>：大家想通了「这个东西厉害」，直接高开 10%，下杀 8% 后立马拉 18%、20%、30%，最后收 37%。</li>
+<li><strong>第三天</strong>：继续临盘高开 6%，因为还是巨量封单。但它不是纯收购、而是情绪带动，板块里已有股票掉队，股价开始有点跌；不过前排梯队依旧坚挺、封单还有两三百万手，最终还是收回来了。</li>
+<li><strong>第四天</strong>：再度临盘高开。但到了 23 号，大家都明白第五天不可能再开巨量一字——已经玩了四次，靠情绪的话第五次封单肯定会弱。即便如此，下一天仍有人去买。讲师直言「我都服了，其实吃一个确定性就可以」。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_50.avif" alt="宁波转债第一天：临盘高开下杀后只拉了25%" loading="lazy">
+  <p class="video-caption">📷 宁波转债第一天：临盘高开下杀后只拉了25%<br><a href="video_source.mp4#t=1370" target="_blank" rel="noopener">回到原视频 (00:22:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_35.avif" alt="宁波转债第三天：板块掉队，前排封单坚挺，股价收回" loading="lazy">
+  <p class="video-caption">📷 宁波转债第三天：板块掉队，前排封单坚挺，股价收回<br><a href="video_source.mp4#t=1415" target="_blank" rel="noopener">回到原视频 (00:23:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_20.avif" alt="宁波转债2月23日走势：确定性衰减，讲师转谈学习心态" loading="lazy">
+  <p class="video-caption">📷 宁波转债2月23日走势：确定性衰减，讲师转谈学习心态<br><a href="video_source.mp4#t=1460" target="_blank" rel="noopener">回到原视频 (00:24:20)</a></p>
+</div>
+
+<h3 id="53">5.3 插曲：模式不难，难在没想到</h3>
+<p>讲师在案例结尾停下来讲了一句心态：很多时候不是模式难，而是大家光想着股票——想着买基金、买股票，没往转债这个方向想。很多人很有天赋，却只会基金定投，等于浪费天赋。这个股票的知识其实都不难，确定性就在那里，关键是往不往这方面想。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_45.avif" alt="课件：从案例中抽离出的「学习方向」提醒" loading="lazy">
+  <p class="video-caption">📷 课件：从案例中抽离出的「学习方向」提醒<br><a href="video_source.mp4#t=1485" target="_blank" rel="noopener">回到原视频 (00:24:45)</a></p>
+</div>
+
+<h2 id="6-macd-dif">6 MACD 答疑（一）：只看 DIF 白线</h2>
+<h3 id="61">6.1 黄线不看、柱子不看，只看白线</h3>
+<p>进入 MACD 答疑。讲师先给了一条极简的读图原则：<strong>黄线不看，柱子不看，只看白线（DIF）</strong>。白线上穿零轴，代表 12 日与 26 日均线的差值由负转正，也就是金叉。白线往上涨，代表图中「阴影面积」越来越大，即上涨速度越来越快。DIF 只表达了这一个含义——阴影面积的变化——记住这一点就够。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_05.avif" alt="MACD 指标界面：白线、黄线与柱状图的位置关系" loading="lazy">
+  <p class="video-caption">📷 MACD 指标界面：白线、黄线与柱状图的位置关系<br><a href="video_source.mp4#t=1505" target="_blank" rel="noopener">回到原视频 (00:25:05)</a></p>
+</div>
+
+<h3 id="62-macd-12-26">6.2 不要去读 MACD 的书，本质是 12 日与 26 日均线</h3>
+<p>讲师说，MACD 的书不要看，那些没有用——「KDJ 还能写一本书呢，你敢看吗？RSI 还能写一本书呢，你敢看吗？」在某个位置没必要看 MACD，直接拉一条 12 日均线，就能看出死叉：12 日线向下穿过 26 日线时，MACD 白线必然下穿零轴；随后面积变小，白线往上走，再接近零轴；再往下走，如此循环。</p>
+<p>图中有一段白线维持在零轴下方的一个区域，面积变化不大但总体仍在变大方向，于是 DIF 就维持在那个区域。但因为它维持在下方，代表两条均线仍是死叉，所以股价本质上还是下跌的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_50.avif" alt="用12日/26日均线理解 MACD 白线穿越零轴" loading="lazy">
+  <p class="video-caption">📷 用12日/26日均线理解 MACD 白线穿越零轴<br><a href="video_source.mp4#t=1550" target="_blank" rel="noopener">回到原视频 (00:25:50)</a></p>
+</div>
+
+<h3 id="63-ema">6.3 为什么白线足够灵敏：EMA 的权重结构</h3>
+<p>MACD 的白线由两条指数移动平均线（EMA）相减得到。EMA 与简单均线的差别在于权重的分配：普通 10 日均线把这 10 天平均处理，而 EMA 给予最近的数据最大权重、远的数据基本不算。所以 EMA 总是很灵敏，比普通均线「慢了要死」的节奏快得多。讲师认为 MACD 之所以让人觉得有道理，正是因为 EMA 灵敏、显得精彩，而不是指标本身有什么神秘力量。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_35.avif" alt="MACD 白线与 EMA 灵敏度：近期权重最大的结果" loading="lazy">
+  <p class="video-caption">📷 MACD 白线与 EMA 灵敏度：近期权重最大的结果<br><a href="video_source.mp4#t=1595" target="_blank" rel="noopener">回到原视频 (00:26:35)</a></p>
+</div>
+
+<h2 id="7-macd">7 MACD 答疑（二）：底背离到底说明什么</h2>
+<h3 id="71">7.1 定义：股价创新低，白线没有创新低</h3>
+<p>讲师给出的定义很干脆：<strong>股价创了新低，但 MACD 的白线没有创新低</strong>。翻译过来就是：股价一路下跌、新低之后又有新低，但 DIF 白线（也就是阴影面积）没有跟着创新低——之前最大的那块下跌面积变小了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_20.avif" alt="底背离：股价创新低而 MACD 白线未创新低" loading="lazy">
+  <p class="video-caption">📷 底背离：股价创新低而 MACD 白线未创新低<br><a href="video_source.mp4#t=1640" target="_blank" rel="noopener">回到原视频 (00:27:20)</a></p>
+</div>
+
+<h3 id="72">7.2 底背离只代表下跌速率变缓</h3>
+<p>能不能由「下跌面积减少」推出股票要涨？讲师的回答是「肯定不行」：怎么能从面积的减少推断上涨？下跌面积的减少只能理解为<strong>下跌速率变缓</strong>，仅此而已。</p>
+<p>他用倒车作类比（与波浪理论那节课的讲法一致）：车速从 8 米/秒减到 5 米/秒，速度确实变慢了，但车还在往后倒，并没有往前开。如果股价在这个位置继续下跌，DIF 白线就继续往下走，此时底背离什么都帮不了你。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_05.avif" alt="底背离处股价仍创新低：白线回落但下跌未结束" loading="lazy">
+  <p class="video-caption">📷 底背离处股价仍创新低：白线回落但下跌未结束<br><a href="video_source.mp4#t=1685" target="_blank" rel="noopener">回到原视频 (00:28:05)</a></p>
+</div>
+
+<h3 id="73">7.3 三次、四次底背离也不构成买入依据</h3>
+<p>关于「多次底背离更可靠」的说法，讲师明确反对：</p>
+<blockquote>
+<p>即使三次底背离、四次底背离，下跌速度一次比一次缓，它依然有突然暴跌的可能。</p>
+</blockquote>
+<p>白线的低点一个比一个高，只能代表阴影面积一次比一次小，<strong>不能代表它能涨</strong>。如果它真的涨了，那也是因为跌得太多、大盘超跌反弹，不要觉得底背离有什么神奇。</p>
+<p>同样地，黄线只是白线再取 9 日平均，是「卖指标卖钱用的」，柱子也不必看。讲师顺带提到自己曾用通达信函数编过包含五条飘带、百日阶梯等处理的指标，「猛的一批」，真拿去网上卖肯定有人买，但良心过不去所以没做——想说明的仍是：指标本质上只是数据处理。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_50.avif" alt="多次底背离：白线低点逐个抬高，但股价仍可能暴跌" loading="lazy">
+  <p class="video-caption">📷 多次底背离：白线低点逐个抬高，但股价仍可能暴跌<br><a href="video_source.mp4#t=1730" target="_blank" rel="noopener">回到原视频 (00:28:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_35.avif" alt="底背离后继续下跌的反例：面积缩小不等于反转" loading="lazy">
+  <p class="video-caption">📷 底背离后继续下跌的反例：面积缩小不等于反转<br><a href="video_source.mp4#t=1775" target="_blank" rel="noopener">回到原视频 (00:29:35)</a></p>
+</div>
+
+<h2 id="8-macd-ema">8 MACD 答疑（三）：参数由来、EMA 与缠论</h2>
+<h3 id="81-12-26">8.1 为什么是 12 和 26：来自每周六天开盘的年代</h3>
+<p>学员常问为什么 MACD 取 9、12、26 这些参数。讲师的解释是历史原因：指标最早由美国人在 50 年前提出，那时周六也开盘，一周交易六天，两个星期就是 12 天，于是取 12；如果是指标编在中国，大概就会取 10，而不是 12 和 26。</p>
+<p>至于 9，是白线再取 9 日平均得到黄线；柱子则是白线与黄线之间的距离。EMA 无论输入 1 到 89 中的哪一天都很灵敏、都有道理，因为最近的数据权重最大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_20.avif" alt="MACD 参数示意：12、26 与 9 日平均的关系" loading="lazy">
+  <p class="video-caption">📷 MACD 参数示意：12、26 与 9 日平均的关系<br><a href="video_source.mp4#t=1820" target="_blank" rel="noopener">回到原视频 (00:30:20)</a></p>
+</div>
+
+<h3 id="82">8.2 不要用底背离去梭哈</h3>
+<p>讲师把风险讲得很重：「你拿着 150 万，你敢用底背离去梭哈一支股票？就因为这个面积变小了，你就把一万进去买，这不是拿自己的命在玩吗？」股票上涨有它自己的逻辑，不可能因为一个面积减小就涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_05.avif" alt="底背离不等于上涨：重仓前必须回到上涨本身的逻辑" loading="lazy">
+  <p class="video-caption">📷 底背离不等于上涨：重仓前必须回到上涨本身的逻辑<br><a href="video_source.mp4#t=1865" target="_blank" rel="noopener">回到原视频 (00:31:05)</a></p>
+</div>
+
+<h3 id="83-macd">8.3 MACD 的本质只是数据处理</h3>
+<p>回过头看，MACD 无非是两条 EMA 均线经过处理：把两条线的差值（面积）用白线表示，白线再取 9 天平均值形成黄线，再对两者取面积形成柱子。讲师说这类指标多了去了，「人家编的指标牛逼的比这还多得多」，但有什么用呢？它只是做了个数据处理，本质上还是看 12 天、26 天线。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_50.avif" alt="MACD 结构拆解：两条EMA、白线、黄线与柱子" loading="lazy">
+  <p class="video-caption">📷 MACD 结构拆解：两条EMA、白线、黄线与柱子<br><a href="video_source.mp4#t=1910" target="_blank" rel="noopener">回到原视频 (00:31:50)</a></p>
+</div>
+
+<h3 id="84-macd">8.4 缠论不能与 MACD 混为一谈</h3>
+<p>有学员追问：缠论也看 MACD，缠论有没有用？讲师的回答是：缠论肯定有用，但缠论不是光看 MACD——它还有画线，还有别的内容，更重要的是它有思想。所以不能把 MACD 和缠论当成一回事。画线有时候还是有用的，后面课程再讲。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_35.avif" alt="课件：课程收尾页——MACD 答疑到此为止" loading="lazy">
+  <p class="video-caption">📷 课件：课程收尾页——MACD 答疑到此为止<br><a href="video_source.mp4#t=1955" target="_blank" rel="noopener">回到原视频 (00:32:35)</a></p>
+</div>
+
+<h2 id="9">9 本节小结与后续安排</h2>
+<p>本节只推完了「B 完全从属于 A、B 不影响 A」这一类情形中的第一种：连续两天巨量封单一字涨停。后续还要继续讲第二、第三、第四种情形，以及巨量封单一字跌停的四种情况；涨停跌停也不止这两种，更多情况会全部讲完。先把这最简单的一类讲完，再讲股票与股票之间的相互影响。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_20.avif" alt="课件：下一讲预告——其余开盘情形与一字跌停" loading="lazy">
+  <p class="video-caption">📷 课件：下一讲预告——其余开盘情形与一字跌停<br><a href="video_source.mp4#t=2000" target="_blank" rel="noopener">回到原视频 (00:33:20)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弱周期生存策略：只做高预期板块</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">弱周期生存策略：只做高预期板块</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：53 弱周期只能做预期级别高的板块，底不好定</li>
+<li><strong>视频时长</strong>：00:12:14</li>
+<li><strong>核心内容</strong>：弱周期里新行业赛道与旧赛道新预期的选择逻辑、以岭药业医药放开预期案例、策略优先级排序，以及基金发行数据背后的流动性底气</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">弱周期的处境：只有"自身预期"能救你</a></li>
+<li><a href="#2">新行业赛道：四到五次上车机会</a></li>
+<li><a href="#3-t">垃圾股做 T 是伪命题</a></li>
+<li><a href="#4">旧赛道新预期：以岭药业与医药放开</a></li>
+<li><a href="#5-t">做 T 要在能上涨的板块里做</a></li>
+<li><a href="#6">流动性才是大盘的底</a></li>
+</ol>
+<h2 id="1">1 弱周期的处境：只有"自身预期"能救你</h2>
+<h3 id="11">1.1 这一课要解决什么问题</h3>
+<p><em>(参考时间: 00:00:01)</em></p>
+<p>这一课讲的是弱周期里的选股逻辑。讲师的开场是一句反问：在这种很无聊的弱周期里面，那能怎么做？答案是——<strong>你必须找自身硬的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课件首页：弱周期与"自身预期强于指数"的基本逻辑" loading="lazy">
+  <p class="video-caption">📷 课件首页：弱周期与"自身预期强于指数"的基本逻辑<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>课件第一页把弱周期的处境写得很直白：当前股市要给实体融资，抽血对股市稍有拖累；极强周期的时候个股位置低、波动率大、成交大，大部分股票被周期带着快速上涨，容错率高；<strong>强周期之后</strong>，个股都反弹了很多、位置高，但波动率慢慢趋于低，成交量下降，承接不够，会有些位置高量能造成的损耗，于是<strong>经常尾盘跳水、次日低开阴跌</strong>。</p>
+<p>结论是：在这种情况下大部分股票都走得不好，指数带不动，<strong>所以必须得选择自身预期强于指数的板块或者个股去做，否则就会亏钱</strong>。</p>
+<h3 id="12">1.2 自身强预期的第一个来源：新出的行业赛道</h3>
+<p><em>(参考时间: 00:00:09)</em></p>
+<p>课件给出最简单的一条路：<strong>高增长的新出行业赛道</strong>。这种赛道的新预期极强，自然也是长期预期。课件举的例子是 13–15 年的互联网电商、16–17 年的消费、<strong>19 年的半导体</strong>、<strong>21 年的新能源</strong>——它们都是远强于指数上行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_17.avif" alt="讲义要点：新行业赛道的预期极强，可以"包半年包年"" loading="lazy">
+  <p class="video-caption">📷 讲义要点：新行业赛道的预期极强，可以"包半年包年"<br><a href="video_source.mp4#t=17" target="_blank" rel="noopener">回到原视频 (00:00:17)</a></p>
+</div>
+
+<p>它们的特征是：<strong>指数弱的时候抗跌，指数强的时候暴涨</strong>，甚至靠自己强大的预期独立引领上行。课件上的原话是"无论指数好坏，强赛道国家红利永远是股市盈利首选，因为持续性很久，基本可以接近<strong>包半年、包年</strong>"。</p>
+<p>讲师在课上也重复了这个判断：像 19 年的半导体、新能源，它们为什么牛？<strong>因为它们是包半年、包年行情，持续性强，而且远强于大盘</strong>。那你只能靠它来扛，<strong>你不能瞎找那些个股</strong>。</p>
+<h3 id="13">1.3 弱周期的三条约束</h3>
+<p>把开场这段话拆开，弱周期里其实有三条硬约束：</p>
+<ol>
+<li><strong>周期不行，板块就得自身硬</strong>。大盘本身带不动你，只能靠板块自己的预期。</li>
+<li><strong>持续性要长</strong>。包半年、包年的行情才值得做，做两三天就结束的行情在弱周期里没有容错。</li>
+<li><strong>不能靠"垃圾股 + 做 T"凑收益</strong>。这一点讲师在后面用了一个很刻薄的类比专门展开（见第 3 章）。</li>
+</ol>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：课件"当前股市给实体融资，抽血对股市稍有拖累"一句属于讲义背景，课堂上未展开讲述，此处按讲义原文保留。</li>
+</ul>
+</blockquote>
+<h2 id="2">2 新行业赛道：四到五次上车机会</h2>
+<h3 id="21">2.1 上车机会不只有一次</h3>
+<p><em>(参考时间: 00:00:38)</em></p>
+<p>新行业赛道最实用的一条性质是：<strong>这种赛道一般都有 4 到 5 次上车机会</strong>。讲师的原话是"只要大盘一到低点就能进"——注意，进场信号来自<strong>大盘的低点</strong>，不是来自板块自己的形态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_05.avif" alt="上证指数日线：2019年8月6日、11月底与疫情低点2646.80三个上车位置" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：2019年8月6日、11月底与疫情低点2646.80三个上车位置<br><a href="video_source.mp4#t=65" target="_blank" rel="noopener">回到原视频 (00:01:05)</a></p>
+</div>
+
+<p>讲师直接在上证指数日线图上指出了这三个低点：<strong>一个是 8 月 6 号，第二个很低的是 11 月底，还有一个就是疫情的 2600 点</strong>（图上最低点标注 2646.80）。</p>
+<h3 id="22">2.2 半导体：即使第一波没上车也没事</h3>
+<p><em>(参考时间: 00:01:11)</em></p>
+<p>紧接着讲半导体。讲师用了"极强"这个词——<strong>全体都一字了，后面是极强</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_22.avif" alt="半导体ETF（512480）日线：2019年9月启动，高点1.129" loading="lazy">
+  <p class="video-caption">📷 半导体ETF（512480）日线：2019年9月启动，高点1.129<br><a href="video_source.mp4#t=82" target="_blank" rel="noopener">回到原视频 (00:01:22)</a></p>
+</div>
+
+<p>关键结论是：<strong>半导体即使第一波没有上车也没事</strong>，因为它前面还有一波行情。这是新行业赛道与普通题材最大的区别——普通题材你错过了第一波就没有了，新赛道会反复给你机会。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_51.avif" alt="半导体ETF（512480）日线：回调后仍有多次上车机会" loading="lazy">
+  <p class="video-caption">📷 半导体ETF（512480）日线：回调后仍有多次上车机会<br><a href="video_source.mp4#t=111" target="_blank" rel="noopener">回到原视频 (00:01:51)</a></p>
+</div>
+
+<p>讲师的推理链讲得非常具体：</p>
+<ul>
+<li>第一波没上车？没关系。</li>
+<li><strong>大盘跌到 8 月底，你就买它</strong>——上车了，赚了一波。</li>
+<li><strong>然后大盘又跌下来了，11 月底你又上车</strong>——又赚了一波。</li>
+<li>再往后，<strong>这个又是极弱极强</strong>——又上车了一波。</li>
+</ul>
+<p>所以这种行业的操作口诀是：<strong>还是得跟大盘共振，但上车机会多，往往炒个四到五波，第一波没上车也没关系</strong>。</p>
+<h3 id="23">2.3 新能源：给了你"无限"的上车机会</h3>
+<p><em>(参考时间: 00:01:56)</em></p>
+<p>新能源也是一样的，而且讲师认为新能源比半导体更友好：<strong>新能源车给你上车的机会太多了</strong>。哪怕第一波、这一波都没做到，都没事——<strong>这儿依然有上车机会</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_12.avif" alt="新能源车板块（880915）日线：这波没做到都没事，后面仍有上车机会" loading="lazy">
+  <p class="video-caption">📷 新能源车板块（880915）日线：这波没做到都没事，后面仍有上车机会<br><a href="video_source.mp4#t=132" target="_blank" rel="noopener">回到原视频 (00:02:12)</a></p>
+</div>
+
+<p>讲师的原话是"新能源车为啥好？新能源车给你上车的机会太多了呀"。等到 4 月这个极弱行情完了以后，<strong>也有机会</strong>。</p>
+<h3 id="24">2.4 新能源做到了"强于大盘"</h3>
+<p><em>(参考时间: 00:02:32)</em></p>
+<p>新能源这一波从 <strong>3 月开始一直强于大盘</strong>：大盘怎么回调它都不动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="新能源车板块（880915）日线：从3月起持续强于大盘" loading="lazy">
+  <p class="video-caption">📷 新能源车板块（880915）日线：从3月起持续强于大盘<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>只有一次例外——<strong>除非有一个极弱行情</strong>。你看这一波把它带下来了，<strong>立马又上去了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_45.avif" alt="新能源车板块（880915）日线：极弱行情砸下去后立刻收复" loading="lazy">
+  <p class="video-caption">📷 新能源车板块（880915）日线：极弱行情砸下去后立刻收复<br><a href="video_source.mp4#t=165" target="_blank" rel="noopener">回到原视频 (00:02:45)</a></p>
+</div>
+
+<p>所以第 2 章的结论是：<strong>新行业赛道你上车的机会都很多</strong>，它的容错来自"预期级别高 + 持续时间长"，而不是来自你个人的择时能力。</p>
+<h2 id="3-t">3 垃圾股做 T 是伪命题</h2>
+<h3 id="31">3.1 弱周期里为什么不能选垃圾股</h3>
+<p><em>(参考时间: 00:02:47)</em></p>
+<p>从新行业赛道往下推，讲师先立了一条底线：<strong>你想在弱周期里抵抗，那你肯定不能选垃圾的股票</strong>。理由是三条连着的：</p>
+<ol>
+<li><strong>垃圾的股票本来就垃圾</strong>——它自身没有预期；</li>
+<li><strong>那还没有啥资金</strong>——没有资金就没有承接；</li>
+<li><strong>又不活跃</strong>——波动率不够，做不出差价。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_56.avif" alt="新能源车板块（880915）日线：讲师以此说明垃圾股没资金、不活跃" loading="lazy">
+  <p class="video-caption">📷 新能源车板块（880915）日线：讲师以此说明垃圾股没资金、不活跃<br><a href="video_source.mp4#t=176" target="_blank" rel="noopener">回到原视频 (00:02:56)</a></p>
+</div>
+
+<p>于是讲师反问：<strong>你凭什么赚钱？</strong> 结论是"那你最好找一本身就活跃的这些板块，这样的话才能带得动"。</p>
+<h3 id="32">3.2 本职工作与送外卖的类比</h3>
+<p><em>(参考时间: 00:03:08)</em></p>
+<p>很多人在这里会很纠结：那我到底去做点什么？讲师的回答是——<strong>你就得做自身硬的</strong>。你总不能说找一只股票随便做 T 吧，靠什么高抛低吸赚钱，<strong>那不太现实</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_16.avif" alt="新能源车板块日线：弱周期里只能靠板块自身硬" loading="lazy">
+  <p class="video-caption">📷 新能源车板块日线：弱周期里只能靠板块自身硬<br><a href="video_source.mp4#t=196" target="_blank" rel="noopener">回到原视频 (00:03:16)</a></p>
+</div>
+
+<p>接着是这一课最刻薄也最形象的一个类比：</p>
+<blockquote>
+<p>你本职工作做好了就不错了，你还想着晚上送两个外卖赚钱，何必呢？本职工作能做好赚很多钱了，各种各种做好都不错了。你非得做那种很垃圾的股干嘛。</p>
+</blockquote>
+<p>这个类比要说的其实是一件事：<strong>把精力投在收益最确定的地方</strong>。本职工作是"预期级别最高、确定性最强"的资产；垃圾股做 T 相当于下班后送外卖——不是不能赚钱，是性价比极低、而且把最宝贵的精力消耗掉了。</p>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕中"就极弱极强啊，各种各种做好都不错了"一句，语义上指"把极弱极强的行情做好就不错了"，按上下文补全后写入。</li>
+</ul>
+</blockquote>
+<h2 id="4">4 旧赛道新预期：以岭药业与医药放开</h2>
+<h3 id="41">4.1 没有新行业时，就去找旧赛道的新预期</h3>
+<p><em>(参考时间: 00:03:41)</em></p>
+<p>课件上写得很清楚：<strong>新行业赛道不总是有的</strong>，尤其在我国经济发展越来越慢的情况下，新行业出现的间隔变得比原来更久。如果没有新行业赛道出现、不能靠新出行业赛道去带，指数就难了，<strong>除非是超级流动性行情</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_46.avif" alt="课件第二页：弱周期里的策略优先级与突发事件短炒" loading="lazy">
+  <p class="video-caption">📷 课件第二页：弱周期里的策略优先级与突发事件短炒<br><a href="video_source.mp4#t=226" target="_blank" rel="noopener">回到原视频 (00:03:46)</a></p>
+</div>
+
+<p>那就只剩一条路：<strong>冷饭热炒</strong>——被逼着看旧赛道、旧个股有没有长期超强的新预期（大涨价、大放量），而且这个预期<strong>要能独立于指数</strong>。课件举了三个例子：放开对医药的预期（放量）、疫情对口型医疗（涨价）、化工产品顺周期行情（顺周就是涨价）。</p>
+<p>讲师把这三个例子简化成一句话：<strong>弱周期里面如果没有这种新行业，那你就找找这种旧赛道、新预期</strong>。</p>
+<h3 id="42-9-26">4.2 以岭药业：9 月 26 日的放开预期</h3>
+<p><em>(参考时间: 00:03:49)</em></p>
+<p>这一次的例子是医药，主角是<strong>以岭药业</strong>。时间点讲得很精确：<strong>以岭从 9 月 26 号开始</strong>，那时候"放开了"的预期又起来了，新闻就出来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_06.avif" alt="以岭药业（002603）日线：9月26日放开预期启动" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：9月26日放开预期启动<br><a href="video_source.mp4#t=246" target="_blank" rel="noopener">回到原视频 (00:04:06)</a></p>
+</div>
+
+<p>同时讲师提到信息源：<strong>韭菜公社上面也一直在讲放开受益股</strong>。这是他实际使用的预期跟踪渠道——预期级别的判断来自新闻与社区共识，而不是来自技术形态。</p>
+<h3 id="43">4.3 同一只票已经炒过三次</h3>
+<p><em>(参考时间: 00:04:12)</em></p>
+<p>讲师特别指出，这只票<strong>我们已经炒过它几次了</strong>：</p>
+<ul>
+<li>疫情刚出来的时候，炒了一次；</li>
+<li><strong>奥密克戎</strong>出来，包括上海疫情，又炒了一次；</li>
+<li><strong>这一次又是这个放开预期</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_25.avif" alt="以岭药业（002603）日线：前期两次炒作的位置" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：前期两次炒作的位置<br><a href="video_source.mp4#t=265" target="_blank" rel="noopener">回到原视频 (00:04:25)</a></p>
+</div>
+
+<p>三次炒作的共同点是：每一次都有一个<strong>级别足够大的新预期</strong>加在同一批标的身上。讲师的结论是——<strong>我觉得能把这种预期确定的行情做好就可以了</strong>。</p>
+<h3 id="44">4.4 远离"绞肉机里的高抛低吸"</h3>
+<p><em>(参考时间: 00:04:32)</em></p>
+<p>讲到这里，讲师转而讲了一个择友标准，说得非常直接：</p>
+<blockquote>
+<p>如果你身边的朋友有很多都是那种在弱周期里面、绞肉机里想通过什么高抛低吸挣这一点点钱，挣个三五个点就开心的要死什么的，你计较这一点了，我个人觉得就远离他就好了。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_53.avif" alt="课件第二页：四类机会的优先级排序" loading="lazy">
+  <p class="video-caption">📷 课件第二页：四类机会的优先级排序<br><a href="video_source.mp4#t=293" target="_blank" rel="noopener">回到原视频 (00:04:53)</a></p>
+</div>
+
+<p>理由是关于"挣大钱"的必要条件：<strong>你想挣大钱，你必须要做肯定是长期预期、并且很大的预期的这种板块，他才能长三倍五倍</strong>。天天纠结那三五个点的人，格局和预期级别都太小。讲师给出的替代方案是：<strong>你不如去找一些更正规地炒股票的朋友，或者关注一些这种大 V 也可以</strong>。</p>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕"更正尔巴经超股票的朋友"一词无法完全确认，讲师语义指"更正规地做股票的朋友"，按此写入。</li>
+</ul>
+</blockquote>
+<h3 id="45-10">4.5 主线最晚在 10 月就该确立</h3>
+<p><em>(参考时间: 00:05:11)</em></p>
+<p>讲师给了一个非常具体的时间线判断：<strong>这个药的主线，最起码最晚——你说 9 月哪怕不确定，国庆节的时候你总得想通了吧，就 10 月回来</strong>。他自己也在避免每天念叨"要要要"，但<strong>这个最起码主线你应该是确立出来了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_31.avif" alt="课件第二页：旧赛道超强新预期属于长期预期" loading="lazy">
+  <p class="video-caption">📷 课件第二页：旧赛道超强新预期属于长期预期<br><a href="video_source.mp4#t=331" target="_blank" rel="noopener">回到原视频 (00:05:31)</a></p>
+</div>
+
+<p>确立出来的是什么？是<strong>预期最好的板块已经确立出来，而且它的级别也很高——这是第二个级别了，是长期的一个大预期</strong>。</p>
+<p>这里可以把级别理一下：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>机会类型</th>
+<th>预期持续时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一级</td>
+<td>新出行行业赛道（超长期预期）</td>
+<td>包半年、包年</td>
+</tr>
+<tr>
+<td>第二级</td>
+<td>旧赛道超强新预期（长期预期）</td>
+<td>一两个月以上</td>
+</tr>
+<tr>
+<td>第三级</td>
+<td>突发事件概念短炒</td>
+<td>两三天</td>
+</tr>
+<tr>
+<td>第四级</td>
+<td>技术预测个股或板块</td>
+<td>不确定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="46">4.6 "不放开才涨"——预期在兑现之前才有想象力</h3>
+<p><em>(参考时间: 00:05:39)</em></p>
+<p>这一段是本课的思维核心。讲师先复述了一个常见疑问：很多人还问说"放开了，什么时候放开了"——<strong>这个新闻都没看到放开了，那就不一定涨了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_19.avif" alt="以岭药业（002603）日线：预期未兑现前持续走强" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：预期未兑现前持续走强<br><a href="video_source.mp4#t=379" target="_blank" rel="noopener">回到原视频 (00:06:19)</a></p>
+</div>
+
+<p>然后给出反直觉的结论：<strong>不放开才涨</strong>。推理链是：</p>
+<ol>
+<li><strong>因为它早晚要放开，不可能封 100 年</strong>；</li>
+<li>所以"迟早会放开"这件事<strong>本身就是一个预期</strong>；</li>
+<li>有了这个预期，<strong>想象力就可以更大，可以想得更大一点</strong>。</li>
+</ol>
+<p>换句话说，预期的价值在于"尚未兑现"。一旦真正放开了，预期兑现，行情反而进入兑现期。讲师还举了一个即时验证的例子：<strong>上周这个直播的时候，很多人还担心，我说你担心啥啊，这个平台还能横不住吗</strong>——<strong>这周就直接 5 个板接近</strong>。</p>
+<h3 id="47">4.7 两个月不退潮：连花清瘟与近千亿市值</h3>
+<p><em>(参考时间: 00:06:12)</em></p>
+<p>讲师承认了一条现实约束：<strong>反正现在国家发展也没那么快，我们也不指望新行业那么快出来，那就只能做到这种长期预期的了</strong>。而这种机会"经常会有"——经常会有某个板块出一个新预期，<strong>它持续也比较久</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_35.avif" alt="以岭药业（002603）日线：47.55高点，5连板，总市值785.9亿" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：47.55高点，5连板，总市值785.9亿<br><a href="video_source.mp4#t=395" target="_blank" rel="noopener">回到原视频 (00:06:35)</a></p>
+</div>
+
+<p>以岭药业这一波的强度是：<strong>这都炒了两个月了吧，完全还没有——就一点都没有掉队和退潮的</strong>。图上最高价标注 47.55，总市值 785.9 亿，总股本 7.65 亿，成交额 63.7 亿，换手 21.76%，右侧消息栏密集列着 11 月 14 日、15 日的公告与新闻。</p>
+<p>讲师用了一句极简的概括：<strong>你说一只股票卖连花清瘟，卖到现在快 1000 个亿的市值</strong>——<strong>这个就是那种旧板块、旧赛道新预期、新的长期预期的一个力量，你看它还是能扛住指数的</strong>。</p>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：讲师口述"快 1000 个亿的市值"为约数；按行情软件画面，该时点总市值显示为 785.9 亿元，书中两者并存。字幕"这个平台还能横不住吗"一句，按上下文应为"这个平台（股价平台）还横不住吗"，指股价横盘不住、必然向上突破。</li>
+</ul>
+</blockquote>
+<h2 id="5-t">5 做 T 要在能上涨的板块里做</h2>
+<h3 id="51-t">5.1 在垃圾股里做 T 为什么没有意义</h3>
+<p><em>(参考时间: 00:06:51)</em></p>
+<p>承接上一章的结论，讲师把"做 T"这件事彻底讲清楚。<strong>不要想着靠什么垃圾股票在里面做 T 赚钱，那样太累了</strong>——而且更关键的是风险：</p>
+<blockquote>
+<p>而且万一来个极弱行情，咔——两三十个点没有了，你做什么 T 有什么意义？</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_07.avif" alt="以岭药业（002603）日线：要做就做这种能上涨的板块" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：要做就做这种能上涨的板块<br><a href="video_source.mp4#t=427" target="_blank" rel="noopener">回到原视频 (00:07:07)</a></p>
+</div>
+
+<p>核心是这笔账算不过来：做 T 一天挣的是三五个点，一个极弱行情亏掉的是二三十个点。<strong>垃圾的股票做 T 没有什么意义的</strong>。</p>
+<h3 id="52-t">5.2 在上涨板块里做 T 才"多得劲"</h3>
+<p><em>(参考时间: 00:07:05)</em></p>
+<p>反过来说，<strong>要做就做这种能上涨的板块，安全</strong>。讲师给出了三个理由，一个比一个具体：</p>
+<ol>
+<li><strong>你在里面做 T 也舒服</strong>——你知道他涨了、这次跌了、<strong>下次还能起来</strong>；</li>
+<li><strong>而且又好 T，他波动又大</strong>——弱周期里个股波动并不太，活跃板块才有振幅；</li>
+<li><strong>然后这天六七个点跌到地板</strong>——有空间才做得出差价，<strong>那你要把这个 T 做好了</strong>。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_24.avif" alt="以岭药业（002603）日线：波动大、振幅足，做T空间大" loading="lazy">
+  <p class="video-caption">📷 以岭药业（002603）日线：波动大、振幅足，做T空间大<br><a href="video_source.mp4#t=444" target="_blank" rel="noopener">回到原视频 (00:07:24)</a></p>
+</div>
+
+<p>所以"做 T"这件事本身没有错，错的是<strong>选错了池子</strong>：在一个预期级别低、没有资金、随时可能阴跌的垃圾股里做 T，等于在退潮的沙滩上捡贝壳；在一个有长期预期、波动大、跌下去还能起来的板块里做 T，才是顺势。</p>
+<h3 id="53">5.3 突发事件短炒：弱周期也能做，但手要快</h3>
+<p><em>(参考时间: 00:07:26)</em></p>
+<p>除了新行业赛道和旧赛道新预期，<strong>这种突发事件的，也是弱周期可以做</strong>的。但门槛非常明确：</p>
+<blockquote>
+<p>但是你的手快、信息得看得快啊——晚上有什么新闻你得知道的，你别下一天抢得慢，或者甚至晚一天，这很危险。<strong>本来弱周期晚一天都要命</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_51.avif" alt="课件第二页：突发事件概念短炒与技术预测" loading="lazy">
+  <p class="video-caption">📷 课件第二页：突发事件概念短炒与技术预测<br><a href="video_source.mp4#t=471" target="_blank" rel="noopener">回到原视频 (00:07:51)</a></p>
+</div>
+
+<p>课件在这一页把弱周期里的四类机会排了个序——<strong>新出行行业赛道（超长期预期）&gt; 旧赛道超强新预期（长期预期）&gt; 突发事件概念短炒（短炒）&gt; 技术预测个股或板块</strong>，并标注"送钱 / 机构游资介入"两类资金来源。课件还给出了具体事件强度的例子：<strong>2021 年新能源行业上下游高景气预期 &gt; 2022 年医药放开的朦胧美预期 &gt; 2022 东数西算</strong>，以及"例如北京炒家大神只做突发事件的首板前排龙""例如接 3 板看好 4 板""一定不要选择极小的事件"。</p>
+<h3 id="54">5.4 如果连这种审美都没有，就别那么累了</h3>
+<p><em>(参考时间: 00:07:49)</em></p>
+<p>讲到这里，讲师给了弱周期散户一句劝退的话：<strong>你天天纠结那弱周期干嘛？一年强周期他也有挺长时间呀</strong>。真的是弱周期，<strong>如果连这种审美都没有，你就别那么累了，行吧</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_07.avif" alt="课件第二页：弱周期与强周期的机会分布" loading="lazy">
+  <p class="video-caption">📷 课件第二页：弱周期与强周期的机会分布<br><a href="video_source.mp4#t=487" target="_blank" rel="noopener">回到原视频 (00:08:07)</a></p>
+</div>
+
+<p>审美指的是分辨"预期级别"的能力：哪一个是新行业赛道，哪一个只是旧赛道的新预期，哪一个只是三天的突发事件。没有这个判断力，在弱周期里挣扎的收益远低于在强周期里躺着。</p>
+<h3 id="55">5.5 大盘上涨只能靠前两种去带</h3>
+<p><em>(参考时间: 00:08:02)</em></p>
+<p>最后讲师把视角拉回大盘：<strong>大盘每次上涨不也得靠这两种去带吗？</strong> 指的是新行业赛道和旧赛道新预期。</p>
+<p>而第三种（纯概念的突发事件）<strong>是不太好带的</strong>——<strong>就纯概念的还是不太好带的，还是得靠这两种去带大盘</strong>。所以推出一个反过来的判断：</p>
+<blockquote>
+<p>如果这两种都没有，你还指望大盘能涨多少？那就涨不了多少。</p>
+</blockquote>
+<p>这句话同时也是对第 6 章的铺垫——<strong>弱周期里大盘要是真的往上走，那就只剩流动性了</strong>。</p>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕"一个鸡肉趴起来，一个鸡肉趴起来"一句无法确认对应画面，按上下文推测为"一个急拉趴起来"，指纯概念板块只能靠单日急拉维持，无法形成趋势，本书未作为结论采用。</li>
+</ul>
+</blockquote>
+<h2 id="6">6 流动性才是大盘的底</h2>
+<h3 id="61">6.1 弱周期里大盘要涨，就只剩流动性</h3>
+<p><em>(参考时间: 00:08:22)</em></p>
+<p>第 5 章的结论是大盘上涨只能靠新行业赛道或旧赛道新预期。<strong>如果这两种都没有，大盘还真的往上走了——那就是流动性</strong>。这是本课后半段的全部主题：<strong>弱周期只能做预期级别高的板块，底不好定</strong>——"底不好定"的意思是，指数的底不由估值决定，由钱决定。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_26.avif" alt="周度新成立基金发行份额柱状图（2021-01至2022-10）" loading="lazy">
+  <p class="video-caption">📷 周度新成立基金发行份额柱状图（2021-01至2022-10）<br><a href="video_source.mp4#t=506" target="_blank" rel="noopener">回到原视频 (00:08:26)</a></p>
+</div>
+
+<h3 id="62">6.2 "实体悲观关你什么事"</h3>
+<p><em>(参考时间: 00:08:28)</em></p>
+<p>最近很多粉丝来问，说对中国经济、对实体很悲观。讲师的回答很不客气：</p>
+<blockquote>
+<p>什么实体很悲观，关你什么事啊？<strong>你是来股市的，我没让你去干实体吧</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="周度基金发行柱状图：2021年初单周近1700亿的峰值" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：2021年初单周近1700亿的峰值<br><a href="video_source.mp4#t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<p>他给的反证是 2020 年：<strong>你看看中国最差的时候，那个 20 年也挺差了吧——基金一周卖 600 个亿、卖 2000 个亿，把股市直接顶到 3700 点</strong>。</p>
+<p>股市真的就是靠这些基金实打实地往里加、夸夸地往上顶。讲师顺带否定了纯技术分析的用法：</p>
+<blockquote>
+<p>你要是说用技术分析，你给我讲"这个走完了以后一定能往上上"——三七百年，这不扯蛋吗？<strong>没有钱怎么上去？流动性就是钱</strong>。</p>
+</blockquote>
+<p>那反过来问：指数为什么不下来？<strong>他也可以下来啊——还不是因为这个基金卖得太好了</strong>。</p>
+<h3 id="63">6.3 钱的传导链：基金经理拿到钱之后</h3>
+<p><em>(参考时间: 00:09:15)</em></p>
+<p>讲师要读者自己算一笔账：<strong>如果说一周能卖 1000 个亿，一个月得多少钱？这些基金经理拿到钱，加到股市里来，得把这些大盘股顶得多高？</strong></p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A["居民储蓄 / 基民申购"] --&gt; B["公募基金发行&lt;br/&gt;单周 600~2000 亿"]
+    B --&gt; C["基金经理建仓加仓"]
+    C --&gt; D["大盘股被资金顶起&lt;br/&gt;贵州茅台 几百元→2600"]
+    D --&gt; E["指数被推高&lt;br/&gt;上证 3700 点 / 创业板 1000→3500"]
+    E --&gt; F["形成'纯流动性行情'"]
+    F --&gt;|发行降温| G["基金净增缩水&lt;br/&gt;单周仍有约 200 亿"]
+    G --&gt; H["纯震荡行情：&lt;br/&gt;一个板块急拉趴起来"]
+</code></pre></div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="周度基金发行柱状图：基金经理拿到钱加到股市里来" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：基金经理拿到钱加到股市里来<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>所以<strong>贵州茅台才能走得这么离谱——几百块钱涨了两千六</strong>。讲师反问：<strong>你说靠散户能顶到这个份上吗？顶不到。都是靠那些基金，买公募基金买得太多了，太疯狂了，才能顶上去</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_36.avif" alt="周度基金发行柱状图：2021年2月仍有单周千亿发行" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：2021年2月仍有单周千亿发行<br><a href="video_source.mp4#t=576" target="_blank" rel="noopener">回到原视频 (00:09:36)</a></p>
+</div>
+
+<h3 id="64">6.4 发行降温了，但净增一直在</h3>
+<p><em>(参考时间: 00:09:48)</em></p>
+<p>顺着图上的时间轴往后看：<strong>这到 2 月份还卖一千亿呢，但是到后面就慢慢——你看就推了、很快就推了，现在推得更厉害了</strong>（指基金发行推迟、募集失败）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="周度基金发行柱状图：2022年发行大幅降温但仍在净增" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：2022年发行大幅降温但仍在净增<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>但关键在下一句：<strong>但是基金的净增，你看还是净增加了，一直净增加，起码一周还有 200 个亿</strong>。讲师的判断是——<strong>就基民起码还是在努力的，现在环境那么差，他们依然在加仓，只是说加仓没有那么疯狂了</strong>。</p>
+<p>这一段的现实含义是：<strong>没有新增的疯狂申购，就走不出 2020–2021 年那种"可怕的牛市"</strong>。讲师原话是"所以茅台他们走不出来，这种可怕的牛"。</p>
+<h3 id="65-1000-3500">6.5 创业板从 1000 涨到 3500：基金有多大功劳</h3>
+<p><em>(参考时间: 00:10:17)</em></p>
+<p>讲师用一个横向对比说明流动性行情的量级：<strong>那时候全球都在涨了，但是我们其实这边涨的是相当多了</strong>。尤其是创业板——<strong>创业板真的涨了有点过分，从 1000 涨到 3500，这不过分吗？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="周度基金发行柱状图：基金规模与创业板涨幅的关系" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：基金规模与创业板涨幅的关系<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p>答案是：<strong>基金有多大功劳？非常大</strong>。而当下（2022 年 10 月）的问题是——<strong>就是现在说基金加得有点少，不至于形成纯流动性行情，就是纯震荡行情</strong>：一个板块急拉趴起来，另一个板块急拉趴起来。</p>
+<h3 id="66">6.6 支付宝入口与三十万亿公募</h3>
+<p><em>(参考时间: 00:10:47)</em></p>
+<p>由此讲师给出对宏观悲观论的最后回应：<strong>所以你不要担心金融危机行吗，也不要担心那个实体有什么不好，那跟你没有关系</strong>。</p>
+<p>理由来自储蓄习惯：<strong>我们中国人就喜欢存钱</strong>。最有力的证据是支付宝——<strong>给他打开了一个支付宝的入口以后，公募的规模涨了多少？从几万个亿涨到三十万个亿</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_02.avif" alt="周度基金发行柱状图：讲师口述支付宝入口打开后公募规模的变化" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：讲师口述支付宝入口打开后公募规模的变化<br><a href="video_source.mp4#t=662" target="_blank" rel="noopener">回到原视频 (00:11:02)</a></p>
+</div>
+
+<p><strong>这才几年啊，三十万个亿啊——进来多少钱？它会以后源源不断地流入的</strong>。而且这个漏斗的口子足够宽：<strong>即使说工资再低的人，他都会买一些基金、都会投资的</strong>。</p>
+<p>所以讲师的结论相当激进：</p>
+<blockquote>
+<p>我告诉你，就是金融危机来了又怎么样？不一样加基金吗？<strong>股市一样不会缺乏流动性的</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="周度基金发行柱状图：基金规模仍在为市场托底" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：基金规模仍在为市场托底<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<h3 id="67">6.7 底不好定，但有人在帮你拖</h3>
+<p><em>(参考时间: 00:11:32)</em></p>
+<p>把整课收回到标题上。讲师说：<strong>所以不要太过度担心股市——中国的人多，股市自然会保持一定的活力的</strong>。</p>
+<p>他明确划出了这条活力的边界：<strong>虽然这个活力还不至于把大盘趴趴了到 3700 点什么的，但是总之这个底还是在帮你拖的，有在帮你拖一下呀</strong>。</p>
+<p>而这份流动性对交易的直接意义是——<strong>可玩性是非常大的，最起码基金的钱还是足以把这个新赛道、什么新预期这种都能顶起来，这个流动性肯定是有的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_05.avif" alt="周度基金发行柱状图：弱周期里的流动性底气" loading="lazy">
+  <p class="video-caption">📷 周度基金发行柱状图：弱周期里的流动性底气<br><a href="video_source.mp4#t=725" target="_blank" rel="noopener">回到原视频 (00:12:05)</a></p>
+</div>
+
+<p>所以全课的最后一句是：<strong>别杞人忧天了，做好我们该做的行情，做好我们该做的行情就 OK 了</strong>。</p>
+<blockquote>
+<ul>
+<li><strong>编者说明</strong>：字幕"现在房积那么差"按上下文校正为"现在环境那么差"；"就积民起码还是在努力的"校正为"基民"；"所以毛子他们走不出来"校正为"茅台"。6.6 节画面仍停留在周度基金发行柱状图上，讲师口述的"从几万个亿涨到三十万个亿"为其口径，书中按口述保留，未另行配公募规模图。</li>
+</ul>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

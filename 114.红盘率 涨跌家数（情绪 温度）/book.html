@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红盘率与涨跌家数：由平均股价决定的“情绪温度”</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">红盘率与涨跌家数：由平均股价决定的“情绪温度”</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：114.红盘率 涨跌家数（情绪 温度）</li>
+<li><strong>视频时长</strong>：00:22:10</li>
+<li><strong>核心内容</strong>：为什么平均股价（中证 2000）一确定，红盘率、涨跌家数这类情绪指标就随之确定；中证 2000 涨跌幅与红盘率的对照关系；剔除银行等高股息干扰后小盘股的实际赚钱率；以及“九死一生”“九十死一生”“铁死”三种环境的命名</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">开场结论：复盘不必再统计红盘率</a></li>
+<li><a href="#2">数据越多，误差越小</a></li>
+<li><a href="#3">正态分布：平均数确定，一切结果就确定</a></li>
+<li><a href="#4">平均股价确定，红盘率就确定</a></li>
+<li><a href="#5-excel-2000">用 Excel 统计：中证 2000 涨跌幅与红盘率</a></li>
+<li><a href="#6">干扰项：银行等高股息股票</a></li>
+<li><a href="#7">结果已定：不必统计，也不要挑战</a></li>
+<li><a href="#8-a-2">A 股量化与 -2% 环境下的赚钱概率</a></li>
+<li><a href="#9">结合行情：为什么要清仓和防守</a></li>
+<li><a href="#10">给行情起名字：九死一生、九十死一生、铁死</a></li>
+</ol>
+<h2 id="1">1 开场结论：复盘不必再统计红盘率</h2>
+<p>很多人复盘时会去统计上涨率、下跌家数这一类数据。讲师一开场就给出结论：这些都没有必要。</p>
+<p>原因要接上前一讲的内容：中证 2000 等价于平均股价和各平台的全 A 指数（课件写作“平均股价 ≈ 同花顺全 A 指数 ≈ 东财全 A 指数”）。讲师进一步指出，中证 2000 还等价于红盘率、情绪、涨停数、封板率等等，也就是说，<strong>这些结果都已经注定了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课件结论：以后复盘不用统计红盘率" loading="lazy">
+  <p class="video-caption">📷 课件结论：以后复盘不用统计红盘率<br><a href="local?t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>讲师用一句话概括这几者之间的连接：平均股价左边连着中证 2000 指数，右边连着红盘率这些东西，所以由平均股价可以直接推出红盘率。课件上的结论是：</p>
+<ul>
+<li>以后复盘不用统计红盘率、上涨下跌家数、炸板率、情绪值、涨停、流入流出，它们都不是判断依据；</li>
+<li>平均数确定，结果都是确定的，“结果都确定还看什么”；</li>
+<li>重复做是浪费时间，努力错了方向。</li>
+</ul>
+<p>接下来讲师从最简单的例子讲起，说明这句话为什么成立。</p>
+<h2 id="2">2 数据越多，误差越小</h2>
+<h3 id="21">2.1 抛硬币实验</h3>
+<p>以抛硬币为例：抛 5000 次，正面、反面的次数应该各接近五成，因为正反面的概率一样，都是 50%。课件列出了历史上几位数学家的实验：</p>
+<table>
+<thead>
+<tr>
+<th>实验者</th>
+<th>抛的总数</th>
+<th>正面朝上</th>
+<th>反面朝上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>德·摩根</td>
+<td>4092</td>
+<td>2048</td>
+<td>2044</td>
+</tr>
+<tr>
+<td>蒲丰</td>
+<td>4040</td>
+<td>2048</td>
+<td>1992</td>
+</tr>
+<tr>
+<td>费勒</td>
+<td>10000</td>
+<td>4979</td>
+<td>5021</td>
+</tr>
+<tr>
+<td>皮尔逊</td>
+<td>24000</td>
+<td>12012</td>
+<td>11988</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="抛硬币实验与平均分感知及格率" loading="lazy">
+  <p class="video-caption">📷 抛硬币实验与平均分感知及格率<br><a href="local?t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<p>德·摩根和蒲丰各做了 4000 多次，正反面的次数基本相近；费勒做了 1 万次，误差到千分之四；皮尔逊做了 24000 次，误差只有千分之一。结论就是：<strong>数据越多，误差越小</strong>。</p>
+<h3 id="22">2.2 用平均分感知及格率</h3>
+<p>课件接着用考试成绩做类比：</p>
+<ul>
+<li>1 班平均 80 分，大部分人都大于 60 分，及格率起码有七成多；</li>
+<li>2 班平均 40 分，大部分人不及格，及格率也就两成多。</li>
+</ul>
+<p>讲师强调，这只是“普通人的感觉”。但实际上，只要平均数确定，及格率也就确定了——这正是下一节要说明的。</p>
+<h2 id="3">3 正态分布：平均数确定，一切结果就确定</h2>
+<h3 id="31">3.1 高斯的正态分布公式</h3>
+<p>按自然规律分布的数据，都满足正态分布。正态分布又叫自然分布、高斯分布，讲师还打开了百度百科确认这个叫法。它的特点是：大部分数据都围绕在平均值附近，左右两边的极端数据越来越少。</p>
+<p>至于每个区间大概有多少数据、占比多少，高斯用概率密度函数把它推了出来，是可以计算的。讲师的态度是：公式具体怎么用不用去学（高中只接触一点，主要是大学概率论课本的内容），也不用知道它代表什么意义，<strong>只要知道确实能算出来、而且是固定的</strong>就可以了。</p>
+<p>讲师顺带开了一句玩笑：牛顿比高斯早出生约 100 年，他炒股是亏钱的；如果晚生 100 年、认识一下高斯，可能就不一定亏。</p>
+<h3 id="32">3.2 两个例子：高考分数与个股涨跌幅</h3>
+<p>课件左边是 2021 年河北理科（总分 750 分）的分数分布：500 分的人最多，200 分的人最少，700 分的人也很少——中间非常多，两边非常少，服从正态分布。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="高考分数分布与个股涨跌分布" loading="lazy">
+  <p class="video-caption">📷 高考分数分布与个股涨跌分布<br><a href="local?t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<p>股市的数据也是一样。课件右图是某一天个股的涨跌分布：涨停和跌停都很少，涨跌幅超过 7% 的也都很少，而中间的区间数量非常多——涨 0~2% 和跌 0~2% 的各有 1771 只和 2173 只，涨停的只有 56 只，跌停的只有 8 只。它同样服从正态分布。讲师的结论是：只要是自然数据，肯定都是正态分布的。</p>
+<h3 id="33">3.3 一道高三模拟题</h3>
+<p>正态分布只要平均数确定了，结果就都确定了。例如考试成绩也满足正态分布，及格率只是其中一个区间（大于 60 分的部分），把这个区间里的数据加起来占多少，肯定能算出来。</p>
+<p>课件上是一道高三化学模拟题：某省举办模拟考试（满分 100 分），10000 名学生参考，成绩近似服从正态分布 N(70, σ²)。第一问，已知平均分为 70 分，求及格率（大于 60 分）；第二问，已知平均分为 65 分，求分数大于 95 分学生的百分比。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="课件上的高三模拟题" loading="lazy">
+  <p class="video-caption">📷 课件上的高三模拟题<br><a href="local?t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>讲师把“10000 名学生”对应到股市里的“5000 只股票”。解题思路很直接：平均数已经确定，数据的分布就确定了，直接套公式就能算出结果。</p>
+<h2 id="4">4 平均股价确定，红盘率就确定</h2>
+<p>回到股市，对应关系是这样的：</p>
+<ul>
+<li><strong>平均股价</strong>：5000 多只股票的平均涨跌幅，是一个平均数；</li>
+<li><strong>红盘率</strong>：5000 多只股票里涨幅大于 0 的比例，也就是分布中的一个区间。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="平均股价与红盘率的定义" loading="lazy">
+  <p class="video-caption">📷 平均股价与红盘率的定义<br><a href="local?t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<p>平均数已经有了，分布情况就确定了，红盘率也就确定。</p>
+<p>误差方面也不用担心。讲师把它和抛硬币对照：抛硬币 4000 个数据，误差就已经很小；现在股市有 5000 多只股票，数据够多，就算红盘数误差 50 只，也只占 5000 的 1%。“我们又不考研，你算那么细干什么”，75% 和 76% 区别不大。</p>
+<p>既然是确定的，讲师的做法是直接记下来。</p>
+<h2 id="5-excel-2000">5 用 Excel 统计：中证 2000 涨跌幅与红盘率</h2>
+<h3 id="51-2023-12-1-2024-1-15">5.1 第一段数据：2023 年 12 月 1 日至 2024 年 1 月 15 日</h3>
+<p>讲师以中证 2000 为例，理由是它和平均股价差不多。统计方法分三步：</p>
+<ol>
+<li>按日期列出每天的红盘家数和中证 2000 的涨跌幅（例如 12 月 1 日红盘 2974 家，中证 2000 涨 0.97%）；</li>
+<li>把数据复制到旁边，按中证 2000 涨跌幅从大到小排序；</li>
+<li>加上颜色（色阶）处理，观察两列的变化是否一致。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="Excel 中红盘家数与中证 2000 涨跌幅的对应数据" loading="lazy">
+  <p class="video-caption">📷 Excel 中红盘家数与中证 2000 涨跌幅的对应数据<br><a href="local?t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<p>排序后可以看到：中证 2000 涨 1.97% 时，红盘家数有 4000 多家；中证 2000 下跌的时候，红盘家数就少。加上颜色后，两列达到了非常强的正相关，颜色基本一样。表格右侧还列出了涨停数、封板率随中证 2000 涨跌幅变化的数据，对应开头说的“还等价于涨停数、封板率”。</p>
+<h3 id="52">5.2 第二段数据与合并排序</h3>
+<p>讲师觉得数据还不够多，又统计了 2023 年 6 月 1 日至 8 月 15 日的数据，同样加上颜色、进行排序，颜色还是差不多的。</p>
+<p>然后把两段数据合起来排序，并算出红盘率（红盘家数除以全部股票数，讲师的说法是“除以 5000 多只股票”）。结果是：当中证 2000——也就是接近平均股价——涨 2% 的时候，红盘率能达到 90%；中证 2000 的涨幅下降时，红盘率也在下降；跌到 -2% 时，基本只有 10% 的红盘率。讲师念到的数据是 90%、87%、85%，误差很小。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_21.avif" alt="合并排序后的数据与讲师记下的对应关系" loading="lazy">
+  <p class="video-caption">📷 合并排序后的数据与讲师记下的对应关系<br><a href="local?t=441" target="_blank" rel="noopener">回到原视频 (00:07:21)</a></p>
+</div>
+
+<p>在排序表旁边，讲师记下了负值一侧的对应关系：-0.25% 对应 40%，-0.5% 对应 30%，-1% 对应 25%，-1.5% 对应 15%，-2% 对应 10%。</p>
+<h3 id="53">5.3 涨跌幅与红盘率对照表</h3>
+<p>把数据整理到课件上，得到下面这张对照表：</p>
+<table>
+<thead>
+<tr>
+<th>中证 2000 当日涨跌幅</th>
+<th>红盘率</th>
+<th>课件备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+2%</td>
+<td>9 成红</td>
+<td></td>
+</tr>
+<tr>
+<td>+1%</td>
+<td>8 成红</td>
+<td>7 成多红</td>
+</tr>
+<tr>
+<td>+0.25%</td>
+<td>6 成红</td>
+<td></td>
+</tr>
+<tr>
+<td>-0.25%</td>
+<td>4 成红</td>
+<td></td>
+</tr>
+<tr>
+<td>-1%</td>
+<td>2 成红（多）</td>
+<td>小盘 10%</td>
+</tr>
+<tr>
+<td>-2%</td>
+<td>1 成红</td>
+<td>小盘赚钱率实际接近 0</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_00.avif" alt="中证 2000 涨跌幅与红盘率对照表" loading="lazy">
+  <p class="video-caption">📷 中证 2000 涨跌幅与红盘率对照表<br><a href="local?t=960" target="_blank" rel="noopener">回到原视频 (00:16:00)</a></p>
+</div>
+
+<p>讲师逐条念了数据：涨 2% 接近九成红；涨 1% 接近八成红（79%、81%、78%）；涨 0.25% 接近六成红；跌 0.25% 接近四成红（44%、42%、37%、40%）；跌 1% 是两成红，20% 左右；跌 2% 只有一成红，8%、9%、10%。</p>
+<p>所以全 A 的红盘率分布已经非常极端、非常一致化。讲师的判断是：A 股量化的影响绝对不是开玩笑，每一次中证 2000 跌 2%，一定是股民痛哭的一天。</p>
+<h2 id="6">6 干扰项：银行等高股息股票</h2>
+<p>上面算出来的红盘率，是没有考虑干扰项的、全部 5000 多只股票的数据。这里有一个干扰项。</p>
+<p>银行等高股息、分红类的股票大概占 10%，它们常年是红的，而且经常是在大家跌的时候它红。讲师提到前面课程里的一个数据：1 月份大家都在亏钱，银行这类红利策略却是赚钱的，“护盘太明显了”（视频里提到的具体收益数字转写不清，这里不引用）。</p>
+<p>如果把这 10% 的干扰项（包括一些庄股）剔除，正儿八经的小盘股在中证 2000 跌 2% 时，可能只有 1% 的红盘率，甚至是零，基本不会红。所以课件注明“小盘（减 10 红盘率）”，并把 -2% 一行写成“小盘赚钱率实际接近 0”。讲师的说法是：遇到中证 2000 跌 2%，亏钱就认了吧，因为这个环境下没办法赚钱。</p>
+<p>讲师随后补充了两层含义：</p>
+<ul>
+<li><strong>误差的来源是明确的</strong>：就算有误差，也知道是银行那边带来的干扰，或者几只庄股，最后的数据还是差不多的。何况我们又不买银行，只要考虑实际的小盘股，实际赚钱率要减掉这个干扰项。</li>
+<li><strong>前面说的“八成红”“两成红”都是全体的数据</strong>：它们是 5000 多只股票的总体红盘率，包含了银行。比如跌 1% 时总体两成红，小盘可能只有一成红——踢掉银行，相当于红盘又少了一半；极端情况下，把一成红里面的银行踢掉，可能都没有红的股票了。</li>
+</ul>
+<p>所以两种红盘率都要知道：加上银行的红盘率，以及踢掉银行之后、实际买的小盘股到底有多大赚钱概率的红盘率。</p>
+<h2 id="7">7 结果已定：不必统计，也不要挑战</h2>
+<h3 id="71-2000">7.1 由红盘率反推中证 2000 的涨跌</h3>
+<p>既然两者一一对应，反过来也能推：</p>
+<ul>
+<li>红盘率 80%，说明那天中证 2000 大概涨了一个点多；</li>
+<li>红盘率 88%，说明大概涨了 1.7%~1.8%；</li>
+<li>红盘率 14%，说明跌得比 1% 要多，可能在 1.7%~1.8%；</li>
+<li>红盘率 50%，说明那天基本没涨没跌。</li>
+</ul>
+<p>讲师用表格里的日期做了核对：3 月 18 日红盘率约 88%，国证 2000 当天涨 1.84%，比“涨 2% 对应九成红”略低一点，差不多；另一天红盘率 82%，对应涨 1.28%，比 1% 多一点，也差不多。</p>
+<p>所以以后不用再统计这些。哪怕有百分之二三的误差，最终的结果其实已经确定。</p>
+<h3 id="72">7.2 没有必要统计“上涨比”</h3>
+<p>上涨比这类指标把银行也统计了进去，解读时会失真：</p>
+<ul>
+<li>涨得好的时候，红盘率看似是 88.83%，如果只看小盘股、把银行那一类高股息的都剔掉，红盘率可能会更高，达到 90% 多；</li>
+<li>跌得多的时候，红盘率看似是 14.19%，这还是把银行包括进来的；把银行等高股息的剔掉，可能只有 3%、4%、5%，非常少。</li>
+</ul>
+<h3 id="73">7.3 正态分布是一种结果</h3>
+<p>讲师反复强调的是“结果”二字：</p>
+<ul>
+<li>中证 2000 跌 2%，就等于没有赚钱的概率，因为结果已经确定。你再买，只要 -2% 这个平均数不改，正态分布的结果就不会改变，基本不会有小盘股是红的。</li>
+<li>除非把平均数改变，否则分布结果不会变。它已经代表最终结果，不存在改变或挑战的可能——就像考试已经考了 90 分，就是 90 分了。</li>
+<li>假如已经知道中证 2000 今天要跌 3%，还开盘随便买几只股票，讲师的原话是“你是在挑战高斯吗”：量化已经把股市的标准差决定完了，高斯的公式已经把最后的结果推出来了，那只能说是故意去亏钱。</li>
+</ul>
+<p>这里肯定有误差：名义上仍然有约 10% 的股票是红的，只是其中银行这类占得更多。</p>
+<p>讲师最后把红盘率和赚钱率直接挂钩：<strong>红盘率现在就相当于你的赚钱率</strong>。早上开仓，收盘时红盘率是多少，赚钱率就是多少；红盘率接近零，赚钱率就接近零。</p>
+<h2 id="8-a-2">8 A 股量化与 -2% 环境下的赚钱概率</h2>
+<p>讲师认为，A 股的量化非常强，各种策略（比如 ETF 相关的策略）已经把这些股票都连在了一块，所以红盘率的结果才会这么极端——哪怕名义上总体只有一成红，都已经很极端，何况剔掉银行之后更极端。</p>
+<p>由此得出的判断是：在中证 2000 跌 2% 的环境下，早盘去买股票，基本绝对不可能赚钱；除非手里的票是最强的主线，才有可能赚。否则 -2% 的结果一出现，就代表要亏钱，赚钱率基本是零。</p>
+<h2 id="9">9 结合行情：为什么要清仓和防守</h2>
+<h3 id="91-319-2000">9.1 那条视频：《3.19 2000 清了后，后面出手谨慎点》</h3>
+<p>讲师展示了自己的一条 B 站视频（卡片显示发布于 3 月 18 日晚），题目是《3.19 2000 清了后，后面出手谨慎点》，并解释为什么 3 月之后要把 2000 清掉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="通达信中的国证 2000 日线" loading="lazy">
+  <p class="video-caption">📷 通达信中的国证 2000 日线<br><a href="local?t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<p>看通达信里国证 2000 的日线：这一波行情从主升行情，到后面的补涨，再到题材切换的行情，已经走得差不多了。讲师的问题是：这个位置还能往上有多少点？如果从图上的高点（图中最高标注 7315.99）跌到 6600 点，差不多正好是跌 10%。</p>
+<p>跌 2% 都已经够要命了——从分布的角度讲肯定要亏，赚钱的概率基本是零；那么跌 10% 要不要防？讲师的答案是肯定要防：“你要尊重这个结果”，尊重平均股价造成的分布结果，走就是了。</p>
+<h3 id="92">9.2 最近的例子：只看平均数，不看上证指数</h3>
+<p>最近周四到周五，很多人可能是赚钱的；但这一波下来肯定是回撤的，因为逃不过红盘率所代表的赚钱概率。如果不拿银行，就要遵守“剔除银行”之后的那个结果：跌 2% 的结果代表小盘股几乎没有红的，拿得越多亏得越多。</p>
+<p>反过来，如果觉得已经跌得差不多、跌到平台了再去低吸，赚钱的概率就很大。讲师举了一天的数据：国证 2000 涨 2.4%，而上证指数那天可能只涨了 0.59%。但他提醒不要看上证指数——上证指数是各种股票的结合体，没有意义，只看一个平均数就可以。</p>
+<h3 id="93">9.3 小结：祈祷什么</h3>
+<p>讲师把整讲的逻辑串了一遍：平均股价（中证 2000、各平台全 A 等权等）能够直接决定红盘率，这个结果是直接确定的；而红盘率又直接代表你当日开盘买入赚钱的概率。确定的原因，是这些都满足正态分布，都满足高斯的公式。</p>
+<p>在 A 股当前的生态下，中证 2000 跌 2% 时总体是一成红，踢掉银行等高股息的那一堆（不只是银行）之后，小盘股的实际赚钱概率接近零，可能只有 2%~3%，这种可以不考虑。</p>
+<p>所以讲师的说法是“祈祷”：</p>
+<ul>
+<li>可别让自己早盘满仓买入的时候遇到中证 2000 跌 2%、跌 3%，那就麻烦大了，铁亏；</li>
+<li>最好祈祷早上刚买完，中证 2000 当天涨 2%，这时拿三五只小盘股，基本是铁赚钱。</li>
+</ul>
+<p>对小盘股而言，1% 都已经是很大的分水岭：涨 1% 可能接近八九成红，跌 1% 的话，红的可能就只剩 10% 了。</p>
+<h2 id="10">10 给行情起名字：九死一生、九十死一生、铁死</h2>
+<h3 id="101">10.1 三种环境</h3>
+<p>最后讲师给中证 2000（平均股价）下跌的几种环境起了名字：</p>
+<table>
+<thead>
+<tr>
+<th>中证 2000 当日涨跌幅</th>
+<th>命名</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1%</td>
+<td>九死一生</td>
+<td>总体约两成红，小盘约 10%</td>
+</tr>
+<tr>
+<td>-2%</td>
+<td>九十死一生</td>
+<td>总体约一成红；讲师说这个幅度很罕见，课件备注小盘实际可能 2%~3%</td>
+</tr>
+<tr>
+<td>-3%</td>
+<td>铁死</td>
+<td>差不多基本没什么误差</td>
+</tr>
+</tbody>
+</table>
+<h3 id="102">10.2 今年以来经历了几次</h3>
+<p>讲师对照国证 2000 的日线回顾：从 2 月份以来，3 月 5 日、3 月 7 日经历的是“九死一生”，小盘股肯定是亏的；中间有一天相对还好，但这一段是 -1% 的环境，肯定有很多人亏了钱；3 月 22 日又经历了一次九死一生；3 月 25 日（周一）是 -2% 的九十死一生；接着是十字星的一天；3 月 27 日（周三）经历了“铁死”。</p>
+<p>讲师的原话是：“这一波下来，从概率的角度你能活吗？”</p>
+<h3 id="103">10.3 视频标题的真正含义</h3>
+<p>一般人看到《2000 清了，后面出手谨慎一点》，理解是“把指数清了，赚了 30 个点走了”。讲师认为，学完这一讲应该能理解同样的另一层意思：</p>
+<ul>
+<li>“2000 清了”，意思是<strong>不看好平均股价还能往上走</strong>——这很关键；</li>
+<li>“后面出手谨慎点”，是因为 -3% 都已经铁死，-5% 怎么活？</li>
+</ul>
+<p>讲师进一步说，如果往下跌了 10%，这一波下来还能赚钱，需要同时满足两个条件：首先在这个位置已经不再持有股票；其次，在每一次出手时都抄到最低点——这个概率非常小。</p>
+<p>不过也不用慌：每一个行情里出现 -2%、-3% 的概率并不一样，这些后面会讲。</p>
+<h3 id="104">10.4 最后的更正</h3>
+<p>视频结尾，讲师做了一点修正：中证 2000 跌 2% 叫“九十死一生”有点过了，其实更接近“二三十死一生”——按小盘实际 2%~3% 的红盘率算，100 只里还是能有两三只是红的，但基本上等于没有红的。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

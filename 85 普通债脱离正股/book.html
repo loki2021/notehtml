@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普通债脱离正股：妖债的形成条件与代价</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">普通债脱离正股：妖债的形成条件与代价</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：85 普通债脱离正股</li>
+<li><strong>视频时长</strong>：00:17:55</li>
+<li><strong>核心内容</strong>：可转债在流动性充裕时脱离正股、走成独立妖债的条件与手法，次新债流通盘优势、20% 停牌规则漏洞，以及规则修补后资金复制泰林模式的尝试</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">妖债与独立债：不跟正股的转债</a></li>
+<li><a href="#2">泰林转债：第一只把正股甩开的妖债</a></li>
+<li><a href="#3-6">次新债：6 个月解禁期与极小的流通盘</a></li>
+<li><a href="#4">龙头不死，补涨不止</a></li>
+<li><a href="#5-20">停牌规则：20% 停牌半小时，不需要资金封</a></li>
+<li><a href="#6">天地转债如何把节奏带坏</a></li>
+<li><a href="#7">规则打补丁之后：新天转债的复制测试</a></li>
+</ol>
+<h2 id="1">1 妖债与独立债：不跟正股的转债</h2>
+<h3 id="11">1.1 妖债的字面含义</h3>
+<p>所谓妖债，就是独立债：它不再跟着正股走，而是走出自己独立的一段属性。判断方法很朴素——把转债和正股叠加在一起看，如果两者的涨跌不再同步，转债明显强于正股，那它就已经脱离正股了。</p>
+<h3 id="12">1.2 新天转债这个现成样本</h3>
+<p>课程用的是新天转债（128091）与新天药业这一组。同一天里，新天药业只涨了很少一点、甚至还在跌，新天转债却涨了很多。很多人一看正股怎么没涨、还在跌，回头再看转债已经涨得很猛，这就是典型的妖债形态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="新天转债与新天药业同日走势对比" loading="lazy">
+  <p class="video-caption">📷 新天转债与新天药业同日走势对比<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<p>"妖债"两个字本身就是定义：它一定是强于正股的债，而不是与正股同涨同跌的普通可转债。</p>
+<h3 id="13">1.3 成立的前提：流动性、热钱与出货</h3>
+<p>课件把条件说得很直接：<strong>资金愿意尝试，把热点债做成独立债</strong>。但资金之所以愿意尝试，是因为可转债的流动性变好了——成交活跃、有热钱，顶上去之后货能够出得去。</p>
+<p>一切围绕出货，一切围绕赚钱。如果这个位置没有热钱、没有人接盘，就不会有资金来做这件事。所以妖债不是凭主观意愿就能出现的，它需要流动性作为土壤。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="妖债与独立债的形成条件" loading="lazy">
+  <p class="video-caption">📷 妖债与独立债的形成条件<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<h2 id="2">2 泰林转债：第一只把正股甩开的妖债</h2>
+<h3 id="21">2.1 四月的土壤</h3>
+<p>转债脱离正股的第一个完整样本是泰林转债。它很快从 100 多元拉到 500 元。这件事发生在 4 月，当时可转债行情非常好，成交量非常大、非常活跃，流动性变得很好。</p>
+<p>流动性变好之后，就有资金开始琢磨：这些债原本属于可转债，应该跟着正股走，但既然热钱这么多，干脆把它往上拉成一只妖债，反正也能出货。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_40.avif" alt="泰林转债从100多元拉到500元" loading="lazy">
+  <p class="video-caption">📷 泰林转债从100多元拉到500元<br><a href="video_source.mp4#t=160" target="_blank" rel="noopener">回到原视频 (00:02:40)</a></p>
+</div>
+
+<h3 id="22">2.2 从"跟着正股"到"顶住不跟"</h3>
+<p>把泰林生物的正股叠加进来，可以看到一个清晰的过程。一开始转债还是跟着正股走的：正股涨它也涨，正股跌它也跌，很正常。</p>
+<p>转折点出现在正股已经跌回原点的时候——转债并没有跌回起点，前面涨出来的那 30 个点还挂在那里，这就"有点不对"了，说明资金是有想法的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="泰林转债叠加正股后的分化" loading="lazy">
+  <p class="video-caption">📷 泰林转债叠加正股后的分化<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>之后再往后看，动作越来越明显：正股又一次涨停，转债先拉了 35 个点；正股再涨，它又拉出一根大阳。到了正股已经不涨的位置，它依然顶了十几个点，而且盘口很明显，尾盘还想往上顶；正股只涨一小下，它直接顶了 30 多个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="正股不涨时转债仍在往上顶" loading="lazy">
+  <p class="video-caption">📷 正股不涨时转债仍在往上顶<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>再后面正股都在跌了，它还是顶；不管正股怎么跌，尾盘都要护一下。正股继续跌，它甚至把转债顶到高开很多，直到正股暴跌，转债才跟着跌下来。</p>
+<h3 id="23">2.3 给市场打样</h3>
+<p>不管最后怎么跌，泰林已经完成了一件更重要的事：给市场打了个样。它证明即使把转债拉到远离正股的位置，市场依然接得住，庄家依然能把货全部卖掉，剩下的都是市场在接；即便之后被砸下来，成交量上的成绩依然很好看。</p>
+<p>这说明 4 月转债的流动性确实能承接这种玩法。市场看到"这么无脑地顶都能赚钱"，自然就会模仿——你去当龙头，在这个位置横着，我们就去顶别的转债。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="泰林转债在高位横住" loading="lazy">
+  <p class="video-caption">📷 泰林转债在高位横住<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<h2 id="3-6">3 次新债：6 个月解禁期与极小的流通盘</h2>
+<h3 id="31">3.1 谁在六个月里不能卖</h3>
+<p>这里要插一个关键背景：次新债。所谓次新债，就是上市前 6 个月的转债。这 6 个月是解禁期，参与配售的大股东要等到 6 个月以后才可以卖，所以在这个窗口里，转债的流通盘是很小的。</p>
+<p>在同花顺的 F10 资料里可以直接看到持有人结构：泰林转债的第一大持有人叶大林持有 53% 左右，前十大持有人合计约 62%。这 62% 在解禁之前是不能卖的，真正在外面流通的只是剩下的一小部分。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="泰林转债F10十大持有人与锁定期" loading="lazy">
+  <p class="video-caption">📷 泰林转债F10十大持有人与锁定期<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<h3 id="32-8000-4">3.2 8000 万流通市值怎么变成 4 亿</h3>
+<p>泰林转债本身的规模是两个亿，去掉 60% 多之后，外面流通的其实只有几千万。课件给的口径是：泰林大约是 8000 万的流通市值——注意，这是对应 100 元面值时的数字。</p>
+<p>如果价格顶到 500 元，流通市值要乘以 5，就变成 4 亿了。所以同花顺上看到的"剩余规模"，是转债在 100 元时的口径；价格涨到 500 元，再用那个数字去理解流通盘就会失真。</p>
+<p>这个换算很容易被忽略，但逻辑和股票完全一样：一只 10 元的股票市值 10 亿，涨到 50 元市值就变成 50 亿，价格变了市值当然跟着变。反过来说，如果一张转债被炒到一万亿一张，单张的价钱都比整个流通市值大，那就讲不通了——所以 8000 万流通市值只能对应 100 元，对应 500 元时必须是 4 亿。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="次新债的流通市值换算" loading="lazy">
+  <p class="video-caption">📷 次新债的流通市值换算<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="33-t0">3.3 小流通盘加 T+0</h3>
+<p>流通市值小，加上可转债是 T+0，随时可以卖出，这两点合起来才给了资金"敢顶"的便利。所以即使无脑往上拉，韭菜也接得住——这很可怕，因为它证明当时转债的流动性和散户的接盘意愿都到了一个夸张的程度。</p>
+<h2 id="4">4 龙头不死，补涨不止</h2>
+<h3 id="41">4.1 泰林横住，周期就没结束</h3>
+<p>4 月 22 日泰林大跌，但它本来是从 100 多元起来的，竟然还能在三四百块的位置横住。只要龙头不死、还能横得住，这一轮周期就没有结束，后面的做法就是做补涨。</p>
+<p>补涨的对象也挑得很明确：同样是次新债，同样是刚上市的债。</p>
+<h3 id="42">4.2 补涨名单：一只接一只往上顶</h3>
+<p>课件按时间顺序点了这些债：</p>
+<ul>
+<li><strong>盘龙转债</strong>：4 月 22 日以后又开始往上走，走到 400 元；5 月还能在这个位置横住，说明它接过了龙头的角色。</li>
+<li><strong>城市转债</strong>：4 月 25 日才 120 多元，"凭什么次新债能涨那么高"，于是也向 400 元补去。</li>
+<li><strong>卡倍转债</strong>：4 月 20 多号别人已经四五百了，它不服，5 月 17 日直接拉到 500 元。</li>
+<li><strong>丝路转债</strong>：4 月 27 日才 120、130 元，同样不服，干上 200 元。</li>
+<li><strong>天地转债</strong>：4 月 22 日才 150 元，盘子那么小，也照样翻倍。</li>
+<li><strong>山石转债</strong>：4 月 29 日才 120 元，也是个次新债，同样顶到 200 多元。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_55.avif" alt="盘龙转债补涨到400元后横住" loading="lazy">
+  <p class="video-caption">📷 盘龙转债补涨到400元后横住<br><a href="video_source.mp4#t=475" target="_blank" rel="noopener">回到原视频 (00:07:55)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="卡倍转债5月17日拉到500元" loading="lazy">
+  <p class="video-caption">📷 卡倍转债5月17日拉到500元<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_15.avif" alt="山石转债从120元顶到200多元" loading="lazy">
+  <p class="video-caption">📷 山石转债从120元顶到200多元<br><a href="video_source.mp4#t=555" target="_blank" rel="noopener">回到原视频 (00:09:15)</a></p>
+</div>
+
+<h3 id="43">4.3 这一轮疯狂的"功劳"在泰林</h3>
+<p>补涨逻辑能成立，功劳在泰林：它用一次近乎无脑的拉升，证明了货出得去。可转债是 T+0，随时能卖，这就让"拉高—出货"的循环变得可行，也证明当时转债的流动性很可怕、散户很无脑。</p>
+<p>说白了，这就是做庄行为。但不管怎样，散户接住了，于是反过来又证明了转债这个品种的流动性还可以。赚钱效应扩散开来，造成了一堆模仿——而正是这种疯狂，让监管层和交易所认为转债市场出现了漏洞。</p>
+<h2 id="5-20">5 停牌规则：20% 停牌半小时，不需要资金封</h2>
+<h3 id="51">5.1 停牌与涨停板的区别</h3>
+<p>转债炒作之所以后面彻底乱掉，是因为规则里有一个漏洞：停牌规则。</p>
+<p>可转债存在停牌机制。在原来的规则下，只要把价格拉到 20%，就会触发停牌半小时。关键在于，这半小时<strong>不需要资金去封</strong>，是交易所直接给你停，停完之后复牌再继续交易。</p>
+<p>对比一下股票涨停：涨停板是要用真金白银封住的，封不住就打开。转债的停牌不用，等于"拉到 20%"是一个零成本的锁定动作。</p>
+<h3 id="52">5.2 几个亿的筹码，无限的买盘</h3>
+<p>这个规则有多可怕，要看筹码结构。转债里面的筹码只有几个亿、甚至不到几个亿；而外面的买盘是无限的——一人买一万，一万个人就是一个亿。</p>
+<p>于是流程变得极其简单：想办法把转债拉到 20%，让它停牌半小时，等复牌以后出货就行了。反正总有人接，肯定出得去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_30.avif" alt="横河转债被拉到700多元" loading="lazy">
+  <p class="video-caption">📷 横河转债被拉到700多元<br><a href="video_source.mp4#t=690" target="_blank" rel="noopener">回到原视频 (00:11:30)</a></p>
+</div>
+
+<p>横河转债就是这样被拉到 700 多元的。逻辑也很"顺"：次新债都能涨那么高，"恒和大将军"凭什么不来？于是它也来，然后全乱了。到后面很多资金都发现了这个漏洞：只要有影响力、只要能喊人一起顶、只要在情绪好的时候往上顶，总能出得去货。</p>
+<h3 id="53">5.3 交易所只能改规则</h3>
+<p>炒作越来越厉害，交易所也就没有办法了，只能把停牌规则改掉。上面管得很快：6 月底还在这么玩，7 月底规则就改了。</p>
+<h2 id="6">6 天地转债如何把节奏带坏</h2>
+<h3 id="61">6.1 六月二日尾盘先顶一下</h3>
+<p>今年 5 月之前，基本还没有人发现、也没有人这么玩。真正把节奏带坏的是天地转债，而且是纯粹的杀猪。</p>
+<p>6 月 2 日这天，尾盘转债整体回暖，天地转债作为妖债先顶了一下。这一下顶得很明显——看得出来里面有人在运作。</p>
+<h3 id="62-20">6.2 次日高开八个点，秒拉 20%</h3>
+<p>第二天它直接高开 8 个点，然后秒拉到 20% 触发停牌。它一拉到 20%，别的转债都跟着涨，最起码也要跟一下，所以资金也愿意等它停牌结束再买。</p>
+<p>但这些人等的就是这个位置：把货直接出掉。散户冲进去以后发现不对，已经来不及，被埋在里面。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_15.avif" alt="天地转债高开后秒拉20%触发停牌" loading="lazy">
+  <p class="video-caption">📷 天地转债高开后秒拉20%触发停牌<br><a href="video_source.mp4#t=735" target="_blank" rel="noopener">回到原视频 (00:12:15)</a></p>
+</div>
+
+<p>这就是纯杀猪、纯收割：只要有钱、只要能顶到 20%，立刻就能把货出掉。</p>
+<h3 id="63">6.3 智能转债、通光转债：同一套剧本</h3>
+<p>智能转债的走势同样明显：有人在某个位置顶了一波，把价格顶上去，然后就在那个位置把货出了；出了以后尾盘继续跳水，把散户杀在里面。这种案例非常多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="智能转债顶一波后出货、尾盘跳水" loading="lazy">
+  <p class="video-caption">📷 智能转债顶一波后出货、尾盘跳水<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>通光转债更直接：资金无脑往上顶，第二天再顶到停牌，停牌之后出一大笔货，"你们随便玩"。庄家在那个位置基本已经走了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_30.avif" alt="通光转债顶到停牌后出货" loading="lazy">
+  <p class="video-caption">📷 通光转债顶到停牌后出货<br><a href="video_source.mp4#t=870" target="_blank" rel="noopener">回到原视频 (00:14:30)</a></p>
+</div>
+
+<p>再回头看停牌这件事就更清楚了：只要顶到 20% 就能停牌半小时，还不用花钱封板——那停牌这 30 分钟里积压的买单，本质上就是为庄家出货准备的。这个规则本来是想限制炒作，结果成了别人出货的工具。</p>
+<h2 id="7">7 规则打补丁之后：新天转债的复制测试</h2>
+<h3 id="71">7.1 新规与解禁的双重压制</h3>
+<p>课程主讲人是在 7 月底才把这一整套玩法想通的，刚想通就出了新规，当时还遗憾了一下——以他自己的影响力，把一只转债拉到停牌并不难，拉到停牌就能出货。</p>
+<p>上面改得很快，发现漏洞的资金前后也就吃了一两个月。停牌规则取消之后，想往上顶就需要真金白银，转债因此低迷了一阵。</p>
+<p>另一重压制来自解禁。泰林转债上市已经接近 6 个月，解禁之后大股东可以卖，盘子小的优势就不存在了，所以泰林后面跌得很惨。</p>
+<h3 id="72-186">7.2 特一转债 186 亿与新天转债的选择</h3>
+<p>最近可转债的流动性又莫名其妙变好了。特一转债的成交很大，最惊人的一天达到 186 亿，这个数字还是挺可怕的。</p>
+<p>于是有些前期已经赚过钱的资金开始想：能不能再复制一次泰林？他们这次很谨慎，选中的标的是新天转债。原因是盘子合适——新天转债的剩余规模只有一个多亿，按 200 元计算总规模也就两个多亿，和当年泰林的体量比较接近。</p>
+<h3 id="73-283">7.3 测试流动性与 283 元的天花板</h3>
+<p>12 月 2 日新天转债还在往上顶。这本质上是在测试转债的流动性：如果把它当作独立债拉上去，最后能不能像泰林那样把货出掉、还能赚钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_50.avif" alt="新天转债当日继续往上顶" loading="lazy">
+  <p class="video-caption">📷 新天转债当日继续往上顶<br><a href="video_source.mp4#t=1010" target="_blank" rel="noopener">回到原视频 (00:16:50)</a></p>
+</div>
+
+<p>但难度不小。现在的流动性虽然比几个月前好很多，仍然达不到 4 月的巅峰——新天转债左边最高到过 283 元，那是 4 月流动性留下的痕迹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="新天转债历史高点283元对应4月的流动性" loading="lazy">
+  <p class="video-caption">📷 新天转债历史高点283元对应4月的流动性<br><a href="video_source.mp4#t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<p>所以当下的态度是谨慎并持续关注：如果新天转债真能走成，一定会有很多人愿意来参与；但在流动性回到 4 月的水平之前，复制泰林的难度依然很大。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

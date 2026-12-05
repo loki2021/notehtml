@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>补涨龙与撤退龙：龙头生命周期里的两种接力</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">补涨龙与撤退龙：龙头生命周期里的两种接力</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：79 补涨龙 撤退龙区别</li>
+<li><strong>视频时长</strong>：00:15:09</li>
+<li><strong>核心内容</strong>：用「春夏秋冬」四段式给龙头定周期；补涨龙只出现在「龙头打开五板 → 断板但还没死」这个窗口里，撤退龙出现在龙头真正死掉之后；用天保基建、中国武夷、赣能股份、恒大高新、九安医疗、精华制药、龙津药业、以岭药业、众生药业、神奇制药、竞业达、真视通、辉煌科技等一串案例讲透补涨龙的盘口特征、逻辑来源与最坑的「抄底」陷阱；最后对比补涨龙对板块的提振作用与撤退龙的「带不出小弟」。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，专有名词大量错写，已按视频画面（通达信行情界面标题栏与课件板书）逐处校正。主要校正如下——「浮掌龙 / 补掌龙 / 补兆龙 / 部长龙」→<strong>补涨龙</strong>；「测队龙 / 撤退楼」→<strong>撤退龙</strong>；「挥流龙」→<strong>回流龙</strong>；「腰骨 / 要股」→<strong>妖股</strong>；「A沙」→<strong>A杀</strong>；「盘骨」→<strong>盘口</strong>；「分期」→<strong>分歧</strong>；「转墙」→<strong>转强</strong>；「剧量」→<strong>巨量</strong>；「遗字封单」→<strong>一字封单</strong>；「机枪」→<strong>极强</strong>；「天堡基建」→<strong>天保基建</strong>（000965）；「中国伍仪 / 中国武艺」→<strong>中国武夷</strong>（000797）；「概能股份 / 幹能」→<strong>赣能股份</strong>（000899）；「恒大高薪」→<strong>恒大高新</strong>（002591）；「九岸 / 久安」→<strong>九安医疗</strong>（002432）；「奥米克容」→<strong>奥密克戎</strong>；「穿染性」→<strong>传染性</strong>；「处集」→<strong>普及</strong>；「精华制药」「龙金药业」→<strong>精华制药、龙津药业</strong>；「遗领药业 / 仪领要业 / 一领要业」→<strong>以岭药业</strong>；「改冒药推烧药」→<strong>感冒药、退烧药</strong>；「神奇治药 / 神奇最要」→<strong>神奇制药</strong>（600613）；「众生药液」→<strong>众生药业</strong>（002317）；「特依 / 特一」→<strong>特一药业</strong>；「吉泰股份 / 极客骨盆」→<strong>集泰股份</strong>；「城邦股份」→<strong>诚邦股份</strong>；「敬业打 / 静叶达」→<strong>竞业达</strong>；「真是通 / 真日东」→<strong>真视通</strong>（002771）；「辉煌科技」保持原名；「新创」→<strong>信创</strong>；「杀爹」→<strong>杀跌</strong>；「三个爹天也止不入」→<strong>三个跌停也止不住</strong>；「被蓋死了」→<strong>被埋死了</strong>；「偷鸡的主力是转麻了」→<strong>偷鸡的主力是赚麻了</strong>；「百块一回流」→<strong>板块一回流</strong>；「提个板」→<strong>七个板</strong>；「400 500 分期」→<strong>四五个板分歧</strong>；「第一个掌心的位置」→<strong>第一个涨停的位置</strong>；「账号缴斩」→<strong>账号腰斩</strong>；「一年超几个」→<strong>一年抄几个</strong>；「超低」→<strong>抄底</strong>；「涨到十百」→<strong>涨到十倍</strong>；「接近 89 个版」→<strong>接近八九个板</strong>。另：字幕中「九安是 10 月 22 号」与后文「12 月 22 号」自相矛盾，按九安医疗 2021 年 12 月 22 日的走势统一写作<strong>12 月 22 日</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">春夏秋冬：龙头生命周期决定了补涨龙与撤退龙的位置</a></li>
+<li><a href="#2">天保基建与中国武夷：补涨龙是怎么被「挖」出来的</a></li>
+<li><a href="#3">赣能股份与恒大高新：妖股补涨的接力与代价</a></li>
+<li><a href="#4">九安医疗：硬逻辑普及之后，补涨是一堆而不是一个</a></li>
+<li><a href="#5">以岭药业与众生药业：预期没走完时，补涨还能再加速</a></li>
+<li><a href="#6">补涨龙的盘口特征：那些「看起来很奇怪但很猛」的线</a></li>
+<li><a href="#7">补涨龙最坑的地方：别把它当真龙头去抄底</a></li>
+<li><a href="#8">补涨龙对板块的提振：一字封单就是提振本身</a></li>
+<li><a href="#9">竞业达的补涨：真视通与辉煌科技，以及「妖股补涨」的分歧</a></li>
+<li><a href="#10">补涨龙比撤退龙好在哪里</a></li>
+</ol>
+<h2 id="1">1 春夏秋冬：龙头生命周期决定了补涨龙与撤退龙的位置</h2>
+<p>有同学问：春夏秋冬怎么划分，正好补涨龙和撤退龙有区别，「春天」是什么意思？</p>
+<p>春天这个概念留到后面专门一课细讲，这里没有必要展开太多。只记住它的定义就行：<strong>连板空间龙被压缩在二到五板</strong>，这就是春天。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_22.avif" alt="课件板书：春夏秋冬四段式——春「连板空间龙 2-5 板」，夏「龙头打开 5 板、新周期」" loading="lazy">
+  <p class="video-caption">📷 课件板书：春夏秋冬四段式——春「连板空间龙 2-5 板」，夏「龙头打开 5 板、新周期」<br><a href="video_source.mp4#t=22" target="_blank" rel="noopener">回到原视频 (00:00:22)</a></p>
+</div>
+
+<p>夏天，就是<strong>龙头打开了五板空间</strong>。秋天，是它<strong>断板了，但还没死</strong>——这个地方有可能是震荡，也有可能是阳线上行。冬天，就是<strong>龙头死了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_44.avif" alt="春夏秋冬的完整口径：秋=断板还没死（震荡、阳上行），冬=龙死了" loading="lazy">
+  <p class="video-caption">📷 春夏秋冬的完整口径：秋=断板还没死（震荡、阳上行），冬=龙死了<br><a href="video_source.mp4#t=44" target="_blank" rel="noopener">回到原视频 (00:00:44)</a></p>
+</div>
+
+<p>那我们这一课讲的两条龙，位置在哪里？讲师给了一个非常关键的时间窗：<strong>龙头死了还没死</strong>——「他们还没死呢，基本就还没死，它反正还没死透，最差还没死透」，甚至「拉到十几个板开始，那也可以算夏天」。所以只要龙头没死，就还有得玩。</p>
+<p>于是推论就出来了：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[春：连板空间龙压缩在 2-5 板] --&gt; B[夏：龙头打开 5 板空间，新周期打开]
+  B --&gt; C[秋：龙头断板，但还没死透&lt;br/&gt;震荡 / 阳线上行]
+  C --&gt; D[冬：龙头死了，一路杀跌]
+  B --&gt; E[补涨龙出现]
+  C --&gt; E
+  D --&gt; F[撤退龙出现]
+</code></pre></div>
+
+<p><strong>春天不会有补涨。</strong> 因为龙头才拉了两到五个板，空间本身还没打开。<strong>夏天是新周期打开</strong>，龙头打开五板之后才有补涨可言。所以：</p>
+<ul>
+<li><strong>补涨龙</strong>出现在「龙头打开五板以后」到「它断板了、但还没死」之间；</li>
+<li><strong>撤退龙</strong>（也就是<strong>回流龙</strong>）出现在「龙头真的死了、一直杀跌」的时候。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="讲师在课件上写下补涨龙与撤退龙的分界" loading="lazy">
+  <p class="video-caption">📷 讲师在课件上写下补涨龙与撤退龙的分界<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>这就是两者的区别：龙头还没死 → 补涨龙；龙头真的死了 → 撤退龙。</p>
+<p>那还有同学会追问一个边界情况：<strong>万一补涨龙在拉的时候，龙头死得这么快，那它还算补涨龙吗？</strong></p>
+<p>算。判定的时点是「它拉的时候」——它拉的时候龙头还没死，那它就是补涨龙。谁让龙头后面死了？没办法，龙头死了，它只有两条路：<strong>要不然主力硬顶，要不然就跑</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_05.avif" alt="龙头突然死掉时，补涨龙只能硬顶或者跑" loading="lazy">
+  <p class="video-caption">📷 龙头突然死掉时，补涨龙只能硬顶或者跑<br><a href="video_source.mp4#t=125" target="_blank" rel="noopener">回到原视频 (00:02:05)</a></p>
+</div>
+
+<p>而撤退龙不一样：撤退龙是在<strong>龙头死了的时候表现得很强势</strong>的那条龙——它强势的时候，龙头已经没了。</p>
+<p><em>(参考时间: 00:01:40)</em></p>
+<h2 id="2">2 天保基建与中国武夷：补涨龙是怎么被「挖」出来的</h2>
+<p>先看第一组案例。<strong>中国医药、天保基建</strong>，都是一个很大的妖股。天保基建属于<strong>卡位龙</strong>——它一直卡上去，直接板了接近 10 个板，而且中间还完成了转强，这一天真是太猛了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_33.avif" alt="天保基建日线：接近 10 个板的卡位龙，途中超级分歧转强" loading="lazy">
+  <p class="video-caption">📷 天保基建日线：接近 10 个板的卡位龙，途中超级分歧转强<br><a href="video_source.mp4#t=153" target="_blank" rel="noopener">回到原视频 (00:02:33)</a></p>
+</div>
+
+<p>讲师特别点出这一步的性质：<strong>这是一个超级分歧转强</strong>——基建板块的逻辑在那一刻也起来了。板块逻辑起来，就意味着有人愿意在这个位置接棒，于是<strong>做补涨的就出来了</strong>。</p>
+<p>这只补涨大家比较熟悉：<strong>中国武夷</strong>。资金在这里「很不要脸」，它直接起了一字，直接顶了一个<strong>巨量的一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_53.avif" alt="中国武夷：直接顶出巨量一字的补涨龙" loading="lazy">
+  <p class="video-caption">📷 中国武夷：直接顶出巨量一字的补涨龙<br><a href="video_source.mp4#t=173" target="_blank" rel="noopener">回到原视频 (00:02:53)</a></p>
+</div>
+
+<p>这说明补涨龙有一个副作用：<strong>它对板块是有帮助的</strong>——「就是大家一起飞呀」。一字巨量封单摆在那个位置，板块里其余的票都会被它带起来。</p>
+<p>但补涨龙的结局也一样清楚：这个补涨直接顶到顶之后，<strong>就很坑</strong>。中国武夷后面是跌停、跌停又跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_12.avif" alt="中国武夷见顶之后连续跌停" loading="lazy">
+  <p class="video-caption">📷 中国武夷见顶之后连续跌停<br><a href="video_source.mp4#t=192" target="_blank" rel="noopener">回到原视频 (00:03:12)</a></p>
+</div>
+
+<p>讲师在这里做了一个类比：「你看一路杀跌，就有点<strong>盘龙药业</strong>那个味了。」</p>
+<p>为什么会有人来做这条补涨？这里有一条完整的资金逻辑链：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[龙头各种飞：天保基建接近 10 板] --&gt; B[资金想做一个补涨]
+  B --&gt; C[于是去挖掘它更深的逻辑]
+  C --&gt; D[中国武夷身上的国企概念被挖出来]
+  D --&gt; E[直接起一字，巨量封单]
+  E --&gt; F[对板块有提振：大家一起飞]
+  E --&gt; G[顶到顶之后连续跌停，很坑]
+</code></pre></div>
+
+<p>用讲师的话说：中国武夷「可能也是一个国企的概念，反正他可能还是有点优点的，被挖掘出来，直接起飞」。</p>
+<p><em>(参考时间: 00:03:20)</em></p>
+<h2 id="3">3 赣能股份与恒大高新：妖股补涨的接力与代价</h2>
+<p>第二个案例是<strong>赣能股份</strong>。作为一个 6 月底的妖股，它直接涨了接近 10 个板，后面还停牌了，而且停牌了很久。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_52.avif" alt="赣能股份日线：6 月底妖股，接近 10 个板后停牌" loading="lazy">
+  <p class="video-caption">📷 赣能股份日线：6 月底妖股，接近 10 个板后停牌<br><a href="video_source.mp4#t=232" target="_blank" rel="noopener">回到原视频 (00:03:52)</a></p>
+</div>
+
+<p>赣能是<strong>电力</strong>，于是资金就去挖它的「补涨」——挖出来一个<strong>恒大高新</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_12.avif" alt="恒大高新：赣能股份第十板附近启动的补涨" loading="lazy">
+  <p class="video-caption">📷 恒大高新：赣能股份第十板附近启动的补涨<br><a href="video_source.mp4#t=252" target="_blank" rel="noopener">回到原视频 (00:04:12)</a></p>
+</div>
+
+<p>恒大高新的启动位置很精确：<strong>它是在赣能第十个板的位置开始的</strong>，然后赣能就停牌了。赣能停牌之后，恒大高新就一直顶，<strong>顶到赣能回来</strong>，前前后后也有七八个板，大概比赣能走得还久一点。</p>
+<p>但结果是：「后面肯定还是死得最惨的」——<strong>三个跌停也止不住那种</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_55.avif" alt="恒大高新见顶后的连续跌停" loading="lazy">
+  <p class="video-caption">📷 恒大高新见顶后的连续跌停<br><a href="video_source.mp4#t=295" target="_blank" rel="noopener">回到原视频 (00:04:55)</a></p>
+</div>
+
+<p>于是讲师给出一条很实在的判断：<strong>做赣能的补涨还是需要一些勇气</strong>。因为它的逻辑本身不硬——「即使它涨到十倍，我估计很多散户也不知道（它在涨什么）」。逻辑没有普及开的补涨，你做它就需要胆量，而不是需要理由。</p>
+<p><em>(参考时间: 00:05:05)</em></p>
+<h2 id="4">4 九安医疗：硬逻辑普及之后，补涨是一堆而不是一个</h2>
+<p>第三个案例是<strong>九安医疗</strong>。这一次的补涨<strong>肯定有一堆，它不只是一个了</strong>。</p>
+<p>原因在于逻辑普及的节奏：九安第一波涨的时候，很多人还不太清楚它在涨什么；但等它<strong>涨到七八倍</strong>的时候，逻辑就很清楚了——最后它涨了二十倍。七八倍的位置上，市场终于搞明白了：<strong>这是奥密克戎</strong>，传染性变强，而九安接了一个大单，而且很猛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="九安医疗日线：涨到七八倍时逻辑才被市场搞清" loading="lazy">
+  <p class="video-caption">📷 九安医疗日线：涨到七八倍时逻辑才被市场搞清<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<p>于是九安的奥密克戎逻辑被普及之后，<strong>核酸检测、中药，包括整个新冠板块都开始疯涨</strong>。补涨就成片地出来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_02.avif" alt="九安医疗 12 月 22 日：分歧又收回，「真的是太强了」" loading="lazy">
+  <p class="video-caption">📷 九安医疗 12 月 22 日：分歧又收回，「真的是太强了」<br><a href="video_source.mp4#t=362" target="_blank" rel="noopener">回到原视频 (00:06:02)</a></p>
+</div>
+
+<p>12 月 22 日这一天是分水岭：九安在这个位置<strong>分歧又收回</strong>，讲师说「这个就真的是太强了」。当时妖股炒作也比较多，所以<strong>精华制药</strong>的补涨力度就很强——一路加速疯狂涨，接近八九个板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_14.avif" alt="精华制药：一路加速的补涨龙" loading="lazy">
+  <p class="video-caption">📷 精华制药：一路加速的补涨龙<br><a href="video_source.mp4#t=374" target="_blank" rel="noopener">回到原视频 (00:06:14)</a></p>
+</div>
+
+<p><strong>龙津药业</strong>也是一样。它们基本都是从 12 月 22 日九安逻辑普及的那一天起，被市场疯狂买入的，这一只有 10 个板、11 个板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_24.avif" alt="龙津药业：同一天启动的补涨" loading="lazy">
+  <p class="video-caption">📷 龙津药业：同一天启动的补涨<br><a href="video_source.mp4#t=384" target="_blank" rel="noopener">回到原视频 (00:06:24)</a></p>
+</div>
+
+<p>而且不止这两个，非常多，<strong>还有一些 20 厘米的股涨得也很好</strong>。</p>
+<p>这里还有一个插曲：九安后面<strong>还来了一段加速上涨</strong>。原因很接地气——「他那个董秘天天在那说我们公司签大单了，我们公司的利润提高了百分之几万还是多少，天天在那忽悠」，把市场忽悠得一愣一愣的，一看业绩这么好，就再往上怼。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_42.avif" alt="九安医疗后续的加速段" loading="lazy">
+  <p class="video-caption">📷 九安医疗后续的加速段<br><a href="video_source.mp4#t=402" target="_blank" rel="noopener">回到原视频 (00:06:42)</a></p>
+</div>
+
+<p>这段加速带来一个重要后果：<strong>那几条补涨龙就没有 A 杀</strong>——一开始是没有 A 杀的，它们又跟着九安又涨了一段。这是判断补涨龙命运时必须看的一点：龙头还在加速，补涨就还不会死。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[九安第一波上涨：逻辑不清楚] --&gt; B[涨到七八倍：奥密克戎+大单，逻辑明确]
+  B --&gt; C[逻辑普及 → 核酸检测/中药/新冠板块疯涨]
+  C --&gt; D[12月22日九安分歧又收回]
+  D --&gt; E[精华制药、龙津药业等一批补涨启动]
+  D --&gt; F[20厘米的股也涨得很好]
+  E --&gt; G[九安继续加速：董秘天天喊大单]
+  G --&gt; H[补涨龙没有 A 杀，跟着又涨一段]
+</code></pre></div>
+
+<p><em>(参考时间: 00:06:50)</em></p>
+<h2 id="5">5 以岭药业与众生药业：预期没走完时，补涨还能再加速</h2>
+<p>九安很强，这一波疫情行情也很强，<strong>以岭药业</strong>涨得非常多，尤其是其中这一段上涨非常强势。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_10.avif" alt="以岭药业：这一段上涨非常强势" loading="lazy">
+  <p class="video-caption">📷 以岭药业：这一段上涨非常强势<br><a href="video_source.mp4#t=430" target="_blank" rel="noopener">回到原视频 (00:07:10)</a></p>
+</div>
+
+<p>关键在于：<strong>11 月份，医药的逻辑被普及到了</strong>——也就是说，市场开始相信「放开的话，感冒药、退烧药都会很好」。板块预期被普及之后，就必然有人去做补涨。</p>
+<p>这个板块里的牛股太多：<strong>众生药业</strong>肯定算一个，它从 10 块拉到 40，接近 4 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_35.avif" alt="众生药业：从 10 块拉到 40，接近 4 倍" loading="lazy">
+  <p class="video-caption">📷 众生药业：从 10 块拉到 40，接近 4 倍<br><a href="video_source.mp4#t=455" target="_blank" rel="noopener">回到原视频 (00:07:35)</a></p>
+</div>
+
+<p>逻辑普及了，肯定会有人去做补涨，这时候<strong>神奇制药</strong>就算一个补涨。神奇制药是在<strong>众生药业这个位置启动的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_48.avif" alt="神奇制药：在众生药业的高位启动" loading="lazy">
+  <p class="video-caption">📷 神奇制药：在众生药业的高位启动<br><a href="video_source.mp4#t=468" target="_blank" rel="noopener">回到原视频 (00:07:48)</a></p>
+</div>
+
+<p>启动之后它有一波分歧：有一天出了一个关于「放开」的消息，资金就先兑现了一波。但讲师强调：<strong>这个预期肯定没有走完</strong>——逻辑已经普及了，而放开并没有完全实现。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_06.avif" alt="神奇制药：一波分歧的兑现" loading="lazy">
+  <p class="video-caption">📷 神奇制药：一波分歧的兑现<br><a href="video_source.mp4#t=486" target="_blank" rel="noopener">回到原视频 (00:08:06)</a></p>
+</div>
+
+<p>所以神奇制药分歧了一波之后，<strong>立马加速，又加速又加速又加速</strong>。讲师给的归因是两条叠加：这一波周期正好赶上<strong>一个极强的周期</strong>，再加上<strong>一个很牛的预期</strong>。所以这条补涨龙长得很猛——它本身已经涨了几个板，后面补涨又涨了七八个板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_26.avif" alt="神奇制药：分歧之后的连续加速" loading="lazy">
+  <p class="video-caption">📷 神奇制药：分歧之后的连续加速<br><a href="video_source.mp4#t=506" target="_blank" rel="noopener">回到原视频 (00:08:26)</a></p>
+</div>
+
+<p>而结局同样是补涨龙的标准结局：神奇制药作为一条补涨龙，到后面<strong>它的 A 杀也是很严重</strong>，而且后面也没有什么作为了。</p>
+<p><em>(参考时间: 00:08:45)</em></p>
+<h2 id="6">6 补涨龙的盘口特征：那些「看起来很奇怪但很猛」的线</h2>
+<p>讲到这里可以总结一条辨识经验：<strong>补涨龙的盘口很强</strong>。具体表现是那些「稀奇的 K 线」——线很小、很强，看起来很奇怪，但就是很猛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_58.avif" alt="补涨龙典型的盘口：线很小很强，看起来很奇怪" loading="lazy">
+  <p class="video-caption">📷 补涨龙典型的盘口：线很小很强，看起来很奇怪<br><a href="video_source.mp4#t=538" target="_blank" rel="noopener">回到原视频 (00:08:58)</a></p>
+</div>
+
+<p>讲师说，这类图形「一般都是补涨股」。<strong>集泰股份</strong>也是，它也经常出现这种很神奇的线：一根小红线，怎么就这么猛呢？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_06.avif" alt="集泰股份：又一根「一根小红线就这么猛」" loading="lazy">
+  <p class="video-caption">📷 集泰股份：又一根「一根小红线就这么猛」<br><a href="video_source.mp4#t=546" target="_blank" rel="noopener">回到原视频 (00:09:06)</a></p>
+</div>
+
+<p>结论是反推出来的：<strong>都是做补涨的，不然怎么会有这么强的盘口呢</strong>。盘口强到不讲道理，通常就说明它不是逻辑慢慢走出来的真龙头，而是一条被资金硬做出来的补涨龙。</p>
+<h2 id="7">7 补涨龙最坑的地方：别把它当真龙头去抄底</h2>
+<p>补涨龙坑的地方在哪里？在于<strong>很多人把它当一个真龙头去做了</strong>——把它当成<strong>中通客车</strong>那种「换手还能横得住」的龙头去做。中通客车换手还能横得住，但<strong>集泰股份就不行</strong>，它横不住，它就是不如那个龙头。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_24.avif" alt="中通客车：换手还能横得住的真龙头对照" loading="lazy">
+  <p class="video-caption">📷 中通客车：换手还能横得住的真龙头对照<br><a href="video_source.mp4#t=564" target="_blank" rel="noopener">回到原视频 (00:09:24)</a></p>
+</div>
+
+<p>于是很多人就想去抄底：都跌了四个跌停了，我抄一把没什么吧？那这个就完了，还是亏。</p>
+<p>所以还是那句话：<strong>一年抄几个撤退龙，账号可以腰斩；一年再抄几个补涨龙，账号就可以腰斩了。</strong></p>
+<p>来看一串被讲师逐个点名的「抄底连续剧」：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_56.avif" alt="诚邦股份：已经三个跌停了，抄进去还是跌停" loading="lazy">
+  <p class="video-caption">📷 诚邦股份：已经三个跌停了，抄进去还是跌停<br><a href="video_source.mp4#t=596" target="_blank" rel="noopener">回到原视频 (00:09:56)</a></p>
+</div>
+
+<p>第一只，<strong>诚邦股份</strong>。已经三个跌停了，抄——好，跌停，亏死了，亏麻。</p>
+<p>然后又去做<strong>中国医药</strong>的补涨，<strong>盘龙药业</strong>。「盘龙药业好，你看盘龙药业真龙天子，都跌了三个跌停了，我抄底总没错吧。」——<strong>又是这种线，又是这种奇怪的线</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_07.avif" alt="盘龙药业：三个跌停之后那根「奇怪的线」" loading="lazy">
+  <p class="video-caption">📷 盘龙药业：三个跌停之后那根「奇怪的线」<br><a href="video_source.mp4#t=607" target="_blank" rel="noopener">回到原视频 (00:10:07)</a></p>
+</div>
+
+<p>好，抄进来，<strong>两个跌停，20 个点没了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_17.avif" alt="盘龙药业抄底之后：两个跌停" loading="lazy">
+  <p class="video-caption">📷 盘龙药业抄底之后：两个跌停<br><a href="video_source.mp4#t=617" target="_blank" rel="noopener">回到原视频 (00:10:17)</a></p>
+</div>
+
+<p>然后是<strong>集泰股份</strong>。「集泰股份真龙天子，我们抄底一下」——又是这种线。好，抄底，好，<strong>再一个跌停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_25.avif" alt="集泰股份抄底之后：再一个跌停" loading="lazy">
+  <p class="video-caption">📷 集泰股份抄底之后：再一个跌停<br><a href="video_source.mp4#t=625" target="_blank" rel="noopener">回到原视频 (00:10:25)</a></p>
+</div>
+
+<p>「这账号应该腰斩了吧，差不多了吧。」</p>
+<p>然后接下来再抄这个——<strong>神奇制药</strong>。都已经跌了三个跌停了，抄底——<strong>直接就被埋死了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_36.avif" alt="神奇制药：三个跌停之后抄底，直接被埋死" loading="lazy">
+  <p class="video-caption">📷 神奇制药：三个跌停之后抄底，直接被埋死<br><a href="video_source.mp4#t=636" target="_blank" rel="noopener">回到原视频 (00:10:36)</a></p>
+</div>
+
+<p>这一串的因果关系可以这样摆：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[把补涨龙当真龙头] --&gt; B[误以为它能像中通客车那样换手横住]
+  B --&gt; C[补涨龙横不住，不如龙头]
+  C --&gt; D[跌了 3-4 个跌停后去抄底]
+  D --&gt; E[诚邦股份：再一个跌停]
+  D --&gt; F[盘龙药业：两个跌停，20 个点没了]
+  D --&gt; G[集泰股份：再一个跌停]
+  D --&gt; H[神奇制药：直接被埋死]
+  E --&gt; I[账号腰斩]
+  F --&gt; I
+  G --&gt; I
+  H --&gt; I
+</code></pre></div>
+
+<p>不过讲师也补了一句公道话：这一波神奇制药后面<strong>又起来了</strong>，那也是要比较强的，实话讲「那是要特一、以岭他们给力」——没有特一药业、以岭药业在那边顶着，这个神奇制药还是比较危险。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_44.avif" alt="神奇制药后续能起来，靠的是特一药业与以岭药业的带动" loading="lazy">
+  <p class="video-caption">📷 神奇制药后续能起来，靠的是特一药业与以岭药业的带动<br><a href="video_source.mp4#t=644" target="_blank" rel="noopener">回到原视频 (00:10:44)</a></p>
+</div>
+
+<p><em>(参考时间: 00:10:50)</em></p>
+<h2 id="8">8 补涨龙对板块的提振：一字封单就是提振本身</h2>
+<p>补涨龙对板块<strong>是有提振作用的</strong>。它盘口强，一字封单摆得那么大，别的票看着就敢跟。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="补涨龙的一字巨量封单：对板块的提振作用" loading="lazy">
+  <p class="video-caption">📷 补涨龙的一字巨量封单：对板块的提振作用<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<p>讲师甚至说它「可以引领板块」都不过分——反正是有提升作用。为什么？<strong>因为它是日内龙</strong>。它基本上都是一字，那它肯定就是日内龙；作为日内龙一直往上顶，对板块还是挺好的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_31.avif" alt="神奇制药顶一字：11 月 15 日把特一药业带起来" loading="lazy">
+  <p class="video-caption">📷 神奇制药顶一字：11 月 15 日把特一药业带起来<br><a href="video_source.mp4#t=691" target="_blank" rel="noopener">回到原视频 (00:11:31)</a></p>
+</div>
+
+<p>具体例子：神奇制药一直这种顶一字，像这种开个一字，<strong>11 月 15 日它把特一药业那一页都能带起来</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_42.avif" alt="以岭药业 11 月 15 日：靠一己之力拉了接近五个板" loading="lazy">
+  <p class="video-caption">📷 以岭药业 11 月 15 日：靠一己之力拉了接近五个板<br><a href="video_source.mp4#t=702" target="_blank" rel="noopener">回到原视频 (00:11:42)</a></p>
+</div>
+
+<p>而<strong>以岭药业</strong>在 11 月 15 日「当然是不靠它」——以岭是靠一己之力拉了接近五个板，还是不靠神奇制药的。</p>
+<p>讲师给的总结是「反正挺好的」，理由在于：<strong>这个板块的预期没走完</strong>——预期没走完，板块还在往上涨，最起码反正还没有跌，还没有到那个回撤的时候。补涨龙和板块的关系是互相托着的：板块预期没走完，补涨龙就还有空间；补涨龙一字顶住，板块的预期又显得更真。</p>
+<h2 id="9">9 竞业达的补涨：真视通与辉煌科技，以及「妖股补涨」的分歧</h2>
+<p>2022 年还有一个大妖股是<strong>竞业达</strong>。它肯定也有补涨。它是<strong>信创</strong>、计算机方向，所以计算机的补涨就是<strong>真视通</strong>——有好几个补涨，真视通的盘口就很强。</p>
+<p>因为竞业达停牌了，所以就用真视通来看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_30.avif" alt="真视通日线：竞业达停牌期间的补涨龙头" loading="lazy">
+  <p class="video-caption">📷 真视通日线：竞业达停牌期间的补涨龙头<br><a href="video_source.mp4#t=750" target="_blank" rel="noopener">回到原视频 (00:12:30)</a></p>
+</div>
+
+<p>真视通是在这个位置进行了一波<strong>暴拉拉升</strong>；竞业达停牌之后它还顶了一个一字，<strong>但下一天就折了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_42.avif" alt="真视通：竞业达停牌后顶了一字，次日即折" loading="lazy">
+  <p class="video-caption">📷 真视通：竞业达停牌后顶了一字，次日即折<br><a href="video_source.mp4#t=762" target="_blank" rel="noopener">回到原视频 (00:12:42)</a></p>
+</div>
+
+<p>折了之后，「里面资金有点分歧」，跌停以后就是 <strong>A 杀</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_50.avif" alt="真视通折板之后的 A 杀" loading="lazy">
+  <p class="video-caption">📷 真视通折板之后的 A 杀<br><a href="video_source.mp4#t=770" target="_blank" rel="noopener">回到原视频 (00:12:50)</a></p>
+</div>
+
+<p>另一个补涨是<strong>辉煌科技</strong>。它也算竞业达的一个补涨，而且它<strong>启动得比真视通还要早一点</strong>，也是拉了七个板，然后 A 杀。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_02.avif" alt="辉煌科技：比真视通启动更早的补涨" loading="lazy">
+  <p class="video-caption">📷 辉煌科技：比真视通启动更早的补涨<br><a href="video_source.mp4#t=782" target="_blank" rel="noopener">回到原视频 (00:13:02)</a></p>
+</div>
+
+<p>但这类补涨<strong>高度有限</strong>，也就是五个板。这说明市场对竞业达说实话，也就是给一个<strong>妖股补涨</strong>的逻辑——就类似赣能股份和恒大高新那一对。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_26.avif" alt="妖股补涨的高度有限：分歧在四五个板就出现" loading="lazy">
+  <p class="video-caption">📷 妖股补涨的高度有限：分歧在四五个板就出现<br><a href="video_source.mp4#t=806" target="_blank" rel="noopener">回到原视频 (00:13:26)</a></p>
+</div>
+
+<p>所以这种基本<strong>到了四五个板，分歧就很大了</strong>。很多人心里想的是：「它只是一个妖股的补涨，这个板块的逻辑走没走完还不知道呢，它只是一个妖股而已。」于是分歧就比较大。</p>
+<p>它跟九安医疗<strong>还是不一样</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>九安医疗</th>
+<th>竞业达</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑性质</td>
+<td>硬逻辑：奥密克戎</td>
+<td>妖股补涨，板块逻辑走没走完尚不确定</td>
+</tr>
+<tr>
+<td>预期</td>
+<td>非常大</td>
+<td>有限</td>
+</tr>
+<tr>
+<td>补涨高度</td>
+<td>补涨龙能涨到大概 10 个板，甚至 11 个板</td>
+<td>五个板左右，四五个板分歧就很大</td>
+</tr>
+<tr>
+<td>分歧</td>
+<td>小</td>
+<td>大</td>
+</tr>
+</tbody>
+</table>
+<p>所以这个位置上的结局是：「<strong>这个偷鸡的主力是赚麻了，散户是亏死了，太坑人了。</strong>」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_12.avif" alt="辉煌科技顶到 5 板：接盘的散户被坑死" loading="lazy">
+  <p class="video-caption">📷 辉煌科技顶到 5 板：接盘的散户被坑死<br><a href="video_source.mp4#t=852" target="_blank" rel="noopener">回到原视频 (00:14:12)</a></p>
+</div>
+
+<p>包括辉煌科技也是：竞业达才拉七个板，你辉煌科技顶到 5 板，但这个位置接的散户真的是坑死了——<strong>直接杀到第一个涨停的位置</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_24.avif" alt="辉煌科技 A 杀：直接杀回第一个涨停的位置" loading="lazy">
+  <p class="video-caption">📷 辉煌科技 A 杀：直接杀回第一个涨停的位置<br><a href="video_source.mp4#t=864" target="_blank" rel="noopener">回到原视频 (00:14:24)</a></p>
+</div>
+
+<p>所以讲师给的操作结论很干脆：<strong>这种补涨龙，你没买到也没事</strong>——本身就比较难买，需要一些胆量；<strong>但你别抄底它呀</strong>，你抄底它的话，这不是白亏钱吗。</p>
+<h2 id="10">10 补涨龙比撤退龙好在哪里</h2>
+<p>最后把两条龙放在一起比：</p>
+<p><strong>补涨龙要比撤退龙好。</strong> 补涨龙还是能带着板块再往上走一下的——不管怎么样，因为它分时盘口那么强，基本都是开一字或者加速的，它对于其余的股票还是多少有点帮助，<strong>还是能带几个小弟的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_50.avif" alt="课件板书：大行情的补涨龙分时盘口很强——中通·集泰，补涨龙盘口强、对板块有提振作用、日内龙" loading="lazy">
+  <p class="video-caption">📷 课件板书：大行情的补涨龙分时盘口很强——中通·集泰，补涨龙盘口强、对板块有提振作用、日内龙<br><a href="video_source.mp4#t=890" target="_blank" rel="noopener">回到原视频 (00:14:50)</a></p>
+</div>
+
+<p><strong>但是撤退龙基本是带不出来什么小弟</strong>——它本身自己就是坑人的，<strong>板块一回流，它反而砸了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_02.avif" alt="课件板书：但是撤退龙的话——基本带不出小弟" loading="lazy">
+  <p class="video-caption">📷 课件板书：但是撤退龙的话——基本带不出小弟<br><a href="video_source.mp4#t=902" target="_blank" rel="noopener">回到原视频 (00:15:02)</a></p>
+</div>
+
+<p>一句话收口：补涨龙是龙头还没死时的接力，它对板块有提振、但抄底必亏；撤退龙是龙头死后才强势的票，它连小弟都带不出来。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正股巨封一字跌停多天：天数、封单与转债的临盘高开</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">正股巨封一字跌停多天：天数、封单与转债的临盘高开</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：12 正股 巨封一字跌停 多天</li>
+<li><strong>视频时长</strong>：00:28:37</li>
+<li><strong>核心内容</strong>：比"三天模型"更长的连续巨量封单一字跌停——国城矿业、孚日股份、康隆达三个完整案例，一字涨停成败的强度标准，以及按天数推演转债临盘高开的框架</li>
+<li><strong>术语说明</strong>："临盘高开／临盘低开"为课程术语，指开盘瞬间的跳空方向；"低度越低"指连续跌停后所处位置越深。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">课题引入：比三天还要长的一字跌停</a></li>
+<li><a href="#2">国城矿业：五天打开的巨量封单</a></li>
+<li><a href="#3">孚日股份：杀猪盘六天跌停的完整解剖</a></li>
+<li><a href="#4">康隆达：妖债与庄家的完整出货剧本</a></li>
+<li><a href="#5">复盘前课：一字涨停的成与败</a></li>
+<li><a href="#6">天数推演框架：二天、三天、四天以上</a></li>
+<li><a href="#7">收尾：方法会不会失效，以及后续课程</a></li>
+</ol>
+<h2 id="1">1 课题引入：比三天还要长的一字跌停</h2>
+<p>前面课程给出的"三天模型"是：正股巨量封单一字跌停通常在第三天前后打开，于是第三天尾盘买入转债、吃第四天的临盘高开。本讲处理的问题是——<strong>如果跌停比三天还长呢？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课题引入：比3天还要长的呢？" loading="lazy">
+  <p class="video-caption">📷 课题引入：比3天还要长的呢？<br><a href="local?t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<p>课程用三个完整案例展开：国城矿业（重组利空，五天打开）、孚日股份（杀猪盘，六天打开）、康隆达（杀猪盘叠加妖债，六天打开）。最后把所有案例归纳成按天数推演的框架。</p>
+<h2 id="2">2 国城矿业：五天打开的巨量封单</h2>
+<h3 id="21">2.1 前三天：封单依旧巨大，买单在恢复</h3>
+<p>第一天（2020-09-29）因利空跌停：封单 69.3 万手，集合竞价买单只有 178 手，转债当天盘中大跌约 7 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="国城矿业第一天：69.3万手封单、买单178手" loading="lazy">
+  <p class="video-caption">📷 国城矿业第一天：69.3万手封单、买单178手<br><a href="local?t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<p>第二天（2020-09-30）：封单增大到 83.1 万手，买单只剩 60 手，但转债只低开了 0.5%——课程把这看作抵抗的雏形。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="国城矿业第二天：封单83.1万手，转债只低开0.5%" loading="lazy">
+  <p class="video-caption">📷 国城矿业第二天：封单83.1万手，转债只低开0.5%<br><a href="local?t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<p>第三天（2020-10-09，国庆假期后）：封单 80.1 万手，集合竞价买单恢复到 448 手；正股还在跌停，转债盘中却已经上涨。课程判断此时基本快到底了——因为下一天买单只会更多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="国城矿业第三天：买单448手，转债盘中已上涨" loading="lazy">
+  <p class="video-caption">📷 国城矿业第三天：买单448手，转债盘中已上涨<br><a href="local?t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<h3 id="22">2.2 第四天没打开：两种结果的推演</h3>
+<p>第四天（2020-10-12）：封单 73.6 万手，集合竞价成交 7600 多手，转债盘中一度冲到 5 个点上下。按三天模型本该第四天打开，但这一天仍是一字跌停。此时只剩两种结果——第五天要么打开、要么不打开。第五天打开时抛压已经很大，即使高开也可能直接下砸，所以课程的做法是只吃个竞价利润，或者一看不对就走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="国城矿业第四天：封单73.6万手，转债盘中冲5个点" loading="lazy">
+  <p class="video-caption">📷 国城矿业第四天：封单73.6万手，转债盘中冲5个点<br><a href="local?t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h3 id="23">2.3 第五天：打开跌停之后</h3>
+<p>第五天（2020-10-13）：集合竞价 27.8 万手买单把正股拉到高开 9.06%，跌停打开；转债高开 1 个多点。但课程强调，这次重组方案本身太差（原话"实在太垃圾"），正股刚打开又再度跌停，转债随之下砸。所以这类"打开当天"的反弹不可恋战：吃个竞价、或者一看不对就先走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_30.avif" alt="国城矿业第五天：高开9.06%打开跌停，转债高开1个多点" loading="lazy">
+  <p class="video-caption">📷 国城矿业第五天：高开9.06%打开跌停，转债高开1个多点<br><a href="local?t=150" target="_blank" rel="noopener">回到原视频 (00:02:30)</a></p>
+</div>
+
+<h2 id="3">3 孚日股份：杀猪盘六天跌停的完整解剖</h2>
+<p>孚日股份是 2020 年典型的杀猪盘：庄家出货完毕后连续一字跌停，转债从第一天起就是下跌的，属于"正常跌停"的走法。</p>
+<h3 id="31">3.1 前三天：秒跌停与巨量封单</h3>
+<p>第一天（2020-04-28）：杀猪盘出货，开盘秒跌停，"一点水花都没有"。第二天（2020-04-29）：昨天没卖出去的人今天想卖，封单 69.8 万手；转债低开三四个点、全天下砸，收跌 6.14%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="孚日股份第二天：封单69.8万手，转债收跌6.14%" loading="lazy">
+  <p class="video-caption">📷 孚日股份第二天：封单69.8万手，转债收跌6.14%<br><a href="local?t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>第三天（2020-04-30）：封单进一步增大到 119.3 万手，但集合竞价成交了 7031 手；转债低开约 1.5 个点，盘中一度翻红冲高，收盘仅微跌 0.85%——已经出现抵抗。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="孚日股份第三天：封单119.3万手，转债跌幅收敛" loading="lazy">
+  <p class="video-caption">📷 孚日股份第三天：封单119.3万手，转债跌幅收敛<br><a href="local?t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<h3 id="32-t">3.2 第四天：倒T字跌停</h3>
+<p>第四天（2020-05-06）：集合竞价封单 59.9 万手、成交 1.9 万手，相对前一天稍好，于是转债高开一个多点，开盘后有买单直接冲到近 5 个点（盘中 +4.6%）。但正股盘中打开跌停后又封死（约 30 万手）——课程推测有庄家要结算、出货后就全砸。转债随之回落，收跌约 1 个点。这一天的 K 线形态就是<strong>倒 T 字跌停</strong>：盘中打开过、又被封死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="孚日股份第四天：倒T字跌停，转债冲高又回落" loading="lazy">
+  <p class="video-caption">📷 孚日股份第四天：倒T字跌停，转债冲高又回落<br><a href="local?t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="33">3.3 第五天：一字跌停与尾盘抄底</h3>
+<p>第五天（2020-05-07）：想卖的人集合竞价抢跑，结果是踩踏——封单特别大（112.7 万手），但买单成交仍有 19.3 万手。转债高开两个点后回落，正股开盘后封单一度达 140 万手；尾盘有资金进场抄底，成交了 50 万手，还剩 50 万手封单，跌停没有打开。转债尾盘从 -3 个点拉到接近红盘，又小幅回落，收跌 1.96%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="孚日股份第五天：集合竞价踩踏，封单112.7万手" loading="lazy">
+  <p class="video-caption">📷 孚日股份第五天：集合竞价踩踏，封单112.7万手<br><a href="local?t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>课程在这里对比两种形态：前一天（第四天）是倒 T 字跌停，这一天（第五天）是一字跌停。倒 T 字盘中还成交过、打开过，一字则完全没有——所以一字之后的那天反而更差，即第五天的情况比第四天差。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="孚日股份第五天：转债尾盘从-3拉到接近红盘" loading="lazy">
+  <p class="video-caption">📷 孚日股份第五天：转债尾盘从-3拉到接近红盘<br><a href="local?t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="34-3-4">3.4 第六天：正股低开 3 个点，转债临盘高开 4 个点</h3>
+<p>第六天（2020-05-08）：正股集合竞价从跌停价 4.83 被大单逐步拉起，最终低开约 3 个点，盘中翻红冲高；转债则直接高开约 4 个点（+3.98%）。课程的做法在这里闭环：<strong>第五天尾盘买入，吃第六天的临盘高开</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="孚日股份第六天：正股低开翻红，转债临盘高开4个点" loading="lazy">
+  <p class="video-caption">📷 孚日股份第六天：正股低开翻红，转债临盘高开4个点<br><a href="local?t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h3 id="35">3.5 价格行为：第四个跌停之后跌幅收敛</h3>
+<p>课程提示观察转债的 K 线：从第四个跌停开始，转债价格在 115 上下反复拉锯（第四天盘中冲到 120 附近、第五天盘中也拉到接近红盘），第 4、5、6 个跌停日的收盘都横在 110～115 一带，K 线基本是横着走的。也就是说，<strong>第四个跌停之后转债的跌幅已经收敛，不再新低</strong>——这是"低度越低、抵抗越大"的直观体现。</p>
+<h2 id="4">4 康隆达：妖债与庄家的完整出货剧本</h2>
+<h3 id="41">4.1 杀猪盘经过与第一天天地板</h3>
+<p>康隆达（2020-12）的杀猪盘流程：老师带一群粉丝在集合竞价挂涨停价买入；股票高开接近 8 个点；老师趁高开出货砸盘；砸到跌停时再给另一个群发"跌停价抄底"；粉丝在跌停板上把庄家的货接走。庄家出完货，股票里只剩粉丝，随后连续一字跌停。课程评论：这种杀猪盘在 2020 年非常多。</p>
+<p>第一天（2020-12-28）是天地板：正股基本以涨停价附近开盘（高开 8 个点上下），全天砸到跌停 30.14（-10%）；转债当天高开 8～9 个点，收盘大跌 8.15%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="康隆达第一天：天地板，转债高开8-9个点收跌8.15%" loading="lazy">
+  <p class="video-caption">📷 康隆达第一天：天地板，转债高开8-9个点收跌8.15%<br><a href="local?t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="42">4.2 第二、三天：位置太高，无人接盘</h3>
+<p>第二天（2020-12-29）：一字跌停，散户挂出 6 万手卖单，但没人买——股票前面翻了一倍，位置太高；转债低开 7 个点，盘中砸到 -13 个点，收跌 12.29%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="康隆达第二天：封单6万手，转债收跌12.29%" loading="lazy">
+  <p class="video-caption">📷 康隆达第二天：封单6万手，转债收跌12.29%<br><a href="local?t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<p>第三天（2020-12-30）：封单增大到 12 万手，又杀了一天。课程提醒：已经到第三天了，下一天的抵抗会开始出现——第四天转债没有低开、反而高开了一点，正股封单 15.3 万手，集合竞价也成交了 2600 余手。</p>
+<h3 id="43-40">4.3 第四天：妖债登场，直接拉了 40 个点</h3>
+<p>这一天（2020-12-31）课程把主角交给康隆转债：它是<strong>妖债</strong>——剩余规模只有几千万（与横河、盛路相仿），极易炒作。庄家看上了它，当天直接拉了 40 个点（收盘 +38.90%）。逻辑是：</p>
+<ul>
+<li>正股低度越低，转债的抵抗幅度越强；</li>
+<li>只等正股打开跌停的那一天，货一定出得去；</li>
+<li>盘子小，按 200 元出头的价格算，规模不到一个亿——想出一个亿"一分钟的事"。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="康隆达第四天：正股封单15.3万手，转债拉了40个点" loading="lazy">
+  <p class="video-caption">📷 康隆达第四天：正股封单15.3万手，转债拉了40个点<br><a href="local?t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="44">4.4 第五天：出不去，就再拉一波</h3>
+<p>第五天（2021-01-04）：正股仍未打开跌停（封单 9.5 万手，集合竞价成交约 6000 手），庄家出不去，转债又拉一波——盘中最高涨逾 30%，收盘 +20.89%。课程强调正常做法：只有确定下一天能打开，才在尾盘进场。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="康隆达第五天：转债又拉一波，盘中最高逾30%" loading="lazy">
+  <p class="video-caption">📷 康隆达第五天：转债又拉一波，盘中最高逾30%<br><a href="local?t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="45-7">4.5 第六天：临盘高开 7 个点，一分钟出货</h3>
+<p>第六天（2021-01-05）：正股封单只剩 2.6 万手，集合竞价买单 2.7 万手——已经是第六个跌停，位置太低。转债直接临盘高开 7 个点，竞价成交约 2000 万；正股盘中打开跌停后猛冲，转债盘中又冲了 20 多个点，收盘 +15.84%。庄家在这一分钟把货出完。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="康隆达第六天：封单只剩2.6万手，转债高开7个点" loading="lazy">
+  <p class="video-caption">📷 康隆达第六天：封单只剩2.6万手，转债高开7个点<br><a href="local?t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<p>课程把庄家的处境总结为"天时地利人和"：</p>
+<ul>
+<li><strong>天时</strong>：正股打开跌停，给出了货的时机；</li>
+<li><strong>地利</strong>：债本身是妖债、规模最小的一档，好炒作；</li>
+<li><strong>人和</strong>：正股低度越低，转债高开幅度越大——高开 7 个点位置竞价成交 2000 万，往下 6 个点的托单可能有 3000 万，"有的是人接"。</li>
+</ul>
+<p>正股打开跌停还能往上冲，货随便出；庄家估计就在第六天高开的位置出完了货，后面的拉升是散户接力——盘子太小，市场力量反而大。</p>
+<h2 id="5">5 复盘前课：一字涨停的成与败</h2>
+<h3 id="51">5.1 失败的两类</h3>
+<p>课件给出一字涨停的失败分类：</p>
+<ol>
+<li><strong>情绪加速产生的一字涨停，但强度不够</strong>——封单不足以形成绝对统治力——下一天绝对临盘低开；</li>
+<li><strong>突发利好，但利好不够大</strong>——第二天维持不了巨量封单——下一天绝对临盘低开。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_30.avif" alt="课件：一字涨停失败的两类情形" loading="lazy">
+  <p class="video-caption">📷 课件：一字涨停失败的两类情形<br><a href="local?t=930" target="_blank" rel="noopener">回到原视频 (00:15:30)</a></p>
+</div>
+
+<p>位置越高，一旦失败，临盘低开得越狠。</p>
+<h3 id="52">5.2 成功的两类</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="课件：一字涨停成功的样子" loading="lazy">
+  <p class="video-caption">📷 课件：一字涨停成功的样子<br><a href="local?t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<ol>
+<li><strong>情绪加速且强度足够大</strong>：封单达到"统治力级别"。课程举例浙商证券（2020-07-06）：券商板块当天别人都还没怎么涨、他先涨停，封单 3874 万手；后面别人都涨停了，下一天他必然还是巨量封单，最终连续五个一字涨停。</li>
+<li><strong>利好足够大</strong>：如东数西算这类国家战略。课程举例宁波建工：封单一度高达数百万手（课件截图时刻为 173.3 万手，口述峰值为 600 多万手），连续六七个一字涨停，属于"明牌"——无脑买卖都是明牌。宁建转债单日 +24.9%、成交过百亿。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_45.avif" alt="浙商证券：统治力级封单3874万手" loading="lazy">
+  <p class="video-caption">📷 浙商证券：统治力级封单3874万手<br><a href="local?t=1005" target="_blank" rel="noopener">回到原视频 (00:16:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_00.avif" alt="宁波建工与宁建转债：东数西算明牌行情" loading="lazy">
+  <p class="video-caption">📷 宁波建工与宁建转债：东数西算明牌行情<br><a href="local?t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p>
+</div>
+
+<p>课程算了这样一笔账：这种模型里转债一天能走二三十个点，相当于把"一波牛市"的盈利密度压缩到一两天——指数从两三千点涨到四千点，也不过是三成上下的涨幅。</p>
+<h3 id="53">5.3 为什么这类机会会越来越多</h3>
+<p>课程背景：A 股 IPO 提速、监管层明确大力发展可转债，当时转债约四五百只，课程预期两三年内可能达到上千甚至一千五百只。股票和转债越多，"正股无量一字跌停＋转债临盘高开"的配对机会就越多。</p>
+<h2 id="6">6 天数推演框架：二天、三天、四天以上</h2>
+<h3 id="61">6.1 第二天集合竞价的四种可能</h3>
+<p>课件先立框架：假设第一天 A（正股）巨量封单无量一字跌停，第二天 A 的集合竞价只有四种可能——①继续巨量封单一字跌停；②封单很小、仍一字跌停；③高开；④低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="课件：第二天集合竞价的四种可能" loading="lazy">
+  <p class="video-caption">📷 课件：第二天集合竞价的四种可能<br><a href="local?t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="62">6.2 两天的情况</h3>
+<ul>
+<li>第二天 A 仍一字跌停、但封单减少：B（转债）有高开概率，约六七成；低开的话幅度也不会太大；</li>
+<li>第二天 A 低开、且幅度不大：B 基本临盘高开；</li>
+<li>第二天仍是巨量封单：属于前面课程讲过的失败情形。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_30.avif" alt="课件：两天情况的结论" loading="lazy">
+  <p class="video-caption">📷 课件：两天情况的结论<br><a href="local?t=1110" target="_blank" rel="noopener">回到原视频 (00:18:30)</a></p>
+</div>
+
+<h3 id="63">6.3 三天的情况</h3>
+<p>核心结论：<strong>第三天只要不是"一字巨量封单"——也就是封单变少、买单变多的一字跌停，或者低开——基本就是稳赚的临盘高开</strong>。课件原文把这条标成重点（"把这颜色改一改"）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="课件：三天问题，稳赚临盘高开" loading="lazy">
+  <p class="video-caption">📷 课件：三天问题，稳赚临盘高开<br><a href="local?t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<p>两个正例：</p>
+<ul>
+<li><strong>锦泓集团（维格娜丝）</strong>：第二天（2021-07-16）封单仍很大（24.4 万手），但转债跌幅已收敛（-1.27%，相当于止跌）；第三天虽仍一字跌停，封单却只剩约一千手，转债临盘高开 5 个点、成交 1600 万。</li>
+<li><strong>北部湾港</strong>：第一天（2022-04-14）封单 62.7 万手，转债大跌 6.69%；第二天一字跌停、封单更大，但转债已经止跌；第三天虽仍有约 20 万手封单，转债却成交 2000 万、临盘高开 3 个点。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_45.avif" alt="锦泓集团：第二天封单还很大，转债已止跌" loading="lazy">
+  <p class="video-caption">📷 锦泓集团：第二天封单还很大，转债已止跌<br><a href="local?t=1185" target="_blank" rel="noopener">回到原视频 (00:19:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_00.avif" alt="北部湾港：第一天封单62.7万手，转债-6.69%" loading="lazy">
+  <p class="video-caption">📷 北部湾港：第一天封单62.7万手，转债-6.69%<br><a href="local?t=1200" target="_blank" rel="noopener">回到原视频 (00:20:00)</a></p>
+</div>
+
+<p>课程的操作表述：只要第二天能确定第三天会打开、或者封单变弱有打开的意思，就尾盘进场，吃下一天的临盘高开。北部湾港这种较弱的案例照样高开 3 个点——第一天到第三天变化很明显：封单比前一天少很多、强度大很多，基本开盘后就会打开跌停。</p>
+<h3 id="64">6.4 四天及以上</h3>
+<ul>
+<li>第四天：即使 A 还是"一字巨量封单"，B 也能临盘高开；</li>
+<li>第 4、5、6 天：转债基本肯定不会低开，都是高开；一旦正股能打开，会出现<strong>强度非常大的临盘高开</strong>——因为低度太低了。</li>
+</ul>
+<p>三个案例的对照回顾：国城矿业第三天已有反抗、第四天盘中拉 5 个点不掉；孚日股份第三天止跌，第四天封单 59.9 万手比昨天稍好一点，就给了 1 个点的高开、稍有买单就冲 4 个点，第五天高开、第六天临盘高开 4 个点；康隆达第四天庄家拉 40 个点、第五天又拉 20 个点、第六天临盘高开 7 个点出货。</p>
+<h3 id="65">6.5 承接力的度量</h3>
+<p>课程用资金规模举例：转债临盘高开时的承接力很强——即便几百万的抛盘全部砸进集合竞价，最终成交额也就两三千万、高开幅度几乎不受影响，因为下方每一档都有大买盘托着。这就是临盘高开的结果。</p>
+<h2 id="7">7 收尾：方法会不会失效，以及后续课程</h2>
+<h3 id="71">7.1 课程对"分享即失效"的回应</h3>
+<p>课程的回应是：有内在逻辑的方法不会因为被分享而失效。类比：茅台业绩好人人皆知，股价照样涨得更高；当时大盘几天跌了 400 多点，大部分人觉得该抄底——"那就是对的，跌到位了就该涨；主力砸多少货，我们接多少"。讲师也提及自有资金六百多万、模式较多，"做到几千万是时间问题"。（此段为课程观点的忠实记录，不构成投资建议。）</p>
+<h3 id="72">7.2 后续课程</h3>
+<ul>
+<li>A/B 的多种组合情况后面接着讲——"现在只讲了一个 A，如果有 10 个 A、200 个 B 呢"；</li>
+<li>课程同时面向新手补基础：从 K 线、成交量、盘口、指数讲起，一招一式之外更强调底层逻辑。</li>
+</ul>
+<p>三个案例、一张天数推演表，构成本讲的核心：<strong>正股巨量封单一字跌停的天数越多、低度越低，转债临盘高开的幅度与确定性越大；封单逐日收敛、买单逐日恢复，就是抵抗出现的信号。</strong></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

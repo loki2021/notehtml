@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新行业赛道：高景气识别与 A 股赛道轮替复盘</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a">新行业赛道：高景气识别与 A 股赛道轮替复盘</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：25 新行业赛道</li>
+<li><strong>视频时长</strong>：00:26:24</li>
+<li><strong>核心内容</strong>：赛道股的定义与"涨价涨量、业绩增速快"的高景气标准；证券、互联网+两条远古赛道的兴衰；消费、半导体、新能源三大赛道复盘；2021 年从消费切向新能源的方向判断与实战参与</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">什么是赛道股</a></li>
+<li><a href="#2">远古赛道之一：证券</a></li>
+<li><a href="#3-2013">远古赛道之二：2013 互联网+</a></li>
+<li><a href="#4-20162017">第一条赛道：消费蓝筹（2016—2017）</a></li>
+<li><a href="#5-20192020">第二条赛道：半导体（2019—2020）</a></li>
+<li><a href="#6-20202022">第三条赛道：新能源（2020—2022）</a></li>
+<li><a href="#7-2021">方向切换的复盘：2021 年初为什么离开消费</a></li>
+<li><a href="#8">新能源的实战参与</a></li>
+<li><a href="#9">三大赛道的现状与选择</a></li>
+</ol>
+<h2 id="1">1 什么是赛道股</h2>
+<h3 id="11">1.1 高景气：涨价、涨量、业绩增速快</h3>
+<p>赛道股，指的是高景气的某个行业的股票。所谓高景气，落到经营语言上就是两件事：<strong>涨价</strong>或者<strong>涨量</strong>——产品能提价，或者销量在放大，最好两者兼有。只有这样，行业才会有快速增长的业绩。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课程开篇：赛道股的定义" loading="lazy">
+  <p class="video-caption">📷 课程开篇：赛道股的定义<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12">1.2 价格围绕价值：为什么只投赛道</h3>
+<p>股票价格围绕价值波动，而价值增长的快慢取决于业绩增速：业绩增长快，价值增长才快，股价才涨得快。反过来，投业绩增速慢的行业，价值增长自然也慢。所以课程给出的投资原则非常直接——<strong>投资只投赛道</strong>，只投价值增长快的方向。接下来课程依次复盘几条赛道：两条远古赛道（证券、2013 互联网+电商），以及三条大赛道（消费、半导体、新能源）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="课件：赛道定义与远古赛道（证券、2013 互联网+电商）" loading="lazy">
+  <p class="video-caption">📷 课件：赛道定义与远古赛道（证券、2013 互联网+电商）<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h2 id="2">2 远古赛道之一：证券</h2>
+<h3 id="21">2.1 佣金千一到千三的印钞机时代</h3>
+<p>证券是 A 股最早的"远古赛道"。在佣金昂贵的远古时代，券商佣金高达千一到千三，比现在贵大约三十倍。股市成交额一旦放大，券商就是印钞机。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="课件：证券远古时代，佣金千 1—千 3" loading="lazy">
+  <p class="video-caption">📷 课件：证券远古时代，佣金千 1—千 3<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<h3 id="22">2.2 中信证券：从两元到三十多元</h3>
+<p>以中信证券为例：从 2005 年画线确认的底部算起，前复权价格从两块钱涨到三十多元，涨幅十几倍。2007 年牛市最疯狂时，仅中信证券一只股票一天就能成交 50 多亿元。当时市场形成一个滚雪球式的循环：交易证券股赚到钱→吸引更多人涌进来交易证券股→证券股继续上涨。这种自我强化注定早晚会爆，不可能永远滚下去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="中信证券长期走势：两元到三十多元" loading="lazy">
+  <p class="video-caption">📷 中信证券长期走势：两元到三十多元<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h3 id="23">2.3 佣金一路下滑：从贵三十倍到万一</h3>
+<p>到了 2015 年，佣金已降到万五，只比现在贵约五倍。那一轮中信证券从 7 块涨到 30 多块，只涨了五倍——与远古时代的三十倍不可同日而语。而现在佣金已经降到万一，券商更赚不到钱：中信证券长期停留在 17 元附近，十年没有上涨。佣金未来还会越来越低，券商虽然仍是牛市情绪的吹鼓手，但只配炒作了——除了吃老本，这一行的业绩增长无从谈起。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="中信证券：牛市情绪的吹鼓手，十年不涨" loading="lazy">
+  <p class="video-caption">📷 中信证券：牛市情绪的吹鼓手，十年不涨<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="24">2.4 券商营业部的内卷账本</h3>
+<p>课程用一位营业部客户经理的账本说明行业内卷到什么程度：今年新拉了 2000 万客户资产，但后台数据显示九成股民是亏钱的，到年底资产只剩 1300 万；而公司考核要求净资产<strong>净增</strong> 200 万——相当于要先把客户亏掉的 700 万补上，再新增 200 万，一年实际得完成 900 万的拉新任务，根本不可能。更难的是"万一免五"不能做：客户问能不能免五，回答不能，客户转头就走；老客户持续流失，新开户又无门路。除非个人能力极强，否则很难在这行活下去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="课件：券商客户经理的考核账本" loading="lazy">
+  <p class="video-caption">📷 课件：券商客户经理的考核账本<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="课件：佣金战、免五困局与客户流失" loading="lazy">
+  <p class="video-caption">📷 课件：佣金战、免五困局与客户流失<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h3 id="25">2.5 可转债新规的冲击与东方财富</h3>
+<p>客户经理如今主要靠可转债的日内回转交易刷佣金。可转债新规出台后，可转债日成交额从约 2000 亿锐减到 600 亿，券商佣金收入大幅缩水。传导链条是：<strong>可转债新规→交易额锐减→券商业绩变差→证券股下跌→大盘也受影响</strong>。</p>
+<p>受冲击最直接的是东方财富：它 20 多亿的股票佣金收入里，约 10 亿来自可转债；上半年股票佣金近 30 亿，卖基金又有 20 多亿申购费，这几乎构成它九成的收入。可转债新规之后，市场都知道它三季度业绩会差，股价从 30 多跌到 15 附近。课程补充说：可转债成交额未来会慢慢恢复，但券商的佣金价格再也回不去了——价格崩塌得太离谱，量增弥补不了价的损失，业绩增长无从指望，这就是证券不再算赛道的原因。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="课件：可转债新规的传导链条" loading="lazy">
+  <p class="video-caption">📷 课件：可转债新规的传导链条<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h2 id="3-2013">3 远古赛道之二：2013 互联网+</h2>
+<h3 id="31">3.1 硬件铺开，软件爆发</h3>
+<p>2013 年的互联网+电商是另一条远古赛道。随着电脑的普及，硬件跟上了，软件就会爆发。以马云为代表的电商带动网络零售高速增长——2013 年中国网络零售规模达 18851 亿元，同比增长 42.8%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="课件：2013 年网络零售 18851 亿元、同比 +42.8%" loading="lazy">
+  <p class="video-caption">📷 课件：2013 年网络零售 18851 亿元、同比 +42.8%<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="32">3.2 高增速支撑高估值</h3>
+<p>可以对照另一个案例：当年给消费股（如海天味业）算 20%-25% 的增速，就可以给到 50 倍 PE。而互联网如果保持 50% 的增速，机构给 100 倍 PE 都不过分，150 倍也不夸张——业绩一年翻一倍，十年就是一千倍业绩。2014 年年报显示，A 股互联网行业公司净利增速 42%；叠加高层与中外互联网大佬论道、"互联网是人类最伟大的发明之一"的表态，会场气氛热烈，风口完全成型。</p>
+<h3 id="33">3.3 指数两年十倍与随后的退潮</h3>
+<p>互联网指数在短短两年内从两百涨到一千——<strong>注意这是加权指数，都涨了十倍</strong>；如果用等权口径估算，平均每只互联网股的涨幅可能高达三十倍。逻辑上，当一个行业从很差的增速完成业绩反转、增速站上 50% 时，市场给的 PE 可以从原来的 20 倍一路抬到 200 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="计算机（互联网）板块指数：加权两年十倍" loading="lazy">
+  <p class="video-caption">📷 计算机（互联网）板块指数：加权两年十倍<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<p>之后互联网一次比一次弱：2019 年辉煌过一次，近期只是跟着信创概念反弹了一波。曾经的"银河战舰"、灵魂赛道，如今也不好做了——一个国家、一个风口的机会，实在太重要。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_15.avif" alt="计算机指数：辉煌过一次" loading="lazy">
+  <p class="video-caption">📷 计算机指数：辉煌过一次<br><a href="video_source.mp4#t=735" target="_blank" rel="noopener">回到原视频 (00:12:15)</a></p>
+</div>
+
+<h2 id="4-20162017">4 第一条赛道：消费蓝筹（2016—2017）</h2>
+<p>2016—2017 年出现的是课程认定的<strong>第一条赛道</strong>：白酒、消费、医药、老蓝筹。标志性的数据是茅台增速 61%、格力增速 44%——又有那个味道了。业绩增速（EPS）上行会带动 PE 抬升，两者相乘，就是著名的戴维斯双击。</p>
+<p>行情上，中证消费指数从低点六千多（也有口径从八千起算）涨到三万二；中证白酒更猛，从两千涨到两万一，十倍空间，与当年的互联网相当。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="中证消费指数：从八千涨到三万二" loading="lazy">
+  <p class="video-caption">📷 中证消费指数：从八千涨到三万二<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="中证消费指数长期走势：白酒弹性更猛" loading="lazy">
+  <p class="video-caption">📷 中证消费指数长期走势：白酒弹性更猛<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<h2 id="5-20192020">5 第二条赛道：半导体（2019—2020）</h2>
+<h3 id="51">5.1 行业规模与三大驱动</h3>
+<p>半导体行业规模在 2009—2014 年基本没有变化，2015 年开始增速上台阶，维持在 20% 以上；到 2019 年，行业规模从 3000 亿扩张到 8000 亿——三倍的空间，业绩确定性高。更重要的是三重驱动叠加：<strong>国家集成电路产业基金（大基金）建仓、芯片国策需要、支付宝渠道的基金热销</strong>。当时支付宝上的诺安、银河两只半导体主题基金规模都有几百亿——几百亿资金集中涌入流通盘有限的科技股，股价自然被推得很高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="课件：半导体的三大驱动" loading="lazy">
+  <p class="video-caption">📷 课件：半导体的三大驱动<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<h3 id="52">5.2 大基金与公募重仓股</h3>
+<p>选股思路因此很清晰：找<strong>国家集成电路基金与诺安、银河重仓股的交集</strong>。代表性重仓股的表现惊人：</p>
+<ul>
+<li>兆易创新：从 27 元涨到 200 多；</li>
+<li>韦尔股份：从十几块被推到 255 元；</li>
+<li>闻泰科技：17 元到 170 元，短短半年十倍；</li>
+<li>汇顶科技：从 50 涨到 308；</li>
+<li>华天科技：从 3 块到 20，靠一波连续涨停把整个板块的氛围彻底点燃。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="课件：国家大基金与诺安、银河重仓的交集" loading="lazy">
+  <p class="video-caption">📷 课件：国家大基金与诺安、银河重仓的交集<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_42.avif" alt="兆易创新：27 元到 200 多" loading="lazy">
+  <p class="video-caption">📷 兆易创新：27 元到 200 多<br><a href="video_source.mp4#t=822" target="_blank" rel="noopener">回到原视频 (00:13:42)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="韦尔股份：推到 255 元" loading="lazy">
+  <p class="video-caption">📷 韦尔股份：推到 255 元<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<h3 id="53">5.3 逆着大盘走的主升</h3>
+<p>赛道最鲜明的特征是<strong>远远强于大盘</strong>：把半导体 ETF（512480）与上证指数叠加对比，大盘小跌时它不跌，一路向上，后期完全逆着大盘走。2019 年 7 月到 2020 年 2 月，半导体 ETF 半年从 0.4 涨到 1.23——ETF 半年三倍。那段时间几乎"砸下来就买、买了就赚"，ETF 一天能涨六七个点；芯片龙头今天这只涨停、明天换那只涨停，基金持有人人都在赚钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_00.avif" alt="半导体 ETF（512480）主升行情：半年从 0.4 到 1.23" loading="lazy">
+  <p class="video-caption">📷 半导体 ETF（512480）主升行情：半年从 0.4 到 1.23<br><a href="video_source.mp4#t=1020" target="_blank" rel="noopener">回到原视频 (00:17:00)</a></p>
+</div>
+
+<h3 id="54-2021">5.4 2021 年的真涨价与后续弹性</h3>
+<p>2021 年 4 月芯片又涨了一波，因为那一次是<strong>真的涨价</strong>——涨价实打实兑现进了业绩。但行情之后归于沉寂，进入吃老本的阶段。不过课程强调：芯片的弹性还在，超跌之后仍有像样的反弹，只是很难再走出下一波大主升。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_00.avif" alt="半导体 ETF：又涨一波与超跌反弹" loading="lazy">
+  <p class="video-caption">📷 半导体 ETF：又涨一波与超跌反弹<br><a href="video_source.mp4#t=960" target="_blank" rel="noopener">回到原视频 (00:16:00)</a></p>
+</div>
+
+<h2 id="6-20202022">6 第三条赛道：新能源（2020—2022）</h2>
+<h3 id="61-2035">6.1 国策先行：碳中和与 2035 停售燃油车</h3>
+<p>新能源是课程录制时的"现在进行时"赛道。驱动力来自 2020 年前后的国家级文件：<strong>2035 年不再销售燃油车</strong>的产业规划，以及碳中和的国策承诺。</p>
+<h3 id="62-30-50">6.2 元素变黄金与 30-50% 增速</h3>
+<p>在这样的国策之下，一切与新能源相关的"元素"都变成黄金：能造电池的资源元素、能做新能源发电的产业链环节，都进入量价齐升的通道。作为一条赛道，新能源的增速预期在 30%-50%——又是熟悉的味道，又是"增速一给、估值就上"的配方。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="课件：第三条赛道新能源——元素变黄金" loading="lazy">
+  <p class="video-caption">📷 课件：第三条赛道新能源——元素变黄金<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h2 id="7-2021">7 方向切换的复盘：2021 年初为什么离开消费</h2>
+<h3 id="71">7.1 美的破位：抗跌神话结束</h3>
+<p>讲师以自身经历复盘这次切换。2021 年初他持有美的集团，一直习惯它非常抗跌。某天抄底买入、当天浮盈，但次日集合竞价没走，竞价开始砸盘，很快跌到 5 个点，最终不但没赚还亏了 3 万。真正让他警觉的是走势形态：一直抗跌的美的先是放量大阴线跌 8-9 个点，次日又跌 8 个点——这不对了，习惯的走势规律被打破。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="美的集团：抄底当天与随后的破位" loading="lazy">
+  <p class="video-caption">📷 美的集团：抄底当天与随后的破位<br><a href="video_source.mp4#t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_20.avif" alt="美的集团：白马神话破灭后的长期下行" loading="lazy">
+  <p class="video-caption">📷 美的集团：白马神话破灭后的长期下行<br><a href="video_source.mp4#t=1160" target="_blank" rel="noopener">回到原视频 (00:19:20)</a></p>
+</div>
+
+<h3 id="72">7.2 茅台也在跌，大宗却在涨</h3>
+<p>同一天贵州茅台也在跌，月线级别的大顶正在形成。而讲师真正捕捉到的关键信号是：<strong>元素在涨、大宗在涨</strong>——大盘被美的、茅台砸掉两个点的同时，大宗商品反而红盘一两个点。他当天在 B 站写下判断：消费要完蛋了，主赛道可能变了。事后看，资源元素恰恰是新能源产业链的上游，"你越涨，我这边越跌"的劈叉，正是新旧赛道换挡的信号。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_40.avif" alt="贵州茅台月线：2021 年大顶" loading="lazy">
+  <p class="video-caption">📷 贵州茅台月线：2021 年大顶<br><a href="video_source.mp4#t=1180" target="_blank" rel="noopener">回到原视频 (00:19:40)</a></p>
+</div>
+
+<h3 id="73-t">7.3 方向最重要：做 T 做不回来，方向对了可以躺</h3>
+<p>这段复盘浓缩成课程反复强调的规律：<strong>方向错了，做 T 是做不回来的；方向对了，可以躺</strong>。做 T（日内回转摊低成本）只能优化持仓成本，弥补不了主赛道逆行带来的亏损；而方向正确时，甚至不需要频繁操作。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="课件：方向错了做 T 做不回来，方向对了可以躺" loading="lazy">
+  <p class="video-caption">📷 课件：方向错了做 T 做不回来，方向对了可以躺<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<p>另一个重要规律是：<strong>主赛道一般有三到四波机会，而且会和大盘共振</strong>。当年抓半导体，讲师也不是主升一启动就上车，而是等大盘与板块共振时才进场。</p>
+<h2 id="8">8 新能源的实战参与</h2>
+<h3 id="81">8.1 中报确认业绩，等共振进场</h3>
+<p>新能源被确认为主方向后，操作框架反而简单：主赛道弹性最大，<strong>等大盘跌下来进场</strong>。2021 年 8 月初，临近中报，讲师确认新能源业绩增长非常强劲；8 月 2 日大盘一波上涨，手中的新能源股几近涨停，8 月 3 日他发视频说一天赚了 15 万——方向对了，挣钱就是这么简单。8 月单月赚了近 50 个点，9 月又赚十几个点。</p>
+<h3 id="82">8.2 北交所高潮与行情收尾</h3>
+<p>到 2021 年 9 月，北交所行情的高潮出现，这一波新能源行情随之结束——高潮出现，即是收尾信号。</p>
+<h3 id="83-2022-4-27">8.3 2022 年 4 月 27 日：桃哥战法的一天</h3>
+<p>2022 年 4 月 27 日是教科书式的一天：上证指数打出 2863.65 的阶段底部，当天按"桃哥战法"直接买入新能源 ETF，<strong>ETF 当天涨停</strong>。随后一个多月，天齐锂业从 58 涨到 148。方向对、又与大盘共振，收益自然放大——讲师把桃哥战法比作"暴雨天的雨伞"：不管外面雨下多大，它都能护着你前行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_56.avif" alt="上证指数 2022 年 4 月 27 日见底 2863.65：当天新能源 ETF 涨停" loading="lazy">
+  <p class="video-caption">📷 上证指数 2022 年 4 月 27 日见底 2863.65：当天新能源 ETF 涨停<br><a href="video_source.mp4#t=1376" target="_blank" rel="noopener">回到原视频 (00:22:56)</a></p>
+</div>
+
+<h2 id="9">9 三大赛道的现状与选择</h2>
+<h3 id="91-a">9.1 A 股现存的三大赛道</h3>
+<p>课程总结 A 股现存的三大赛道：<strong>消费医药蓝筹（白酒消费）、科技（半导体）、新能源</strong>。</p>
+<h3 id="92">9.2 半导体：降级为普通板块</h3>
+<p>对半导体要泼一盆冷水：它很难再走出下一波大主升——想象它再翻五倍，连自己都不会信；论弹性又比不过新能源。所以半导体现在只当作一个很普通的板块看待。</p>
+<h3 id="93">9.3 医药求稳，新能源要弹性</h3>
+<p>消费与医药之间，课程更看好<strong>医药</strong>：医药有集采出清后的困境反转逻辑，而且有基金仓位在低位承接，增速确定性高。长线投资要的是"保证不亏"，医药更稳。</p>
+<p>新能源则定位为<strong>大弹性品种</strong>：想赚快钱、想在大机会里赚得最多，就买新能源——用桃哥战法可以一次性吃 15 个点、30 个点。但要清醒：当年几条赛道最火时增速 50%-100%，市场甚至给过 200 倍的估值；新能源当前的增速虽然确定，但它的估值未来会不会重演前面几条赛道的崩塌，谁也无法保证。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_00.avif" alt="课件：新能源定位为大弹性品种，医药增速更确定" loading="lazy">
+  <p class="video-caption">📷 课件：新能源定位为大弹性品种，医药增速更确定<br><a href="video_source.mp4#t=1560" target="_blank" rel="noopener">回到原视频 (00:26:00)</a></p>
+</div>
+
+<p>至于其他板块，课程不再展开：没有增速，就没有看的必要——<strong>投资只投赛道</strong>，没有增速的方向，不值得浪费时间。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

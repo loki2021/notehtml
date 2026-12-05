@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预判红宝书流与资讯股池：红宝书让乱追高的亏得更惨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">预判红宝书流与资讯股池：红宝书让乱追高的亏得更惨</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：109.节点（预判红宝书流、资讯股池）</li>
+<li><strong>视频时长</strong>：01:10:25</li>
+<li><strong>核心内容</strong>：炒作内卷下消息速度与逻辑挖掘的权重、红宝书（韭研公社付费资讯）的用法与"预判红宝书流派"、GPT 板块二月到三月的龙更替复盘（补涨龙、二波龙、灵魂换手股）、高溢价率可转债的交易逻辑、有效出手的数学与"炒股考试扣分"的交易观</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">开场：课程资料转向阿里云</a></li>
+<li><a href="#2">内卷时代：题材炒作的整体改变</a></li>
+<li><a href="#3">资讯股池：红宝书是什么</a></li>
+<li><a href="#4">预判红宝书流</a></li>
+<li><a href="#5">红宝书往期内容回顾</a></li>
+<li><a href="#6-gpt">GPT 复盘：主升、补涨与灵魂换手</a></li>
+<li><a href="#7">二波龙：回调之后的新领涨</a></li>
+<li><a href="#8">龙的分类与节点买入</a></li>
+<li><a href="#9-3-17">3 月 17 日：事件驱动的节点</a></li>
+<li><a href="#10">大盘内部：相互吸血</a></li>
+<li><a href="#11">高溢价率可转债</a></li>
+<li><a href="#12">有效出手：简单机会的复利</a></li>
+<li><a href="#13">炒股与考试：简单题必做</a></li>
+</ol>
+<h2 id="1">1 开场：课程资料转向阿里云</h2>
+<p>课程伊始讲师先交代事务：课程资料此前放在百度云，后续会逐步迁移到阿里云，不再为百度云支付会员费。红宝书的百度云链接复制后可以先"订阅"——它每天更新，更新后会在"订阅分享管理"里提醒，点进去即可查看；在线预览清晰度不高，最好下载后再观看。</p>
+<h2 id="2">2 内卷时代：题材炒作的整体改变</h2>
+<h3 id="21">2.1 股民数量与消息速度</h3>
+<p>课件给出一组背景数据：投资者数量从 2017 年的 1.2 亿增长到现在的 2.2 亿，A 股总市值从 40 多万亿增长到 100 万亿。参与的人和钱越来越多、消息传递速度越来越快，题材炒作的节奏随之加快，炒作内卷加剧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="注册制后题材炒作的整体改变：内卷数据与套利股选择" loading="lazy">
+  <p class="video-caption">📷 注册制后题材炒作的整体改变：内卷数据与套利股选择<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h3 id="22">2.2 一字板时代与套利股</h3>
+<p>注册制并没有修改主板 10% 的最大涨幅。过去（2021 年炒碳中和、炒鸿蒙时）龙头靠换手涨停晋级，润和软件那种级别也没有开一字板；现在消息一出来、隔夜自媒体一吹，龙一基本直接顶一字——从去年就是这样，今年更明显，以后会愈演愈烈。想买到日内龙一已经不太可能，工作的关键变成如何选择套利股：跟风股＝换手股＝影子股＝龙一的弱 T+1 可转债，转债"脑袋上长着跟随正股的名字"，而跟风股必须自己具备逻辑挖掘能力——不然看到一字板都不知道该买谁去套利。同花顺的概念打标很慢，这也是引入其他工具的原因。</p>
+<h3 id="23">2.3 题材级别回顾</h3>
+<ul>
+<li><strong>新行业</strong>：如当下的 ChatGPT/人工智能，把科技的四个方面全部整合——数字（计算机＋传媒）、芯片半导体、通信（含光模块）、消费电子——说它是新行业也不为过；</li>
+<li><strong>老行业的长期预期</strong>：最经典的是疫情时的以岭药业；</li>
+<li><strong>突发事件的短期预期</strong>：如最近的"老大访俄"对应的一带一路。</li>
+</ul>
+<h2 id="3">3 资讯股池：红宝书是什么</h2>
+<h3 id="31">3.1 免费与付费的资讯来源</h3>
+<ul>
+<li><strong>免费</strong>：同花顺。软件推送要半分钟到一分钟，用脚本实时抓取、立刻转发，能比别人快 20—30 秒——"虽然是免费的，但是我们也比别人快"；</li>
+<li><strong>付费</strong>：韭菜公社的红宝书、彭博社、招商研报、中金内参等。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="课程的资讯来源清单" loading="lazy">
+  <p class="video-caption">📷 课程的资讯来源清单<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<p>讲师强调自己是公社老用户，课程很多案例（如熊去氧胆酸）都靠公社搜逻辑——公社就是一个挖逻辑的地方。韭菜公社现已改名韭研公社，它的付费逻辑挖掘资讯叫"红宝书"，每天晚上 10 点半发布；此外有位作者叫"盘前"，每天早上 8 点发盘前资讯。红宝书的缺点是只能覆盖晚上 10 点半之前的消息：像"OpenAI 接入 Office"这种 3 月 17 日凌晨的消息它兼顾不到，盘中的消息更兼顾不了；"市场热点"栏目里有些消息下午就发完了，晚上挖不出东西、为了每天交稿也会摸鱼凑一些。</p>
+<h3 id="32">3.2 红宝书的内容结构</h3>
+<p>红宝书分成五块：市场热点、机会前瞻、大涨分析、个股挖掘、其他资讯。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="红宝书的五大板块" loading="lazy">
+  <p class="video-caption">📷 红宝书的五大板块<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h3 id="33-cpo">3.3 联特科技：CPO 概念的先手</h3>
+<p>有学员问为什么 2 月 7 日就把联特科技卖掉了——因为很多人到 2 月十几号、甚至 2 月底都不知道什么是 CPO。讲师 2 月 6 日（周一，GPT 第六个交易日）竞价高开买入两笔，当天赚三四个点，第二天接近 10 个点全部卖掉；卖掉之后它又冲上涨停，此后一天又高开 16 个点，等于卖飞了 26 个点。复盘来看：消息知道得不晚，卖得低了。红宝书 2 月 5 日（周日晚）就把算力挖得很深——"CPO 有望成为 AI 高算力下的解决方案"，液冷、降功耗，中际旭创、新易盛都列了出来；再一搜便知联特科技是 CPO 概念里盘子最小的一只，这个"先手"很重要。开盘啦 2 月 7 日（GPT 第七个交易日）率先添加 CPO 概念，联特直接位列概念涨幅第一；同花顺到 GPT 第九天才添加——关注开盘啦的人就不会卖飞。这也侧面说明看红宝书的人不少：有铁杆粉花 3688 元买季度版，付费资讯吹过的个股次日高开都不小。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="联特科技日线与社区讨论" loading="lazy">
+  <p class="video-caption">📷 联特科技日线与社区讨论<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="34">3.4 新概念板块的查询方法</h3>
+<p>课件给出两个查新概念的入口：同花顺输入 886039 是当时最新的概念板块（ERP），下一个新概念就是 886040、往后顺延，每天晚上甚至早上都可以搜一下；开盘啦的 801710 是当时最新概念（AI 医疗），下一个就是 801711。开盘啦添加新概念一般比同花顺快。同花顺的"小喇叭"每天早上也会提示有没有新板块，与钉钉群抓取构成双保险。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="同花顺与开盘啦的新概念板块编号" loading="lazy">
+  <p class="video-caption">📷 同花顺与开盘啦的新概念板块编号<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<h2 id="4">4 预判红宝书流</h2>
+<h3 id="41">4.1 盘古大模型：赌周末的头版</h3>
+<p>红宝书有大量付费铁杆粉丝，它吹什么、次日往往高开，于是催生了"预判红宝书流派"：盘中发酵的消息，预判红宝书晚上会写、甚至放进头版，当天买入、等吹完之后高开冲高卖出。典型案例是 3 月 24 日（周五）盘中再度发酵的华为盘古大模型——题材早就有，但周五盘中资金无脑买入常山北明、软通动力：软通动力中午从 1 个点拉到四五个点，下午能赚 13—14 个点。资金这么坚定，就是在赌红宝书周末那篇会发盘古大模型、并且放在头版，这样周一还有人追、他们能卖出去；常山北明周五涨停后，红宝书再一吹，下周一直接一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="预判红宝书流派：盘古大模型与见微数据" loading="lazy">
+  <p class="video-caption">📷 预判红宝书流派：盘古大模型与见微数据<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="42">4.2 一带一路：北方国际</h3>
+<p>一带一路那周持续性较强，红宝书周二、周三就写了"伟大领导最早下周访俄"，之后每天都吹一带一路，北方国际每天被一吹就高开。周四北方国际本是一个很烂的板，红宝书晚上又吹，第二天反而加速。北方转债当天尾盘其实是弱的、溢价率都成了负的——即转债市场不看好次日高开（溢价率为负时转股能立刻锁定差价）——结果第二天直接高开四五个点转强，这就是消息刺激的作用。板块阴线出来、第二天低吸反包，里面也有预判红宝书的成分。不过周末老大真的出访、消息落地，行情反而就此兑现。</p>
+<h3 id="43">4.3 见微数据：拉名单与搜索</h3>
+<p>另一个工具是"见微数据"，当初用来拉名单、搜东西，因为用的人多了，电脑版已收费、手机 App 仍免费。用法是关键词直接搜：搜"4D 毫米波雷达"，最相关的就是威孚高科；有学员看红宝书知道 AI 医疗后，在见微数据搜"病理 AI"，挖到国内唯一的病理 AI 公司麦克奥迪，一路涨到周五。</p>
+<h2 id="5">5 红宝书往期内容回顾</h2>
+<h3 id="51-2022-11-2023-1">5.1 2022 年 11 月至 2023 年 1 月的例子</h3>
+<ul>
+<li><strong>11 月 15 日</strong>：新冠相关挖得比较全（连花清瘟上下游、连翘、抗原自测），连 AIGC 都写了——视觉中国、蓝色光标、中文在线、昆仑万维，基本跟着外围走势；</li>
+<li><strong>11 月 16 日</strong>：非道路国四（非道路移动机械国四排放标准）小炒了一下；数字经济 12 月才开始炒，但它发得很早；</li>
+<li><strong>11 月 20 日</strong>：复合集流体（PET 铜箔），名单都列了，包括双星新材。20 号看到消息、21 号进去还能吃一个板，第二天还有不错的溢价——而多数人是第二天同花顺加概念后才知道，同花顺本身就慢，CPO 那次它也慢了四天；</li>
+<li><strong>1 月 29 日</strong>（过年回来那篇）：已经把人工智能写上了——"下期相关事件关注，有望引发炒作"，名单给得也比较准。很多人过年新闻看得不仔细，翻翻红宝书还能补补课。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="红宝书 2022.11.15 复盘精选：AIGC 名单" loading="lazy">
+  <p class="video-caption">📷 红宝书 2022.11.15 复盘精选：AIGC 名单<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="52-3-16">5.2 3 月 16 日工业母机：华辰装备</h3>
+<p>红宝书有些内容挖得确实早，但也有很水的时候。3 月 16 日同花顺新闻下午 14:45 推出"国资委：更大力度在集成电路、工业母机等领域加快补短板"。工业母机是课程讲过的题材——此前引用过"北京炒家"的数据回测案例：同样的国资委消息，周五买入华辰装备挣了 157 万，大高开秒板、次日开一字。这次华辰装备 14:45 一看到消息就有人立刻进，一波拉到两三个点，当天进的人赚七个点。按理说尾盘发消息是偷鸡行为，次日会有抛压低开；结果公社 3 月 16 日晚把同花顺这条消息标成"3 月 16 日盘后消息"又发了一遍（估计自己那天也没挖出新东西、只能抄别人的），红宝书一吹，华辰装备次日竟然没低开还高开、冲得还猛。讲师评价：这就是红宝书在摸鱼，但也说明——能预判到红宝书吹什么、提前买，次日往往是赚的，毕竟花 3688 买季度的铁粉肯定会进。这也是软通动力这类标的资金顶得那么硬的原因：它在赌红宝书周日晚上的文章会吹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_00.avif" alt="国资委新闻与华辰装备尾盘拉升" loading="lazy">
+  <p class="video-caption">📷 国资委新闻与华辰装备尾盘拉升<br><a href="video_source.mp4#t=1200" target="_blank" rel="noopener">回到原视频 (00:20:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="红宝书 2023.03.16 机会前瞻：工业母机名单" loading="lazy">
+  <p class="video-caption">📷 红宝书 2023.03.16 机会前瞻：工业母机名单<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<h3 id="53">5.3 拓维信息与使用建议</h3>
+<p>红宝书 2 月 15 日吹拓维信息，19 日又吹、20 日还吹，连着吹，而且那时就已提及盘古大模型。使用上建议把 PDF 导成 Excel 表格：PDF 没法回看，忘了就等于股池丢了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="红宝书每日文件（市场逻辑精选）列表" loading="lazy">
+  <p class="video-caption">📷 红宝书每日文件（市场逻辑精选）列表<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<p>总结红宝书的定位：当一个股池还可以，逻辑写得比较细；能挖到复合集流体、CPO 这种市场最早的最好，挖不出来也无所谓。但绝不能无脑跟着买——有些东西比较水，铁杆粉丝也会把高开顶得很高。以后炒股就是一个"卷"字，有用的付费资讯可以反馈给讲师，搞到后共享到学员群（讲师提到两百多个学员里多数只拿几万块钱炒股，不必太担心竞争；炒股三四年亏几百万的也有，比较极端）。</p>
+<h2 id="6-gpt">6 GPT 复盘：主升、补涨与灵魂换手</h2>
+<h3 id="61">6.1 卡位与主升期</h3>
+<p>先复习框架：卡位就是不管范围内有多少股票——同板块、跨板块都行——比的就是日内第一个涨停，谁先涨停谁就把别人的位卡了。主升期以 GPT 为例：第一天到第四天，汉王科技带队一字板，跟风股跟风。主升期的首板非常拼消息：消息不灵，首板肯定买不到，第二天进又容易被套，只能第一天进；一日游的轮动行情尤其如此。接力二、三、四、五板也都属于主升期，龙头一直一字板，跟风股连续涨停晋级。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_00.avif" alt="主升、补涨、二波的框架图" loading="lazy">
+  <p class="video-caption">📷 主升、补涨、二波的框架图<br><a href="video_source.mp4#t=1560" target="_blank" rel="noopener">回到原视频 (00:26:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_47_00.avif" alt="讲师当时的复盘笔记：GPT 主升期各天的跟风股记录" loading="lazy">
+  <p class="video-caption">📷 讲师当时的复盘笔记：GPT 主升期各天的跟风股记录<br><a href="video_source.mp4#t=2820" target="_blank" rel="noopener">回到原视频 (00:47:00)</a></p>
+</div>
+
+<p>讲师的复盘笔记显示：第二天的 20 厘米跟风是赛为智能；第三天的一字龙一是汉王科技、同为股份，10 厘米主跟风有智能自控、岭南股份、天娱数科、传智教育；第四天的 10 厘米主跟风里，泰尔股份 9:30:10 秒板（首板）。</p>
+<h3 id="62">6.2 泰尔股份：内卷时代的抢跑补涨龙</h3>
+<p>上次课讲到 GPT 第四天（周四）冲高回落——大家预判汉王的第五板封不住一字、要开板，跟风股先跌为敬。汉王周五（2 月 3 日）确实放量，竞价就接近开板。内卷时代补涨股会提早启动抢跑：在龙头开板的前一天就涨停，第二天开一字、以一字板卡掉老龙一、奠定领涨地位。泰尔股份正是这样：周四 9:30:10 秒板成为当日最早涨停，周五开一字奠定领涨地位——但 GPT 板块当天还是收了一根大阴线；周一泰尔又炸板专门坑人，资金利用补涨玩法坑杀接力盘，有学员做补涨思路接了周四那一棒。要点是：打补涨龙不能在龙头开板那天进——那时早就买不到了，必须提前一天预判。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_00.avif" alt="泰尔股份月线：内卷时代的抢跑补涨龙" loading="lazy">
+  <p class="video-caption">📷 泰尔股份月线：内卷时代的抢跑补涨龙<br><a href="video_source.mp4#t=1680" target="_blank" rel="noopener">回到原视频 (00:28:00)</a></p>
+</div>
+
+<h3 id="63">6.3 天娱数科、鸿博股份与汉王</h3>
+<p>周一（2 月 6 日）起补涨龙换成天娱数科：6 日、7 日都是几百万手封单带着 GPT 往上走，加上 CPO 等概念不断发酵，GPT 的赚钱效应一直延续到第七个交易日（2 月 7 日，周二）。8 日天娱数科一字板炸掉，接下来由鸿博股份领涨——鸿博有智算中心逻辑，7 日盘中涨停、8 日早上开一字。但鸿博是一字板封单不坚决的补涨，没能把板块带上去（封单坚决的一字板才能带板块，这是前面课程讲过的进攻模式）。鸿博自己很强、板块却不行：跟风股亏得稀里哗啦，连汉王这个还不错的灵魂换手股都顶不住，一路下跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="鸿博股份日线：7 日盘中涨停、8 日开一字" loading="lazy">
+  <p class="video-caption">📷 鸿博股份日线：7 日盘中涨停、8 日开一字<br><a href="video_source.mp4#t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<p>老龙一（汉王）在补涨龙出现后的角色：一般会变成板块的"灵魂换手股"——灵魂指辨识度高（曾经的龙一、人气高、比较跟随板块指数），换手指跟风（套利、跟风、影子、换手是一个意思），资金天天在里面做 T，反正不断有补涨龙往上带，做 T 也相对安全。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_00.avif" alt="汉王科技日线：2023 年 2 月 15 日分时" loading="lazy">
+  <p class="video-caption">📷 汉王科技日线：2023 年 2 月 15 日分时<br><a href="video_source.mp4#t=1920" target="_blank" rel="noopener">回到原视频 (00:32:00)</a></p>
+</div>
+
+<h3 id="64">6.4 宁夏建材：统治级别的封单</h3>
+<p>真正带起汉王的是宁夏建材。汉王一直跌到 2 月 13 日，14 号能从深水抽上来，说明出现了不错的补涨龙——日内涨停、基本是一字板——能把汉王这种股票都带起来、而且第二天还带得起来，正反馈说明这两天 GPT 赚钱效应很好。宁夏建材 14 号就开了一字板，但真正发酵在 15 号：14 号晚上"微软代理商"的逻辑普及了，15 号开出更缩量的一字板、封单近百万手（约十多个亿）——统治级别的封单一字板才把 GPT 板块带出一根大阳线。鸿博 15 号跟着高开往上走，走出"有气质"的形态。这与特一药业那次一样：神奇制药作为补涨龙开一字、带着特一往上走——两者的共同点是逻辑正。鸿博也正是凭逻辑正加上证明了自己的跟风性，成为一条相当强的灵魂换手龙。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_00.avif" alt="补涨龙带动板块的框架图（宁夏建材案例）" loading="lazy">
+  <p class="video-caption">📷 补涨龙带动板块的框架图（宁夏建材案例）<br><a href="video_source.mp4#t=1980" target="_blank" rel="noopener">回到原视频 (00:33:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_49_00.avif" alt="宁夏建材日线：微软代理商逻辑" loading="lazy">
+  <p class="video-caption">📷 宁夏建材日线：微软代理商逻辑<br><a href="video_source.mp4#t=2940" target="_blank" rel="noopener">回到原视频 (00:49:00)</a></p>
+</div>
+
+<h2 id="7">7 二波龙：回调之后的新领涨</h2>
+<h3 id="71">7.1 定义与条件</h3>
+<p>老龙一、补涨龙、二波龙、N 波龙，本质都是"日内最早涨停带板块"的。板块经历几条补涨龙（如天娱数科、鸿博）之后，一般会有一到两周的低迷回调——涨久了会累，有获利回调的需求；此时若板块预期没有走完，一到两周后还会出一条新的领涨龙，以跨一字板的方式带领板块上涨，这就是二波龙（叫补涨龙也无妨，看个人理解）。能走出真二波的板块最起码要涨三到五天、开三到五个一字板；一只股票连开三五个一字较难，两只衔接上——一只开两个、另一只开三个——也没问题。</p>
+<h3 id="72">7.2 鸿博的定位：灵魂换手，不是二波龙</h3>
+<p>2 月 16 日到 2 月底这十天下跌中，别的股票跌得很惨，鸿博却没怎么跌、每天波动还挺大。很多人问鸿博怎么样，讲师的定性是：它只是一条补涨龙、一个 10 厘米的灵魂换手股，对标特一药业；板块的二波新龙肯定不是它。他对鸿博的评价是"一个 T+1 的拓尔转债"——拓尔转债的弹性其实比鸿博还大，一涨就是 15 个点。鸿博能成为灵魂补涨龙，主要靠逻辑正：就像当初浙江建投卡保利联合——保利联合只是个明牌，浙江建投才是正宗的基建概念；鸿博的算力中心逻辑是正的。但二波龙封一字板非常坚决，绝不会像鸿博那样封得犹豫——一定会像恒久科技那样。</p>
+<h3 id="73">7.3 恒久科技与华脉科技</h3>
+<p>恒久科技是数字经济的二波龙：当时数字经济回调了很久、老龙头顶不住，恒久正常涨停后开出一字板——第一个稍微放量的一字板对板块带动还不明显、只能带动其中部分个股，缩量的一字板一出来，整个数字经济被带起来，18 号当天数字经济大涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_00.avif" alt="恒久科技日线：数字经济的二波龙" loading="lazy">
+  <p class="video-caption">📷 恒久科技日线：数字经济的二波龙<br><a href="video_source.mp4#t=2160" target="_blank" rel="noopener">回到原视频 (00:36:00)</a></p>
+</div>
+
+<p>同样的结构出现在 GPT：数字经济那波靠的只是一个文件，GPT 这个题材更大，二波龙必然会来——华脉科技就来了。华脉与恒久走势如出一辙：自然涨停之后，第二个一字板稍微放点量，第三个一字板是"统治级别"——封单 91.9 万手、卖单仅 5700 手，直接定死。但它只带板块反弹了三天：2 月 28 日尾盘正反馈、3 月 1 日大阳线、次日冲高就结束，所以算不上真正的二波。那几天随便买 GPT 都是赚的：汉王 2 月 28 日尾盘拉升、3 月 1 日（华脉开一字板当天）拉板。GPT 没什么新闻的背景下，能有华脉这个节点已属难得，之后又进入无尽下跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_37_00.avif" alt="华脉科技日线：三个一字板的二波龙" loading="lazy">
+  <p class="video-caption">📷 华脉科技日线：三个一字板的二波龙<br><a href="video_source.mp4#t=2220" target="_blank" rel="noopener">回到原视频 (00:37:00)</a></p>
+</div>
+
+<h3 id="74">7.4 持股的煎熬：不如等节点</h3>
+<p>GPT 从 2 月 15 日（宁夏建材节点结束）到 3 月 17 日，除了华脉这个节点，基本都在回调。哪怕是汉王科技这种"涨得这么好"的股票，大部分时间买进去也不怎么涨：被华脉带了一下涨 8 个点，华脉一走又回调；2 月 10 日到 3 月 10 日整整一个月横盘阴跌，直到下一个节点出来才连涨六天。拓维信息也一样，一个多月不涨，节点出来才行。GPT 回调那十天，市场都在炒特斯拉投资者日的"宏伟蓝图"，买 GPT 的亏得鬼哭狼嚎，私信天天问"GPT 还行不行"，讲师只回：等节点。3 月中旬连涨五天后大家又觉得 GPT 牛了——可整个过程谁熬得住？昆仑万维一堆人截图说卖飞。与其煎熬一个月，不如等节点出来再做。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_00.avif" alt="汉王科技日线：2 月 10 日至 3 月 10 日横盘一个月" loading="lazy">
+  <p class="video-caption">📷 汉王科技日线：2 月 10 日至 3 月 10 日横盘一个月<br><a href="video_source.mp4#t=2280" target="_blank" rel="noopener">回到原视频 (00:38:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_39_20.avif" alt="ChatGPT 概念指数月线" loading="lazy">
+  <p class="video-caption">📷 ChatGPT 概念指数月线<br><a href="video_source.mp4#t=2360" target="_blank" rel="noopener">回到原视频 (00:39:20)</a></p>
+</div>
+
+<h2 id="8">8 龙的分类与节点买入</h2>
+<h3 id="81">8.1 两种性质的龙</h3>
+<p>课件把龙分成两种性质。</p>
+<p><strong>① 日内第一个涨停（领涨龙／日内龙一）</strong>：包括老龙一、主升完结后的补涨龙、二波龙、撤退龙（撤退龙带不动板块，只能算个活口）。</p>
+<p><strong>② 非第一个涨停（跟风性质）</strong>：</p>
+<ul>
+<li><strong>跟风龙＝套利龙＝换手龙＝影子龙</strong>：跟风股里第一个涨停的股；</li>
+<li><strong>中军</strong>：成交额最大的那几只大票；</li>
+<li><strong>妖二波</strong>：一些老的人气妖股走的跟风套利；</li>
+<li><strong>空间龙</strong>：受涨停新规压制，往往是曾经的老龙一，先走领涨、后走跟风，跟随补涨股变成人气换手龙，现在多在高位大成交额横盘，节点好时可以跟着做一二波；有气质的妖股单独考虑。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_43_00.avif" alt="龙的分类框架图" loading="lazy">
+  <p class="video-caption">📷 龙的分类框架图<br><a href="video_source.mp4#t=2580" target="_blank" rel="noopener">回到原视频 (00:43:00)</a></p>
+</div>
+
+<h3 id="82">8.2 抢跑龙与位差龙</h3>
+<p>抢跑龙、先手龙（先于龙）＝位差龙，都属于一波龙：板块消息还没发酵它就先涨停一个板，比别的股早一个身位；板块发酵后第二天直接开一字板，凭身位优势直接成为板块领涨龙。最经典的是创投那一波的市北高新——11 个一字板：消息出来之前它先拉了一个板，晚上消息一出、板块发酵，后面全是连板。</p>
+<h3 id="83">8.3 龙头的作用与等节点</h3>
+<p>龙头一出现，军心能定、恐慌解除、资金有信心，板块就能上涨。领涨龙强劲时点个一字板，买不到龙头可以做跟风套利，挣多挣少而已。板块预期只要没走完，就一定还有新消息催化出新的强劲领涨龙；新龙出现就是板块指数上涨的节点。等节点再买入，是"龙空龙"的一种保守模式，考验对板块基本面的把握——节奏看得很准时可以直接格局核心股（如以岭那一波、万兴科技那种），但有风险：GPT 进错位置，20 个点的下跌很难扛，扛不住割在低点、然后怀疑自己，结果它又涨了。板块在高位时很难被带起来，除非龙头长得非常坚决。</p>
+<h3 id="84-etf">8.4 中军与 ETF</h3>
+<p>跟风小股分 10 厘米、20 厘米，20 厘米非常需要一字板领涨的套利，或者说消息刺激上涨——盘前看红宝书发了什么消息进去套也算。大股就是中军：不要怕它盘子大、成交额大，成交额大的股票容纳资金多——浪潮信息 2 月 6 日成交额就二三十亿、8 日三四十亿，当时就是成交最大的中军。科技类 ETF（人工智能 ETF、云计算 ETF、芯片 ETF 等）一天涨幅也不小，同样跟着节点上涨。第 100 节课讲过反包的四种进攻方式（自然涨停进攻、次日开一字；能进龙头最好直接进；没排到的话 9:25 之后挂单有延迟，要竞价时间赶紧进攻），板块阴线也有三种进攻方式（例如龙一一字反包，次日还能进攻而且更强烈——只是那时龙头进不了了，直接做跟风）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_46_00.avif" alt="浪潮信息日线：成交额最大的中军" loading="lazy">
+  <p class="video-caption">📷 浪潮信息日线：成交额最大的中军<br><a href="video_source.mp4#t=2760" target="_blank" rel="noopener">回到原视频 (00:46:00)</a></p>
+</div>
+
+<h2 id="9-3-17">9 3 月 17 日：事件驱动的节点</h2>
+<h3 id="91-ai">9.1 联络互动：AI+电商</h3>
+<p>3 月 17 日 GPT 的上涨是事件驱动的，没有难度。回想当初抓熊去氧胆酸：9:20 看到宣泰医药封一字板，用见微数据拉名单直接买。而 3 月 17 日更简单：联络互动一字板封单 124 万手，不可能注意不到。不知道为什么涨就在公社搜一下——搜出来是招商计算机团队的点评（计算机行业的老司机），逻辑是 AI+电商：联络互动属于互联网电商板块，股票数量非常少，一冲就是行业涨幅第一，大家一看都往里冲。这种时候买互联网电商的跟风（300 开头的创业板股）基本亏不了。</p>
+<h3 id="92-office">9.2 微软接入 Office：宁夏建材秒板</h3>
+<p>3 月 17 日盘前还有微软 GPT 接入 Office（凌晨的消息）。微软概念里最著名的就是宁夏建材（微软代理商），开盘缩量秒板——缩量涨停、次日开一字。当天联络互动一字＋宁夏建材秒板，几个进攻性标的齐出，GPT 板块一天涨回五六个点、把前十天的跌幅一天修复。回调一天后 AI+应用端吹起来了，消息越来越多、红宝书天天吹。</p>
+<h3 id="93">9.3 红宝书吹鸿博：宣亚国际与英伟达超算</h3>
+<p>3 月 21 日联络互动又一波加速、隔天再开一字，又把板块带出一根阳线；22—24 日的阳线则是鸿博股份晋级贡献的——直接开一字板带板块。鸿博已有三个一字板、估计还是一字，相当于联络互动、鸿博两只股轮着带，最后把算力也带起来，浪潮跟着反弹了一大波。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_50_00.avif" alt="鸿博股份日线：三连一字板" loading="lazy">
+  <p class="video-caption">📷 鸿博股份日线：三连一字板<br><a href="video_source.mp4#t=3000" target="_blank" rel="noopener">回到原视频 (00:50:00)</a></p>
+</div>
+
+<p>讲师这次竞价抢到了鸿博（上次宁夏建材没抢到，这次直接抢）。决策依据是红宝书 3 月 21 日晚的推荐：吹宣亚国际"与战略伙伴鸿博一起接入 OpenAI、共建模型"，又推鸿博股份——聊天机器人上线、GPU 代工在生产、超算中心是国内首个对公众开放的英伟达超算中心。看宣亚国际 20 厘米都封得那么死，才决定进鸿博；鸿博竞价最后一刻从 7 个点抢到接近一字，最后一笔才抢到。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_51_00.avif" alt="红宝书吹鸿博股份：英伟达超算中心" loading="lazy">
+  <p class="video-caption">📷 红宝书吹鸿博股份：英伟达超算中心<br><a href="video_source.mp4#t=3060" target="_blank" rel="noopener">回到原视频 (00:51:00)</a></p>
+</div>
+
+<h3 id="94">9.4 权限限制下的选择</h3>
+<p>大部分学员没有创业板权限：昆仑万维买不了，寒武纪（科创板）更买不了，万兴科技也买不了，能选的就是浪潮信息、拓维信息这类主板股——鸿博买不到的话，算力也只能套一套浪潮，但浪潮也容易卖飞。没有权限就只能做节点：300 开头的股票还能走走趋势，主板股票基本跟着节点走——拓维信息不跟节点走就是阴跌，跟节点走才吃香；它现在又蹭上华为概念（盘古），估计周一大高开。</p>
+<h2 id="10">10 大盘内部：相互吸血</h2>
+<p>年前上证 3200 多点、现在还是 3200 多，但内部结构变了：总市值近似不变时，一个板块市值变大必然导致另一个板块变小，这就是行业投资风格的变化、相互吸血。2021—2022 年主要是蓝筹与新能源相互跷跷板、相互伤害；过去科技与周期（两桶油、煤炭钢铁、中字头如中国移动）市值都不到 10 万亿、波动不大。年后中字头与科技大票大涨，但中字头基本不在上证 50 和创业板指里——上证 50 主要代表蓝筹、创业板指主要代表新能源，中字头的上涨没给这两个指数贡献点数，于是两个指数一路下跌：上证 50 年后持续走低，创业板指从 2700 跌到接近 2300。课件用中国移动举例：2 万亿总市值、剔除大股东后真实流通盘只有约 200 亿，买 100 亿就能把大盘拉几十个点，而新能源那边因移动一家就"损失"了约 1 万亿市值。投资风格的改变对其余行业是致命的；讲师提到自己在这个位置拿了一点创业板方向的仓位，也是觉得中字头涨得比较高了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_54_00.avif" alt="板块相互吸血：中国移动与新能源的跷跷板" loading="lazy">
+  <p class="video-caption">📷 板块相互吸血：中国移动与新能源的跷跷板<br><a href="video_source.mp4#t=3240" target="_blank" rel="noopener">回到原视频 (00:54:00)</a></p>
+</div>
+
+<p>现在连板比较少（类似 2021 年），但不代表没有股票涨：连板少只说明跟风股涨停的少，跟风股更多走趋势、走套利；日内龙一照样开一字板或缩量涨停加速，领涨强度没变，变的只是跟风股的形式——节点本身不变。往后 A 股资金体量越来越大，挖掘趋势股越来越重要。</p>
+<h2 id="11">11 高溢价率可转债</h2>
+<h3 id="111">11.1 溢价率：不该涨的为什么会涨</h3>
+<p>转股溢价率接近 100% 的转债，理论上不该涨：溢价率 100% 意味着转股要亏一半，正股得涨一倍才能消除溢价、转股才不亏钱。但现实中它往往因为冲动交易和预期上涨——最典型的是竞价环节：预期正股要开一字、抢转股收益的预期把转债顶上去，预期一旦兑现，一定会跌回原点附近。溢价率大对转债弹性也有极大损耗。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_57_00.avif" alt="高溢价率转债的课堂笔记" loading="lazy">
+  <p class="video-caption">📷 高溢价率转债的课堂笔记<br><a href="video_source.mp4#t=3420" target="_blank" rel="noopener">回到原视频 (00:57:00)</a></p>
+</div>
+
+<h3 id="112">11.2 科达转债与佳力转债</h3>
+<p>科达转债（正股苏州科达）溢价率 121%：因为正股能开一字板的预期，一天涨了 19 个点；第二天一字板开了、预期没了，冲高立马跌，之后一直阴跌。高溢价率转债预期做完立马要跑，千万别恋战——只有科达这种"能跨级别"（正股真能一字）的还可以做一做，而且只在预期当天。更极端的是佳力转债（正股佳力图），溢价率 165%：叠加正股看，正股即使在涨转债都不涨（溢价损耗），只有正股要开一字时转债才涨一下，开不了一字立马跌回原点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_58_00.avif" alt="科达转债日线：一字预期涨 19 个点后跌回原点" loading="lazy">
+  <p class="video-caption">📷 科达转债日线：一字预期涨 19 个点后跌回原点<br><a href="video_source.mp4#t=3480" target="_blank" rel="noopener">回到原视频 (00:58:00)</a></p>
+</div>
+
+<p>转债不是"正股今天涨、转债今天就该涨"：转债交易的是正股明天竞价的预期。科达转债正股当天还开着一字板，转债已经开始跌——因为它提前反映"明天开不出第二个一字"。北方国际那次，正股涨 8—9 个点，北方转债尾盘砸到负四五个点——转债已经把正股断板、次日低开的预期打了进去；结果北方国际次日低开三四个点，北方转债反而没怎么低开，因为预期前一天已经释放完。</p>
+<h3 id="113">11.3 冲动交易与低吸：亚太转债、永鼎转债</h3>
+<p>冲动交易抢高开千万别接：毫米波雷达那波的亚太转债，溢价率 47% 也很高，竞价被抢到 6 个点，开盘正股没有一字预期（没有跨级别预期），直接一路暴跌。反过来，高溢价率转债跌回原点的过程也可以用来低吸：永鼎转债抢到高开后就一直跌、次日早盘再下杀，从 139 杀回 118 附近——这种跌得快、杀回原点的时候可以搏一波反弹：正股一旦拉升，盘中冲动盘又会把转债买上去，砸给他们即可；转债有债底，亏不了多少。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_00_00.avif" alt="永鼎转债日线：跌回原点附近的低吸" loading="lazy">
+  <p class="video-caption">📷 永鼎转债日线：跌回原点附近的低吸<br><a href="video_source.mp4#t=3600" target="_blank" rel="noopener">回到原视频 (01:00:00)</a></p>
+</div>
+
+<h3 id="114">11.4 学员问答：妖债与封单</h3>
+<p>课件答疑页的几个问题：</p>
+<ul>
+<li><strong>华亚转债、永吉转债涨而正股没动静</strong>：华亚是次新债，70%—80% 的筹码还没解禁、实际流通盘很小；永吉转债规模本来就一点多个亿、是最小盘转债——两只都是妖债属性，妖债走的是情绪不是正股。城市转债跟不上正股，根本原因是溢价率损耗；盛路转债很强则是老妖债逻辑——剩余规模就 5000 万左右，盘子小到溢价率再高也能拉。</li>
+<li><strong>为什么 20 万手的一字板不炸、100 万手的反而炸了</strong>：不能光看手数还要看股价——20 万手 × 30 元 ≈ 6 亿封单，100 万手 × 3 元才 3 亿（联络互动就 3 块钱），低价股的百万手封单金额其实更小。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_01_00.avif" alt="学员问答：转债与封单问题" loading="lazy">
+  <p class="video-caption">📷 学员问答：转债与封单问题<br><a href="video_source.mp4#t=3660" target="_blank" rel="noopener">回到原视频 (01:01:00)</a></p>
+</div>
+
+<h2 id="12">12 有效出手：简单机会的复利</h2>
+<h3 id="121">12.1 三个案例</h3>
+<ul>
+<li><strong>奥士康（6G）</strong>：2023 年 3 月 6 日 9:46，同花顺红字新闻"已有 6G 相关技术储备"——当时市场刚炒 6G，反应快直接买进去就是涨停。同花顺新闻两亿多人看，只要反应快就有人跟你抢；</li>
+<li><strong>凯龙高科（碳化硅）</strong>：10:27 回应"已掌握重结晶碳化硅技术"，10:28 才 5 个点，抢进去直接 20 厘米涨停，15 个点到手；</li>
+<li><strong>GPT-4 与流感</strong>：3 月 10 日 13:06 微软高管透露下周推出 GPT-4（含视频的多模态模型）——两亿多人看得懂这是什么，视频多模态对应科达转债（苏州科达），13:07 进去才一个点，拿着最高涨 8 个点；同日 13:46 流感风险等级由低调至中的消息——流感炒过、有转债的就是特一，用特一转债套利，买进去拉五六个点。开盘啦专门给 GPT-4 设了板块（801711 一搜就有），职业选手这种机会不该错过。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_03_00.avif" alt="有效出手案例：奥士康 6G 新闻" loading="lazy">
+  <p class="video-caption">📷 有效出手案例：奥士康 6G 新闻<br><a href="video_source.mp4#t=3780" target="_blank" rel="noopener">回到原视频 (01:03:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_04_00.avif" alt="GPT-4 与流感消息：科达转债、特一转债" loading="lazy">
+  <p class="video-caption">📷 GPT-4 与流感消息：科达转债、特一转债<br><a href="video_source.mp4#t=3840" target="_blank" rel="noopener">回到原视频 (01:04:00)</a></p>
+</div>
+
+<h3 id="122">12.2 有效出手的数学</h3>
+<p>普通人按 55% 胜率出手 20 次：赚 11 次、亏 9 次，扣掉手续费，有效出手一次都不到；按两天满仓出手一次，两个月也就一次有效。天天在忙，其实不赚钱。而反应快的人玩六次同花顺新闻套利，顶普通人玩一年——哪里有赚钱效应就往哪里去。</p>
+<h2 id="13">13 炒股与考试：简单题必做</h2>
+<h3 id="131">13.1 做错了要扣分</h3>
+<p>炒股和考试有本质不同：做错了会扣分。中学考试让人养成"难题蒙一下"的坏习惯——100 分的卷子最后一道大题 14 分，蒙一下第一问凑点分。炒股不能乱蒙：难题蒙错要扣大分，学会了才能做；简单选择题最关键，但也别空着不答。</p>
+<h3 id="132">13.2 每个概念周期都是一张新卷子</h3>
+<p>量化地算：简单选择题 60 分做对 50 分，难的大题 40 分一分不得，考试最后得 50 分。炒股里 60 分简单题对 50 分加 50 分，但做错的 10 分要倒扣 10 分；难的大题不会还硬做、40 分全错再扣 40 分——最后 50 分减 50 分等于 0，不赚钱还亏钱，这就是回撤。每个概念周期（GPT、一带一路、6G……）都是一张新的卷子，最终得分等于做对多少的得分，减去做错多少的扣分。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_01_07_00.avif" alt="炒股和考试有本质不同：做错了会扣分" loading="lazy">
+  <p class="video-caption">📷 炒股和考试有本质不同：做错了会扣分<br><a href="video_source.mp4#t=4020" target="_blank" rel="noopener">回到原视频 (01:07:00)</a></p>
+</div>
+
+<h3 id="133">13.3 节点就是简单选择题</h3>
+<p>职业选手接到卷子：简单选择题必做，难题有选择地做、不会就不做，大题全空着也无所谓。GPT 从 2 月中旬到 3 月 17 日那两周，做鸿博做得好是能赚钱，但可以不做；等节点出来做简单的——华脉那个周期，以及 3 月 17 日起的六天，都是赚的。有人偏偏反着来：先在下跌里把十天的钱亏了、割肉，节点出来又不敢做；再割一次、再不敢做。3 月 17 日联络互动那么明显的一字板，很多人都没注意到——就因为那两周行情太差、心态崩了，连每天看看一字板有什么都不看了。非得在下跌趋势里、没有领涨股的时候找妖股，费劲；做得到的人也未必有十足把握，人家可能只是把赚钱的截图秀出来。简单题空着不做、直接做大题，结果大题也没做对，光看大 V 天天秀难题。</p>
+<p>难的肯定也要学：抱着提高技术的目的去研究难题可以理解；但已经投入真金白银、以赚钱为目的的话，简单机会能抓就抓。很多人到现在可能都不知道联络互动 3 月 17 日开了一字板；课程讲过的案例哪个不比这难？最起码先保住简单的，难的慢慢学。讲师自己也不是天天都做到、更不是什么都重仓——很多一成仓很正常，卖飞、错过都常有，但错过总比回撤强。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

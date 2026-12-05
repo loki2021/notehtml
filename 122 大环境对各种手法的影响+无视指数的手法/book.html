@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大环境对各种手法的影响与无视指数的手法</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">大环境对各种手法的影响与无视指数的手法</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：122 大环境对各种手法的影响+无视指数的手法</li>
+<li><strong>视频时长</strong>：00:34:24</li>
+<li><strong>核心内容</strong>：先插叙第 63 节讲过的一字跌停尾盘漏单翘板手法（无视指数的"必赚战法"）的原理、两类隔夜风险与执行细节，并以 ST 汉马等为例；再系统讲解大环境（平均股价）如何决定打板、翘板、可转债、跟风套利等各类手法的成败；最后归纳哪些手法可以无视指数。课程录制于 2024 年 4 月底，课中"今年"指 2024 年、"这个月"指 4 月。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">插叙：一字跌停尾盘漏单翘板——无视指数的手法</a></li>
+<li><a href="#2-st">案例：ST 汉马与更多样本</a></li>
+<li><a href="#3">大环境溢价：手法都在套利大环境</a></li>
+<li><a href="#4">垃圾股是古董字画：情绪溢价需要大环境</a></li>
+<li><a href="#5-3">大环境好时的一字跌停翘板（3 月案例）</a></li>
+<li><a href="#6-4-18">4 月大环境差：18 只一字跌停与"破碗"</a></li>
+<li><a href="#7">套利手法同样吃大环境</a></li>
+<li><a href="#8">无视指数的手法与结语</a></li>
+</ol>
+<h2 id="1">1 插叙：一字跌停尾盘漏单翘板——无视指数的手法</h2>
+<h3 id="11">1.1 原理：把盘中冲高挪到第二天的竞价</h3>
+<p>课程开头先补充第 63 节讲过的"一字跌停尾盘漏单翘板"手法：它无视指数，是课程所称的"技术上的必赚战法"。</p>
+<p>逻辑链条如下：</p>
+<ul>
+<li>一字跌停的股票如果在<strong>盘中</strong>被撬开，盘中会冲高，但冲高完后可能继续回封跌停，所以盘中撬板有风险。</li>
+<li>如果是<strong>尾盘竞价（14:57–15:00）</strong>被大资金撬开：资金刚撬开、还没来得及冲高，当天就收盘了，于是这个冲高过程被挪到<strong>下一天的集合竞价（9:15–9:25）</strong>，表现为强势竞价高开。</li>
+<li>按 T+1 规则，第二天就可以卖出兑现。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_35.avif" alt="尾盘漏单翘板原理与ST汉马走势" loading="lazy">
+  <p class="video-caption">📷 尾盘漏单翘板原理与ST汉马走势<br><a href="video_source.mp4#t=35" target="_blank" rel="noopener">回到原视频 (00:00:35)</a></p>
+</div>
+
+<h3 id="12-st-st">1.2 两种隔夜风险：主板被 ST 与老 ST 强退</h3>
+<p>课程强调：不管任何模式（打板、翘板或别的买法），都存在以下两种隔夜风险。</p>
+<p><strong>其一，10 厘米主板股第二天被 ST 的风险。</strong>刚买入当晚就被 ST，基本注定亏损。课件举了 ST 中南（000961）的例子：4 月 19 日（周五）盘后公告称公司将获救助，下一个交易日资金来顶一字板，结果当天晚上即被 ST，此后连续一字跌停——课件画面显示股价 0.80 元、封单约 2.07 亿元、占流通盘约 21%。若撬不开板，当天打板的所有资金一分钱都拿不回来，直接跌到退市。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_52.avif" alt="ST中南：公告被救次日顶板当晚被ST" loading="lazy">
+  <p class="video-caption">📷 ST中南：公告被救次日顶板当晚被ST<br><a href="video_source.mp4#t=112" target="_blank" rel="noopener">回到原视频 (00:01:52)</a></p>
+</div>
+
+<p>另一个例子是 ST 宁科：连拉了八九个涨停后被 ST，股价从 4.84 元一路跌到 1.64 元，同样一字跌停锁死、封单约占流通盘两成。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_22.avif" alt="ST宁科：八九个涨停后被ST" loading="lazy">
+  <p class="video-caption">📷 ST宁科：八九个涨停后被ST<br><a href="video_source.mp4#t=142" target="_blank" rel="noopener">回到原视频 (00:02:22)</a></p>
+</div>
+
+<p><strong>其二，5 厘米的老 ST 股第二天被强制退市"消失"的风险。</strong>例如业绩造假直接就退市消失了，所以老 ST 股要特别小心。但<strong>刚被 ST 的股票不用担心</strong>：刚戴帽还有一年的观察期，不会次日直接消失。</p>
+<h3 id="13-st">1.3 只做尾盘竞价漏单，标的只选新被 ST</h3>
+<p>再强调一次：<strong>不能早盘盘中撬板</strong>——它可能封回跌停，风险很大，属于赌；只有尾盘竞价"漏单"翘板才行。</p>
+<p>标的选择上也有风险：很多人不看公告，公司已经公告要强退了还在买。所以：</p>
+<ul>
+<li>老的 ST 标的不选；</li>
+<li>把<strong>所有新被 ST 的股票单列一个板块、加入自选</strong>——新的还能活一年，第二天躲得快一点；</li>
+<li>课程本来就是为了套利：如果翘单不是特别大就走快点，别搞成价投。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件要点：尾盘漏单手法与标的选择" loading="lazy">
+  <p class="video-caption">📷 课件要点：尾盘漏单手法与标的选择<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="2-st">2 案例：ST 汉马与更多样本</h2>
+<h3 id="21-st-2024-4-3-80">2.1 ST 汉马（2024 年 4 月 3 日）：撬掉封单的 80%</h3>
+<p>课件以 2024 年 4 月 3 日的 ST 汉马为例：三天前刚被 ST，不用担心次日"被消失"（这一点与 5 厘米老 ST 股不同）。当天是第三个一字跌停：</p>
+<ul>
+<li>尾盘最后 10 分钟，出现几笔 5000 手的买单；</li>
+<li>14:59:44（竞价还有约 20 秒结束）时，压单还有约 20 万手，但已经有 5.6 万手翘单（约 2300 万元）——再过 20 秒到 15 点，单子基本就被翘没了；</li>
+<li>15 点收盘时总共翘了 19 万手、约 9000 万元，<strong>翘掉封单的 80%</strong>；</li>
+<li>第二天和第三天直接开一字涨停，"10% 到手"。</li>
+</ul>
+<p>按 ST 股单人最大可买 5000 手计算：4.3 元左右的股价对应约 220 万元市值，10% 就是约 22 万元到账。课程认为这个量级对大资金不够看，但对小资金并不嫌少。</p>
+<p>关键在于：<strong>这个手法与指数无关</strong>。4 月 3 日平均股价还在跌，下一天平均股价更是暴跌，而该手法在技术上把当天冲高的过程挪到了下一天。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="ST汉马：撬掉封单80%的课件数据" loading="lazy">
+  <p class="video-caption">📷 ST汉马：撬掉封单80%的课件数据<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<h3 id="22">2.2 加强执行：同花顺动态分组</h3>
+<p>很多模式出现频率比较低，很多人执行力不够，最后就错过了。课程认为人的意志力有限，很难长期坚持一件事，所以要把执行难度降下来——用同花顺的"动态分组"，有两种设置办法：</p>
+<ol>
+<li>在行情页面左下角找到"动态分组"，点加号添加；</li>
+<li>打开同花顺的选股功能，把条件选股结果加五角星收藏，动态分组里也会同步出现——两者是相通的。</li>
+</ol>
+<p>职业投资者一直盯盘，用电脑看就行；但大部分上班族弄个动态分组，临收盘看一眼即可，平时不需要花什么精力。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="同花顺动态分组的两种设置方式" loading="lazy">
+  <p class="video-caption">📷 同花顺动态分组的两种设置方式<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="23">2.3 更多样本：泛海、天沃、贤丰、博信</h3>
+<p>课件又列举了几个同类例子：</p>
+<ul>
+<li><strong>ST 泛海</strong>（新被 ST）：14:59 前后压单已被撬掉一半，比例较大，下一天直接高开涨停。</li>
+<li><strong>ST 天沃</strong>（2023 年 7 月 10 日，新被 ST——4 月停牌、6 月复牌）：14:58:03 就已经把压单快撬完了，力度相当大；下一天直接开一字涨停，不过尾盘炸板，有尾盘卖点就卖掉，没必要再拿。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="ST天沃：尾盘快速撬完压单" loading="lazy">
+  <p class="video-caption">📷 ST天沃：尾盘快速撬完压单<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<ul>
+<li><strong>贤丰控股</strong>（本月）：同样一字跌停，尾盘有大单撬、但只撬了约 10% 的压单，下一天平开、冲高约五个点——只能吃个冲高就走。</li>
+<li><strong>博信股份</strong>：四个一字跌停。第四个一字跌停那天尾盘只撬了约 9000 手，而压单有 20 万手，即只撬了约 5%，预期也就是接近平开、或像贤丰那样往上冲高吃个冲高。但课程没有做它：当时已是 4 月 23 日，10 厘米主板股有次日被 ST 的风险不能碰——这个股本身就是因为可能被 ST 才一直跌停的。而像汉马这种<strong>刚被 ST</strong>的，最坏结果大不了一年以后退市，不会被"肉身直接消灭"，这种技术上的必赚形态才可以做。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_06.avif" alt="贤丰控股走势与博信股份检索" loading="lazy">
+  <p class="video-caption">📷 贤丰控股走势与博信股份检索<br><a href="video_source.mp4#t=546" target="_blank" rel="noopener">回到原视频 (00:09:06)</a></p>
+</div>
+
+<p>课程小结：其实大部分模式技术上都不难——就是把冲高挪到下一天——难点在于出现频率低、执行力不够。</p>
+<h2 id="3">3 大环境溢价：手法都在套利大环境</h2>
+<h3 id="31">3.1 大环境好，人人都是"富人"</h3>
+<p>回到本节主题：各种手法其实都是在<strong>套利大环境的溢价</strong>。大环境好，大家都是"富人"、有余粮：</p>
+<ul>
+<li><strong>打板</strong>：类似于炒古董，炒破碗也能炒起来；</li>
+<li><strong>翘板</strong>：类似于扶贫，一人一手把你扶起来。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_27.avif" alt="大环境溢价：炒古董与扶贫的比喻" loading="lazy">
+  <p class="video-caption">📷 大环境溢价：炒古董与扶贫的比喻<br><a href="video_source.mp4#t=627" target="_blank" rel="noopener">回到原视频 (00:10:27)</a></p>
+</div>
+
+<h3 id="32">3.2 同一个手法，为什么春节前赚、清明节亏</h3>
+<p>有人问：为什么春节前隔夜克来机电、二六三、维海德这类 Sora 概念股都能吃七个涨停，到了清明节，隔夜联明却吃了四个一字跌停？是不是模式用的人多了就失效了？</p>
+<p>课程的回答：与"接盘的人多了少了"没有关系，而是 <strong>A 股每个月大环境不同</strong>：</p>
+<ul>
+<li>1 月份平均股价极弱、连跌概率大，还是"激活 5 倍弹性"的那种跌，此时低吸亏钱很正常；</li>
+<li>9 月份平均股价同样是连跌，低吸亏损也是应该的；</li>
+<li>2 月份（以 2024 年为例）连阴线都很少见，出个阴线第二天阳线就反包回去，此时低吸才靠谱。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_51.avif" alt="不同月份平均股价的差异" loading="lazy">
+  <p class="video-caption">📷 不同月份平均股价的差异<br><a href="video_source.mp4#t=711" target="_blank" rel="noopener">回到原视频 (00:11:51)</a></p>
+</div>
+
+<h3 id="33">3.3 队友牛带你涨：克来机电</h3>
+<p>课件用克来机电说明"极强"的关键作用。不懂的人只看到 2 月初别人打了克来机电 6 个板，后面又连了 7 个板、走到 13 板。拆开看：</p>
+<ul>
+<li>前 6 个板：极弱的时候、大盘暴跌时它抢跑硬顶，靠自己；</li>
+<li>后 7 个板：熬到极强（春节后平均股价打开、10 倍弹性反弹），所有个股的弹性都被激活，连续上涨助攻它——<strong>靠的是队友、靠的是大环境</strong>。</li>
+</ul>
+<p>所以这里"极强"才是关键。课程打了个比方：类似 NBA 的麦考，16、17 年在勇士队打替补，队友都猛，混了两个总冠军；18 年转到猛龙还是替补，队友还是猛，又混了一个总冠军——队友很关键。</p>
+<h3 id="34-st">3.4 队友坑带你跌：ST 实达</h3>
+<p>反面例子是 1 月份的 ST 实达（600734）：1 月 30 日只是一个正常跌停，很多人抄底，结果莫名其妙吃了七个一字跌停。实达没有任何基本面利空，原因就是 1 月平均股价每天约 -5%：</p>
+<ul>
+<li>每天一早都差一点就打开、都有撬动；</li>
+<li>但当天平均股价又跌 -5%，全体个股（"猪队友"）反向拖累它；</li>
+<li>于是每天继续一字跌停，一直拖累出七个一字跌停。</li>
+</ul>
+<p>一边是队友牛、带它涨七个板；一边是队友差、带它七个一字跌停——两个极端，都是队友（大环境、平均股价）的影响。后面队友开始反弹了，实达又涨了四个涨停。</p>
+<h2 id="4">4 垃圾股是古董字画：情绪溢价需要大环境</h2>
+<h3 id="41-3">4.1 艾艾精工（3 月）</h3>
+<p>平均股价 3 月 21 日见顶，艾艾精工也是 3 月 21 日见顶，涨了十几个涨停。艾艾精工就是课程前面提过的"垃圾龙"：</p>
+<ul>
+<li>因为二三月份比较宽松、平均股价往上走，助推它，连跌停都基本见不到，所以"A 杀"不起来；</li>
+<li>它的分时与平均股价是共振的；</li>
+<li>但 3 月的指数上涨不如 2 月极强那么顺畅，所以艾艾精工上涨免不了一些分歧（克来机电分歧基本没有、纯顶一字上去，因为队友太牛）；</li>
+<li>艾艾精工这一次也确实是"命好"：3 月大部分时间是先暴跌再反弹，而这一次因为前面极弱跌得太多（跌到年会主席都换掉了），空间出来了，先往上砸、后面才跌——3 月的弹性加前期连涨帮了它。</li>
+</ul>
+<p>课程引用"盛世古董字画，乱世黄金粮食"：盛世时一张字画都能卖一个亿——这就是大家吃饱饭的情绪溢价，也就是大环境溢价。垃圾龙就是古董字画，需要大环境支撑：大家吃饱饭有余钱，你一手我一手，愿意接你、愿意推你；大环境差、大家饿肚子没有余钱，失去大众呵护、没有平均股价往上走，A 杀是没人接的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_30.avif" alt="艾艾精工与"盛世古董字画"比喻" loading="lazy">
+  <p class="video-caption">📷 艾艾精工与"盛世古董字画"比喻<br><a href="video_source.mp4#t=930" target="_blank" rel="noopener">回到原视频 (00:15:30)</a></p>
+</div>
+
+<h3 id="42-4">4.2 联明股份（4 月）：负反馈与猪队友</h3>
+<p>联明股份的走势比较诡异：</p>
+<ul>
+<li>4 月 2 日，平均股价已经回调、普路通和华生科技等都秒跌停，联明还被"神秘力量"顶了一字板；</li>
+<li>4 月 3 日平均股价继续回调、高位连板股集体一字跌停，它竟然爆量封住了。</li>
+</ul>
+<p>4 月的平均股价没弹性还坑——<strong>负反馈 = 猪队友 = 害群之马的拖累</strong>：没有平均股价、情绪、氛围、大环境的支撑，还有普路通、华生科技、华体科技这些一直一字跌停的猪队友。课件打比方：大家本来想吃饭，看到两个"死人"，谁敢动筷子？</p>
+<p>三者对比：克来机电春节回来有 2 月极强助攻（平均股价一天涨 3–5%）；艾艾精工有 3 月大波动月的连续上涨助攻；联明 4 月回来平均股价直接就崩了 -3%。它本是一条垃圾股、不是有逻辑的龙头，没了情绪和大环境支持，立马跌回原形——回来直接连续一字跌停，连杀四天杀回原点。大家都在跌、都在饿肚子，真没有"一手"去接它了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="联明股份：负反馈与猪队友拖累" loading="lazy">
+  <p class="video-caption">📷 联明股份：负反馈与猪队友拖累<br><a href="video_source.mp4#t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<h3 id="43">4.3 莱绅通灵：黄金概念的垃圾股</h3>
+<p>莱绅通灵也一样：黄金板块涨得好时，大家有情绪溢价愿意给你抬一抬、炒得高一点；黄金股一旦走弱，立马就 A 杀。这种垃圾股就是大环境溢价的炒作而已，大环境一差立马 A 回原形——<strong>这种断板千万别接</strong>。它也不是那种主线板块、有行业逻辑的股票。</p>
+<h3 id="44">4.4 对比：主线板块自身有逻辑的股票</h3>
+<p>与之对照，宗申动力这种低空经济的、万丰奥威这种"正儿八经有逻辑"的股票，即使 A 杀，也不会像垃圾股那样杀得特别厉害、买错了就连环一字跌停。深城交这类属于主线板块自身就有逻辑的股票，回撤方式与纯垃圾股明显不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="深城交：自身具有逻辑的股票" loading="lazy">
+  <p class="video-caption">📷 深城交：自身具有逻辑的股票<br><a href="video_source.mp4#t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<h2 id="5-3">5 大环境好时的一字跌停翘板（3 月案例）</h2>
+<h3 id="51">5.1 卓朗科技</h3>
+<p>大环境的溢价也能用于一字跌停翘板。例子是 3 月的卓朗科技：3 月 14 日晚被证监会立案调查，第二个一字跌停日翘板大赚（3 月 18 日竞价开板）：</p>
+<ul>
+<li>3 月市场比较宽松、没有业绩雷，平均股价还在上行；</li>
+<li>它就算是立案调查的垃圾，也比亏了几十个亿的同类强——平均股价里大部分本来就是垃圾股；</li>
+<li>大环境好可以支撑这种垃圾翘板：从 -10% 撬回到 -3% 附近，次日不 A 杀，卖出约能赚 10%；</li>
+<li>吃饱饭的时候一人一手就把它抬起来了；但同样的事放到 4 月，可能三个跌停都止不住。</li>
+</ul>
+<p>课件还展示了筛选数据：3 月 1 日至 3 月 20 日，全 A 共 5 只一字跌停——标准股份（600302）、神驰机电（603109）、天永智能（603895）、卓朗科技（600225）、青海春天（600381）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_00.avif" alt="卓朗科技与3月一字跌停筛选结果" loading="lazy">
+  <p class="video-caption">📷 卓朗科技与3月一字跌停筛选结果<br><a href="video_source.mp4#t=1200" target="_blank" rel="noopener">回到原视频 (00:20:00)</a></p>
+</div>
+
+<h3 id="52">5.2 青海春天与蓝科高新</h3>
+<p>青海春天（600381）：3·15 晚会专门提到它——58,888 元一瓶的酒、吹嘘中药疗效。它也是一字跌停，但 3 月 19 日竞价开板：</p>
+<ul>
+<li>翘板不亏：-7% 到 +4%，第二天 -5% 开，赚约 6 个点；</li>
+<li>这种消息型的股票位置低、跌得多，还好抬一点——因为 3 月平均股价还在上行、大部分个股每天还在涨，出现这种有利空但跌得特别多的个股，就会有人一手一手去抬。</li>
+</ul>
+<p>另一类是<strong>连板晋级失败导致的一字跌停"核按钮"</strong>，位置高的不看：例如 2 月 19 日至 29 日唯一一字跌停的蓝科高新——8 个涨停后一字跌停，位置太高没价值，没人愿意抬。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_30.avif" alt="青海春天与蓝科高新对比" loading="lazy">
+  <p class="video-caption">📷 青海春天与蓝科高新对比<br><a href="video_source.mp4#t=1230" target="_blank" rel="noopener">回到原视频 (00:20:30)</a></p>
+</div>
+
+<h3 id="53-3-5">5.3 3 月 5 日的三只：开板时间决定强弱</h3>
+<p>课件用 3 月 5 日三只一字跌停开板的例子说明强弱差异：</p>
+<ul>
+<li><strong>标准股份</strong>（三进四断板，3 月 1 日、4 日一字跌停）：3 月 5 日<strong>竞价就开板</strong>，从 -3.4% 拉到 +10%（相当于直接收了一个涨停）；次日哪怕低开 -5%，一早卖也挣 8 个点，拿久一点赚更多。</li>
+<li><strong>天永智能</strong>（四进五断板，高位大阴线后核按钮连续一字跌停）：3 月 5 日 <strong>10:46</strong> 才开板，靠大盘反弹的力度，从 -10% 拉到 +5%；次日哪怕按最低点低开 -7% 卖，也还能赚 8 个点。</li>
+<li><strong>神驰机电</strong>：当时想做克来机电的补涨，但没 PK 过达意隆，被 A 杀了；<strong>11:02</strong> 才开板、开得最晚，压单还比较大（补涨股一般没人抄底），尾盘又回封跌停；但第二天仍给了一个冲红的机会。</li>
+</ul>
+<p>开板越早越强。这类案例的核心是：大盘当时处于大的反弹之中、大环境太好，尾盘有资金给它们抬——都是套利平均股价大环境的溢价。但<strong>连板晋级失败、位置太高（八个板）又没题材的就不要去接了</strong>，即使在 2 月也接不动；到了 4 月，更是坚决不能瞎做连板翘板，亏得太多——连板一断板，立马就死，敢翘还是跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_37.avif" alt="3月5日三只一字跌停开板对比" loading="lazy">
+  <p class="video-caption">📷 3月5日三只一字跌停开板对比<br><a href="video_source.mp4#t=1357" target="_blank" rel="noopener">回到原视频 (00:22:37)</a></p>
+</div>
+
+<h2 id="6-4-18">6 4 月大环境差：18 只一字跌停与"破碗"</h2>
+<p>到了 4 月（大环境变差）：4 月 1 日至 4 月 12 日，出现一字跌停的有 18 只（课件筛选结果可见联明股份、永悦科技、普路通、华生科技、安奈儿、正平股份、景峰医药等），基本全是<strong>高位连板的核按钮</strong>，全部 A 杀到新低——华生科技、亚振家居、世嘉科技等都是杀破新低。</p>
+<p>原因：大环境太差，平均股价本身就在下跌，大家没有余钱、没有那一手一手的承接去接你；而且猪队友满屏、地板满屏，敲哪个都不好敲。</p>
+<p>课程用"富人/穷人"作比喻总结：</p>
+<ul>
+<li><strong>大环境好</strong>：都是富人、有余粮，市场有承接——打板炒个破碗也能起来；翘板就是扶贫，一人一手，而且一字跌停的票基本没有；</li>
+<li><strong>大环境差</strong>：市场都是穷人、没有余粮没有承接——破碗没人接；自己都没钱，需要扶贫的又那么多，没法扶贫。</li>
+</ul>
+<p>高位连板下来的 18 只一字跌停不叫扶贫——那是"接破碗"。破碗在行情、情绪好的时候有溢价，大环境稍微一不好就一文不值、往下跌。拉了五、六、七、八个板的垃圾股即使一字跌停也不要去接——破碗是一文不值的。课件同时提示：国九条出来之后，那种大批量捡漏翘板的机会以后不会再有。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_30.avif" alt="4月1日-12日18只一字跌停筛选" loading="lazy">
+  <p class="video-caption">📷 4月1日-12日18只一字跌停筛选<br><a href="video_source.mp4#t=1470" target="_blank" rel="noopener">回到原视频 (00:24:30)</a></p>
+</div>
+
+<h2 id="7">7 套利手法同样吃大环境</h2>
+<h3 id="71">7.1 可转债隔夜：看正股，更看队友</h3>
+<p>再举套利手法的例子——可转债：吃正股第二天开强一字板的隔夜，关键看正股。把数据都回测一遍会发现：</p>
+<ul>
+<li><strong>2、3 月</strong>明显更容易成功，而且隔错了亏得也少，周五还容易发酵（周末消息发酵、周一高开）；</li>
+<li><strong>1 月、4 月</strong>的数据则惨不忍睹——同样是"首日强"的技术形态，大环境差时第二天就是开不出强一字板。</li>
+</ul>
+<p>问题就出在大环境：第二天同板块的队友竞价低开太多，拖累龙一封单撤单。2、3 月环境好，队友弹性好、开得好，不拖累；1、4 月队友差、弹性小，前一天还涨、第二天集体大幅低开。</p>
+<p>正反两个例子：</p>
+<ul>
+<li><strong>福蓉转债</strong>（正股做 AI 手机）：周四板封得挺硬，周五转债还涨十几个点，周末一发酵，周一高开接近 20 个点。</li>
+<li><strong>利民股份</strong>（固态电池，4 月 10 日早上秒板、板块有助攻，但封得不算好）：利民转债前一天拉到 9 个点，但下一天竞价只开 -2% 多——竞价没走就麻烦，可能要挨到 -4、-5 个点。原因正是队友：4 月 9 日金龙鱼涨得还可以，下一天竞价就低开了接近 3 个点；固态电池板块里大家都低开，天上就飘着一个利民，肯定没人去封——它前一天尾盘能拉是日内助攻强，第二天低开也是因为助攻它的人都低开了。</li>
+</ul>
+<p>所以这种套利很吃大环境；大环境不好的月份尾盘卖掉日结就行，省得第二天被猪队友拖累。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_05.avif" alt="可转债隔夜与月份回测课件" loading="lazy">
+  <p class="video-caption">📷 可转债隔夜与月份回测课件<br><a href="video_source.mp4#t=1625" target="_blank" rel="noopener">回到原视频 (00:27:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_23.avif" alt="固态电池板块队友集体低开" loading="lazy">
+  <p class="video-caption">📷 固态电池板块队友集体低开<br><a href="video_source.mp4#t=1763" target="_blank" rel="noopener">回到原视频 (00:29:23)</a></p>
+</div>
+
+<h3 id="72">7.2 一字板跟风套利与红盘率</h3>
+<p>做完日内跟风套利、一字板的套利也很吃大环境：需要日内龙一封得硬、没有分歧，而且明天还能开大单一字，才挣得多一点。课件给出的月份规律：</p>
+<ul>
+<li><strong>2、5、11 月</strong>这种月份做套利容易，因为一字板顶得更硬；</li>
+<li><strong>红盘率低的月份</strong>做主线核心股——大环境不行，跟风股涨不动。</li>
+</ul>
+<p>红盘率直接和平均股价对应：例如 9 月做套利基本肯定挂掉，因为 9 月平均股价都是跌的，注定了基本没有红盘率的结果；反过来，红盘率高的月份可以做套利——一字板顶得硬你买不到（像 Sora 概念的龙头顶了七八个一字板、顶两周，你根本不可能买到），只能做套利的弹性，买 20 厘米的套利股。</p>
+<h3 id="73-880522">7.3 低空经济（880522）：同一段行情的两副面孔</h3>
+<p>主线 20 厘米跟风套利以 2024 年最火的概念——低空经济（板块指数 880522）为例：</p>
+<ul>
+<li>4 月 2 日到 4 月 16 日做低空经济跟风套利的话，跌得非常惨，亏三四十个点都正常——尤其是 4 月 15 日、16 日（国九条刚出来的那两天），基本都是跌崩；千万别在这一段做低空经济，不然会怀疑人生。</li>
+<li>但 4 月 17 日（周三）证监会澄清之后，当天确实是"送钱"：低空经济开了好几个一字板，板块指数涨了接近 10 个点，20 厘米涨得最好。</li>
+</ul>
+<p>板块指数叠加上平均股价看，两者基本是同一个颜色——大环境给底色，板块给弹性，主线的弹性更大一点。</p>
+<p>4 月 17 日当天能判断大环境好的话，可以采用不同手法，无所谓用哪种：可以做主线 20 厘米套利；也可以翘板，像华丰股份当天翘板也没有问题，能挣十几个点；或者做可转债，福蓉转债也是十几个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_30.avif" alt="低空经济板块指数880522走势" loading="lazy">
+  <p class="video-caption">📷 低空经济板块指数880522走势<br><a href="video_source.mp4#t=1890" target="_blank" rel="noopener">回到原视频 (00:31:30)</a></p>
+</div>
+
+<h2 id="8">8 无视指数的手法与结语</h2>
+<h3 id="81">8.1 不是所有手法都看指数</h3>
+<p>课程总结：大环境虽然重要，但炒股的手法很多——你的手法如果<strong>吃大环境</strong>，就不要在大环境不好的时候用；有的手法<strong>可以无视指数</strong>，指数不好也一样能做。</p>
+<p>汉马这种手法就完全不用看指数、无视大环境；而且汽车类 ST 的基本面最起码比别的 ST 强。即使不是新的 ST，汉马汽车这类整车 ST 也算不错的。</p>
+<h3 id="82-st-st">8.2 ST 金一：大市值 ST 也可以无视指数</h3>
+<p>4 月 2 日还有一个金一（*ST 金一，002721）：</p>
+<ul>
+<li>市值约一百亿，正儿八经卖黄金的大盘股，只是被戴帽而已，而且还是中证 1000 的指数成分股；</li>
+<li>这种大 ST 也可以无视指数——一字跌停能够打开，基本上就止跌了，容易判断，不像小 ST 能连吃十个一字跌停；</li>
+<li>本身市值大、又是指数成分股，翘错了也亏不了多少钱（约两个点），翘对了赚得不少，风险很小。</li>
+</ul>
+<p>课件画面显示，4 月 2 日 *ST 金一从 2.82 元附近 V 型回升至 3 元上方，正是这种"跌停打开基本止跌"的形态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_23.avif" alt="ST金一：大市值黄金股一字跌停撬开" loading="lazy">
+  <p class="video-caption">📷 ST金一：大市值黄金股一字跌停撬开<br><a href="video_source.mp4#t=2003" target="_blank" rel="noopener">回到原视频 (00:33:23)</a></p>
+</div>
+
+<h3 id="83">8.3 黄金涨价周期股</h3>
+<p>黄金涨价这类周期股，完全看它所卖产品的价格：指数跌它的，黄金涨价利润就大，就跟指数没有关系。</p>
+<h3 id="84">8.4 结语</h3>
+<p>本节就是聊大环境对各种手法的影响，也是回答一个人的问题——为什么春节之前隔夜是赚的、清明节之前隔夜就不行：要看大环境，不同的月份，每个月的大环境不一样。</p>
+<hr />
+<p><em>本电子书为课程视频的忠实图文整理，内容均为课程讲师观点的客观转述，不构成任何投资建议。所涉个股与案例仅为课程教学素材，市场有风险，入市需谨慎。</em></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

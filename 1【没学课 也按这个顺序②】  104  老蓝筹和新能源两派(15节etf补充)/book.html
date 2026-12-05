@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老蓝筹和新能源两派：A 股结构变迁与 ETF 品种全景</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="a-etf">老蓝筹和新能源两派：A 股结构变迁与 ETF 品种全景</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：104.老蓝筹和新能源两派（15节ETF补充）</li>
+<li><strong>视频时长</strong>：00:36:39</li>
+<li><strong>核心内容</strong>：行业 ETF 三大品种与重仓股清单、新能源对 A 股各板块的"大一统"、宽基指数的老蓝筹／新能源两派划分、2017—2022 年主控资金变迁与两派投资思路</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-etf">行业 ETF：三大品种与重仓股</a></li>
+<li><a href="#2">新能源的"大一统"</a></li>
+<li><a href="#3">宽基指数的两派结构</a></li>
+<li><a href="#4-2017">2017：老蓝筹主控的慢牛</a></li>
+<li><a href="#5-2021">2021：新能源接过接力棒</a></li>
+<li><a href="#6-2022">2022：新能源主控下的上证</a></li>
+<li><a href="#7">两派走势对比与风格切换</a></li>
+<li><a href="#8">从三派到两派</a></li>
+<li><a href="#9">锂矿下跌拖累大盘</a></li>
+<li><a href="#10">投资两派怎么选</a></li>
+<li><a href="#11-1000">中证1000 与一次真实的切换</a></li>
+<li><a href="#12-etf_1">小盘概念股影响不了 ETF</a></li>
+<li><a href="#13-a">总结：A 股只剩两派，外加港股</a></li>
+</ol>
+<h2 id="1-etf">1 行业 ETF：三大品种与重仓股</h2>
+<h3 id="11">1.1 过去三年最主要的三条赛道</h3>
+<p>课程开头回应学员提问：行业 ETF 的品种，主要就是消费（含医疗医药）、半导体、新能源这几个方向，它们对应的是过去三年 A 股最主要的三条赛道。买行业 ETF 之前，必须把它对应的成分股和市值背下来，做到心里有数。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="课件：三条赛道的行业 ETF 品种清单" loading="lazy">
+  <p class="video-caption">📷 课件：三条赛道的行业 ETF 品种清单<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12-etf">1.2 消费 ETF：买的就是茅台、美的、格力</h3>
+<p>消费 ETF 的主要成分股是贵州茅台、美的、格力、海天味业、金龙鱼等，整体偏白酒。白酒甚至有单独的酒 ETF，重仓茅台、五粮液、泸州老窖、山西汾酒。买消费 ETF，本质上买的就是这些大盘消费股。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="课件：消费、医疗医药 ETF 的重仓股与市值清单" loading="lazy">
+  <p class="video-caption">📷 课件：消费、医疗医药 ETF 的重仓股与市值清单<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<h3 id="13-etf-cro">1.3 医疗＝医药 ETF：本质是 CRO"大药"</h3>
+<p>医疗 ETF 和医药 ETF 不用区分。课程强调，2017 年以后医疗、医药板块的机构持仓都集中在 CRO 板块，所以医疗 ETF、医药 ETF 实际上就是 CRO 板块——药明康德、凯莱英、泰格医药、恒瑞医药、爱尔眼科、康龙化成、迈瑞医疗这些股票，其中药明康德市值约 2500 亿、恒瑞医药约 2500 亿、爱尔眼科约 2000 亿、泰格医药约 1000 亿、凯莱英约 500 亿。买医药 ETF，基本等于买药明康德为代表的"大药"。这也是 ETF 里增速最快的品种。</p>
+<h3 id="14">1.4 大药最近的反弹</h3>
+<p>以泰格医药为例，股价从 208 元附近的高位回落到 100 元出头后，最近也开始上涨；凯莱英、药明康德同样在反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="泰格医药日 K 线：从高点回落后近期开始反弹" loading="lazy">
+  <p class="video-caption">📷 泰格医药日 K 线：从高点回落后近期开始反弹<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<p>医药 ETF（512010）从 0.887 元一路跌到 0.41 元附近，2022 年四季度起连续上涨，位置上基本又快摸到近期新高。课程以此说明：大药板块的走势，直接决定医药 ETF 的走势。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="医药 ETF（512010）日 K 线：低位连续反弹" loading="lazy">
+  <p class="video-caption">📷 医药 ETF（512010）日 K 线：低位连续反弹<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="15-etf">1.5 半导体 ETF：清单要背，行情要认</h3>
+<p>半导体 ETF 的主要成分股是北方华创、兆易创新、圣邦股份、紫光国微、韦尔股份，市值多在 600 亿到 1000 亿量级（北方华创约 1000 亿、兆易创新约 700 亿、圣邦股份约 600 亿、紫光国微约 1000 亿、韦尔股份约 1000 亿）。但半导体当时并不景气：韦尔股份从 200 多元跌到五六十元，芯片板块整体跌得很惨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件：半导体 ETF 重仓股清单（北方华创、兆易创新、圣邦股份、紫光国微、韦尔股份）" loading="lazy">
+  <p class="video-caption">📷 课件：半导体 ETF 重仓股清单（北方华创、兆易创新、圣邦股份、紫光国微、韦尔股份）<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="16-etf">1.6 新能源 ETF：宁德、比亚迪与锂链</h3>
+<p>新能源 ETF 要着重背下重仓股：宁德时代市值约 1 万亿、比亚迪约 8000 亿。锂矿四巨头每个都在 1000 亿以上——天齐锂业约 1500 亿、赣锋锂业约 1500 亿、亿纬锂能约 2000 亿、天赐材料约 1000 亿；做隔膜的恩捷股份约 1500 亿，还有汇川技术这类二线品种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="课件：新能源 ETF 重仓股与市值（宁德时代、比亚迪、锂矿四巨头）" loading="lazy">
+  <p class="video-caption">📷 课件：新能源 ETF 重仓股与市值（宁德时代、比亚迪、锂矿四巨头）<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<h3 id="17-etf">1.7 光伏 ETF：六只重仓股</h3>
+<p>光伏 ETF 的重仓股是"光伏六股"：隆基绿能约 4000 亿、通威股份约 2000 亿、阳光电源约 1500 亿、晶澳科技约 1500 亿、天合光能约 1500 亿、TCL 中环约 1500 亿。所以你看，新能源其实是一个非常大的板块。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="课件：光伏六股与新能源 2.2 万亿市值注释" loading="lazy">
+  <p class="video-caption">📷 课件：光伏六股与新能源 2.2 万亿市值注释<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h3 id="18-22">1.8 2.2 万亿：新能源的市值之王</h3>
+<p>课程做了一个对比：仅宁德时代（1 万亿）＋比亚迪（8000 亿）＋隆基绿能（4000 亿）三只股票，合计就有 2.2 万亿市值，超过了整个半导体板块、也超过医疗医药板块。新能源因此成为 A 股对指数影响最大的力量。</p>
+<h2 id="2">2 新能源的"大一统"</h2>
+<h3 id="21">2.1 收编：从汽车配件到化学制品</h3>
+<p>新能源车板块出来以后，把原来走势各异的众多板块逐一"收编"：汽车配件、有色（矿）、锂矿、机械、自动化、电力设备（光伏）、化学制品（六氟磷酸锂等）、设备、电力，甚至芯片，都为新能源服务，统统归入"新能源大军"，走势被统一成新能源的走势。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="课件：新能源"收编"各板块的说明与指数构成" loading="lazy">
+  <p class="video-caption">📷 课件：新能源"收编"各板块的说明与指数构成<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="22-a">2.2 A 股牛熊深受新能源影响</h3>
+<p>课程归纳：买医疗医药 ETF 就是买药明康德们，买消费 ETF 就是买白酒和美的、格力；而除了消费、医疗医药以外，其余大部分板块都已归入新能源体系。A 股现在的牛熊，深受新能源影响，起码一半的股票已经属于新能源阵营。</p>
+<h3 id="23">2.3 三大渣男：半导体、证券、军工</h3>
+<p>半导体 ETF、证券 ETF、军工 ETF 被并称为"三大渣男"，主因是业绩没有增速、一直不涨。</p>
+<p>以证券 ETF 为例：除了 2020 年 7 月初那波连续涨停的脉冲行情（三天左右把净值从 1.1 元附近拉到 1.385 元），之后再无表现，价格一路回落到 0.86 元附近，基本回到行情启动前的平台。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_10.avif" alt="证券 ETF 日 K 线：2020 年 7 月脉冲之后再无表现" loading="lazy">
+  <p class="video-caption">📷 证券 ETF 日 K 线：2020 年 7 月脉冲之后再无表现<br><a href="video_source.mp4#t=610" target="_blank" rel="noopener">回到原视频 (00:10:10)</a></p>
+</div>
+
+<p>军工 ETF 同理：除了 2022 年 4 月份那波"极强"的急涨行情外，几乎没有像样的行情，整体围绕 1 元上下徘徊。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="军工 ETF（512660）日 K 线：除 4 月极强行情外一路阴跌" loading="lazy">
+  <p class="video-caption">📷 军工 ETF（512660）日 K 线：除 4 月极强行情外一路阴跌<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<h3 id="24">2.4 四条赛道，必须一清二楚</h3>
+<p>课程收束：消费、医疗医药、半导体、新能源——这四条赛道对应四个 ETF 板块，它们近两年的走势必须做到一清二楚，这是看盘的基本功。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="课件：四条赛道与宽基指数构成的对照" loading="lazy">
+  <p class="video-caption">📷 课件：四条赛道与宽基指数构成的对照<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h2 id="3">3 宽基指数的两派结构</h2>
+<h3 id="31-50">3.1 上证50＝银行＋消费＋医疗医药</h3>
+<p>上证50 最有特点：它等于银行、证券加消费、医疗医药，是一篮子老蓝筹。</p>
+<h3 id="32-30050">3.2 沪深300＝上证50＋新能源</h3>
+<p>沪深300 等于上证50 再加上新能源。新能源崛起以后，在沪深300 里占了半壁江山。</p>
+<h3 id="33-50-5001000-2000">3.3 创业板、科创50 与中证 500／1000、国证 2000</h3>
+<p>创业板指、科创50、中证500、中证1000、国证 2000 这些指数其实都一样：约等于新能源＋医疗＋半导体。创业板指由 100 只股票构成，第一大权重就是宁德时代，所以投创业板基本相当于投新能源。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="课件：宽基指数成分构成公式（上证50、沪深300、创业板等）" loading="lazy">
+  <p class="video-caption">📷 课件：宽基指数成分构成公式（上证50、沪深300、创业板等）<br><a href="video_source.mp4#t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<h3 id="34">3.4 投宽基，约等于投新能源</h3>
+<p>由此得出一个重要结论：投宽基指数，约等于投了新能源。这是本节课理解一切宽基指数的钥匙。</p>
+<h2 id="4-2017">4 2017：老蓝筹主控的慢牛</h2>
+<h3 id="41">4.1 "跟着银行走、跟着茅台走"的年代</h3>
+<p>很多人问：为什么现在的新能源不行了？课程往回追溯：原来大家说 A 股就是"跟着银行走、跟着茅台走"，没错——因为 2017 年就是蓝筹的天下，主控资金拉的是蓝筹，那时候 A 股完全由蓝筹做主。什么时间变成新能源主导的？分水岭在 2021 年。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="课件：2017 年蓝筹主控与 2021 年新能源主导的分界说明" loading="lazy">
+  <p class="video-caption">📷 课件：2017 年蓝筹主控与 2021 年新能源主导的分界说明<br><a href="video_source.mp4#t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<h3 id="42">4.2 两年慢牛怎么走出来的</h3>
+<p>看上证指数 2017 年起的走势，A 股走出了一轮真正的慢牛，而且一走就是两年——就是因为蓝筹是主涨力量：美的、格力、三一重工这类票一直涨，茅台也一直涨，日 K 线以小阴小阳缓慢爬升。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="上证指数日 K 线（2017—2022）：2017 年起的两年慢牛" loading="lazy">
+  <p class="video-caption">📷 上证指数日 K 线（2017—2022）：2017 年起的两年慢牛<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h2 id="5-2021">5 2021：新能源接过接力棒</h2>
+<h3 id="51-2600-3700">5.1 开年：茅台 2600，指数 3700</h3>
+<p>2021 年发生了翻天覆地的变化。开年的时候，茅台突破 2600 元，上证指数冲上 3700 点（本轮高点 3731.69）。随后新能源从 4 月份开始启动，到 6 月底，大量十倍股已经走出来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_00.avif" alt="上证指数日 K 线：2021 年初见顶 3731.69 点" loading="lazy">
+  <p class="video-caption">📷 上证指数日 K 线：2021 年初见顶 3731.69 点<br><a href="video_source.mp4#t=960" target="_blank" rel="noopener">回到原视频 (00:16:00)</a></p>
+</div>
+
+<h3 id="52">5.2 新能源的十倍股</h3>
+<p>课程举了几个例子：石大胜华从 20 元涨到 300 多元；合盛硅业从十几元涨到 200 多元；宁德时代从两三百元一路涨到 700 元附近（高点 691.36），总市值膨胀到万亿量级。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_30.avif" alt="宁德时代月 K 线：从两三百元涨到 691.36 元" loading="lazy">
+  <p class="video-caption">📷 宁德时代月 K 线：从两三百元涨到 691.36 元<br><a href="video_source.mp4#t=1050" target="_blank" rel="noopener">回到原视频 (00:17:30)</a></p>
+</div>
+
+<h3 id="53">5.3 老蓝筹的腰斩：五粮液与中国平安</h3>
+<p>新能源的 2021 年几乎是单边上行、没有像样的回调；老蓝筹则完全相反。五粮液从 2021 年初 350 元上方的高位一路回落，到 9 月已接近腰斩；中国平安 2020 年 12 月还在 80 元上方，到 2021 年 9 月只剩 40 多元。2021 年，是蓝筹腰斩的一年、新能源十倍的一年。</p>
+<h3 id="54">5.4 功力对比：新能源市值超过蓝筹</h3>
+<p>课程用"功力"打比方：新能源股原来只有十成功力，一年之间涨到一百成；蓝筹原有两百成功力，却跌回一百成。到这一年年底，新能源的市值影响已经超过了蓝筹——课件里截的图显示：中国平安跌回几千亿市值的同时，新能源股纷纷涨到几千亿。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_00.avif" alt="课件：平安与新能源个股市值对比、"新能源>蓝筹"的注解" loading="lazy">
+  <p class="video-caption">📷 课件：平安与新能源个股市值对比、"新能源>蓝筹"的注解<br><a href="video_source.mp4#t=1140" target="_blank" rel="noopener">回到原视频 (00:19:00)</a></p>
+</div>
+
+<h2 id="6-2022">6 2022：新能源主控下的上证</h2>
+<h3 id="61-2800">6.1 上证为什么破 2800</h3>
+<p>2022 年上证指数为什么会跌破 2800 点？课程解释：蓝筹在 2021 年已经腰斩过一次，本就虚弱；而新能源主控指数之后，2022 年新能源又暴雷——锂矿价格见顶回落，指数顶不住，于是破位下行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_00.avif" alt="课件：两段 K 线截图与"2022 年上证跌破 2800"的注解" loading="lazy">
+  <p class="video-caption">📷 课件：两段 K 线截图与"2022 年上证跌破 2800"的注解<br><a href="video_source.mp4#t=1200" target="_blank" rel="noopener">回到原视频 (00:20:00)</a></p>
+</div>
+
+<h3 id="62">6.2 消费医药在涨，上证为什么还在跌</h3>
+<p>那为什么最近医药涨得不错、上证还在跌？因为上证主要下跌的构成是新能源：新能源权重大，锂矿跌、新能源股票就跌；硅片跌出翔，光伏股全跌——是它们把上证带了下来。而老蓝筹在这一轮是往上顶着的：医药在涨，金融、银行、保险横盘。A 股上不去，主要就是新能源太颓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="课件：锂矿、硅片下跌拖累上证的说明" loading="lazy">
+  <p class="video-caption">📷 课件：锂矿、硅片下跌拖累上证的说明<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<h3 id="63">6.3 解读指数：先找主要成分</h3>
+<p>方法论层面的总结：看上证指数，必须先找到指数的主要成分。2017 年用流动性分析，那时蓝筹主控；2021 年新能源接过接力棒；2022 年新能源暴雷，所以指数上不去。主控资金换了，分析框架也要跟着换。</p>
+<h3 id="64">6.4 宽基两派归类</h3>
+<p>接下来把宽基指数归类：上证50＝银行＋证券＋消费＋医疗医药，是纯老蓝筹；沪深300＝上证50＋新能源。因为新能源"大一统"了所有相关板块，这些板块走势基本一致。按课程的估算，A 股整体市值的 55% 可能都要算新能源。所以看好老蓝筹就投上证50，看好新能源就投创业板那一批。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_00.avif" alt="课件：宽基指数分类总结（上证50、沪深300、创业板、科创50 等）" loading="lazy">
+  <p class="video-caption">📷 课件：宽基指数分类总结（上证50、沪深300、创业板、科创50 等）<br><a href="video_source.mp4#t=1320" target="_blank" rel="noopener">回到原视频 (00:22:00)</a></p>
+</div>
+
+<h2 id="7">7 两派走势对比与风格切换</h2>
+<h3 id="71-50">7.1 上证50 的强势与风格切换猜想</h3>
+<p>再把上证50 单独拿出来看：它自 2021 年初的高点回落，到 2022 年跌幅已相当深（接近腰斩），但最近走势非常强势、回调很小。很多人在赌风格切换——赌市场从新能源切回老蓝筹，所以已经有一些资金在布局上证50。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_00.avif" alt="上证50 日 K 线：低位反弹后走势强势" loading="lazy">
+  <p class="video-caption">📷 上证50 日 K 线：低位反弹后走势强势<br><a href="video_source.mp4#t=1380" target="_blank" rel="noopener">回到原视频 (00:23:00)</a></p>
+</div>
+
+<h3 id="72-50-300-etf">7.2 叠加对比：上证50 ＞ 沪深300 ＞ 创业板指 ＞ 新能车 ETF</h3>
+<p>把几条线叠加：最上面是上证50；沪深300 比上证50 颓一点，因为它带了一半新能源；创业板指主要代表新能源（创业板 100 只成分股里新能源占了几十个）；再把新能车 ETF 叠上来，绿色的那条是最惨的——因为它是最纯的新能源。还有光伏，跌下来的时候比新能车还惨。两派强弱的排序一目了然。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_00.avif" alt="上证50、沪深300、创业板指、新能车 ETF 叠加对比" loading="lazy">
+  <p class="video-caption">📷 上证50、沪深300、创业板指、新能车 ETF 叠加对比<br><a href="video_source.mp4#t=1500" target="_blank" rel="noopener">回到原视频 (00:25:00)</a></p>
+</div>
+
+<h3 id="73">7.3 杠杆重仓天齐锂业的爆仓案例</h3>
+<p>最近新能源为什么这么拉胯？跟锂价下跌有很大关系。课程举了雪球知名用户"省大"爆仓的例子：他约 110 元的成本重仓天齐锂业，还加了一倍杠杆；后来有一波极强反弹，几天就解套了，但他没走；随后股价从 110 元跌到 80 元，在杠杆之下直接爆仓清仓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_00.avif" alt="天齐锂业日 K 线：从 110 元跌到 80 元，杠杆客爆仓" loading="lazy">
+  <p class="video-caption">📷 天齐锂业日 K 线：从 110 元跌到 80 元，杠杆客爆仓<br><a href="video_source.mp4#t=1560" target="_blank" rel="noopener">回到原视频 (00:26:00)</a></p>
+</div>
+
+<h2 id="8">8 从三派到两派</h2>
+<h3 id="81">8.1 半导体归入新能源派</h3>
+<p>课程之前讲的是三派：老蓝筹、半导体、新能源。现在把半导体也归入新能源派——因为半导体里有三成左右跟新能源相关：汽车电动化之后，比亚迪一年采购的汽车芯片就是百亿级，新能源实际上统一了芯片板块。</p>
+<h3 id="82-vs">8.2 现在按两波分：老蓝筹 vs 新能源</h3>
+<p>于是现在 A 股就按两波来分：一波是老蓝筹派，就是大消费、医疗医药的 ETF；另一波是新能源派。课件把这条主线标了出来。就算你觉得这样分不妥，也无伤大雅——关键是抓住"A 股现在按两波走"这个框架。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_00.avif" alt="课件：黄色高亮"现在 2 波：老蓝筹、新能源"" loading="lazy">
+  <p class="video-caption">📷 课件：黄色高亮"现在 2 波：老蓝筹、新能源"<br><a href="video_source.mp4#t=1680" target="_blank" rel="noopener">回到原视频 (00:28:00)</a></p>
+</div>
+
+<h2 id="9">9 锂矿下跌拖累大盘</h2>
+<h3 id="91">9.1 没有利空，大盘为什么跌</h3>
+<p>看上证指数最近的下跌：在没有明显利空的两天里，大盘还是暴跌。原因不玄妙——这波下跌就是锂矿和硅片每天都在跌造成的。锂价从 59 万元/吨跌到 52 万元/吨，一天跌 5000 块钱，买了锂矿的人什么感受可想而知，大盘就这样被带了下来。而同期上证50 跌得还好，沪深300 那 300 只股甚至还在往上走。上证指数 55% 都算新能源，锅自然是新能源背。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_00.avif" alt="上证指数日 K 线（2022 年 10—12 月）：锂矿、硅片下跌把大盘带下来" loading="lazy">
+  <p class="video-caption">📷 上证指数日 K 线（2022 年 10—12 月）：锂矿、硅片下跌把大盘带下来<br><a href="video_source.mp4#t=1740" target="_blank" rel="noopener">回到原视频 (00:29:00)</a></p>
+</div>
+
+<h2 id="10">10 投资两派怎么选</h2>
+<h3 id="101">10.1 蓝筹派强硬、新能源派薄弱</h3>
+<p>总结当下的格局：现在是蓝筹派比较强硬、新能源派薄弱。主要下跌的锅是新能源的，扛住大盘的是老蓝筹。沪深300 的位置本来就不高，当前位置就是盘底，未来是往上要涨的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="沪深300 日 K 线：5930 点回落后在 3800 点一线盘底" loading="lazy">
+  <p class="video-caption">📷 沪深300 日 K 线：5930 点回落后在 3800 点一线盘底<br><a href="video_source.mp4#t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<h3 id="102-300">10.2 居中派沪深300 与"看好谁投谁"</h3>
+<p>投基金就是在两派里做选择：投沪深300，等于又押新能源又押老蓝筹，是居中派；看好大药就投大药，看好消费就投消费，看好新能源就投新能源。看好上证又不看好新能源的，就去买大药、大消费、金融这些方向。</p>
+<h2 id="11-1000">11 中证1000 与一次真实的切换</h2>
+<h3 id="111-1000">11.1 中证1000 也被新能源统一</h3>
+<p>再看中证1000：那 1000 只股里面，大部分也都被新能源统一了。中证1000 代表小票，而小票里也基本都是新能源、医药、半导体。投中证1000，同样跳不出这个结构。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_00.avif" alt="中证1000 日 K 线：8082 点高点回落" loading="lazy">
+  <p class="video-caption">📷 中证1000 日 K 线：8082 点高点回落<br><a href="video_source.mp4#t=1920" target="_blank" rel="noopener">回到原视频 (00:32:00)</a></p>
+</div>
+
+<h3 id="112">11.2 一个十几万账户的"切大药"</h3>
+<p>课程分享了一个给朋友的实操建议：账户十几万、想做短线，那想参与"拉大盘"的行情，至少要选老蓝筹方向。酒（白酒）有点高，先不要买，等回调再买；医药就是药明康德那一挂，建议切医药 ETF，在回撤中接，把成本做到 0.4 元附近——等哪天基金涨到 0.6 元上方，这笔仓位就有五成左右的利润空间。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_00.avif" alt="医药 ETF（512010）日 K 线：成本做到 0.4 元附近的思路" loading="lazy">
+  <p class="video-caption">📷 医药 ETF（512010）日 K 线：成本做到 0.4 元附近的思路<br><a href="video_source.mp4#t=1980" target="_blank" rel="noopener">回到原视频 (00:33:00)</a></p>
+</div>
+
+<h2 id="12-etf_1">12 小盘概念股影响不了 ETF</h2>
+<h3 id="121">12.1 消费复苏概念：西安饮食、全聚德</h3>
+<p>很多人问最近炒作的小票——西安饮食、全聚德、西安旅游这些。课件把它们归为"小消费股"，炒作的是消费复苏概念，属于小盘股的情绪行情。它们不是大消费，几十亿、百亿级的市值影响不了消费 ETF、白酒 ETF。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_00.avif" alt="课件：小消费股与小药股的概念炒作分类表" loading="lazy">
+  <p class="video-caption">📷 课件：小消费股与小药股的概念炒作分类表<br><a href="video_source.mp4#t=2040" target="_blank" rel="noopener">回到原视频 (00:34:00)</a></p>
+</div>
+
+<h3 id="122">12.2 新冠治疗概念：以岭药业们</h3>
+<p>医药同理：以岭药业、特一药业、精华制药这些小药股，炒作的是新冠治疗概念（止咳、退烧药）。就算它们涨一百个点，也影响不了医药 ETF。</p>
+<h3 id="123">12.3 小药股≠大药</h3>
+<p>原因在于体量：大药盘子很大、范围很广——治肿瘤的、做仪器的，都是百亿级以上、接近两千亿左右的市值，不会跟着以岭、特一这类几十亿市值的小药股起舞。买医药 ETF，涨跌跟着的始终是药明康德、凯莱英、博腾股份、迈瑞医疗这些大药。</p>
+<h2 id="13-a">13 总结：A 股只剩两派，外加港股</h2>
+<p>总而言之：不管买窄基还是买宽基，都跳不出这两派——老蓝筹派（大消费、医疗医药）和新能源派（新能源、半导体）。投资没有原来那么复杂了：原来 A 股一片乱，现在被新能源统一成了两波。上证50 对应老蓝筹，创业板、科创50 对应新能源，沪深300 两边都算。看好上证不看好新能源，就找大药、大消费、金融；此外还有港股的中概互联、恒生医疗等品种可以关注，或者干脆找个好一点的金融股投。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_00.avif" alt="课件：指数分解与两派划分的最终总结" loading="lazy">
+  <p class="video-caption">📷 课件：指数分解与两派划分的最终总结<br><a href="video_source.mp4#t=2160" target="_blank" rel="noopener">回到原视频 (00:36:00)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

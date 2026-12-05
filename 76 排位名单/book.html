@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>板块排位名单：把一个预期拆成看得懂的梯队</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">板块排位名单：把一个预期拆成看得懂的梯队</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：76 排位名单</li>
+<li><strong>视频时长</strong>：00:11:08</li>
+<li><strong>核心内容</strong>：为什么要给板块做「排位名单」——预期、灵魂/中军、涨停梯队、其余核心标的四层结构；涨停板「先看高度、再看封板时间」的排序规则；新板块与老板块的两种排法差异；2022 年 11 月 17 日医药板块（放开预期）的完整排位实例；错过医药行情的原因（9 月 26 日同花顺刷屏时市场处于试错期、冰点期）；「方向选择比努力更重要」与游资散户五五开；复盘工具的选择（自己排、湖南人、公众号、复盘软件）；卡位的定义与 2022 年 2 月基建行情中浙江建投卡掉汇通集团的完整案例。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面与行情软件截图逐处校正。主要校正如下——「遗领 / 一领 / 以领」→<strong>以岭</strong>（以岭药业）；「莲花清温」→<strong>连花清瘟</strong>；「特一」→<strong>特一药业</strong>；「华森」→<strong>华森制药</strong>；「众生」→<strong>众生药业</strong>；「神奇」→<strong>神奇制药</strong>；「黄山」→<strong>黄山胶囊</strong>；「金花」→<strong>金花股份</strong>；「长补掌 / 补掌」→<strong>补涨</strong>；「掌亭排位」→<strong>涨停排位</strong>；「副牌 / 副盘」→<strong>复盘</strong>；「手板」→<strong>首板</strong>；「和印标 / 合标 / 核标」→<strong>核心标的</strong>；「掌心板的鼓」→<strong>涨停板的股</strong>；「涛古巴」→<strong>淘股吧</strong>；「童话顺」→<strong>同花顺</strong>；「视错期」→<strong>试错期</strong>；「冰点气 / 低谷气 / 混沌气」→<strong>冰点期 / 低谷期 / 混沌期</strong>；「涨停满的高度不是压到 200」→<strong>涨停板的高度被压到 2 板</strong>；「5000 日股」→<strong>5000 只股</strong>；「油资」→<strong>游资</strong>；「浙江剑头 / 增扬箭头」→<strong>浙江建投</strong>；「汇东」→<strong>汇通集团</strong>；「刺星」→<strong>次新</strong>；「抄了它」→<strong>超了它</strong>；「下一千」→<strong>下一天</strong>；「400 局力」→<strong>4 板举例</strong>；「B 9.35 分就上百了」→<strong>9:35 分就上板了</strong>。连板天梯数据以画面中的「涨停聚焦 2022-11-17」截图为准。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">为什么要给板块做排位：反应速度就是全部</a></li>
+<li><a href="#2">排位名单的四层结构：预期、灵魂中军、涨停板、其余核标</a></li>
+<li><a href="#3">涨停板的排序规则：先看高度，再看封板时间</a></li>
+<li><a href="#4">其余核心标的与首板：别等涨停了才看见它</a></li>
+<li><a href="#5">实操里的简化：核心标的写在一起就够了</a></li>
+<li><a href="#6-2022-11-17">2022 年 11 月 17 日医药板块：一份完整的排位名单</a></li>
+<li><a href="#7">最重要的是预期刚出来的那一刻</a></li>
+<li><a href="#8">复盘工具：最好自己做，但也可以借力</a></li>
+<li><a href="#9">卡位：同板位个股之间的强弱易位</a></li>
+<li><a href="#10-2022-2">2022 年 2 月基建案例：浙江建投卡掉汇通集团</a></li>
+</ol>
+<h2 id="1">1 为什么要给板块做排位：反应速度就是全部</h2>
+<p>做短线的人常说「看懂一个板块」，但「看懂」到底指什么？这节课给了一个非常具体的答案：<strong>看懂一个板块，等于你手里有一份这个板块的排位名单。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_22.avif" alt="讲义首页：排位、灵魂/中军、涨停板、其余核标四层框架" loading="lazy">
+  <p class="video-caption">📷 讲义首页：排位、灵魂/中军、涨停板、其余核标四层框架<br><a href="video_source.mp4#t=22" target="_blank" rel="noopener">回到原视频 (00:00:22)</a></p>
+</div>
+
+<p>为什么非要排位不可？因为不排位，你面对的就是一堆散乱的代码。你既不知道这个板块里有什么股票，也不知道昨天它们的涨停强度如何、今天又变成了什么样；不知道今天是谁卡位了、谁变强了。而这些恰恰是第二天开盘时你要立刻做出反应的全部依据。</p>
+<p>所以这份名单的意义不在「记录」，而在<strong>反应速度</strong>。盘中的时间是以分钟计的，名单没提前备好，开盘后你就是在一片噪声里现找，等你找到，机会已经走完了。</p>
+<p><em>(参考时间: 00:00:29)</em> 课堂上以<strong>医药板块</strong>为例来演示这套排位怎么搭。选医药是因为它足够典型：一个板块的诞生总是先有一个<strong>预期</strong>，医药这一轮的预期就是「放开」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_38.avif" alt="医药板块的预期：放开" loading="lazy">
+  <p class="video-caption">📷 医药板块的预期：放开<br><a href="video_source.mp4#t=38" target="_blank" rel="noopener">回到原视频 (00:00:38)</a></p>
+</div>
+
+<p>有了预期，才有板块；有了板块，才需要排位。这就是这套方法论的入口——<strong>先定预期，再排板块。</strong></p>
+<h2 id="2">2 排位名单的四层结构：预期、灵魂中军、涨停板、其余核标</h2>
+<p>讲义上把这份名单拆成了四行，每一行都有它明确的用途。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_53.avif" alt="讲义上的四层框架：预期 / 灵魂·中军（逻辑正）/ 涨停板 / 其余核标" loading="lazy">
+  <p class="video-caption">📷 讲义上的四层框架：预期 / 灵魂·中军（逻辑正）/ 涨停板 / 其余核标<br><a href="video_source.mp4#t=53" target="_blank" rel="noopener">回到原视频 (00:00:53)</a></p>
+</div>
+
+<p><strong>第一层：预期。</strong> 这是板块存在的理由。医药这一轮的预期是「放开」——一旦政策面出现放开的信号，医药就从一个普通板块变成了有预期支撑的板块。预期决定了这一轮行情能走多远、值不值得做。</p>
+<p><strong>第二层：灵魂 / 中军，也就是逻辑最正的那些股票。</strong> 所谓「逻辑正」，指的是它的主营业务与这个预期直接对应，不需要绕弯子去解释。医药板块里，<strong>以岭药业</strong>是最正的——老股票里它最正，因为它的<strong>连花清瘟</strong>是这个预期下最直接的产品。名单上这一栏要写的就是这类股票。</p>
+<p><strong>第三层：涨停板。</strong> 这是名单的主体工作量。讲义上写得很清楚：<strong>先看高度，再看封板时间。</strong> 当天这个板块内所有的涨停板都要记下来，然后按规则排序。</p>
+<p><strong>第四层：其余核心标的。</strong> 也就是虽然今天没涨停、但你感兴趣的票。它可能明天就涨停，这种也要放进名单里。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_09.avif" alt="把涨停板按高度排下来：6板、5板、3板、2板" loading="lazy">
+  <p class="video-caption">📷 把涨停板按高度排下来：6板、5板、3板、2板<br><a href="video_source.mp4#t=69" target="_blank" rel="noopener">回到原视频 (00:01:09)</a></p>
+</div>
+
+<p>四层之间的关系不是并列的，而是有先后顺序的：<strong>预期 → 灵魂中军（逻辑最正）→ 涨停板（当下最强）→ 其余核标（潜在接力）</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[一个预期出现] --&gt; B[板块成立]
+  B --&gt; C[第一层：写下预期是什么]
+  C --&gt; D[第二层：灵魂/中军 —— 逻辑最正的个股]
+  D --&gt; E[第三层：涨停板 —— 当天全部涨停，先看高度再看封板时间]
+  E --&gt; F[第四层：其余核心标的 —— 未涨停但可能接力]
+  F --&gt; G[名单完成 → 第二天开盘可直接反应]
+</code></pre></div>
+
+<h2 id="3">3 涨停板的排序规则：先看高度，再看封板时间</h2>
+<p>排涨停板这件事，规则非常机械，但必须严格执行，因为盘中你没有时间重新想一遍。</p>
+<p><strong>第一步，按高度排。</strong> 连板数高的排在上面。6 板的排在最上面，5 板的次之，然后是 3 板、2 板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_14.avif" alt="按高度排：6板 → 5板 → 3板 → 2板" loading="lazy">
+  <p class="video-caption">📷 按高度排：6板 → 5板 → 3板 → 2板<br><a href="video_source.mp4#t=74" target="_blank" rel="noopener">回到原视频 (00:01:14)</a></p>
+</div>
+
+<p><strong>第二步，同高度看封板时间。</strong> 这是最关键的一层细节。假如两只都是 5 板，那么<strong>涨停时间早的那只排在前面</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_23.avif" alt="同样 5 板：10:20 封板的强于 13:50 封板的" loading="lazy">
+  <p class="video-caption">📷 同样 5 板：10:20 封板的强于 13:50 封板的<br><a href="video_source.mp4#t=83" target="_blank" rel="noopener">回到原视频 (00:01:23)</a></p>
+</div>
+
+<p>比如 10:20 就封板的那只，要比下午 13:50 才封板的那只强。道理和「日内龙」一样——<strong>谁先涨停谁最强</strong>。先涨停说明资金抢得更凶、共识更早形成；下午才勉强封板的，说明它是跟着别人走的。</p>
+<p><strong>第三步，把 3 板、2 板依次往下排。</strong> 全部排完，整个板块的<strong>梯队</strong>就出来了：谁是这一轮的最高标、谁在第二梯队、谁在第三梯队，一眼就能看清。</p>
+<p><em>(参考时间: 00:01:39)</em> 排完高度和封板时间之后，梯队内部还能再比一次：<strong>同样板数的情况下，看看是谁比较强。</strong> 这一步就是后面要讲的「卡位」判断的铺垫。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[当天板块内全部涨停板] --&gt; B[按连板高度分组: 6板/5板/3板/2板]
+  B --&gt; C{同高度怎么排?}
+  C --&gt; D[比封板时间: 越早越强]
+  D --&gt; E[10:20 封板 &gt; 13:50 封板]
+  E --&gt; F[梯队成型: 最高标 / 第二梯队 / 第三梯队]
+  F --&gt; G[同板数内部再比强弱 → 卡位判断]
+</code></pre></div>
+
+<h2 id="4">4 其余核心标的与首板：别等涨停了才看见它</h2>
+<p>涨停板排完之后，名单还没完。还有一类票必须加进来：<strong>它今天没有涨停，但明天可能会涨停。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_53.avif" alt="其余核心标的也要加进名单" loading="lazy">
+  <p class="video-caption">📷 其余核心标的也要加进名单<br><a href="video_source.mp4#t=113" target="_blank" rel="noopener">回到原视频 (00:01:53)</a></p>
+</div>
+
+<p>这类票的价值恰恰在于它还没涨停。如果等到它涨停你才看见，那和前面说的「反应慢」是一回事。所以名单的第四层要主动去把板块内<strong>其他的核心标的</strong>全部找出来，加上自选。</p>
+<p><em>(参考时间: 00:02:08)</em> 这里有一个特别容易忽略的场景：<strong>新板块</strong>。新板块往往是当天晚上新闻才出来，个股还没来得及涨停。这时候涨停板那一栏几乎是空的，甚至都不用看——你要做的是反过来：先把这批<strong>逻辑正的</strong>、最容易涨停的个股找出来，其余的核心标的也全部找出来，统统加自选。</p>
+<p>这样做的好处是：第二天开盘你是有备而来的，可以直接看情况做反应。</p>
+<p><strong>为什么新板块要这样排、老板块不用？</strong> 逻辑很清楚：</p>
+<ul>
+<li><strong>有涨停板的板块</strong>，说明它已经涨了很久了。这种板块里，个股的位置、梯队已经相对稳定，重点是排好梯队、盯住高度变化。这种排法适用于<strong>预期比较好、涨得比较长、持续性比较好</strong>的板块。</li>
+<li><strong>刚出来的板块</strong>，涨停板还没有参考价值，重点是<strong>把里面的标的先都找出来</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_34.avif" alt="老板块排梯队，新板块先找标的" loading="lazy">
+  <p class="video-caption">📷 老板块排梯队，新板块先找标的<br><a href="video_source.mp4#t=154" target="_blank" rel="noopener">回到原视频 (00:02:34)</a></p>
+</div>
+
+<p>换句话说：<strong>老板块看梯队，新板块看标的。</strong></p>
+<h2 id="5">5 实操里的简化：核心标的写在一起就够了</h2>
+<p>讲义上还留了一栏「其余核标」，但讲师在实际填的时候做了一个简化：这一栏没必要分得那么清，<strong>把核心标的都写在一块就行了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="核标写在一起：以岭、特一、华森、众生" loading="lazy">
+  <p class="video-caption">📷 核标写在一起：以岭、特一、华森、众生<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>也就是说，你只要知道<strong>以岭是这个板块里比较大的灵魂</strong>就够了；其余像<strong>特一药业、华森制药、众生药业</strong>这些，都是核心标的，写在一起就行。</p>
+<p>这里有一个可以量化的检验标准：<strong>一个板块里，除了涨停板的那些股，你最起码要对它的一些核心标的心里有数——谁大概怎么样。</strong> 所有板块都是这样，没有例外。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_06.avif" alt="一个板块里除了涨停板，核心标的也要心里有数" loading="lazy">
+  <p class="video-caption">📷 一个板块里除了涨停板，核心标的也要心里有数<br><a href="video_source.mp4#t=186" target="_blank" rel="noopener">回到原视频 (00:03:06)</a></p>
+</div>
+
+<p>这就是这份名单的完整性标准：涨停板排完了，核心标的也列齐了，预期也写清楚了——这个板块基本就「可以了」。</p>
+<h2 id="6-2022-11-17">6 2022 年 11 月 17 日医药板块：一份完整的排位名单</h2>
+<p>把上面这套规则套到具体的一天上，看讲师的名单是怎么填出来的。举例日期是 <strong>2022 年 11 月 17 日</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="2022-11-17 涨停聚焦：药板块连板天梯" loading="lazy">
+  <p class="video-caption">📷 2022-11-17 涨停聚焦：药板块连板天梯<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>先写预期：<strong>药板块的预期就是放开。</strong></p>
+<p>再写核心标的：<strong>以岭药业、特一药业、华森制药、众生药业</strong>，还有一堆。</p>
+<p>然后是涨停板——这是当天医药板块的连板天梯（数据来自涨停聚焦 2022-11-17，画面右侧）：</p>
+<table>
+<thead>
+<tr>
+<th>高度</th>
+<th>个股</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 板</td>
+<td>神奇制药</td>
+</tr>
+<tr>
+<td>5 板</td>
+<td>美利云、中天服务</td>
+</tr>
+<tr>
+<td>3 板</td>
+<td>黄山胶囊、深桑达A、粤传媒、北化股份</td>
+</tr>
+<tr>
+<td>2 板</td>
+<td>中科金财、金花股份、鲁商发展、威奥股份</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_38.avif" alt="讲义左侧写好的排位：6 神奇 / 3 黄山 / 2 金花" loading="lazy">
+  <p class="video-caption">📷 讲义左侧写好的排位：6 神奇 / 3 黄山 / 2 金花<br><a href="video_source.mp4#t=218" target="_blank" rel="noopener">回到原视频 (00:03:38)</a></p>
+</div>
+
+<p><strong>6 板是神奇制药。</strong> 这里有一个值得单独讲的问题：神奇制药为什么能涨成<strong>补涨</strong>？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_41.avif" alt="神奇制药 6 板：补涨的逻辑" loading="lazy">
+  <p class="video-caption">📷 神奇制药 6 板：补涨的逻辑<br><a href="video_source.mp4#t=221" target="_blank" rel="noopener">回到原视频 (00:03:41)</a></p>
+</div>
+
+<p>补涨的机制是这样的：以岭药业包括医药的这个逻辑，已经被大家都<strong>普及</strong>了——逻辑普及之后，以岭的股价已经那么高了。这时候资金就会去找<strong>补涨</strong>的标的：位置低、逻辑同样沾边、而且涨得非常凶，<strong>盘口非常强</strong>。神奇制药就是这一类。</p>
+<p><strong>3 板是黄山胶囊。</strong> 它的逻辑是<strong>进一步去挖掘逻辑</strong>——挖出来的是「它给以岭供货」。这是一个典型的上游供货逻辑：龙头涨了，供应链上的公司就被挖掘出来。</p>
+<p><strong>2 板是金花股份</strong>，和前面的一样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_11.avif" alt="药板块当天的板位就是这些" loading="lazy">
+  <p class="video-caption">📷 药板块当天的板位就是这些<br><a href="video_source.mp4#t=251" target="_blank" rel="noopener">回到原视频 (00:04:11)</a></p>
+</div>
+
+<p>所以基本上医药板块就是这样：<strong>现在的板位就是这些。</strong></p>
+<p><strong>首板也要加上。</strong> 这一点容易被漏掉——首板往往是新进来的资金在试，是判断这个板块是否还有新增资金的关键信号。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_17.avif" alt="首板也要加上" loading="lazy">
+  <p class="video-caption">📷 首板也要加上<br><a href="video_source.mp4#t=257" target="_blank" rel="noopener">回到原视频 (00:04:17)</a></p>
+</div>
+
+<p>最后别忘了核心标的和预期：记住这个板块是<strong>什么预期</strong>，这份名单基本就可以了。</p>
+<p>把这一天的名单完整写出来，就是：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[药板块 2022-11-17] --&gt; B[预期: 放开]
+  A --&gt; C[核心标的: 以岭 / 特一 / 华森 / 众生]
+  A --&gt; D[涨停板梯队]
+  D --&gt; D1[6板: 神奇制药 —— 补涨，逻辑普及后的低位强势盘口]
+  D --&gt; D2[5板: 美利云 / 中天服务]
+  D --&gt; D3[3板: 黄山胶囊 —— 给以岭供货的上游逻辑]
+  D --&gt; D4[2板: 金花股份 等]
+  A --&gt; E[首板: 也要加上]
+  B --&gt; F[名单完成]
+  C --&gt; F
+  E --&gt; F
+</code></pre></div>
+
+<h2 id="7">7 最重要的是预期刚出来的那一刻</h2>
+<p>整节课反复强调的一句话是：<strong>预期刚一出来，就要立马把它所有的核心标的都找到，涨停板立马排位。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_26.avif" alt="预期刚出来就要立马找核心标的、排涨停板" loading="lazy">
+  <p class="video-caption">📷 预期刚出来就要立马找核心标的、排涨停板<br><a href="video_source.mp4#t=266" target="_blank" rel="noopener">回到原视频 (00:04:26)</a></p>
+</div>
+
+<p>为什么强调「刚出来」？因为这是唯一一段<strong>信息不对称最大、而价格还没反应</strong>的窗口。如果一个预期、一个新闻出来了，你看到了却不做反应、也不去找核心标的，那到真正看盘的时候你就反应不过来。</p>
+<p><strong>这不是勤奋不勤奋的问题，而是流程问题。</strong> 名单是提前备的，不是盘中现找的。</p>
+<h3 id="_3">为什么很多人错过了医药这一轮</h3>
+<p>医药这个预期，其实<strong>9 月 26 日</strong>的时候就已经在<strong>同花顺</strong>上刷满屏幕了。但那时候行情太差——市场正处在一个<strong>试错期</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_47.avif" alt="9月26日同花顺已刷屏，但市场处在试错期" loading="lazy">
+  <p class="video-caption">📷 9月26日同花顺已刷屏，但市场处在试错期<br><a href="video_source.mp4#t=287" target="_blank" rel="noopener">回到原视频 (00:04:47)</a></p>
+</div>
+
+<p>当时差到什么程度？<strong>涨停板的高度被压到只有 2 板</strong>，行情非常差，指数一直跌。那段时期同时也是<strong>冰点期、低谷期、混沌期</strong>——市场比较差，所以很多人都没有信心了，基本就没人往这个方向去想。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_03.avif" alt="冰点期、低谷期、混沌期：市场比较差" loading="lazy">
+  <p class="video-caption">📷 冰点期、低谷期、混沌期：市场比较差<br><a href="video_source.mp4#t=303" target="_blank" rel="noopener">回到原视频 (00:05:03)</a></p>
+</div>
+
+<p>这个也可以理解，因为 9 月份的行情确实太差了。讲师自己也是<strong>国庆之后</strong>才看到医药这个逻辑，发现它预期级别比较高，才进来做的。</p>
+<p>所以在股市里还是要<strong>勤奋一点</strong>。</p>
+<h3 id="5000">勤奋的前提：5000 只股里你得先选对方向</h3>
+<p>勤奋不是让你把 5000 只股票都看一遍——那是不可能的。<strong>5000 只股，一天能涨停的就那几十只。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_39.avif" alt="5000 只股，一天涨停的就那几十只" loading="lazy">
+  <p class="video-caption">📷 5000 只股，一天涨停的就那几十只<br><a href="video_source.mp4#t=339" target="_blank" rel="noopener">回到原视频 (00:05:39)</a></p>
+</div>
+
+<p>所以最起码要<strong>先把方向选对</strong>，不然 5000 只股里面你没法挑。</p>
+<p>淘股吧有一位大佬说过一句话，值得记下来：<strong>如果消息是一样的情况下，游资和散户是五五开的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_53.avif" alt="淘股吧大佬：消息一样时，游资和散户五五开" loading="lazy">
+  <p class="video-caption">📷 淘股吧大佬：消息一样时，游资和散户五五开<br><a href="video_source.mp4#t=353" target="_blank" rel="noopener">回到原视频 (00:05:53)</a></p>
+</div>
+
+<p>这句话的含义是：差距不来自信息获取，而来自<strong>反应与执行</strong>。你想想，如果大家都不知道这个消息，他也不知道往哪打——所以我们都是<strong>先选方向</strong>。</p>
+<p><strong>方向选择比努力更重要。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_07.avif" alt="方向选择比努力更重要" loading="lazy">
+  <p class="video-caption">📷 方向选择比努力更重要<br><a href="video_source.mp4#t=367" target="_blank" rel="noopener">回到原视频 (00:06:07)</a></p>
+</div>
+
+<h3 id="_4">后知后觉的代价：数字确权与医药</h3>
+<p>两个反例把「方向要先选好」讲透了。</p>
+<p><strong>第一个是数字确权。</strong> 有的同志可能到了周一才发现「数字确权」这个新概念，然后往里冲。那他能不能活？肯定活不了——因为人家已经拉了两天了。</p>
+<p><strong>第二个就是医药。</strong> 医药从 <strong>9 月底</strong>就开始炒了，炒到 11 月已经炒了<strong>两个月</strong>；以岭药业已经拉了<strong>三四倍</strong>了，你这个时候才看见，那这个工作就做得不太好——<strong>没有把每天的预期进行一个排位，没有把里面的核心标的都找出来。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="医药已炒两个月、以岭已拉三四倍，此时才看见就晚了" loading="lazy">
+  <p class="video-caption">📷 医药已炒两个月、以岭已拉三四倍，此时才看见就晚了<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<h3 id="_5">当下的例子：国改叠加热点</h3>
+<p>方法论立刻套到当下：<strong>最近国改比较火</strong>。而国改如果能<strong>叠加一个当下的热点概念</strong>——例如消费这种——那么这类标的，市场一般都会比较关注。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_44.avif" alt="国改叠加当下热点概念，市场更关注" loading="lazy">
+  <p class="video-caption">📷 国改叠加当下热点概念，市场更关注<br><a href="video_source.mp4#t=404" target="_blank" rel="noopener">回到原视频 (00:06:44)</a></p>
+</div>
+
+<p>这就是「先选方向」的具体用法：先看当下最强的方向，再看这个方向里有没有叠加的预期。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[预期刚出来的那一刻] --&gt; B[立刻找齐所有核心标的]
+  B --&gt; C[涨停板立刻排位]
+  C --&gt; D[名单备好 → 开盘直接反应]
+  E[反向: 看到新闻却不找标的] --&gt; F[看盘时反应不过来]
+  G[后知后觉: 数字确权已拉两天 / 医药已炒两个月] --&gt; H[进去就是接盘]
+  D --&gt; I[结论: 方向选择比努力更重要]
+</code></pre></div>
+
+<h2 id="8">8 复盘工具：最好自己做，但也可以借力</h2>
+<p>排位名单这件事，<strong>自己做是最好</strong>的。因为做名单的过程本身就是理解板块的过程——你亲手把涨停板按高度排一遍、把封板时间比一遍，梯队和强弱关系自然就刻进脑子里了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_57.avif" alt="复盘最好自己做" loading="lazy">
+  <p class="video-caption">📷 复盘最好自己做<br><a href="video_source.mp4#t=417" target="_blank" rel="noopener">回到原视频 (00:06:57)</a></p>
+</div>
+
+<p>但有些人时间不是很多，那就可以借力。有这么几条路：</p>
+<p><strong>一、湖南人。</strong> 淘股吧上比较悠久的一个复盘栏目，有很多人在做。它把板块的<strong>涨停排位</strong>都给你排好了，直接看就行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_11.avif" alt="湖南人：淘股吧上比较久的复盘栏目" loading="lazy">
+  <p class="video-caption">📷 湖南人：淘股吧上比较久的复盘栏目<br><a href="video_source.mp4#t=431" target="_blank" rel="noopener">回到原视频 (00:07:11)</a></p>
+</div>
+
+<p><strong>二、公众号。</strong> 也有一些公众号会发复盘内容。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_24.avif" alt="公众号也发复盘内容" loading="lazy">
+  <p class="video-caption">📷 公众号也发复盘内容<br><a href="video_source.mp4#t=444" target="_blank" rel="noopener">回到原视频 (00:07:24)</a></p>
+</div>
+
+<p><strong>三、复盘软件。</strong> 这类软件可以看一些<strong>盘后的数据</strong>，比只看涨停板更细。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_52.avif" alt="专门复盘的软件：可以看盘后数据" loading="lazy">
+  <p class="video-caption">📷 专门复盘的软件：可以看盘后数据<br><a href="video_source.mp4#t=472" target="_blank" rel="noopener">回到原视频 (00:07:52)</a></p>
+</div>
+
+<p>讲师表示要是有好的复盘软件，会搜一搜、传到课程链接里发给大家。</p>
+<p><strong>借力的代价要说清楚：</strong> 别人的名单是别人的理解。你可以直接用它来省时间，但<strong>不要指望靠看别人的名单形成自己的判断</strong>——自己排一遍的价值，恰恰在于排的过程中你把强弱关系看清楚了。</p>
+<h2 id="9">9 卡位：同板位个股之间的强弱易位</h2>
+<p>排位名单里还有一个必须统计的东西——<strong>卡位</strong>。为什么我们要统计它？因为板块内部的位置是<strong>竞争出来的</strong>，而且竞争会在一天之内反转。</p>
+<h3 id="_6">一个抽象的例子</h3>
+<p>为了把规则说清，先看一个纯抽象的例子。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_04.avif" alt="卡位的抽象例子：4 板 A 与 4 板 B" loading="lazy">
+  <p class="video-caption">📷 卡位的抽象例子：4 板 A 与 4 板 B<br><a href="video_source.mp4#t=484" target="_blank" rel="noopener">回到原视频 (00:08:04)</a></p>
+</div>
+
+<p>假设有一只 4 板的股，我们用 <strong>A</strong> 和 <strong>B</strong> 来指代：</p>
+<ul>
+<li><strong>第一天（都在 4 板）</strong>：A 是 <strong>9:50</strong> 涨停，B 是 <strong>10:30</strong> 涨停。按「谁先涨停谁最强」，A 强于 B。</li>
+<li><strong>第二天（都在 5 板）</strong>：情况反过来了——B 在 <strong>9:35</strong> 就上板了，而 A 同样是上 5 板，但到了 <strong>10:10</strong> 才上。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_31.avif" alt="第二天反转：B 9:35 上板，A 10:10 上板" loading="lazy">
+  <p class="video-caption">📷 第二天反转：B 9:35 上板，A 10:10 上板<br><a href="video_source.mp4#t=511" target="_blank" rel="noopener">回到原视频 (00:08:31)</a></p>
+</div>
+
+<p><strong>这个时候 B 就把 A 卡位了。</strong></p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[第一天 4板: A 9:50 涨停 / B 10:30 涨停] --&gt; B[A 强于 B]
+  B --&gt; C[第二天 5板: B 9:35 上板 / A 10:10 上板]
+  C --&gt; D[B 反超 A]
+  D --&gt; E[B 卡位成功 → 成为 5 板的日内龙]
+</code></pre></div>
+
+<p>判断依据还是那条最朴素的规则——<strong>日内龙是谁先涨停，谁先涨停谁最强</strong>。之前的内容里已经讲过这一点，卡位其实就是它在<strong>跨日维度</strong>上的应用：第一天 A 抢先，但第二天 B 抢先，于是位置易位。</p>
+<h2 id="10-2022-2">10 2022 年 2 月基建案例：浙江建投卡掉汇通集团</h2>
+<p>抽象例子讲完规则，看一个真实的案例——<strong>2022 年 2 月的基建行情</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_08.avif" alt="2022年2月基建行情" loading="lazy">
+  <p class="video-caption">📷 2022年2月基建行情<br><a href="video_source.mp4#t=548" target="_blank" rel="noopener">回到原视频 (00:09:08)</a></p>
+</div>
+
+<p>这一轮的龙头是<strong>保利联合</strong>。但保利联合是极弱行情里的一个<strong>强跑龙</strong>——这种票你是<strong>买不到</strong>的，一字封死，没有参与机会。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_18.avif" alt="保利联合：极弱行情的强跑龙，买不到" loading="lazy">
+  <p class="video-caption">📷 保利联合：极弱行情的强跑龙，买不到<br><a href="video_source.mp4#t=558" target="_blank" rel="noopener">回到原视频 (00:09:18)</a></p>
+</div>
+
+<p>龙头买不到，那就看它的小弟。基建里有很多股，比如<strong>汇通集团</strong>——它那时候才刚打开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_26.avif" alt="汇通集团：刚打开的次新股" loading="lazy">
+  <p class="video-caption">📷 汇通集团：刚打开的次新股<br><a href="video_source.mp4#t=566" target="_blank" rel="noopener">回到原视频 (00:09:26)</a></p>
+</div>
+
+<p>汇通集团是一只<strong>次新股</strong>。次新这个属性在这里很关键：它是基建板块的次新，而保利联合这个大哥直接起飞以后，它作为基建的次新就<strong>很强</strong>——早盘很快就上板了，然后立马<strong>顶一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_47.avif" alt="汇通集团早盘快速上板后顶一字" loading="lazy">
+  <p class="video-caption">📷 汇通集团早盘快速上板后顶一字<br><a href="video_source.mp4#t=587" target="_blank" rel="noopener">回到原视频 (00:09:47)</a></p>
+</div>
+
+<p>到了 4 板的时候，它的上板时间就<strong>偏晚一点</strong>了，但<strong>还是板了</strong>。</p>
+<p>而这个时候，<strong>浙江建投</strong>出现了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_59.avif" alt="浙江建投：涨停时间很晚" loading="lazy">
+  <p class="video-caption">📷 浙江建投：涨停时间很晚<br><a href="video_source.mp4#t=599" target="_blank" rel="noopener">回到原视频 (00:09:59)</a></p>
+</div>
+
+<p>浙江建投的涨停时间<strong>很晚</strong>，是 <strong>14:17</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_07.avif" alt="浙江建投 14:17 才封板" loading="lazy">
+  <p class="video-caption">📷 浙江建投 14:17 才封板<br><a href="video_source.mp4#t=607" target="_blank" rel="noopener">回到原视频 (00:10:07)</a></p>
+</div>
+
+<p>所以单纯比上板时间的话，<strong>汇通是要比浙江建投强的</strong>。但浙江建投<strong>很有气质</strong>——它把气质拉出来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_13.avif" alt="浙江建投拉出了气质" loading="lazy">
+  <p class="video-caption">📷 浙江建投拉出了气质<br><a href="video_source.mp4#t=613" target="_blank" rel="noopener">回到原视频 (00:10:13)</a></p>
+</div>
+
+<p>正因为有气质，所以很多人就会判断：<strong>下一天，同样是 4 板的龙，浙江建投就很有可能把汇通卡掉。</strong> 而只要它能把汇通卡掉，那它就是一个非常漂亮的<strong>卡位龙</strong>了。</p>
+<h3 id="_7">结果：卡位成功</h3>
+<p>下一天果然如此——<strong>浙江建投直接很快就涨停，只用了几分钟就涨停了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_36.avif" alt="浙江建投下一天几分钟就涨停" loading="lazy">
+  <p class="video-caption">📷 浙江建投下一天几分钟就涨停<br><a href="video_source.mp4#t=636" target="_blank" rel="noopener">回到原视频 (00:10:36)</a></p>
+</div>
+
+<p>而<strong>汇通集团</strong>呢？它虽然也涨了，但明显就<strong>不如浙江建投</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_42.avif" alt="汇通集团虽然也涨了，但明显不如浙江建投" loading="lazy">
+  <p class="video-caption">📷 汇通集团虽然也涨了，但明显不如浙江建投<br><a href="video_source.mp4#t=642" target="_blank" rel="noopener">回到原视频 (00:10:42)</a></p>
+</div>
+
+<p>也就是说，在这个过程中，<strong>本来汇通是要比浙江建投强的，但后面浙江建投超了它、把它给超了</strong>——这就是一个卡位。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_48.avif" alt="汇通本来更强，后面浙江建投超了它" loading="lazy">
+  <p class="video-caption">📷 汇通本来更强，后面浙江建投超了它<br><a href="video_source.mp4#t=648" target="_blank" rel="noopener">回到原视频 (00:10:48)</a></p>
+</div>
+
+<p>而卡位成功的直接收益是：<strong>浙江建投下一天的溢价就会很大。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_00.avif" alt="卡位成功后下一天溢价很大" loading="lazy">
+  <p class="video-caption">📷 卡位成功后下一天溢价很大<br><a href="video_source.mp4#t=660" target="_blank" rel="noopener">回到原视频 (00:11:00)</a></p>
+</div>
+
+<p>所以这个地方也是一个<strong>竞争</strong>的过程。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[2022年2月基建行情] --&gt; B[龙头保利联合: 强跑龙，买不到]
+  B --&gt; C[小弟: 汇通集团 —— 基建次新，早盘快速上板后顶一字]
+  C --&gt; D[4板时上板偏晚但仍封板]
+  A --&gt; E[浙江建投: 14:17 才涨停，上板时间很晚]
+  D --&gt; F[按封板时间: 汇通 &gt; 浙江建投]
+  E --&gt; G[但浙江建投拉出了气质]
+  F --&gt; H{下一天谁先涨停?}
+  G --&gt; H
+  H -- 浙江建投几分钟涨停 --&gt; I[卡位成功: 浙江建投成为卡位龙]
+  H -- 汇通虽涨但明显更弱 --&gt; I
+  I --&gt; J[浙江建投下一天溢价很大]
+</code></pre></div>
+
+<h3 id="_8">卡位在排位名单里怎么用</h3>
+<p>把卡位放回整本书的框架里，位置就清楚了：</p>
+<ul>
+<li>排位名单记录的是<strong>当天的静态强弱</strong>（高度 + 封板时间）；</li>
+<li>卡位判断的是<strong>跨日的动态易位</strong>：同板位的两只票，第二天谁先涨停，位置就归谁；</li>
+<li>判断卡位不能只看封板时间，还要看<strong>气质</strong>——也就是它在盘中展现出来的攻击强度。浙江建投 14:17 才涨停却能反超，靠的就是这个。</li>
+</ul>
+<p>一句话：<strong>名单是静态的排位，卡位是排位的动态版本；排位看昨天，卡位看今天。</strong></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

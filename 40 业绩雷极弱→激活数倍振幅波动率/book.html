@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业绩雷极弱→激活数倍振幅波动率</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">业绩雷极弱→激活数倍振幅波动率</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：40.业绩雷极弱→激活数倍振幅波动率</li>
+<li><strong>视频时长</strong>：00:22:34</li>
+<li><strong>核心内容</strong>：以五大级别与从属/相关关系为工具推导"大A—大B"力量模型，讲清"极弱的大A止跌→大B无限强"的转换机巧、超越个股的力量如何激活数倍振幅与波动率，以及"极弱单边下跌不能操作、极强单边反弹一定要吃到"的周期操作铁律。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">基础回顾：涨难跌易与五大级别</a></li>
+<li><a href="#2-ab">大A与大B：极端力量的推导</a></li>
+<li><a href="#3">超越个股自身的力量</a></li>
+<li><a href="#4">振幅与波动率被激活</a></li>
+<li><a href="#5">打板的黄金窗口</a></li>
+<li><a href="#6">账号表现与操作铁律</a></li>
+<li><a href="#7">总结：先处理极弱极强周期</a></li>
+</ol>
+<h2 id="1">1 基础回顾：涨难跌易与五大级别</h2>
+<h3 id="11">1.1 从不对称原则到五大级别</h3>
+<p>前面课程已经推导过"涨难跌易"的不对称原则——A股上涨难、下跌易，同时A股自身还存在损耗。把这些规律通过从属、相关关系在白纸上重新推导一遍，可以得到股价表现的五大级别，从最弱到最强依次为：</p>
+<ul>
+<li><strong>一字跌停</strong></li>
+<li><strong>正常跌停</strong></li>
+<li><strong>正常</strong></li>
+<li><strong>正常涨停</strong></li>
+<li><strong>一字涨停</strong></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_50.avif" alt="课件：涨难跌易的不对称原则与从属/相关关系的白纸推导" loading="lazy">
+  <p class="video-caption">📷 课件：涨难跌易的不对称原则与从属/相关关系的白纸推导<br><a href="video_source.mp4#t=50" target="_blank" rel="noopener">回到原视频 (00:00:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_35.avif" alt="课件：五大级别——从一字跌停到一字涨停" loading="lazy">
+  <p class="video-caption">📷 课件：五大级别——从一字跌停到一字涨停<br><a href="video_source.mp4#t=95" target="_blank" rel="noopener">回到原视频 (00:01:35)</a></p>
+</div>
+
+<p>五个级别中最极端的两个是"一字跌停"与"一字涨停"。在不考虑跨级别情况（例如一字跌停次日跳档成正常跌停之类）的前提下，无论日内还是隔日，<strong>极端级别造成的影响都远超过其他级别</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_20.avif" alt="课件：一字涨停与一字跌停的影响远超其他级别" loading="lazy">
+  <p class="video-caption">📷 课件：一字涨停与一字跌停的影响远超其他级别<br><a href="video_source.mp4#t=140" target="_blank" rel="noopener">回到原视频 (00:02:20)</a></p>
+</div>
+
+<h3 id="12">1.2 板块传染：茅台一字跌停与五粮液自然跌停</h3>
+<p>极端级别的影响力首先体现在板块内传染。如果板块龙头出现一字跌停——课程用茅台举例——同板块的五粮液即使自身没有利空，也会很快被带成"自然跌停"（盘中自己跌停，而非一字封死）。原因在于茅台与五粮液同处白酒板块，板块成员之间联系紧密，龙头极端级别的下跌会直接传导给同伴。</p>
+<p>由此得到一条重要规律：<strong>一个一字跌停，经常会诱导出 N 个自然跌停</strong>。极端级别不只影响自己，它会把同一板块的成员集体拖下水。</p>
+<h2 id="2-ab">2 大A与大B：极端力量的推导</h2>
+<h3 id="21">2.1 十只一字跌停的合力</h3>
+<p>把板块传染推向整个市场：如果开盘出现约十只（概数）一字跌停，把这十只股票的合力称为<strong>大A</strong>；其余的全部股票——也就是<strong>指数</strong>——称为<strong>大B</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_50.avif" alt="课件：大A（十只一字跌停的合力）与大B（其余股票，即指数）的定义" loading="lazy">
+  <p class="video-caption">📷 课件：大A（十只一字跌停的合力）与大B（其余股票，即指数）的定义<br><a href="video_source.mp4#t=230" target="_blank" rel="noopener">回到原视频 (00:03:50)</a></p>
+</div>
+
+<p>这十只股票各自都已是最弱级别（一字跌停），再把数量加成算进去，大A对大B产生的力量就是"极大"。课程特别解释了措辞：<strong>"极"字就是"最"的意思</strong>——极大即最大级别的力量。</p>
+<h3 id="22">2.2 超越板块级的相关性</h3>
+<p>大A的力量大到什么程度？它会<strong>超越板块级的相关性</strong>，把整个市场联系起来一起砸，但又达不到"从属"这种最强的联动级别。效果上基本是"毁天灭地"——大B（指数）整体毁灭。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="课件：大A力量超越板块级相关性，整个联系起来（达不到从属）" loading="lazy">
+  <p class="video-caption">📷 课件：大A力量超越板块级相关性，整个联系起来（达不到从属）<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>这个量级可以对照五大级别的推导路径理解：把五个级别里最强的两个极端（一字跌停与一字涨停）单独摘出来，再给足数量，力量级别与数量双双放大，才得到这种超越板块的力量。</p>
+<h3 id="23-b">2.3 无限弱止跌，大B无限强</h3>
+<p>此时大A（一字跌停）的弱度是"无限弱"——已经跌无可跌；大B只是"有限的弱"。而关键结论是：</p>
+<blockquote>
+<p><strong>当极弱的大A止跌时，大B就是无限强。</strong></p>
+</blockquote>
+<p>推导用了一点数学上的"机巧"：不论多大的有限，加上一个无限，结果还是无限。大A是无限弱，它把大B也拉了下来，同时把大B"激活"了——大B原本在周期里小涨小跌地走着，大A一出现，整个大B毁灭、振幅扩大、波动放大。而当无限弱的大A止跌（跌无可跌、下跌力量耗尽）时，被它砸下来、激活过的大B就会以无限强的力度反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_20.avif" alt="课件：基本毁天灭地；当极弱的大A止跌时，大B就是无限强" loading="lazy">
+  <p class="video-caption">📷 课件：基本毁天灭地；当极弱的大A止跌时，大B就是无限强<br><a href="video_source.mp4#t=500" target="_blank" rel="noopener">回到原视频 (00:08:20)</a></p>
+</div>
+
+<h2 id="3">3 超越个股自身的力量</h2>
+<h3 id="31">3.1 极弱暴跌、极强暴涨</h3>
+<p>由大A—大B的推导"易得"一个更普遍的结论：<strong>股市存在超越个股自身的力量</strong>。当这个力量极弱时，个股暴跌；当这个力量极强时，个股暴涨。原因很简单——超越个股的力量大于个股本身。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_30.avif" alt="课件：显而易见，股市存在超越个股自身的力量" loading="lazy">
+  <p class="video-caption">📷 课件：显而易见，股市存在超越个股自身的力量<br><a href="video_source.mp4#t=570" target="_blank" rel="noopener">回到原视频 (00:09:30)</a></p>
+</div>
+
+<p>五粮液自身可能好好的，但茅台一字跌停，它照样被拖死；个股再优秀，赶上力量极弱照样亏钱。所以在股市里考虑问题，首先要考虑的就是这种超越个股的力量。</p>
+<h3 id="32">3.2 经济大环境的类比</h3>
+<p>课程用宏观经济作类比：经济大环境极差的年代——例如大萧条时期的德国、美国，全社会失业，个人再有能力也无能为力，没有人能脱离大环境；反过来，日本上世纪七十到八十年代景气度极高，到处都在招工，随便找份工作都能挣不少钱，即使你再普通，也能搭上大环境的便车。</p>
+<p>个股之于市场，就像个人之于宏观经济：<strong>大环境比个人努力更重要</strong>，这正是"超越个股的力量&gt;个股"的直观版本。</p>
+<h3 id="33">3.3 选股逻辑遇上超越个股的力量</h3>
+<p>"买股票要看逻辑，逻辑只要是对的，不管现在怎么样，后面总会起来"——这句话描述的是一种自然规律，但它没有回答：逻辑这么好的股票，为什么会跌？答案就是存在超越它自身的力量。</p>
+<ul>
+<li>你选的股票再好，当这种力量出现时，你照样是亏的；</li>
+<li>如果你因此怀疑自己的选股逻辑、在底部把股票割掉，等力量转为极强时，股票常常创新高；</li>
+<li>找到并了解这个力量，才能避开这种下跌、吃到后面的暴涨。</li>
+</ul>
+<p>所以操作结论是：<strong>极弱周期出现时，必须空仓；极强周期出现时，必须干</strong>。而且极强周期开启的前四天，一般认为是肯定上涨的；被激活的振幅与波动率，会让未来一个月的行情都非常好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="课件与字幕：极弱周期必须空仓，极强周期必须干" loading="lazy">
+  <p class="video-caption">📷 课件与字幕：极弱周期必须空仓，极强周期必须干<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h2 id="4">4 振幅与波动率被激活</h2>
+<h3 id="41">4.1 情绪最好的时候在极弱与极强周期</h3>
+<p>由上述推导"易得"：所有股票情绪最好的时候、振幅和波动率最大的时候，就在<strong>极弱和极强周期</strong>。极弱时大A把大B砸下来、把振幅波动激活；极强时全体被激活——两个极端周期都是振幅与波动率数倍放大的窗口，也正是本课标题"激活数倍振幅波动率"的出处。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_55.avif" alt="课件：情绪最好、振幅波动率最大，就在极弱和极强周期" loading="lazy">
+  <p class="video-caption">📷 课件：情绪最好、振幅波动率最大，就在极弱和极强周期<br><a href="video_source.mp4#t=715" target="_blank" rel="noopener">回到原视频 (00:11:55)</a></p>
+</div>
+
+<h3 id="42">4.2 睡死的股票被被动激活</h3>
+<p>平时市场里大量股票处于"睡死"状态：小波动、装死、走横线、"听调不听宣"、一动不动，平时根本涉及不到它们。而当超越板块级别的力量出现时，这些股票<strong>被动地被激活</strong>——平时涨一个点、跌半个点都算波动的股票，开始以数倍的振幅运动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_40.avif" alt="课件：睡死、装死、走横线、听调不听宣的股票此时被被动激活" loading="lazy">
+  <p class="video-caption">📷 课件：睡死、装死、走横线、听调不听宣的股票此时被被动激活<br><a href="video_source.mp4#t=760" target="_blank" rel="noopener">回到原视频 (00:12:40)</a></p>
+</div>
+
+<h3 id="43">4.3 激活会持续约一个月</h3>
+<p>关键在于：极强周期的暴力反弹之后，这种激活会不会立刻消失？不会。一个股票的振幅、波动率、情绪一旦被激活，就好比一个股票突然涨停板之后，未来一个月的走势往往仍然比较活跃。</p>
+<p>所以课程给出时间窗口：<strong>激活不会立刻消失，往往还会持续一个月</strong>。在这一个月里，情绪、振幅、波动率全部被激活，涨停板的情况会变得非常好——涨停板的数据会持续放大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_40.avif" alt="课件：激活不会立刻消失，往往还会持续一个月" loading="lazy">
+  <p class="video-caption">📷 课件：激活不会立刻消失，往往还会持续一个月<br><a href="video_source.mp4#t=820" target="_blank" rel="noopener">回到原视频 (00:13:40)</a></p>
+</div>
+
+<h2 id="5">5 打板的黄金窗口</h2>
+<h3 id="51">5.1 打板最适合极强周期</h3>
+<p>由此得到打板的周期选择：<strong>打板最适合在极强周期去做</strong>——在所有股票的情绪、振幅、波动率全部被激活的情况下操作。反过来，在弱周期或极弱周期里打板，"什么都是死"；而在极强周期里，哪怕买错了、买成很垃圾的股票，也大概率不亏。</p>
+<p>课程顺势给出一条"偷懒"路径：如果你对选股逻辑这些东西不想研究，那就干脆不要研究个股，<strong>只研究超越个股的力量</strong>——等力量出现（极强周期）时再出手，账号总能往上走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_20.avif" alt="课件：打板最适合在极强周期去做" loading="lazy">
+  <p class="video-caption">📷 课件：打板最适合在极强周期去做<br><a href="video_source.mp4#t=860" target="_blank" rel="noopener">回到原视频 (00:14:20)</a></p>
+</div>
+
+<h3 id="52">5.2 缩量涨停、助攻与可转债套利</h3>
+<p>极强周期里，市场结构也变得对短线极其友好：各个板块最容易出现<strong>缩量涨停</strong>（波动被拉大，封板不需要巨量）；其余被激活的股票更容易<strong>助攻</strong>龙头、帮助打开高度；<strong>可转债</strong>也容易出现套利机会。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="课件：各板块最易缩量涨停，其余股票助攻" loading="lazy">
+  <p class="video-caption">📷 课件：各板块最易缩量涨停，其余股票助攻<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="课件：缩量涨停、助攻、可转债套利，推导至极强情绪周期" loading="lazy">
+  <p class="video-caption">📷 课件：缩量涨停、助攻、可转债套利，推导至极强情绪周期<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="53">5.3 标杆级高度与妖股传奇</h3>
+<p>所以极强情绪周期的月份，打板会出现<strong>标杆级的高度</strong>。课程举了 2022 年的实例：2 月份的浙江建投（东数西算题材）、5 月份的各种概念与中通客车，都走出了极高的高度；当前（11 月）的行情同理。极强的赚钱效应，创造脍炙人口的<strong>妖股传奇</strong>——在超越个股力量最好的周期里配合选股，往往能再创一段传奇；而全体被激活的股票都会去助攻龙头，更容易走出<strong>补涨龙</strong>。即使很烂的题材，这种情况下也能走出相对好的高度。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_35.avif" alt="课件：标杆级高度与脍炙人口的妖股传奇" loading="lazy">
+  <p class="video-caption">📷 课件：标杆级高度与脍炙人口的妖股传奇<br><a href="video_source.mp4#t=995" target="_blank" rel="noopener">回到原视频 (00:16:35)</a></p>
+</div>
+
+<h3 id="54">5.4 弱周期的反向对比</h3>
+<p>反过来做个对照：在普通周期、弱周期里，情绪、振幅、波动率没有被激活，操作就会相对难——<strong>即使是好题材，也有可能走不高</strong>。而在极强周期里，一旦出现好题材，龙头立马一字涨停，其余股票集体往上助攻。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_35.avif" alt="课件：弱周期情绪振幅波动率未激活，好题材也可能走不高" loading="lazy">
+  <p class="video-caption">📷 课件：弱周期情绪振幅波动率未激活，好题材也可能走不高<br><a href="video_source.mp4#t=1175" target="_blank" rel="noopener">回到原视频 (00:19:35)</a></p>
+</div>
+
+<h2 id="6">6 账号表现与操作铁律</h2>
+<h3 id="61">6.1 一年里最好的月份与最差的月份</h3>
+<p>课程用账号的月度表现来验证周期理论：<strong>2 月份、5 月份、11 月份是账号表现最好的时候</strong>；<strong>1 月底、4 月底、10 月底是账号表现最差的时候</strong>。从时间上看，后者正是业绩预告与定期财报披露的截止窗口，"业绩雷"最密集的时段——本课标题里的"业绩雷极弱"指的正是这种由业绩雷引发的极弱。当然，明知弱周期还天天在里面操作，那属于"自己愿意去送死"，没有办法。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="课件：2月、5月、11月账号表现最好；1月底、4月底、10月底最差" loading="lazy">
+  <p class="video-caption">📷 课件：2月、5月、11月账号表现最好；1月底、4月底、10月底最差<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<h3 id="62">6.2 锚定陷阱与报复性下跌</h3>
+<p>极弱周期里最常见的错误是"锚定"心理：看到指数跌了很多，觉得"3000 点已经很低了"，产生强烈的买入欲望。但极弱是"毁天灭地"级别的力量，<strong>指数可以一直跌</strong>——锚定点位进场，往往会承受报复性的继续下跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_05.avif" alt="课件与字幕：锚定心理——"3000点已经很低了"是错觉" loading="lazy">
+  <p class="video-caption">📷 课件与字幕：锚定心理——"3000点已经很低了"是错觉<br><a href="video_source.mp4#t=1265" target="_blank" rel="noopener">回到原视频 (00:21:05)</a></p>
+</div>
+
+<h3 id="63">6.3 两条铁律</h3>
+<p>于是得到本课最重要的两条操作铁律：</p>
+<ul>
+<li><strong>极弱的几天单边下跌：不能操作。</strong>（至于下跌途中少数特殊的逆势打法，课程明确"不抬杠"，不纳入框架考虑。）</li>
+<li><strong>极强的几天单边反弹：一定要吃到。</strong>这几天是市场"送你钱"——所有股票都被激活，并且带着正无穷的强度往你账号里送钱。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_50.avif" alt="课件：单边下跌不能操作，单边反弹一定要吃到" loading="lazy">
+  <p class="video-caption">📷 课件：单边下跌不能操作，单边反弹一定要吃到<br><a href="video_source.mp4#t=1310" target="_blank" rel="noopener">回到原视频 (00:21:50)</a></p>
+</div>
+
+<p>而且在未来一个月，市场还将维持大的<strong>振幅与波动率</strong>——这正是"极弱→激活数倍振幅波动率"的完整链条。</p>
+<h2 id="7">7 总结：先处理极弱极强周期</h2>
+<p>无论做事还是炒股，都应该<strong>先做好最重要的事，再考虑次要的</strong>。对股市而言，最重要的事就是先处理好极弱与极强周期——<strong>最大的利润，恰恰来自极弱与极强的周期</strong>；最重要的周期没处理好，选股这些次要的事做得再好也会完蛋。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="课件结论：先处理好极弱极强周期，是最首要的" loading="lazy">
+  <p class="video-caption">📷 课件结论：先处理好极弱极强周期，是最首要的<br><a href="video_source.mp4#t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<p>选股逻辑再好，也会被极弱的力量跌崩；而力量反转、转为极强之时，股票会创新高。看懂超越个股的力量，避开单边下跌、吃足单边反弹与随后一个月的激活行情，就是这节课要交付的全部内容。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

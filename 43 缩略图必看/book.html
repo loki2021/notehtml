@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从属与相关：正股、可转债与板块股的联动规则</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">从属与相关：正股、可转债与板块股的联动规则</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：43 缩略图必看（B站UP主：股桃零基础秒杀股市，2022年10月课）</li>
+<li><strong>视频时长</strong>：00:17:01</li>
+<li><strong>核心内容</strong>：A 影响 B 的两种基本关系——从属（正股与可转债）和相关（同板块股票），以及在一字涨停、一字跌停、自然涨停、正常 K 线四种情形下可转债次日高开的预判规则；股票带动板块所需的"跨级别"条件、封单量级要求，并结合川大智胜、湖北广电、神奇制药等实战案例印证。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1-a-b">从属与相关：A 影响 B 的两种关系</a></li>
+<li><a href="#2">一字涨停与一字跌停：次日高开的基本规则</a></li>
+<li><a href="#3">高度法则：涨难跌易</a></li>
+<li><a href="#4-2-3-4">一字板的 2 天、3 天、4 天推演</a></li>
+<li><a href="#5">自然涨停与自然跌停</a></li>
+<li><a href="#6-k">正常 K 线：跨级别才有超额反应</a></li>
+<li><a href="#7">一字涨停与自然涨停：要求对比</a></li>
+<li><a href="#8">股票和股票：必须往上跨级别</a></li>
+<li><a href="#9">实战案例与总结</a></li>
+</ol>
+<h2 id="1-a-b">1 从属与相关：A 影响 B 的两种关系</h2>
+<h3 id="11">1.1 狭义：从属与相关</h3>
+<p>此前课程讲的都是"狭义"的问题，即单纯的 A 与 B 之间的关系，分为两种：</p>
+<ul>
+<li><strong>从属关系</strong>：正股与可转债的关系（ETF 的联动较弱，忽略不计）。</li>
+<li><strong>相关关系</strong>：股票和股票之间的关系，基本上指同板块的个股之间。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="从属与相关：第1页课件的定义" loading="lazy">
+  <p class="video-caption">📷 从属与相关：第1页课件的定义<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<h3 id="12">1.2 广义用法：从属和相关同时结合</h3>
+<p>课件在此基础上提出<strong>广义用法</strong>：把从属和相关同时结合起来，也就是"同板块的股票、股票和可转债"三者联动起来研究。</p>
+<p>本节课的研究对象就是这种广义用法，并在此框架上继续往后延伸，看还能推导出哪些规则。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="广义用法：从属和相关同时结合" loading="lazy">
+  <p class="video-caption">📷 广义用法：从属和相关同时结合<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<h2 id="2">2 一字涨停与一字跌停：次日高开的基本规则</h2>
+<h3 id="21">2.1 一字涨停开盘</h3>
+<p>最简单的情形是一字涨停开盘。规则是：<strong>下一天必须还是同强度、巨量的一字涨停，可转债才能高开；否则低开。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="一字涨停开盘的次日规则" loading="lazy">
+  <p class="video-caption">📷 一字涨停开盘的次日规则<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="22">2.2 一字跌停开盘</h3>
+<p>一字跌停方向反过来：<strong>下一天只要不是同强度、巨量的一字跌停，可转债就有可能高开。</strong> 补充两个要点：</p>
+<ul>
+<li>低开幅度小，才稳高开；</li>
+<li>即使满足条件，稀有情形下也还是不一定的。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="一字跌停开盘的次日规则" loading="lazy">
+  <p class="video-caption">📷 一字跌停开盘的次日规则<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<h3 id="23">2.3 回顾：一字涨停失败的两种必死情形</h3>
+<p>讲解过程中，老师翻出旧课件回顾"失败情况分类"（本节不再展开证明），两类情形都是"必死"：</p>
+<ol>
+<li><strong>情绪加速产生的一字涨停，但封单不够强、不足以产生绝对统治力</strong>：下一天绝对临盘低开，而且高度越高，一旦失败，低开幅度越深。</li>
+<li><strong>突发利好，但利好不够大</strong>：第二天绝对维持不了巨量封单，下一天绝对临盘低开。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="旧课件回顾：失败情况的分类" loading="lazy">
+  <p class="video-caption">📷 旧课件回顾：失败情况的分类<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<h2 id="3">3 高度法则：涨难跌易</h2>
+<p>在上述规则之上，课件补充一条核心法则——"涨难跌易"：</p>
+<ul>
+<li><strong>高度越高，越难高开，越难涨</strong>：连板高度越高，次日高开的难度越大；</li>
+<li><strong>高度越低，越易高开，越易涨</strong>：高度低的反而容易高开。</li>
+</ul>
+<p>这条法则是后面 2 天 / 3 天 / 4 天推演的总纲：高度会"抵消"强度。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="涨难跌易：高度决定高开难度" loading="lazy">
+  <p class="video-caption">📷 涨难跌易：高度决定高开难度<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h2 id="4-2-3-4">4 一字板的 2 天、3 天、4 天推演</h2>
+<h3 id="41">4.1 一字涨停方向：必须持续同强度</h3>
+<ul>
+<li><strong>2 天情况</strong>：第一天一字涨停开盘，第二天必须还是同强度、巨量的一字涨停，可转债才能高开；否则低开。</li>
+<li><strong>3 天情况</strong>：第二天一字涨停开盘，第三天必须还是同强度、巨量的一字涨停，可转债才能高开，但高开幅度比前一天小一点。</li>
+<li><strong>4 天情况</strong>：第三天一字涨停开盘，第四天必须还是同强度、巨量的一字涨停，可转债才能高开，但高开幅度比第三天又小。</li>
+</ul>
+<p>总之，一字涨停开盘的，无论几天高度，都必须维持同强度的一字涨停才能赚钱，而且转债高开幅度逐日递减。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="一字涨停方向：2天/3天情况的推演" loading="lazy">
+  <p class="video-caption">📷 一字涨停方向：2天/3天情况的推演<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="42">4.2 一字跌停方向：越来越容易高开</h3>
+<ul>
+<li><strong>2 天情况</strong>：第一天一字跌停开盘，第二天正股小幅度低开，转债才好高开。</li>
+<li><strong>3 天情况</strong>：第二天一字跌停开盘，第三天只要封单能减少、买盘变多，转债就能高开；哪怕开盘还有封单，只要减少得多就行。其实即使同强度也有高开的可能，只是这种情形不必刻意考虑。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="一字跌停方向：2天/3天情况的推演" loading="lazy">
+  <p class="video-caption">📷 一字跌停方向：2天/3天情况的推演<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<h3 id="43-4">4.3 4 天情况：低度抵消巨量封单</h3>
+<p>第三天一字跌停开盘的，第四天<strong>不管是不是巨量封单，转债一定高开</strong>——连续跌停的高度太低（跌得过多），把巨量封单的影响都抵消了，什么都不用管。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="4天情况：低度抵消巨量封单" loading="lazy">
+  <p class="video-caption">📷 4天情况：低度抵消巨量封单<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h2 id="5">5 自然涨停与自然跌停</h2>
+<h3 id="51">5.1 自然跌停：一般不考虑</h3>
+<p>自然跌停的情况本课不研究，除非出现"预期第二天开一字跌停，导致可转债跌过头"的情形——下一天竞价没有跌太多、没开出一字，这种转债会高开；其余情况要么亏、要么基本不赚。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="自然跌停的处理原则" loading="lazy">
+  <p class="video-caption">📷 自然跌停的处理原则<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<h3 id="52-2">5.2 自然涨停的 2 天高度</h3>
+<p>第一天自然涨停，看第二天开盘分三档：</p>
+<ul>
+<li><strong>跨级别到一字涨停</strong>：转债高开 10% 左右；</li>
+<li><strong>大幅度高开</strong>：转债高开 2-3%，具体取决于正股高开幅度——正股高开 6%，转债可能高开不到 2 个点；正股高开 9%，转债可能高开 4 个点；</li>
+<li><strong>小幅度高开或低开</strong>：亏死。</li>
+</ul>
+<h3 id="53-3">5.3 自然涨停的 3 天高度</h3>
+<p>第二天自然涨停（已到两板高度），看第三天开盘：</p>
+<ul>
+<li><strong>跨级别到一字涨停</strong>：转债仍高开 10% 左右；</li>
+<li><strong>大幅度高开</strong>：被高度抵消，转债大概率高开 -0.5%-1%，一般不会开成负的；正股开 9% 时转债可能还能高开 2-3%；</li>
+<li><strong>小幅度高开或低开</strong>：大亏死。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="自然涨停的2天/3天高度规则" loading="lazy">
+  <p class="video-caption">📷 自然涨停的2天/3天高度规则<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="54-4">5.4 自然涨停的 4 天高度</h3>
+<p>第三天自然涨停（已到三板高度），看第四天开盘：</p>
+<ul>
+<li><strong>跨级别到一字涨停</strong>：转债高开 8% 左右（也可能 10%，视情况），只要能跨上强度就没问题；</li>
+<li><strong>大幅度高开</strong>：转债很难高开——前面已经涨了三个涨停，高度太高，抵消得厉害；</li>
+<li><strong>小幅度高开或低开</strong>：大亏死。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="自然涨停的4天高度规则" loading="lazy">
+  <p class="video-caption">📷 自然涨停的4天高度规则<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<h2 id="6-k">6 正常 K 线：跨级别才有超额反应</h2>
+<p>前一天是正常 K 线的情况，一般不用看了，转债跟着正股走。但跨级别另当别论：</p>
+<ul>
+<li>前一天正常，第二天<strong>跨级别开一字涨停</strong>：转债高开幅度大（10% 以上）；</li>
+<li>前一天正常，第二天<strong>跨级别开一字跌停</strong>：转债低开的幅度反而小一些。</li>
+</ul>
+<p>其余情况，可转债都跟着正股走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="正常K线：跨级别开盘的规则" loading="lazy">
+  <p class="video-caption">📷 正常K线：跨级别开盘的规则<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h2 id="7">7 一字涨停与自然涨停：要求对比</h2>
+<h3 id="71">7.1 一字涨停的，下一天必须还要开一字</h3>
+<p>所以一字涨停开盘的，下一天必须还要开一字；日内自然涨停的，第二天大幅度高开时，<strong>只有首板涨停才有高开预期</strong>——两板（3 天情况）高度的自然涨停，第三天大幅度高开，转债就很难再高开了，因为高度越高越难高开。</p>
+<p>因此日内自然涨停的，最好下一天也跨级别去一字，这样转债有 10% 的肉；弄个大幅度高开，万一高度高反而没肉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="一字涨停与自然涨停的推演与总结" loading="lazy">
+  <p class="video-caption">📷 一字涨停与自然涨停的推演与总结<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="72">7.2 同样是次日开一字，要求天差地别</h3>
+<ul>
+<li><strong>前一天一字涨停的</strong>：要求就苛刻，次日必须巨量封单的一字涨停才带得动转债；</li>
+<li><strong>前一天自然涨停的</strong>：要求就不苛刻，只要能跨到一字，封单少也没事——封单少，转债高开 5-6 个点、4-5 个点；若开出巨量封单，转债可能高开 10 个点。</li>
+</ul>
+<p>所以自然涨停只要下一天有一字预期，日内转债就会走得很好，尤其是题材"开团"（板块集体启动）的局面。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="前一天一字与自然涨停的要求对比" loading="lazy">
+  <p class="video-caption">📷 前一天一字与自然涨停的要求对比<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="73">7.3 想赚钱的三条路径</h3>
+<ul>
+<li><strong>跌停方向</strong>：基本只看"一字跌停且高度低"的转债；</li>
+<li><strong>一字涨停方向</strong>：前一天一字涨停的，下一天必须要求巨量封单；</li>
+<li><strong>自然涨停方向</strong>：能跨到一字就问题不大——已经从自然涨停往上跨了一个级别，竞价高开的强度就很强，封单少也没事；</li>
+<li><strong>大幅度高开</strong>：一般只有首板才参与；高度高的，正股即使大幅度高开，转债也难高开。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="赚钱路径的总结" loading="lazy">
+  <p class="video-caption">📷 赚钱路径的总结<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h2 id="8">8 股票和股票：必须往上跨级别</h2>
+<h3 id="81">8.1 相关性差异：转债强，股票一般</h3>
+<p>正股和可转债的相关性很强；股票和股票的相关性一般，很难一个股票把另一个股票带高开，这是两套关系最大的差别。</p>
+<p>可转债这边：正股首板只要能涨停，下一天正股大幅度高开，转债就有肉。股票这边很难——除非往上跨一个级别。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="股票和股票的相关性差异" loading="lazy">
+  <p class="video-caption">📷 股票和股票的相关性差异<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<h3 id="82">8.2 两种跨级别路径</h3>
+<ul>
+<li><strong>正常 → 一字涨停</strong>：一只正常的股票，下一天开一字涨停，肯定能把板块内股票带高开。例如茅台下一天开一字，五粮液必然高开（但这种不奢望）；</li>
+<li><strong>自然涨停 → 一字涨停</strong>：前一天自然涨停，下一天跨级别开一字涨停，板块个股能不高开吗？</li>
+</ul>
+<p>这两种路径，第二天才能带着板块股票高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="跨级别：正常到一字、自然涨停到一字" loading="lazy">
+  <p class="video-caption">📷 跨级别：正常到一字、自然涨停到一字<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="83">8.3 同强度一字带不动的两种例外</h3>
+<p>前一天一字的，下一天开<strong>同强度</strong>的一字，没有跨级别，一般带不动板块。但有两种例外：</p>
+<ol>
+<li><strong>另类的跨级别</strong>：第二天一字的封单比第一天大很多，例如前一天封单 50 万手、下一天封单 300 万手；</li>
+<li><strong>统治级封单</strong>：封单一开始就达到几百万级（统治级），第二天继续几百万手、维持前一天强度也可以。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="同强度一字的两种例外情形" loading="lazy">
+  <p class="video-caption">📷 同强度一字的两种例外情形<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<h3 id="84">8.4 封单量级决定板块溢价</h3>
+<p>封单几百万手的，第一天基本就把板块内个股都带得全体涨停了；下一天再开出几百万手，前一天涨停的板块个股能不高开？而封单只有几十万的，未必能带得动全体涨停。若下一天封单从几十万变成三百万（例如大盘助攻），强度又增大了，一样可以把板块内个股再往上带。</p>
+<p>因此在可转债里还可以讨论"大幅度高开"；在股票和股票里就不用考虑了——<strong>只要开不了一字，肯定带不动板块</strong>。总之不管做股票还是可转债，最大的肉肯定是开一字，一字是最强的；要炒股票，就是奔着一字去的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="封单量级与板块涨停的关系" loading="lazy">
+  <p class="video-caption">📷 封单量级与板块涨停的关系<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h2 id="9">9 实战案例与总结</h2>
+<h3 id="91">9.1 川大智胜：封单没维持住，溢价消失</h3>
+<p>老师以元宇宙行情为例。川大智胜第一天一字涨停、封单 300 万手（统治级），板块内个股都被带着涨停。但下一天一字虽然还是封住了，封单却没那么大了——<strong>封单没能继续以百万手级别维持前一天强度，板块涨停就没有溢价</strong>：</p>
+<ul>
+<li>板块内的汤姆猫，前一天就没被带动，下一天川大智胜封单更不够，更得避开；</li>
+<li>湖北广电前一天跟着涨停，第二天因为板块内"大哥"不给力、封单没维持住，涨停没了溢价，最终接近平开甚至低开。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="湖北广电K线：板块大哥不给力，溢价消失" loading="lazy">
+  <p class="video-caption">📷 湖北广电K线：板块大哥不给力，溢价消失<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="92">9.2 神奇制药：龙头必须牛逼</h3>
+<p>对比之下，同期神奇制药就很猛，各种带板块、带动得了，因为它又往上跨越了级别。</p>
+<p>板块内要走得好、走出强度，就必须<strong>龙头牛逼</strong>；龙头不牛逼肯定不行。龙头起码要一直往上走、强度够，一直给大家换一个希望。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="神奇制药：龙头牛逼才能带板块" loading="lazy">
+  <p class="video-caption">📷 神奇制药：龙头牛逼才能带板块<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="93">9.3 本节要点</h3>
+<ol>
+<li><strong>关系框架</strong>：A 影响 B 分从属（正股-可转债）和相关（同板块股票），广义用法是把三者结合。</li>
+<li><strong>高度法则</strong>：涨难跌易——高度越高越难高开，高度越低越易高开；高度会抵消强度。</li>
+<li><strong>一字涨停方向</strong>：必须每天维持同强度、巨量的一字涨停，转债才有肉，且高开幅度逐日递减；一字跌停方向反过来，连续跌停后转债反而一定高开。</li>
+<li><strong>自然涨停方向</strong>：次日只要能跨级别到一字，封单少也没事，转债日内就走得很好，题材开团时尤其如此；大幅度高开一般只有首板才有预期。</li>
+<li><strong>股票带板块</strong>：必须跨级别（正常→一字、自然涨停→一字），或满足"封单显著放大""统治级封单"两种例外；封单量级决定板块溢价能否延续。</li>
+<li><strong>最大原则</strong>：最大的肉是开一字，一字是最强的；板块行情的持续性取决于龙头强度——龙头必须一直往上走、强度够。</li>
+</ol>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

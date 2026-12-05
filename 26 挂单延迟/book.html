@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挂单延迟：通道、排队与下单时机</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">挂单延迟：通道、排队与下单时机</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：26 挂单延迟</li>
+<li><strong>视频时长</strong>：00:13:36</li>
+<li><strong>核心内容</strong>：独立交易单元与普通通道的差别、单号与排一字跌停的出场顺序、9:25–9:30 与午休两个延迟窗口，以及同花顺的买卖预设、拆单与快速下单设置</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">通道：独立交易单元与普通通道</a></li>
+<li><a href="#2-1">排一字跌停：抢①号单的逻辑</a></li>
+<li><a href="#3-925930">第一个延迟：9:25–9:30 的委托</a></li>
+<li><a href="#4-11301300">第二个延迟：11:30–13:00 的报单</a></li>
+<li><a href="#5">同花顺的交易设置</a></li>
+<li><a href="#6">快速下单工具</a></li>
+</ol>
+<h2 id="1">1 通道：独立交易单元与普通通道</h2>
+<h3 id="11">1.1 什么是独立交易单元</h3>
+<p>课程先定义"通道"：即<strong>独立交易单元</strong>——给券商大约一年 18 万元，由券商单独拉一条线给你，直接对接交易所，而且只有你自己使用。因此无论怎么挂单，都是①号单。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="通道与普通通道的对比" loading="lazy">
+  <p class="video-caption">📷 通道与普通通道的对比<br><a href="local?t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<h3 id="12">1.2 普通通道为什么卡</h3>
+<p>普通通道则是营业部所有人共用一条通道，可能几十万人同时挤在一个通道上。"会不会卡？会不会出现挂单延迟？肯定会，这是没有办法的。"</p>
+<h3 id="13">1.3 查询自己的单号</h3>
+<p>挂单后可以查询自己的单号：电脑端在"委托"里就可以看到；手机端下单后，在券商 APP 的挂单、撤单位置也会显示单号——也就是你是今天交易所的第几号委托。这个编号的用处见下一节。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="查询单号与排一字跌停" loading="lazy">
+  <p class="video-caption">📷 查询单号与排一字跌停<br><a href="local?t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="2-1">2 排一字跌停：抢①号单的逻辑</h2>
+<h3 id="21-1">2.1 ①号单第二天随机排序</h3>
+<p>排一字跌停时想最快出去，靠的是①号单的排序规则：所有通道的①号单在第二天<strong>随机排序、排在最前面</strong>；等所有①号单都卖完了，才轮到②号单。所以排到①号单的人基本都能出去——运气好排到第一，最迟也排在②号单前面。</p>
+<h3 id="22-210000xxx">2.2 夜市委托要赶 21:00:00.xxx</h3>
+<p>每个券商接受夜市委托的时间不一样，一般是晚上 21 点起。因为股市的结算在下午 3 点，3 点之后就算股市的"下一天"，所以晚上挂的单第二天是有效的。课程的做法：要抢普通通道的①号单，必须在 21 点 00 分 00 秒、尽量贴近毫秒级时挂出。像歌尔股份那种一字跌停的股票，晚上抢到①号单（哪怕②号单）基本都能出去，因为大部分人 9 点 15 分才想起来挂单。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="跑得快：21点00分00秒挂单" loading="lazy">
+  <p class="video-caption">📷 跑得快：21点00分00秒挂单<br><a href="local?t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<p>实在不行，就像"北京炒家"那样弄一个独立交易单元。</p>
+<h2 id="3-925930">3 第一个延迟：9:25–9:30 的委托</h2>
+<h3 id="31">3.1 集合竞价时间轴</h3>
+<p>课件先铺一遍集合竞价的时间轴：</p>
+<ul>
+<li>9:15–9:25 集合竞价，其中 9:15–9:20 可以撤单，9:20–9:25 不可以撤单；</li>
+<li>9:25 集合竞价结束；</li>
+<li>9:25–9:30 不交易、等待开盘，但可以挂单。</li>
+</ul>
+<p>这五分钟里，券商系统会积累一堆单子，开盘时再集中报给交易所。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="集合竞价时间轴与券商系统积累" loading="lazy">
+  <p class="video-caption">📷 集合竞价时间轴与券商系统积累<br><a href="local?t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="32-210">3.2 延迟 2–10 秒怎么来的</h3>
+<p>9:25–9:30 的委托，一般券商要晚 <strong>2–10 秒</strong>才能成功委托上去。课件的例子：9:27 挂单、挂涨停价买入，到 9:30:07 才成交——因为你只是委托给了券商，券商要报给交易所，交易所处理完再返回券商，最后才显示成交。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="例子：9:27挂单，9:30:07成交" loading="lazy">
+  <p class="video-caption">📷 例子：9:27挂单，9:30:07成交<br><a href="local?t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<h3 id="33-b">3.3 虚空 B 买：别在这五分钟打板</h3>
+<p>课程的警告：普通散户如果不是 100% 把握，别在 9:25–9:30 挂单去打板。委托延迟期间价格早已变化：买单可能"成交到天上"，卖单可能"卖个地板"——你那条线都还没到那里，就被卖到那里了。课件把这种成交称为<strong>虚空 B 买</strong>，并强调虚空买点最为致命。所以真想卖，课程建议在集合竞价里卖。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_30.avif" alt="虚空B买的警告" loading="lazy">
+  <p class="video-caption">📷 虚空B买的警告<br><a href="local?t=510" target="_blank" rel="noopener">回到原视频 (00:08:30)</a></p>
+</div>
+
+<h2 id="4-11301300">4 第二个延迟：11:30–13:00 的报单</h2>
+<h3 id="41">4.1 越晚报单，延迟越大</h3>
+<p>第二个延迟是午休 11:30–13:00 的报单：越晚报，延迟越大，但整体比 9:25–9:30 的小——因为中午挂单的人不多，早盘才是最拥挤的。</p>
+<h3 id="42-12351300">4.2 12:35–13:00 的"已报待撤"</h3>
+<p>这段时间挂单后再撤单，状态是<strong>已报待撤</strong>：开盘先看能不能成交，不能成交再撤单。课程强调这很危险——挂了单想撤可能撤不掉；挂了 100 万想撤，往往都被成交掉了。所以单不能瞎挂，不是什么时候都能撤的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="11:30-13:00报单与已报待撤" loading="lazy">
+  <p class="video-caption">📷 11:30-13:00报单与已报待撤<br><a href="local?t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="43-5">4.3 学员案例：挂 5 个点为什么没卖出去</h3>
+<p>课程举了一位老粉丝学员的例子：那只股票早盘冲到 8 个点又回落到 4 个点，他挂 5 个点卖，结果没卖出去，股价后来也回到过 5 个点，他百思不得其解。老师的解释：你既没有独立交易单元、又没有单独拉一条线；如果普通通道一卖就成交，那谁还买独立交易单元呢？</p>
+<h2 id="5">5 同花顺的交易设置</h2>
+<h3 id="51">5.1 买卖预设与拆单</h3>
+<p>打开同花顺的交易往下拉，有"交易设置"：买卖预设、拆单都在这里。</p>
+<h3 id="52">5.2 固定数量拆单</h3>
+<p>钱多的话可以拆单。课件示例的固定数量拆单参数：创业板触发门槛 3000 手、每单股数 2000 手；主板和中小板触发门槛 10000 手、每单股数 5000 手；非固定数量拆单为关闭状态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_45.avif" alt="固定数量拆单设置" loading="lazy">
+  <p class="video-caption">📷 固定数量拆单设置<br><a href="local?t=705" target="_blank" rel="noopener">回到原视频 (00:11:45)</a></p>
+</div>
+
+<h3 id="53">5.3 普通股票的买卖预设</h3>
+<p>普通股票页：默认买入价格设为卖 1 价（对手价），默认卖出价格设为买 1 价（对手价）；股数加减每次 100 股，价格加减每次 0.01 元。默认的买入、卖出数量可以提前设置，每次加减的股数、价格也都能设置。</p>
+<h3 id="54">5.4 债券（可转债）的买卖预设</h3>
+<p>可转债盘中买入比较急，不可能现场去设数量，所以课程的做法是预设金额：设到 49 万（490000 元）。买入价格设卖 5 价——直接往上扫 5 个价位的单子；卖出价格设买 5 价——直接往下砸 5 个价位；卖出数量设全仓（要卖就全卖）；张数加减每次 100 张；价格加减默认 1 元。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_05.avif" alt="买卖预设：普通股票与债券" loading="lazy">
+  <p class="video-caption">📷 买卖预设：普通股票与债券<br><a href="local?t=725" target="_blank" rel="noopener">回到原视频 (00:12:05)</a></p>
+</div>
+
+<h3 id="55">5.5 常用档位编辑</h3>
+<p>买股票时右侧可以拉出"快捷选项编辑"：预设全仓、1/4 仓、99000 元、49900 元等常用档位。买卖预设是默认值，想买少一点，也可以提前再设一档。很多人不注意这里。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_35.avif" alt="快捷选项编辑" loading="lazy">
+  <p class="video-caption">📷 快捷选项编辑<br><a href="local?t=755" target="_blank" rel="noopener">回到原视频 (00:12:35)</a></p>
+</div>
+
+<h2 id="6">6 快速下单工具</h2>
+<h3 id="61">6.1 通达信与快速下单键盘</h3>
+<p>网上有一些快速下单键盘：用通达信的话，可以去淘宝买一个快速下单系统，快捷键都给你设置好——按 F 几就是买多少钱，可以自定义。</p>
+<h3 id="62">6.2 同花顺远航版</h3>
+<p>课程提到，一般学员用电脑操作不多。电脑端的同花顺远航版有"快捷下单"，可以自己设快捷键直接下单；手机端则只有同花顺一种 APP。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_00.avif" alt="电脑端同花顺行情界面" loading="lazy">
+  <p class="video-caption">📷 电脑端同花顺行情界面<br><a href="local?t=780" target="_blank" rel="noopener">回到原视频 (00:13:00)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

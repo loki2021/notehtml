@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竞价看当下，盘中看明天：集合竞价的冲动交易与预期传导</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">竞价看当下，盘中看明天：集合竞价的冲动交易与预期传导</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：50 小弟盘中看大哥明天能不能开一字</li>
+<li><strong>视频时长</strong>：00:22:50</li>
+<li><strong>核心内容</strong>：集合竞价 9:20—9:25 只是看当下的五分钟冲动交易，盘中四小时则纠正到对明天集合竞价的预期；可转债与跟风股都只跟随正股集合竞价的当下表现</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">集合竞价：只看当下的五分钟冲动交易</a></li>
+<li><a href="#2">利好高开的逻辑：明明会回落，为什么还有人买</a></li>
+<li><a href="#3">跟风股联动：买不到大哥，就买小弟</a></li>
+<li><a href="#4">尚荣医疗案例：正股明明要跌，转债为何高开</a></li>
+<li><a href="#5">安凯客车：中通客车跨一字，小弟临盘高开</a></li>
+<li><a href="#6">连续竞价：四小时的纠正机制</a></li>
+<li><a href="#7">可转债的两天推演</a></li>
+</ol>
+<h2 id="1">1 集合竞价：只看当下的五分钟冲动交易</h2>
+<h3 id="11-920925">1.1 9:20—9:25：五分钟的冲动交易窗口</h3>
+<p>A股的集合竞价，9:15—9:20 可以撤单，不算真正的博弈；真正的集合竞价是 9:20—9:25，只有 5 分钟的冲动交易时间。当下的买入一般是看明天的预期，但集合竞价是这套逻辑的例外。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="集合竞价只有5分钟冲动交易的课件" loading="lazy">
+  <p class="video-caption">📷 集合竞价只有5分钟冲动交易的课件<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>正因如此，只要 9:20 开始出现好的变化，就会有人往里冲；出现坏的变化，里面的人就会猛砸。这个"好的变化、坏的变化"，看的是当下，不是未来。</p>
+<h3 id="12">1.2 好的变化有人冲，坏的变化有人砸</h3>
+<p>中国有两亿股民。两亿人里面，一旦出现好的变化，就有很多人往里冲，所以能有人冲出临盘高开；一旦出现坏的变化，里面所有人会猛砸、往外跑，所以临盘低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="好的变化有人冲坏的变化有人砸" loading="lazy">
+  <p class="video-caption">📷 好的变化有人冲坏的变化有人砸<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<p>所以集合竞价只看当下就可以了。很多人把集合竞价联想到第三天，想得太多了——它只看当下的竞价预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_05.avif" alt="集合竞价只看当下就可以了" loading="lazy">
+  <p class="video-caption">📷 集合竞价只看当下就可以了<br><a href="video_source.mp4#t=65" target="_blank" rel="noopener">回到原视频 (00:01:05)</a></p>
+</div>
+
+<h3 id="13">1.3 一字涨停封单同强度，竞价自然有人冲</h3>
+<p>假如一个正股是一字涨停，下一天只要还能开出同强度的一字涨停，别管盘中怎么样——哪怕知道它可能撑不住、盘中可能炸，你没有持仓就与你无关。有人一看封单跟昨天强度一样就往里冲，两亿人里面这种人多了去了。</p>
+<p>集合竞价是一种冲动交易，尤其体现在可转债与跟风股上：可转债现在的集合竞价，只看正股现在集合竞价的预期。</p>
+<h2 id="2">2 利好高开的逻辑：明明会回落，为什么还有人买</h2>
+<h3 id="21">2.1 按明天的预期没啥预期，竞价照样高开</h3>
+<p>晚上发了个利好，例如元宇宙方向的个股，这是"为什么会高开"的问题。如果按明天的预期看，它没啥预期，盘中基本要回落——但你知道这个没有用：只要发了利好，就有人买，就有人觉得好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="晚上发利好为什么会高开" loading="lazy">
+  <p class="video-caption">📷 晚上发利好为什么会高开<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>集合竞价就 5 分钟，有人 9 点、有人 9:24 才想通，"我赌他一把"，这种人多的是。如果所有人都理性，谁会去买那种百倍市盈率的题材股？但有的是人买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="9点24想通了赌一把的冲动盘" loading="lazy">
+  <p class="video-caption">📷 9点24想通了赌一把的冲动盘<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<h3 id="22">2.2 汤姆猫高开七个点：你不买，有的是人买</h3>
+<p>汤姆猫发了利好，照样高开了七个多点。想买的人不理性吗？两亿股民里总有人买——人家发利好，就是好的变化，9:20—9:25 就是有人愿意买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="汤姆猫高开七个点的行情界面" loading="lazy">
+  <p class="video-caption">📷 汤姆猫高开七个点的行情界面<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>明明知道这个利好不算大、明明要充分回落，但就是有人买，你管不着。看空的人连货都没有，人家有人愿意买就让人冲，你让他冲就完了。只是这些人最后可能被套——你聪明，你别买就行了。</p>
+<h3 id="23">2.3 盘中四小时，纠正冲动交易</h3>
+<p>到了盘中四个小时，就能纠正集合竞价的冲动。冲动了一小时就冲不动了，四个小时足够把情绪纠正过来。汤姆猫高开之后，大家冲动一下就不冲动了，发现不太对，就开始看明天的预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="汤姆猫当日分时走势与盘口" loading="lazy">
+  <p class="video-caption">📷 汤姆猫当日分时走势与盘口<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>发了利空则相反：没人会买，里面的人还疯狂往外出，利空砸得很深、低开很多，这都是同样合理的逻辑。</p>
+<h2 id="3">3 跟风股联动：买不到大哥，就买小弟</h2>
+<h3 id="31">3.1 川大智胜开一字，买不到就买汤姆猫</h3>
+<p>跟风股的集合竞价也是同样的逻辑：集合竞价只看集合竞价当下的预期。拿汤姆猫来说，它的大哥（川大智胜）可能开得比它还要高——川大智胜可能开了一字，很多人买不到川大智胜，就赶紧去买汤姆猫这个"小弟"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="跟风股与可转债的集合竞价课件" loading="lazy">
+  <p class="video-caption">📷 跟风股与可转债的集合竞价课件<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<p>川大智胜开了个几百万手的封单，表现得很好、很强势、能开一字，那就是人买不到川大智胜去买汤姆猫：川大智胜开一字了，汤姆猫也得涨。9:20—9:25 有源源不断的钱去买，特别特别多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="川大智胜开一字带动汤姆猫" loading="lazy">
+  <p class="video-caption">📷 川大智胜开一字带动汤姆猫<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<h3 id="32">3.2 临盘高开：容量非常大的模式</h3>
+<p>汤姆猫七个点的位置成交了大概两三千万，六个点的位置可能还有四千万没买到——高位只成交了两千万，下面还有很多没买到的买盘挂在更低的位置。所以临盘高开，是一种容量非常大的模式。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_05.avif" alt="临盘高开是容量非常大的模式" loading="lazy">
+  <p class="video-caption">📷 临盘高开是容量非常大的模式<br><a href="video_source.mp4#t=425" target="_blank" rel="noopener">回到原视频 (00:07:05)</a></p>
+</div>
+
+<h2 id="4">4 尚荣医疗案例：正股明明要跌，转债为何高开</h2>
+<h3 id="41">4.1 集合竞价只看当天集合竞价</h3>
+<p>再举尚荣的例子：明明大家都知道尚荣医疗正股坑、开盘得跌，为什么尚荣正股还能高开 5 个点？转债前一天涨了 20%，第二天还能高开 0.61%？——"正股坑、开盘得跌"是盘中的预期，但集合竞价不看盘中，只看当天的集合竞价的预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="尚荣医疗正股坑为什么还能高开" loading="lazy">
+  <p class="video-caption">📷 尚荣医疗正股坑为什么还能高开<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<p>你不看好，不代表别人不看好。你自己也会犯错误：觉得某个股可能要涨，追高进去，最后发现错了——大家都一样。可能你这一次确实看对了，但有人就觉得尚荣能继续涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="你不看好有人看好" loading="lazy">
+  <p class="video-caption">📷 你不看好有人看好<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<h3 id="42">4.2 神奇制药开一字：跨级别才能带动跟风股</h3>
+<p>尚荣正股好的变化是谁给的？是神奇制药开了一字——从自然涨停跨到一字涨停，集合竞价能带动跟风股。但这里必须讲细一点：<strong>必须得跨级别</strong>，一字跨一字都不行，必须正儿八经地跨级别，因为股票之间的相关性是很弱的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="神奇制药开一字跨级别才能带动跟风股" loading="lazy">
+  <p class="video-caption">📷 神奇制药开一字跨级别才能带动跟风股<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>如果是可转债，正股自然涨停、第二天大高开就能带动；但股票绝对不行，必须往一字跨。神奇制药开一字，很多人买不到神奇，就赶紧去买尚荣，所以尚荣有了临盘高开，进而导致尚荣转债也临盘高开——转债跟正股的联系就是这么强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="神奇制药开一字带动尚荣临盘高开" loading="lazy">
+  <p class="video-caption">📷 神奇制药开一字带动尚荣临盘高开<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<p>尚荣医疗很多人说盘中可能得跌，但人家开盘确实冲高了，后面又正反馈上去了——这是盘中解决的问题，你别猜。只要神奇制药能带得动尚荣正股，正股表现得好，买转债的自然也有人去买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="尚荣医疗开盘冲高的盘面" loading="lazy">
+  <p class="video-caption">📷 尚荣医疗开盘冲高的盘面<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<h3 id="43">4.3 五千万单子砸不下来：有的是人买</h3>
+<p>尚荣转债，五千万的单子砸，都没砸成低开，还高开 0.61%——你可以想想这是多少人在买。所以不要用集合竞价去预判盘中：那是盘中的思维，你也未必对，盘中是未知的，谁知道啊。你看空，你没有筹码砸不了、又不买，与你毫无关系；人家看多的真金白银去买。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="不要用集合竞价去预判盘中" loading="lazy">
+  <p class="video-caption">📷 不要用集合竞价去预判盘中<br><a href="video_source.mp4#t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>散户是一窝蜂：给他一个理由，他就冲。给他一个好的变化、好的理由，有的是人冲——两亿人里总有人冲。别看神奇开一字，有人觉得尚荣立马涨停了，自然就有人冲动，这就是临盘高开的成因。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_05.avif" alt="有的是人买" loading="lazy">
+  <p class="video-caption">📷 有的是人买<br><a href="video_source.mp4#t=785" target="_blank" rel="noopener">回到原视频 (00:13:05)</a></p>
+</div>
+
+<h2 id="5">5 安凯客车：中通客车跨一字，小弟临盘高开</h2>
+<p>同样的逻辑：中通客车从一个自然涨停跨到一个一字，那你说安凯客车（小弟）为什么就能高开？安凯客车这一天高开三个点，成交一千五百万。当然立马回落了，但盘中又上升了很多，然后又回落了——盘中的走势后面课程再讲。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="安凯客车临盘高开的行情界面" loading="lazy">
+  <p class="video-caption">📷 安凯客车临盘高开的行情界面<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>到这里可以把结论想通：集合竞价只看现在正股竞价的预期，不要去想盘中怎么样，你自己想的也未必对。</p>
+<h2 id="6">6 连续竞价：四小时的纠正机制</h2>
+<h3 id="61">6.1 再冲动也纠正：纠正到看明天的预期</h3>
+<p>进入连续竞价，四个小时之内，再冲动也会被纠正。什么叫纠正了？纠正到看明天的预期——明天集合竞价的预期。四个小时足够了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_35.avif" alt="连续竞价四小时纠正冲动" loading="lazy">
+  <p class="video-caption">📷 连续竞价四小时纠正冲动<br><a href="video_source.mp4#t=875" target="_blank" rel="noopener">回到原视频 (00:14:35)</a></p>
+</div>
+
+<h3 id="62">6.2 第二天竞价看第二天，第二天盘中看第三天</h3>
+<p>注意递推关系：第二天的集合竞价，看的是第二天的集合竞价的预期；第二天的盘中（那四个小时），看的是第三天集合竞价的预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="第二天竞价与第二天盘中的预期层级" loading="lazy">
+  <p class="video-caption">📷 第二天竞价与第二天盘中的预期层级<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<p>如果这两个预期是一样的——第二天竞价与第二天盘中的预期相同——那股票就走横盘了。股票之所以开盘价之后还会变动，就是因为竞价只看当下、是一种冲动效应，而到了盘中一定看下一天的预期，这样才有分歧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="今天的盘中看下一天的预期" loading="lazy">
+  <p class="video-caption">📷 今天的盘中看下一天的预期<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<h3 id="63">6.3 高开十个点，开盘秒跌收负十</h3>
+<p>很多高开十个点的，开盘以后就秒跌。为什么？因为高开十个点说明早盘大家都很冲动、都愿意买；但开盘以后大家一想"这四个小时我得看明天"，明天预期不太对，就都砸了，没人接就下来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_50.avif" alt="高开十个点开盘秒跌收负十个点" loading="lazy">
+  <p class="video-caption">📷 高开十个点开盘秒跌收负十个点<br><a href="video_source.mp4#t=1010" target="_blank" rel="noopener">回到原视频 (00:16:50)</a></p>
+</div>
+
+<p>所以要想确定第二天的开盘价，看集合竞价时它怎么样就行了；要想确定第二天的盘中怎么样，一定要看第三天集合竞价的预期。</p>
+<h2 id="7">7 可转债的两天推演</h2>
+<h3 id="71-12">7.1 第一天集合竞价：高开 12%</h3>
+<p>把上面的框架套到可转债上。假如一个可转债的正股第一天突然开了一字涨停——从正常涨停跨到一字涨停，这是跨级别、非常强的信号。可转债的集合竞价只看现在集合竞价的预期，是冲动交易：一堆人冲，像拍卖一样总有人愿意出更高的价格、使劲往上顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_35.avif" alt="正股突然开一字涨停可转债会怎么样" loading="lazy">
+  <p class="video-caption">📷 正股突然开一字涨停可转债会怎么样<br><a href="video_source.mp4#t=1055" target="_blank" rel="noopener">回到原视频 (00:17:35)</a></p>
+</div>
+
+<p>所以第一天的集合竞价，可转债基本要高开 12 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="可转债第一天集合竞价高开12%" loading="lazy">
+  <p class="video-caption">📷 可转债第一天集合竞价高开12%<br><a href="video_source.mp4#t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<h3 id="72">7.2 第一天盘中：看第二天正股集合竞价的预期</h3>
+<p>第一天的盘中，可转债看的是第二天正股集合竞价开盘的预期。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_05.avif" alt="可转债第一天盘中看第二天正股竞价预期" loading="lazy">
+  <p class="video-caption">📷 可转债第一天盘中看第二天正股竞价预期<br><a href="video_source.mp4#t=1145" target="_blank" rel="noopener">回到原视频 (00:19:05)</a></p>
+</div>
+
+<h3 id="73">7.3 第二天：同强度一字决定转债涨跌</h3>
+<p>分两种情况：</p>
+<ul>
+<li><strong>第二天正股集合竞价不能维持同强度的一字</strong>：转债会跌。因为转债盘中的走势看的是第二天正股集合竞价的走势——同强度都维持不住，还是冲动交易，一堆人总愿意出更低的价格卖，低开可能 4%—7%。</li>
+<li><strong>第二天正股集合竞价能维持同强度的一字</strong>：转债可能会先跌一下，后面会涨。还是冲动交易，一堆人愿意出更高的价格，高开可能 5%。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_50.avif" alt="第二天正股竞价不能维持同强度一字转债会跌" loading="lazy">
+  <p class="video-caption">📷 第二天正股竞价不能维持同强度一字转债会跌<br><a href="video_source.mp4#t=1190" target="_blank" rel="noopener">回到原视频 (00:19:50)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_35.avif" alt="第二天正股竞价能维持同强度一字转债后涨" loading="lazy">
+  <p class="video-caption">📷 第二天正股竞价能维持同强度一字转债后涨<br><a href="video_source.mp4#t=1235" target="_blank" rel="noopener">回到原视频 (00:20:35)</a></p>
+</div>
+
+<h3 id="74">7.4 第二天的盘中与预期的隔日对齐</h3>
+<p>第二天的盘中，可转债只看第二天集合竞价正股的预期：能同强度开一字，还是冲动交易、高开 5%；不能同强度开一字，也是冲动交易，总有人愿意出更低的价格卖、低开 4%—7%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_20.avif" alt="第二天盘中可转债只看第二天正股竞价预期" loading="lazy">
+  <p class="video-caption">📷 第二天盘中可转债只看第二天正股竞价预期<br><a href="video_source.mp4#t=1280" target="_blank" rel="noopener">回到原视频 (00:21:20)</a></p>
+</div>
+
+<p>全课最后落在一个对齐关系上：第一天的盘中和第二天的集合竞价是一个预期，中间隔了一天；今天的竞价只看今天的竞价。也就是说，今天的盘中走势，基本代表了对明天竞价的一个反应。</p>
+<ul>
+<li>当天集合竞价：只看当天集合竞价的预期，冲动交易；</li>
+<li>当天盘中四小时：纠正冲动，看向下一交易日集合竞价的预期；</li>
+<li>可转债与跟风股：正股集合竞价开得好，它们就开得好，只跟当下；</li>
+<li>跨级别是带动的前提：自然涨停跨一字可以，一字跨一字不行，股票相关性很弱。</li>
+</ul>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

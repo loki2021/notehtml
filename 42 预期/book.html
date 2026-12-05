@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预期：驱动买入的底层逻辑</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">预期：驱动买入的底层逻辑</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：42.预期</li>
+<li><strong>视频时长</strong>：00:28:24</li>
+<li><strong>核心内容</strong>：预期如何决定买入行为与股价节奏，英科医疗与九安医疗两笔"按计算器"的业绩预期测算、动态市盈率的误导、突发事件与周期股的适用边界、朦胧事件预期与日内竞价预期链</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">什么是预期：由预期推出行为</a></li>
+<li><a href="#2">英科医疗：算一笔十倍的业绩预期</a></li>
+<li><a href="#3">九安医疗：大单型的计算器游戏</a></li>
+<li><a href="#4">适用边界：突发事件与周期股</a></li>
+<li><a href="#5">朦胧美：兑现时间未知的预期</a></li>
+<li><a href="#6">日内的预期链：盘中与竞价互相孕育</a></li>
+</ol>
+<h2 id="1">1 什么是预期：由预期推出行为</h2>
+<h3 id="11">1.1 预期的定义：一个生活化的类比</h3>
+<p>预期，就是预先的期待——我们想要的那个东西。课程用追女生做类比：男生追一个女生，希望她答应做自己的女朋友。为了达到这个预期，他会送钱、送包、付出精力。追到手之后呢？基本就不送了——因为未来没有预期了，想要的都达到、都满足了。除非超预期——追到手以后发现又超预期，那还得送；但终将有不超预期的那一天。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="预期：预先期待、想要的东西" loading="lazy">
+  <p class="video-caption">📷 预期：预先期待、想要的东西<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>这个类比还可以再往前推一步：结了婚以后就没什么预期了，觉得没有更好的东西，日子自然过得平淡。</p>
+<h3 id="12">1.2 股票同样被预期驱动</h3>
+<p>股票也是一样。如果一只股票未来没有给大家更好的预期、更好的畅想，买入的人肯定很少：股价会非常平淡，没有人去买，成交也不活跃。</p>
+<p>那么预期落地、达成了会怎么样？只要不超预期，都不会有资金继续买入——因为未来没有预期了。课件把这堂课的核心结论用红字写出来：</p>
+<p><strong>我们永远都是因为未来的预期去买入的，而不是看当下。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_40.avif" alt="永远因为未来的预期去买入" loading="lazy">
+  <p class="video-caption">📷 永远因为未来的预期去买入<br><a href="video_source.mp4#t=160" target="_blank" rel="noopener">回到原视频 (00:02:40)</a></p>
+</div>
+
+<p>由预期，才能推出行为——我们的行为也是依赖于预期的。所以炒股，说到底就是研究"预期"这一个东西。</p>
+<p>可转债是"由预期推行为"最直观的例子：为什么前一天会买可转债？因为预期下一天能高开——一字涨停的下一天能不能高开，如果它不高开，谁会在前一天买？大家都是想吃下一天的高开，前一天才会疯狂买入。</p>
+<h2 id="2">2 英科医疗：算一笔十倍的业绩预期</h2>
+<h3 id="21">2.1 疫情催化：几块钱的英科医疗</h3>
+<p>第一个案例是英科医疗，讲的是最常见的业绩报预期。复盘回到 2020 年初：疫情来的那一天是 2 月 3 号，当时股价才几块钱（3～6 元区间，2 月 3 日约 6 元）。疫情来了要戴口罩，口罩一块钱一个、甚至两块钱，产品价格翻了约 20 倍，而且是无限放量。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="英科医疗：疫情前的低位箱体" loading="lazy">
+  <p class="video-caption">📷 英科医疗：疫情前的低位箱体<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<p>课件把案例要点直接记在页面上：英科医疗——疫情来了，口罩一块一个，无限放量。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_45.avif" alt="疫情来了，口罩一块一个，无限放量" loading="lazy">
+  <p class="video-caption">📷 疫情来了，口罩一块一个，无限放量<br><a href="video_source.mp4#t=285" target="_blank" rel="noopener">回到原视频 (00:04:45)</a></p>
+</div>
+
+<h3 id="22-pe">2.2 推演框架：预期→业绩→算 PE</h3>
+<p>这个时候买还是不买？看的不是当下，而是预期。课件把决策链写成一条线：<strong>预期→业绩→年报</strong>。预期 100 倍的业绩，给个 50 倍的涨幅问题不大。接下来要做的，就是算 PE——用现在的 PE 和预估的 PE 去对比。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="预期→业绩→年报→算 PE 的推演框架" loading="lazy">
+  <p class="video-caption">📷 预期→业绩→年报→算 PE 的推演框架<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<h3 id="23-pe0110">2.3 一笔保守账：PE≈0.1，10 倍预期</h3>
+<p>具体算这笔账：英科医疗总股本约 6 亿股、价格 6 元，总市值约 36 亿元。预期利润（年报 100 倍业绩）可能要 300 亿——PE = 36 ÷ 300 ≈ 0.1。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="总股本 6 亿、价格 6 元、预期利润 300 亿：PE≈0.1" loading="lazy">
+  <p class="video-caption">📷 总股本 6 亿、价格 6 元、预期利润 300 亿：PE≈0.1<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>假如预期年报时 PE 能到 1，现在只有 0.1，那就是 10 倍的预期，可以涨 10 倍。为什么 PE 能按 1 估？因为心理上大家一看到 0.1 的 PE 就觉得很离谱、觉得不该这样，所以估值基本都要按 1 估——这是人之本性。</p>
+<h3 id="24-7">2.4 预期什么时候落地：为什么是 7 月底</h3>
+<p>预期到什么时候落地？年报预报或年报，1 月落地。一季报（4 月底）不准——那时候订单还没下：1 月发的文件，2 月初订单可能还没下。所以最近的预期是 7 月底，也就是二季报：4 月到 6 月的订单应该是饱满的。</p>
+<p>看 PE 别只看年报的静态，要看动态（最近一期的）：预期它的动态 PE 能达到 1——还是 10 倍的预期。所以最近的操作就是拿到 7 月底，等这个预期落地，看看能不能超预期。很有可能是超预期的：我们自己算的也不一定对，说不定卖得更好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="最近的预期是 7 月底的二季报" loading="lazy">
+  <p class="video-caption">📷 最近的预期是 7 月底的二季报<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="25-7-13-65-10">2.5 7 月 13 日超预期：拿到 65 正好 10 倍</h3>
+<p>当时是 6 月份，那就别动、拿到 7 月底。7 月 13 日预报出来，发现超预期——这样拿到 65 元，正好是 10 倍。</p>
+<p>但半年报也不准，因为它没有算进 1 月和 2 月（的价格上涨），那有可能年报还超预期，只是这个预期就不是特别大了：再给一倍业绩，PE 还是按 1 算，利润算少了还是给 1。因为半年报非常超预期、而且是预报，所以继续拿——赌这个预期不太可能要到年底才完全显现。结果年底涨到 158，又多涨了三倍，这个估值就有点不准了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="7 月 13 日半年报超预期" loading="lazy">
+  <p class="video-caption">📷 7 月 13 日半年报超预期<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="26-20">2.6 没有预期就瘫软：跌回 20 元</h3>
+<p>后面就没有预期了——明年的业绩肯定没有今年好。没有预期，大家就不付出精力、没有人买入，股价就瘫软掉：预期越来越差，口罩的价格也下来了，最后又跌回 20 元附近，从高点跌了约 90%。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="后面就没有预期了" loading="lazy">
+  <p class="video-caption">📷 后面就没有预期了<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="英科医疗：涨到 158 后又跌回 20 元" loading="lazy">
+  <p class="video-caption">📷 英科医疗：涨到 158 后又跌回 20 元<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<p>整个案例就是预期在引导股价：这是一个赌预期的游戏。你如果当时能想到"口罩涨价了，应该卖口罩，那 7 月底的二季报业绩得多强"，就该拿住到 7 月份赌一把——10 倍预期，拉满了。</p>
+<h2 id="3">3 九安医疗：大单型的计算器游戏</h2>
+<h3 id="31-60-pe1-30">3.1 60 亿美元大单：PE=1 的保底价 30 元</h3>
+<p>第二个案例九安医疗，是"大单型"——接大单。大单有多大？可能有 60 亿美元。按 40% 的利润算，折合 150 亿人民币左右；单子大概是 11 月接的。这样的话，最近的预期是 1 月的年报预报，肯定有预期。</p>
+<p>九安的总股本是 4.8 亿股。按 PE=1 算：4.8 亿 × 股价 = 150 亿，预期的股价 = 150 ÷ 4.8 ≈ 30 元。PE 小于 1，股价就可以再往上走；大于 1，年报出来就往下走。30 元是全年口径下的保底价。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="九安医疗：60 亿美元大单与 PE=1 的保底计算" loading="lazy">
+  <p class="video-caption">📷 九安医疗：60 亿美元大单与 PE=1 的保底计算<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="32-pe-1-025">3.2 动态 PE 陷阱：本是 1，软件显示 0.25</h3>
+<p>但这种算法是按整年算的，动态 PE 对大单型公司会失真：大单型公司的利润只进入一个季度，而动态 PE 是用本季度业绩 × 4 当作全年业绩计算的。这样，整年利润在动态 PE 里显示会大 4 倍，动态 PE 就比实际小 4 倍——本是 1，软件上动态显示 0.25。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="动态 PE 陷阱：本是 1，软件显示 0.25" loading="lazy">
+  <p class="video-caption">📷 动态 PE 陷阱：本是 1，软件显示 0.25<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<p>这会诱导市场造成错误估值：市场以为它是 0.25，一年利润得有 600 亿；其实那个大单就接那一把，后边接不到了，那就麻烦了。所以理论上估值可以多给 4 倍，但实际要打一点折扣。</p>
+<h3 id="33-16">3.3 接到大单肯定涨：16 块钱时的计算器</h3>
+<p>当九安接了这个大单以后，它肯定涨。16 块钱的时候按计算器算，肯定是低估的——它肯定能到 30，这个按计算器按得到。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="九安医疗：低位箱体与大单后的拉升" loading="lazy">
+  <p class="video-caption">📷 九安医疗：低位箱体与大单后的拉升<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="34-3-90-98">3.4 打折扣给 3 倍：90 元，以及"估到 98 有点高估"</h3>
+<p>九安其实不值 90 元，但按动态市盈率算能给到 90：150 亿利润 × 3 倍估值（4 倍打折扣给 3）= 450 亿总市值，除以 4.8 亿股本约 90 多元，课件按 90 元讲。30 是保底的：按全年算肯定到 30；正因为动态算法的问题，市场能给到 90。</p>
+<p>所以 30 以后就得赌了：当时才 12 月，离年报预报还有一段距离（还有一个多月），赌的就是市场会给他一个错误的估值。最后业绩出来，市场还是给了他很高的估值——估到 98，有点高估了：市场都算得太乐观，九安只能接一个大单，一个小公司接不了几百亿的大单。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="150 亿 × 3 倍估值：90 元目标" loading="lazy">
+  <p class="video-caption">📷 150 亿 × 3 倍估值：90 元目标<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="九安医疗：估到 98 之后回落" loading="lazy">
+  <p class="video-caption">📷 九安医疗：估到 98 之后回落<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="35-4-7">3.5 4 月一季报完全落地：只剩 7 月预期</h3>
+<p>这一波出完，利润算到 1 月，接下来就得看 4 月的一季报：即使后面跌下来，一季报出来的时候还可能超预期（一字板）。</p>
+<p>但 4 月以后，这一波的预期给完了、完全落地——他未来的预期就是 7 月的业绩（半年报）了，现在没有太大的预期。跟英科一样，没有预期就往下走：跌到 40 块钱；年报最多给一个 30 的合理估值——因为心理上大家不喜欢看 0.1 的 PE，觉得离谱，估值基本都要按 1 估。</p>
+<p>九安跟英科一样走了一个极高的估值，但英科起码是持续放量的；九安一个大单就明牌了，明牌以后又接不到别的大活，没有预期就往下走。九安作为妖股还有记忆，但记忆也没有用：过一两年可能不会太好，如果今年接到大单、明年接不到，可能连 30 多的估值都保不住。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="4 月的预期给完、完全落地" loading="lazy">
+  <p class="video-caption">📷 4 月的预期给完、完全落地<br><a href="video_source.mp4#t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<h3 id="36">3.6 纯拼按计算器的赌博预期游戏</h3>
+<p>这玩意儿就是纯拼按计算器的赌博预期游戏。你算完之后给他一个保底价：按 PE=1 算个保底的 30。<strong>按 1 算是最保守的一种</strong>——一般周期股的 PE 都能给到 5 左右（课件举例的周期股 PE 也是 4.9）。突发事件按最小的市盈率算，算出来的是最保底、最稳妥的股价。如果这样算还有上涨空间，甚至像英科那样还有那么大的上涨空间，那就可以买——只是这种机会很少：像九安这种大单、英科这种五六十倍、二三十倍的涨幅很少遇到，但一旦遇到可能赚很多钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="按计算器给保底价：PE=1 是最保守算法" loading="lazy">
+  <p class="video-caption">📷 按计算器给保底价：PE=1 是最保守算法<br><a href="video_source.mp4#t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<h2 id="4">4 适用边界：突发事件与周期股</h2>
+<h3 id="41">4.1 突发事件：按最保守的算，还有利润就进</h3>
+<p>市场大部分人是不算的，所以出现可以计算的情况时，你可以算一算。这种算法只适合于<strong>价格涨价 10 倍、或者成交量放 10 倍</strong>这种极端情况，其余的用不上。短期的预期不用讲——你知道这个股票明天涨停，你今天肯定会买；课程讲的是远期、最极端的算法：PE 按最低的 1 算，还能算出来利润，那就买。中远海控那种，按 1 算出来还能赚钱、还能再涨三倍，那你就买。</p>
+<h3 id="42">4.2 周期股：利润算不出来，看产品价格</h3>
+<p>周期股可别乱用这种最保守的算法。周期股的利润算不出来——谁知道有多少？只能看产品价格的变化：去年磷化工涨价涨了多少倍，就按那个玩。课件举例：一家磷化工公司 15 块时给到 5 倍市盈率，35 块就得给到 10 倍；你要按 1 倍算，3 块钱就卖出了，后面不得气死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_15.avif" alt="磷化工周期股：利润算不出来，看产品价格" loading="lazy">
+  <p class="video-caption">📷 磷化工周期股：利润算不出来，看产品价格<br><a href="video_source.mp4#t=1395" target="_blank" rel="noopener">回到原视频 (00:23:15)</a></p>
+</div>
+
+<p>所以边界很清楚：突发事件（英科、九安这种）按最保守的算，还能有利润就进；顺周期的周期股还是看产品，别算利润，也别瞎算动态市盈率——它没有大单告诉你利润是多少，算不出来。</p>
+<h2 id="5">5 朦胧美：兑现时间未知的预期</h2>
+<h3 id="51-14">5.1 放开预期：影响 14 亿人的事件</h3>
+<p>前面讲的是确定的预期，还有一类模糊、朦胧、不确定的预期——事件。课件举例：假如未来某天会放开（这是早晚的事），放开以后人人都要按防疫手册预备一些止咳药、连花清瘟等中药，医院还有大量预备呼吸机。影响 14 亿人，对这些产品的放量影响极大，也就是对业绩影响大。</p>
+<p>这是一个"朦胧美"：因为兑现时间是未知的，所以会反复炒作非常久，直到完全兑现的那一天。以岭药业当天就新高了、缩量涨停，第二天要破 40 元。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="朦胧美：放开预期影响 14 亿人" loading="lazy">
+  <p class="video-caption">📷 朦胧美：放开预期影响 14 亿人<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<h3 id="52">5.2 兑现后的规则：超预期涨，不超跌</h3>
+<p>理论上，这种预期兑现了，再看兑现后是否超过了过去的预期：不超过，未来就没有更好的预期，兑现即跌；超预期，就涨到未来没有更好的预期为止。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_45.avif" alt="兑现后是否超预期，决定涨跌" loading="lazy">
+  <p class="video-caption">📷 兑现后是否超预期，决定涨跌<br><a href="video_source.mp4#t=1485" target="_blank" rel="noopener">回到原视频 (00:24:45)</a></p>
+</div>
+
+<p>但一般完全兑现，肯定是要跑路的：朦胧美一般直接变成炒作局，估值绝对拉得过高，哪次炒作概念都过头——真以为业绩还能影响多大？都只是一种朦胧美。大家觉得未来中药行情都会卖得很好，有这个预期、这个朦胧美在，只要不放开就会一直炒。</p>
+<p>课程还分享了当时（一个月前）判断"医药到底了"的三个理由：</p>
+<ol>
+<li><strong>朦胧美</strong>——有一个放开的预期；</li>
+<li><strong>业绩正反馈</strong>——医药大票的业绩不错，未来出业绩的时候会不断反馈出来；</li>
+<li><strong>对流动性的自信</strong>——基金还在加仓疫苗方向，只要这批资金的流动性在，就不怕往下走。</li>
+</ol>
+<p>现在看兑现出来了：新能源车只在周期里反弹了几天（四天）就不太行了，医药还是比较强的。</p>
+<h2 id="6">6 日内的预期链：盘中与竞价互相孕育</h2>
+<p>除了朦胧美这种长期的局，还有日内的局。预期在盘中的链条是这样的：</p>
+<ul>
+<li>第一天 9:30 以后盘中怎么走，看的是第二天竞价的预期；</li>
+<li>第二天竞价结束，第二天盘中怎么走；</li>
+<li>第二天 9:30 以后盘中怎么走，看第三天竞价的预期；</li>
+<li>第三天竞价结束，第三天盘中怎么走，看第四天竞价的预期。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_45.avif" alt="日内的预期链：盘中与竞价的接力" loading="lazy">
+  <p class="video-caption">📷 日内的预期链：盘中与竞价的接力<br><a href="video_source.mp4#t=1665" target="_blank" rel="noopener">回到原视频 (00:27:45)</a></p>
+</div>
+
+<p>也就是说，盘中孕育次日的竞价预期，竞价的结果又决定当日盘中的走势，如此一天一天滚动下去。反正你得去找一个预期出来——尤其是做可转债，那你得有个预期。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

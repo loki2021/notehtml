@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>误差不影响规律：复盘统计、温度指标与市值分层</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">误差不影响规律：复盘统计、温度指标与市值分层</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：124 别因为极端数据的误差 重新统计数据去推规律</li>
+<li><strong>视频时长</strong>：00:18:35</li>
+<li><strong>核心内容</strong>：答疑三则——为什么红盘率、涨停数这类统计是"无用功"；温度指标为什么必须画 0 轴（2024 年 1 月极端行情例证与 MACD 零轴解读）；指数弹性排序、大中小微盘市值分层，以及量化市值策略下个股向平均股价趋同的现象</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">数据误差不影响规律：复盘统计为什么没有必要</a></li>
+<li><a href="#2">温度指标上涨一定有反弹吗</a></li>
+<li><a href="#3-macd-0">MACD 的 0 轴：温度指标的参照系</a></li>
+<li><a href="#4">指数弹性与市值分层</a></li>
+</ol>
+<h2 id="1">1 数据误差不影响规律：复盘统计为什么没有必要</h2>
+<p>开场先交代这节答疑的三个问题：一是数据误差的问题，二是温度（情绪）指标的问题，三是当前个股波动越来越向平均股价集中的问题。课件把主题概括为"别因为数据的极端情况重新去推规律——数据的极端情况（误差）不影响规律"。</p>
+<h3 id="11">1.1 一份被点评的复盘作业</h3>
+<p>第一问来自学员："桃哥，这个复盘做的怎么样？"课件展示的这份复盘按日统计了红盘、绿盘、红盘率、跌停、涨停、炸板、炸板率，并标注了每天的领涨、领跌板块：4 月 1 日红盘 4650 家、绿盘 629 家、红盘率 88%；随后红盘率降到 44%、34%；到 4 月 8 日只剩 797 家红盘、4518 家绿盘，红盘率 15%。</p>
+<p>讲师的第一句点评是"一看就是没看新课，111-120 课"——红盘绿盘、红盘率、涨停跌停、炸板率这些内容在 111-120 课里已经讲过。核心观点：炒股是自然数据，红盘绿盘、涨跌家数、涨停跌停、炸板率等等，都是自然数据的分布情况。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="学员的复盘统计表与讲师点评" loading="lazy">
+  <p class="video-caption">📷 学员的复盘统计表与讲师点评<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<h3 id="12">1.2 规律已经有了：有平均数就能推出分布</h3>
+<p>自然数据只要有一个平均数，就能推出分布情况——这是高斯公式早已给出的结论。课件举例：红盘率 88% 的那一天，相当于平均股价涨了 1.7%~1.8% 左右，不到 2%。所以判断市场只需要统计一个平均股价的涨跌，没有必要把这些数据都写上。</p>
+<p>课程用两个类比说明"规律已有，不必再统计"：</p>
+<ul>
+<li><strong>男女比例</strong>：统计发现有的村男女比例 7 比 3、下一个村 3 比 7，不知道规律就什么都得不出来；但生男生女各占 50% 的规律是已知的，没有必要再逐村统计去"推规律"。连生十个男孩，也不应该怀疑这个概率变了。</li>
+<li><strong>抛硬币</strong>：抛硬币还可能出现连续十次正面向上，但不能因此怀疑"正反各一半"的概率。</li>
+</ul>
+<p>统计这些数据本是为了得到规律；规律已经有了，再统计一遍得到的还是同一个规律，属于无用功。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_15.avif" alt="自然数据与高斯分布的解释" loading="lazy">
+  <p class="video-caption">📷 自然数据与高斯分布的解释<br><a href="video_source.mp4#t=135" target="_blank" rel="noopener">回到原视频 (00:02:15)</a></p>
+</div>
+
+<h3 id="13">1.3 接受误差：别跟极端情况较劲</h3>
+<p>任何有概率的事情都有误差。课程逐一分析这些统计量的误差量级：</p>
+<ul>
+<li><strong>红盘率</strong>：统计基础约 5000 家股票，误差很小，可能只有百分之一、二。</li>
+<li><strong>涨停家数</strong>：一天只有几十个涨停，样本少，误差稍大——说不定大盘下跌那天的涨停家数，比前一天大盘上涨时还多。这是极端情况，很正常；但红盘率 88% 时，涨停家数肯定明显偏多。</li>
+</ul>
+<p>就像一个村子生了 70 个孩子里面有 50 个男孩，这种极端情况会有，但很少。跟误差斗一辈子累死，一点意义都没有——高斯已经死了几百年，正态分布的规律早就确定。课程强调：我们是要把规律运用到未来的操作上，而不是卡在"统计数据推规律"这一步，更不要因为一点误差就怀疑规律本身。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="误差与极端情况的说明" loading="lazy">
+  <p class="video-caption">📷 误差与极端情况的说明<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="14-2000">1.4 平均股价与 2000 指数</h3>
+<p>课件补充了这些统计量的来源：它们都是从平均股价推出的——平均股价（各平台全 A 口径）→ 红盘率 → 情绪 → 涨停数、封板率 → …… → 情绪、温度。</p>
+<p>这不是由"2000 指数"推出的，只是当前 A 股的 2000 指数约等于平均股价，提 2000 就等于提平均股价（用同花顺看 2000 比较方便）。所以看 2000 就是看平均股价；买 2000 的 ETF——不管国证还是中证——都是买平均股价的 ETF，只是中证的波动可能更大一点点。</p>
+<p>最后两点补充：一是平时要多交流，避免自己在做无用功、把时间耗在怀疑规律上；二是<strong>板块</strong>数据另当别论，板块还是要统计的，而且尽量统计得细一点。</p>
+<h2 id="2">2 温度指标上涨一定有反弹吗</h2>
+<h3 id="21">2.1 温度指标的口径与换算</h3>
+<p>第二问："桃哥，温度指标上涨一定有反弹么？"通达信里有一些温度指标，网上也可以看到，或者叫情绪指标。常见口径有三种：</p>
+<ol>
+<li>普通温度：统计今天有多少家股票上涨，做成一条线，涨得多线就高一点，涨得少就低一点；</li>
+<li>只统计涨幅大于 2% 的个股家数，把涨幅 0~2% 的那部分筛掉，读数会更极端；</li>
+<li>把涨停家数、连板家数做成温度或权重。</li>
+</ol>
+<p>课程的换算表把温度与平均股价的涨跌幅一一对应：</p>
+<table>
+<thead>
+<tr>
+<th>温度（上涨家数）</th>
+<th>相当于平均股价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4800</td>
+<td>约 +2%</td>
+</tr>
+<tr>
+<td>4300</td>
+<td>约 +1%</td>
+</tr>
+<tr>
+<td>2700（约为全部股票的一半）</td>
+<td>0%（0 轴）</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>约 -1%</td>
+</tr>
+<tr>
+<td>500</td>
+<td>约 -2%</td>
+</tr>
+</tbody>
+</table>
+<p>按全市场五千多只股票计算，4800 家上涨约等于九成股票在涨。但这种所谓温度，都不是绝对的预测依据。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="温度指标的定义与换算表" loading="lazy">
+  <p class="video-caption">📷 温度指标的定义与换算表<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="22-0-2700">2.2 必须画一条 0 轴：2700 家是不跌的分界</h3>
+<p>课程举例说明温度提升为什么容易被误读：假设今天温度 500（500 家上涨，平均股价约 -2%），明天温度 1000（平均股价约 -1%）——温度从 500 提升到了 1000，但四千多家股票仍在下跌，平均股价还是跌的。所以温度提升并不代表行情反弹。</p>
+<p>课件反复强调：指标一定要画一条 0 轴，代表此处平均股价不跌，上了 0 轴才代表反弹；不上 0 轴的温度提升，只说明"今天跌得比昨天少"。据此：</p>
+<ul>
+<li>起码温度大于 2700 才算"不跌"（平均股价 0%）；</li>
+<li>能预测明天温度大于 4300（平均股价 +1%）才有意义；</li>
+<li>不能因为今天温度低，就预测明天温度能到 4300——指数在高位时可以连续下跌，在低位可以连续上涨。</li>
+</ul>
+<p>讲师提到第 2 课讲 MACD 时就说过：指标一定要画零轴，没有零轴肯定不行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="温度提升不等于行情反弹的逻辑" loading="lazy">
+  <p class="video-caption">📷 温度提升不等于行情反弹的逻辑<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h3 id="23-2024-1">2.3 2024 年 1 月的例证：低温与高温都会连着走</h3>
+<p>课件以 2024 年 1 月的行情为例：左边七处温度都在 600 以下——相当于平均股价跌 2% 以上，也就是连着暴跌了七天，那几天平均股价天天跌 3、4 个点；右边九处温度都在 4000 以上——平均股价同样大涨，连着暴涨了九天。</p>
+<p>两个假设的结果：如果温度低的第一天就进场，可能被腰斩、亏 50%；如果在第一个高温反弹日就卖出，后面踏空九天 100%。温度相当于直接等于平均股价——用它预测第二天，等于假设"平均股价今天涨 2% 明天就一定跌、今天跌 2% 明天就一定涨"；极弱极强的时候连着跌、连着涨，那就天天吃下跌、一个反弹就卖掉，"这不害人嘛"。所以用温度去预测第二天的走势，完全不靠谱。</p>
+<p>不过课程也留了余地：平时跌了可能就反弹一天，用这个"蒙个反弹"还可以，毕竟连续暴跌比较少——骗一下自己就得了，别在极端情况用。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="2024 年 1 月的温度指标与行情走势" loading="lazy">
+  <p class="video-caption">📷 2024 年 1 月的温度指标与行情走势<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h2 id="3-macd-0">3 MACD 的 0 轴：温度指标的参照系</h2>
+<h3 id="31-1-macd">3.1 温度指标相当于"周期为 1 的 MACD"</h3>
+<p>课程把温度指标与 MACD 类比：MACD 代表上涨下跌的速率，上零轴代表涨、下零轴代表跌。只要 MACD 在零轴之上，就都是在涨，区别只是上涨速度的快慢；只要在零轴之下，就都是在跌，无非跌得快还是慢。温度指标其实就相当于"周期为 1 的 MACD"，而 MACD 的周期更长，是 12 天、26 天。</p>
+<p>课件随即切到创业板指周线图演示：MACD(12,26,9) 位于零轴上方的区间对应指数的上涨段，位于零轴下方的区间对应下跌段。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="创业板指周线与 MACD 零轴" loading="lazy">
+  <p class="video-caption">📷 创业板指周线与 MACD 零轴<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="32">3.2 零轴之下的"背离"只代表跌得变慢</h3>
+<p>以下跌为例：第一波下跌速度很快，第二波比第一波慢，第三波更慢——很多人把这当作 MACD 背离。但课程指出：这是零轴之下的背离，只代表下跌变慢了，股价还在跌——原来一天跌 10 个点，现在一天跌 5 个点、再一天跌 2 个点，仍然是跌。而且从后面的走势看，下跌还在继续，之后一波的下跌速度甚至比上一波更快。</p>
+<p>背离只是表达下跌的速度，并不能告诉你什么时候止跌。对 MACD 而言最重要的就是零轴：上零轴代表上涨的速度，下零轴代表下跌的速度。温度指标同理：前一天平均股价跌 6%、下一天跌 5%，指标上看似"反弹"，那不还是下跌？所以一定要画零轴，上了零轴才叫反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="零轴之下的背离演示" loading="lazy">
+  <p class="video-caption">📷 零轴之下的背离演示<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<h3 id="33-k">3.3 K 线图信息更全面：别把简单问题复杂化</h3>
+<p>课程认为，看温度指标远远不如直接看平均股价来得实在：位置信息都有了。把 K 线图再转化成"温度""涨跌快慢"这类图形，是把简单问题复杂化——这类图表现不出 K 线图的位置，显示的信息更少。</p>
+<p>K 线图本身就是发展了几百年、基本最全面直观的结果；像温度这种图，几百年前肯定就有人画过，只是表达的信息没有 K 线图全面直观，所以没有被沿用。课程同时点破使用这类指标的心理：那说明你是想干的、想出手的，只是想找一个让自己出手的理由和安慰。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="平均股价日 K 线：位置信息一目了然" loading="lazy">
+  <p class="video-caption">📷 平均股价日 K 线：位置信息一目了然<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<h3 id="34">3.4 平时能"蒙个反弹"，极端情况不能用</h3>
+<p>温度指标并非一无是处，平时愿意看也可以：平时大跌之后，上涨家数非常少，情绪（温度）会出现一个低点，这时"蒙个反弹"还行——毕竟平时连续暴跌很少，平时的月份波动也不大，可能没有连跌。用这个骗一下自己也无所谓。</p>
+<p>但遇到连续暴跌、连续暴涨的极端情况就不能用了。课程觉得没有必要依赖它，因为它只是给"想出手"提供一个理由而已。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="平时"蒙个反弹"的适用边界" loading="lazy">
+  <p class="video-caption">📷 平时"蒙个反弹"的适用边界<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="35">3.5 真正的基本素养：熊市不追阳线</h3>
+<p>这个指标有一个实际好处：能规避熊市追阳线。熊市里阳线后面基本都是下跌的——如果某天情绪指标显示较高，下一天可能就不会追进去买，反而一般买在阴线的位置。对新手来说算有点好处，熊市里可以减少亏损。</p>
+<p>但课程随即指出："规避熊市追阳线、熊市在阴线买"本该是经历过一轮牛熊之后的基本素养——熊市多长阳、牛市多长阴；熊市里如果指数收出一根阳线，是不能去追的。指标在这里只是把基本素养变成了一个看得见的读数。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="规避熊市追阳线的讨论" loading="lazy">
+  <p class="video-caption">📷 规避熊市追阳线的讨论<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<h2 id="4">4 指数弹性与市值分层</h2>
+<h3 id="41-2000-1000-500">4.1 弹性排序：中证 2000 ＞ 中证 1000 ＞ 中证 500</h3>
+<p>第三问：这次最弱的是美吉姆，反弹的是小盘股；如果下次最弱的是中证 1000 里面的票，弹性最大的会是中证 1000 吗？</p>
+<p>回答从板块内部的影响说起：板块内有一只股票跌停，板块里大、中、小市值的股票都受影响，大市值受影响小一点，小市值受影响大一点。个股可能有一些例外，但指数没有——指数由几千个股构成，样本太大。所以指数的弹性永远是：</p>
+<p><strong>中证 2000 ＞ 中证 1000 ＞ 中证 500</strong></p>
+<p>个股可能会有一两个例外，指数绝对没有例外。说指数弹性"中证 1000 比小盘股还大"，不可能。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="指数弹性排序的说明" loading="lazy">
+  <p class="video-caption">📷 指数弹性排序的说明<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="42">4.2 大中小微盘的划分口径</h3>
+<p>课件按市值排名把 A 股分成四层：</p>
+<table>
+<thead>
+<tr>
+<th>分层</th>
+<th>对应指数</th>
+<th>市值排名</th>
+<th>市值区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大盘</td>
+<td>沪深 300</td>
+<td>前 300 名</td>
+<td>大于 500 亿</td>
+</tr>
+<tr>
+<td>中盘</td>
+<td>中证 500 + 中证 1000</td>
+<td>第 300~1800 名</td>
+<td>80 亿~500 亿</td>
+</tr>
+<tr>
+<td>小盘</td>
+<td>中证 2000</td>
+<td>第 1800~3800 名</td>
+<td>30 亿~80 亿</td>
+</tr>
+<tr>
+<td>微盘股</td>
+<td>3800 名之后约 2000 只</td>
+<td>第 3800~5400 名</td>
+<td>小于 30 亿</td>
+</tr>
+</tbody>
+</table>
+<p>（中盘的 500 和 1000 以后合起来说。）</p>
+<p>按这个口径：小盘这边（含微盘）接近 4000 只，中盘 1000 多只，大盘 300 只——A 股 90% 以上都是中小盘。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="大中小微盘市值分层表" loading="lazy">
+  <p class="video-caption">📷 大中小微盘市值分层表<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="43">4.3 量化市值策略：个股越来越像平均股价</h3>
+<p>学员的问题确实涉及一个量化层面的问题：现在市场上有很多中证 500、中证 2000 的指数增强产品，还有微盘市值这类市值策略，相当于把这些股票一买几百只、一卖几百只做成组合，再加上各种套利策略。</p>
+<p>结果是：现在市场上接近 90% 的股票，日内与平均股价的平均误差不超过 1.5%——如果平均股价现在是 0%，这 90% 的股票就在 -1.5% 到 +1.5% 之间，而且以后会越来越集中。原因在于：现在 5000 多只个股，大部分不涉及热点，就只是一个市值策略，各种量化在里面套利交易。股票越来越多，再加上量化和各种增强策略，个股肯定越来越向平均股价集中；一旦偏离过大就会被修正——可能大单就会砸一下。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="量化策略下的个股趋同现象" loading="lazy">
+  <p class="video-caption">📷 量化策略下的个股趋同现象<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h3 id="44">4.4 买十几亿市值的股，就是买进微盘组合</h3>
+<p>由此得出一个选股层面的提醒：现在买股还是挺看市值的，因为这些股票已经被做成了市值组合。如果买了一只有十几亿市值的股票，那它就在微盘股之列；到时候别的微盘股跌，它就跟着一起跌，不要觉得自己那只能幸免——它已经是组合的一员了。除非这只票又有很牛的热点加持，或者有很牛的独有优点，才可能走出独立的行情。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_15.avif" alt="微盘股已组合化的提醒" loading="lazy">
+  <p class="video-caption">📷 微盘股已组合化的提醒<br><a href="video_source.mp4#t=1095" target="_blank" rel="noopener">回到原视频 (00:18:15)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

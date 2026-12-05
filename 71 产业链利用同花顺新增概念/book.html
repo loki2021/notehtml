@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>被利用的延迟：同花顺新增概念与产业链吹票的时间差</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">被利用的延迟：同花顺新增概念与产业链吹票的时间差</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：71 产业链利用同花顺新增概念</li>
+<li><strong>视频时长</strong>：00:11:56</li>
+<li><strong>核心内容</strong>：同花顺新增概念为什么有致命的延迟性；「周四造新闻、周五暴拉、周末吹票、周一散户挂山顶」这条最暴利的时间表；北京炒家的新概念案例（银邦股份、减速器等）；11 月 30 日「数据知识产权试点」消息如何被人民网、佳华科技走完一整条产业链；弱势行情里为什么只能靠自媒体吹票；抗原检测与英联股份 / PET 铜箔验证同花顺「慢一天」的规律；大消息上头条、小消息必须自己去找。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面逐处校正。主要校正如下——「童话顺 / 童花顺」→<strong>同花顺</strong>；「北京吵架 / 北深做的」→<strong>北京炒家</strong>；「银帮股份」→<strong>银邦股份</strong>（300337，画面 K 线标题栏可见）；「描板 / 秒板」→<strong>涨停板</strong>；「手板」→<strong>首板</strong>；「韭菜公设 / 公设」→<strong>韭菜公社</strong>；「科专家」→<strong>韭研公社</strong>；「悬股保」→<strong>选股宝</strong>（画面为选股宝 APP 界面）；「数字确全」→<strong>数字确权</strong>；「粘编 / 粘编的」→<strong>沾边</strong>；「向上弱机」→<strong>走势极弱</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">影响力巨大、但慢半拍的同花顺</a></li>
+<li><a href="#2">最暴利的时间表：周四造概念，周一挂山顶</a></li>
+<li><a href="#3">北京炒家的新概念：银邦股份、天奇股份、减速器</a></li>
+<li><a href="#4">彩虹集团：一条「欧洲很冷」的消息值多少个板</a></li>
+<li><a href="#5-11-30">完整走一遍：11 月 30 日的「数据知识产权试点」</a></li>
+<li><a href="#6-12-1">12 月 1 日周四晚上：产业链准时开工</a></li>
+<li><a href="#7">弱势行情里，为什么只能靠自媒体吹票</a></li>
+<li><a href="#8">选股宝：早盘的风口板块与「沾边」的陷阱</a></li>
+<li><a href="#9">战争迷雾与上帝视角</a></li>
+<li><a href="#10">抗原检测与英联股份：验证「同花顺慢一天」</a></li>
+<li><a href="#11">把规律抽象出来：两种节奏，一套收割</a></li>
+<li><a href="#12">大消息上头条，小消息必须自己去找</a></li>
+</ol>
+<h2 id="1">1 影响力巨大、但慢半拍的同花顺</h2>
+<p>上一课（第 70 节）的最后，讲到了同花顺在 A 股散户群体中<strong>巨大的影响力</strong>。这个影响力本身不是问题，问题在于它的另一半：<strong>新增概念这件事，同花顺有很强的延迟性</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课程开头：同花顺影响力大但有延迟性，所以容易被产业链吹票利用" loading="lazy">
+  <p class="video-caption">📷 课程开头：同花顺影响力大但有延迟性，所以容易被产业链吹票利用<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>延迟性意味着什么？意味着同花顺把一个新概念正式挂到「概念板块」列表里，往往已经是<strong>这个概念在市场上发酵之后</strong>的事了。而产业链吹票要的恰恰就是这个时间差——只要能把「概念」和「同花顺收录」这两件事之间的空档占住，就等于占住了一段<strong>散户看得见、却还没反应过来</strong>的窗口。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_32.avif" alt="最暴利的时间点：周四晚造概念、周五暴拉、周末吹票、周一挂山顶" loading="lazy">
+  <p class="video-caption">📷 最暴利的时间点：周四晚造概念、周五暴拉、周末吹票、周一挂山顶<br><a href="video_source.mp4#t=32" target="_blank" rel="noopener">回到原视频 (00:00:32)</a></p>
+</div>
+
+<h2 id="2">2 最暴利的时间表：周四造概念，周一挂山顶</h2>
+<p>先看这条时间表，课上原话是「最暴力的时间点」：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[周四晚上：制造新闻概念] --&gt; B[周五：暴拉，前排直接开一字]
+  B --&gt; C[周末：自媒体产业链继续给散户普及这个概念]
+  C --&gt; D[周末：同花顺添加新概念]
+  D --&gt; E[周一开盘：新概念排在概念涨幅榜第一]
+  E --&gt; F[散户猛冲，挂山顶]
+</code></pre></div>
+
+<p>逐段拆开看这条链条的精妙之处：</p>
+<ul>
+<li><strong>周四晚上制造新闻概念</strong>。这个时间点选得非常讲究——周四的消息，周五只有一个交易日，<strong>大部分散户根本来不及知道</strong>。</li>
+<li><strong>周五暴拉</strong>。因为周五的前排个股直接开一字，等于把「已经涨了」这件事做成了既定事实。</li>
+<li><strong>周末继续吹</strong>。自媒体产业链在周末给散户<strong>普及</strong>这个概念：有人卖一步（发一轮内容），同花顺<strong>添加了新概念</strong>，这个概念在榜单上就能待一天，甚至可能是两天。</li>
+<li><strong>周一开盘</strong>。新概念必然排在概念涨幅榜第一，周五那些开一字的前排把位置占着，散户一看「有个新概念 + 涨幅第一」，于是猛冲——<strong>挂在山顶</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="周五散户还不知道，周末自媒体普及，同花顺加上新概念" loading="lazy">
+  <p class="video-caption">📷 周五散户还不知道，周末自媒体普及，同花顺加上新概念<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<p>这条时间表的关键不在于「谁在吹」，而在于<strong>信息被安排在散户无法交易的那两天送达</strong>。周五的盘面只有一天的窗口，周末是纯信息时间，等到周一，散户拿到的是一份「已经涨完、但看起来刚开始」的报价单。</p>
+<p><em>(参考时间: 00:01:05)</em> 所以上一课讲的是同花顺的影响力大；这一课要讲的是<strong>有人在利用这个影响力</strong>。</p>
+<h2 id="3">3 北京炒家的新概念：银邦股份、天奇股份、减速器</h2>
+<p>这条时间表不是空想，前面讲<strong>北京炒家</strong>的时候已经见过活生生的样本。当时提到的几个概念是<strong>汽车热管理、汽车拆解、减速器</strong>——注意，这几个概念没有一个是「多么多么大的新闻」，不是政策级别的大利好，但它们都有一个共同点：<strong>周四晚上出来的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_09.avif" alt="北京炒家做过的新概念：汽车热管理、汽车拆解、减速器" loading="lazy">
+  <p class="video-caption">📷 北京炒家做过的新概念：汽车热管理、汽车拆解、减速器<br><a href="video_source.mp4#t=69" target="_blank" rel="noopener">回到原视频 (00:01:09)</a></p>
+</div>
+
+<p>为什么周四晚上这个时点这么好用？因为它把整条链条的节奏卡得刚刚好：</p>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>盘面</th>
+<th>散户处境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周四晚</td>
+<td>概念消息出现</td>
+<td>看到的人极少</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>前排大高开、直奔涨停板</td>
+<td>只剩一天窗口，来不及反应</td>
+</tr>
+<tr>
+<td>周末</td>
+<td>自媒体产业链吹票</td>
+<td>纯信息时间，无法交易</td>
+</tr>
+<tr>
+<td>周一</td>
+<td>高开 10 个点以上</td>
+<td>终于看懂，但已是接盘位</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_41.avif" alt="银邦股份：平时不涨，周五突然涨停板，周一却能高开 10 个点" loading="lazy">
+  <p class="video-caption">📷 银邦股份：平时不涨，周五突然涨停板，周一却能高开 10 个点<br><a href="video_source.mp4#t=101" target="_blank" rel="noopener">回到原视频 (00:01:41)</a></p>
+</div>
+
+<p>回顾一下<strong>银邦股份（300337）</strong>。这只票的问题很典型：<strong>平时根本不涨，为什么周五那一天就涨停了？</strong> 而且那个板看着还那么弱——不是那种一字封死的硬板，量能也不漂亮。可就是这样一个「弱板」，<strong>周一居然能高开 10 个点</strong>。答案只有一个：<strong>肯定是有故事的</strong>。周五那个板不是市场自然选择出来的，是有人提前知道后面还有两天要吹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_01.avif" alt="天奇股份：走势极弱却突然涨停、甚至开一字" loading="lazy">
+  <p class="video-caption">📷 天奇股份：走势极弱却突然涨停、甚至开一字<br><a href="video_source.mp4#t=121" target="_blank" rel="noopener">回到原视频 (00:02:01)</a></p>
+</div>
+
+<p><strong>天奇股份</strong>（汽车拆解方向）是同一套剧本的另一个版本：平时<strong>走势极弱</strong>，弱到没人愿意看它一眼，结果突然就涨停板了，甚至直接开了<strong>一字</strong>。一个毫无逻辑支撑的弱势股，凭什么开一字？因为开一字的资金根本不是在博弈基本面，而是在<strong>为周末的吹票准备素材</strong>——周一散户看到的是「前排已经一字了」，这个画面本身就是最强的说服工具。</p>
+<p>至于<strong>减速器</strong>，北京炒家那次没做，但课上提到在<strong>韭研公社</strong>里前面已经讲过。这类案例多到根本讲不完。</p>
+<h2 id="4">4 彩虹集团：一条「欧洲很冷」的消息值多少个板</h2>
+<p>再看一个更直白的例子。9 月份的<strong>彩虹集团（003023）</strong>，逻辑简单到有点荒诞：<strong>因为欧洲比较冷</strong>，而它就是卖<strong>电热毯</strong>的，于是涨停了，而且是大幅高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_33.avif" alt="彩虹集团：欧洲降温逻辑下的电热毯概念股大幅高开" loading="lazy">
+  <p class="video-caption">📷 彩虹集团：欧洲降温逻辑下的电热毯概念股大幅高开<br><a href="video_source.mp4#t=153" target="_blank" rel="noopener">回到原视频 (00:02:33)</a></p>
+</div>
+
+<p>这条消息本身没有任何政策背书，也没有业绩支撑，它唯一的价值是<strong>足够好懂</strong>——「欧洲冷 → 要取暖 → 电热毯」。散户不需要任何专业知识就能接受这个逻辑，而<strong>好懂的逻辑正是吹票的最好燃料</strong>。产业链需要的从来不是一个严谨的产业判断，而是一个<strong>能在两天之内被两亿人复述的句子</strong>。</p>
+<p><em>(参考时间: 00:02:50)</em> 所以在<strong>弱势</strong>行情里，<strong>新闻的博弈是非常重要的</strong>。这句话是这一课真正的主线：弱势里没有趋势可做，唯一的超额收益来源就是「比市场早知道一点」。</p>
+<h2 id="5-11-30">5 完整走一遍：11 月 30 日的「数据知识产权试点」</h2>
+<p>把一条产业链从头到尾拆开看，样本就是 <strong>11 月 30 日（周三）</strong> 的这条消息：<strong>国家知识产权局发布《关于确定数据知识产权工作试点地方的通知》</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_09.avif" alt="11 月 30 日国家知识产权局发布数据知识产权试点通知" loading="lazy">
+  <p class="video-caption">📷 11 月 30 日国家知识产权局发布数据知识产权试点通知<br><a href="video_source.mp4#t=189" target="_blank" rel="noopener">回到原视频 (00:03:09)</a></p>
+</div>
+
+<p>这条消息的两个关键词要分开读：</p>
+<ul>
+<li><strong>数据知识产权</strong>。确定数据知识产权，这件事天然跟<strong>计算机</strong>有关——数据的存储、确权、流通都在计算机行业里。</li>
+<li><strong>知识产权</strong>。它终究是「知识产权」，也就是跟<strong>传媒</strong>（版权、内容资产）相关。</li>
+</ul>
+<p>于是「计算机 + 传媒」这两个板块被同时装进了同一个概念里。消息<strong>得到得早的那些人，从周三晚上就开始酝酿了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_44.avif" alt="人民网高开往上走，周四就已经封死涨停板" loading="lazy">
+  <p class="video-caption">📷 人民网高开往上走，周四就已经封死涨停板<br><a href="video_source.mp4#t=224" target="_blank" rel="noopener">回到原视频 (00:03:44)</a></p>
+</div>
+
+<p><strong>人民网</strong>是第一个被推出来的。周四它高开、往上走，<strong>当天就已经封板了</strong>，而且「这个板封的是很硬的」——不是反复开合的烂板，是资金态度非常坚决的硬板。</p>
+<p>关键在于：<strong>课上老师说「我相信不少人应该还是关注到人民网这一个了」，但「关注到也没有用」</strong>。为什么没用？因为<strong>你不知道它涨的是啥</strong>。你看到的是一只莫名其妙涨停的传媒股，你看不到背后那条「数据知识产权试点」的消息，更看不到后面还有两天要吹。这种「看得见涨幅、看不见逻辑」的状态，就是散户最典型的处境。</p>
+<h2 id="6-12-1">6 12 月 1 日周四晚上：产业链准时开工</h2>
+<p>时间走到 <strong>12 月 1 日（周四）</strong>——注意，回到第 2 章那条时间表，<strong>周四晚上正是「制造新闻概念」的时点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_16.avif" alt="周四晚上自媒体、公众号、产业链、股吧同时开吹" loading="lazy">
+  <p class="video-caption">📷 周四晚上自媒体、公众号、产业链、股吧同时开吹<br><a href="video_source.mp4#t=256" target="_blank" rel="noopener">回到原视频 (00:04:16)</a></p>
+</div>
+
+<p>周四晚上，<strong>自媒体、公众号、产业链、股吧</strong>同时开工了。画面上是一篇当晚发出的公众号文章，标题直接写成「今晚最新政策」，正文就是国家知识产权局那份通知的内容——把一份官方文件<strong>重新包装成一条「今晚最新政策」的新闻</strong>，这就是吹票的标准动作：不做分析，只做转述，但转述的时点被精确安排在周四晚上。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_40.avif" alt="韭研公社上人民网周五秒板、佳华科技等一堆票被吹开" loading="lazy">
+  <p class="video-caption">📷 韭研公社上人民网周五秒板、佳华科技等一堆票被吹开<br><a href="video_source.mp4#t=280" target="_blank" rel="noopener">回到原视频 (00:04:40)</a></p>
+</div>
+
+<p>到了周五（12 月 2 日），<strong>人民网今天肯定是秒板了</strong>——「秒板」就是开盘极短时间内直接封上涨停。周五这一天极其关键，因为它紧接着就是周末：<strong>隔夜之后周末再吹一下</strong>，两天纯信息时间足够把这个概念普及到人尽皆知。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_58.avif" alt="佳华科技拉出 20 厘米涨停" loading="lazy">
+  <p class="video-caption">📷 佳华科技拉出 20 厘米涨停<br><a href="video_source.mp4#t=298" target="_blank" rel="noopener">回到原视频 (00:04:58)</a></p>
+</div>
+
+<p><strong>佳华科技</strong>（688051）更直接：<strong>拉了一个 20 厘米</strong>——科创板 20% 的涨幅上限，一天到位。而且「星期一不用想了，还是个高开」，跟前面北京炒家做银邦股份的形态<strong>一模一样</strong>。</p>
+<p><em>(参考时间: 00:05:06)</em> 回顾一下这条完整的产业链：周三消息 → 周四人民网硬板 → 周四晚全网开吹 → 周五人民网秒板 + 佳华科技 20 厘米 → 周末继续吹 + 同花顺加概念 → 周一高开。<strong>每一步都卡在散户无法交易或来不及反应的时间点上。</strong></p>
+<h2 id="7">7 弱势行情里，为什么只能靠自媒体吹票</h2>
+<p>为什么这条产业链在弱势里格外有效？课上给了一个很冷酷的解释：<strong>弱势行情下没有什么很大的行情</strong>，本身<strong>极其优秀、预期很高的板块基本就没有</strong>，<strong>炒作氛围就更不用讲了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_24.avif" alt="弱势行情没有主线，只有靠自媒体吹票制造热点" loading="lazy">
+  <p class="video-caption">📷 弱势行情没有主线，只有靠自媒体吹票制造热点<br><a href="video_source.mp4#t=324" target="_blank" rel="noopener">回到原视频 (00:05:24)</a></p>
+</div>
+
+<p>换句话说，在弱势里，「基本面驱动」这条路是断的——没有哪个板块有足够硬的逻辑能撑起一波持续行情。既然没有自然形成的主线，那么<strong>主线就只能被制造出来</strong>。想在这个阶段赚钱，就只能靠<strong>自媒体、各种号吹一吹，而且要选一个好的时间吹</strong>，然后再让<strong>同花顺添加一个概念</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_44.avif" alt="同花顺概念板块多出一个新概念，散户看到后随手买两手" loading="lazy">
+  <p class="video-caption">📷 同花顺概念板块多出一个新概念，散户看到后随手买两手<br><a href="video_source.mp4#t=344" target="_blank" rel="noopener">回到原视频 (00:05:44)</a></p>
+</div>
+
+<p>这中间最狠的一步就是同花顺那一步。散户口袋里的钱是这样被撬动的：<strong>第二天散户炒股的时候，一看概念板块有了个新概念，而且涨幅榜靠前，可能就多少会买个两手</strong>。</p>
+<p>课上给了一个很朴素的算术：<strong>一人买个一两手，2.5 亿股民，你算得多少钱？</strong> 这就是「同花顺影响力」的真正变现路径——不需要让所有散户都相信，只需要让<strong>极小比例</strong>的散户随手买一手，2.5 亿人的基数就能把它放大成一股真实的买盘。概念板块的列表，某种意义上就是产业链的<strong>收银台</strong>。</p>
+<h2 id="8">8 选股宝：早盘的风口板块与「沾边」的陷阱</h2>
+<p>那散户能不能早一点知道？课上推荐了两个 APP。第一个是<strong>选股宝</strong>（前面课里推过的那个）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_04.avif" alt="选股宝早盘「风口板块」：数字经济领涨，数据要素、数据确权受关注" loading="lazy">
+  <p class="video-caption">📷 选股宝早盘「风口板块」：数字经济领涨，数据要素、数据确权受关注<br><a href="video_source.mp4#t=364" target="_blank" rel="noopener">回到原视频 (00:06:04)</a></p>
+</div>
+
+<p>早盘打开选股宝，就能看到<strong>数字经济</strong>是当下的风口板块，<strong>《数据要素流通标准化白皮书》发布，数据要素、数据确权受关注</strong>——这条提示直接出现在风口板块的说明里，而且位置非常靠前。板块成分股里，<strong>人民网 603000 报 13.05、涨幅 +10.03%，09:34:42 就封住，成交额 144.3 亿</strong>；后面跟着英飞拓 +10.02%、高乐股份 +9.94%、浙数文化 +9.98%、达华智能 +9.92%——<strong>清一色的涨停</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_34.avif" alt="计算机+传媒叠加的个股都算沾边，但蹭错逻辑就会被套" loading="lazy">
+  <p class="video-caption">📷 计算机+传媒叠加的个股都算沾边，但蹭错逻辑就会被套<br><a href="video_source.mp4#t=394" target="_blank" rel="noopener">回到原视频 (00:06:34)</a></p>
+</div>
+
+<p>同花顺也有类似提示，但「上面可能乱一点」，选股宝的更清爽。<strong>这两个 APP 的作用是：如果你前面新闻没看到，看一眼就大体知道发生什么事了</strong>——它解决的是「信息有没有」，但解决不了「你能不能提前」。</p>
+<p>真正危险的是下一步。当天早盘<strong>计算机 + 传媒叠加</strong>的个股<strong>都肯定是沾边的</strong>，于是出现了一个非常典型的误判：</p>
+<blockquote>
+<p>很多人还以为是<strong>信创</strong>又拉了，去买「久其软件」（字幕误识别为「97软件」，按发音与板块归属推断）的，<strong>基本都被套了</strong>。</p>
+</blockquote>
+<p>原因说得很清楚：<strong>它虽然是跟着计算机涨的，但它不是数字确权这条线，它只是沾了计算机的光而已</strong>。同一个板块、同一天上涨，逻辑却完全不同——<strong>「沾边」和「正宗」在盘面上长得一模一样</strong>，这正是产业链吹票最希望看到的结果：让足够多的人因为错误的理由冲进来。</p>
+<p><em>(参考时间: 00:06:57)</em> 于是等到周一，<strong>同花顺如果把「数字确权」弄成一个板块，那肯定是涨不动的</strong>——因为真正的那批资金周四就开始拉了，周五又拉一个板加速，周一如果被顶个什么一字，<strong>那这个钱挣得确实太容易了点</strong>。散户周一冲进去，基本就没好了。</p>
+<h2 id="9">9 战争迷雾与上帝视角</h2>
+<p>把这一课的方法论压成一句话，就是课上那句：<strong>弱势里的突然拉伸，真的不是你盘中能反应过来的，你得有那个消息。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_39.avif" alt="盘中的突然拉伸：没有消息就等于带着战争迷雾" loading="lazy">
+  <p class="video-caption">📷 盘中的突然拉伸：没有消息就等于带着战争迷雾<br><a href="video_source.mp4#t=459" target="_blank" rel="noopener">回到原视频 (00:07:39)</a></p>
+</div>
+
+<p>这句话的比喻很准确——<strong>要不然你还带着战争迷雾呢，你看不清的</strong>。盘面上你只能看到结果，看不到原因，而这类行情的原因（一条周三晚上的通知）不在任何盘口数据里。</p>
+<p>而<strong>有的人就是开着上帝视角，所以他看得非常清楚</strong>。这一课里做的比较好的代表还是<strong>北京炒家</strong>——前面已经专门介绍过他的交易体系，<strong>这种新概念他是都会做的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_04.avif" alt="北京炒家周五肯定买了几只，周一才能看到结果" loading="lazy">
+  <p class="video-caption">📷 北京炒家周五肯定买了几只，周一才能看到结果<br><a href="video_source.mp4#t=484" target="_blank" rel="noopener">回到原视频 (00:08:04)</a></p>
+</div>
+
+<p>课上的判断是：<strong>他周五肯定是买了几只</strong>。为什么「肯定」？因为<strong>他周五买的都会打板，得到周一才能看</strong>——周五封板的那一刻，答案就已经写好了，只是要到周一才揭晓，而周一揭晓的时候，散户才刚开始知道这个概念的名字。</p>
+<p>这就是这一课真正要传达的差距：<strong>不是技术差距，是信息时差</strong>。同样的盘面，有人看到的是迷雾，有人看到的是一条已经排好日程的时间表。</p>
+<h2 id="10">10 抗原检测与英联股份：验证「同花顺慢一天」</h2>
+<p>最后用两个更干净的案例，验证同花顺的延迟到底有多长。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_20.avif" alt="韭研公社上关于抗原检测的帖子" loading="lazy">
+  <p class="video-caption">📷 韭研公社上关于抗原检测的帖子<br><a href="video_source.mp4#t=500" target="_blank" rel="noopener">回到原视频 (00:08:20)</a></p>
+</div>
+
+<p>第一个是<strong>抗原检测</strong>。这条线在<strong>韭研公社</strong>上（前面课里介绍过的 APP）被吹起来——课上提到，重要的内容会摘发到<strong>同花顺的钉钉新闻群</strong>里，因为很多人完全没时间看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_50.avif" alt="同花顺开始吹抗原检测概念" loading="lazy">
+  <p class="video-caption">📷 同花顺开始吹抗原检测概念<br><a href="video_source.mp4#t=530" target="_blank" rel="noopener">回到原视频 (00:08:50)</a></p>
+</div>
+
+<p>节奏是这样的：<strong>上周五开始吹，周末继续吹</strong>，标的<strong>毅昌科技</strong>（字幕误作「异常科技」）是一个<strong>首板</strong>——首板就是第一个涨停板，<strong>是吹出来的</strong>（周末韭研公社在吹，所以周一直接就涨停板了）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_19.avif" alt="同花顺的抗原检测概念周二才更新出来" loading="lazy">
+  <p class="video-caption">📷 同花顺的抗原检测概念周二才更新出来<br><a href="video_source.mp4#t=559" target="_blank" rel="noopener">回到原视频 (00:09:19)</a></p>
+</div>
+
+<p>关键的时间差在这里：<strong>周末已经吹开了，周一涨了以后，同花顺周二才更新上「抗原检测」这个概念</strong>。而更妙的是——<strong>周二这个概念又大涨了一天</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_37.avif" alt="英联股份：周末有人吹 PET 铜箔，周一盘中吹得很凶" loading="lazy">
+  <p class="video-caption">📷 英联股份：周末有人吹 PET 铜箔，周一盘中吹得很凶<br><a href="video_source.mp4#t=577" target="_blank" rel="noopener">回到原视频 (00:09:37)</a></p>
+</div>
+
+<p>再往前一个星期，是<strong>英联股份</strong>。这条线的逻辑是 <strong>PET 铜箔</strong>：周末就有人在说，周一<strong>盘中吹得很凶</strong>，于是<strong>涨停板</strong>了。而<strong>同花顺的 PET 铜箔概念是周二开盘才显示出来的</strong>——作为一个新概念，<strong>很多人排板就排了一下，英联股份直接顶了个一字</strong>。</p>
+<p><em>(参考时间: 00:10:14)</em> 结论就是课上那句话：<strong>同花顺就是慢一天</strong>——外面其实都吹开了，它慢一天。而这「慢一天」恰恰是最致命的地方：它不是不给你，它是<strong>在行情已经走完第一段之后才给你</strong>，而它给出的形式又是如此权威（一个正式的概念板块），于是它把「接盘」这件事包装成了「发现」。</p>
+<h2 id="11">11 把规律抽象出来：两种节奏，一套收割</h2>
+<p>把两个案例的时间轴并排放，规律就非常清楚了。课上给了两种情况：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_20.avif" alt="规律一：概念周四出，周五先拉、周末吹、周一同花顺才加概念" loading="lazy">
+  <p class="video-caption">📷 规律一：概念周四出，周五先拉、周末吹、周一同花顺才加概念<br><a href="video_source.mp4#t=620" target="_blank" rel="noopener">回到原视频 (00:10:20)</a></p>
+</div>
+
+<p><strong>情况 A——概念在周四出</strong>：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A1[周四：消息出来] --&gt; A2[周五：先拉]
+  A2 --&gt; A3[周末：吹票]
+  A3 --&gt; A4[周一：同花顺才加上概念]
+  A4 --&gt; A5[散户周一冲进去]
+</code></pre></div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_33.avif" alt="规律二：概念周末出，周末先吹、周一继续吹、周二同花顺才加概念" loading="lazy">
+  <p class="video-caption">📷 规律二：概念周末出，周末先吹、周一继续吹、周二同花顺才加概念<br><a href="video_source.mp4#t=633" target="_blank" rel="noopener">回到原视频 (00:10:33)</a></p>
+</div>
+
+<p><strong>情况 B——概念在周末出</strong>：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  B1[周末：消息出来 + 立刻开吹] --&gt; B2[周一：继续吹]
+  B2 --&gt; B3[周二：同花顺才加上概念]
+  B3 --&gt; B4[周二还能再涨一下]
+</code></pre></div>
+
+<p>两种节奏的差别只是<strong>同花顺加概念的那一天落在周一还是周二</strong>，但内核完全一致：<strong>同花顺加概念的那一天，永远是这条链条的最后一棒</strong>。加概念之前，行情由「先知道的人」推动；加概念之后，行情由「后知道的人」接力。散户拿到的永远是接力棒，而不是第一棒。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_41.avif" alt="产业链已经成熟：前排的板基本都是这些新概念" loading="lazy">
+  <p class="video-caption">📷 产业链已经成熟：前排的板基本都是这些新概念<br><a href="video_source.mp4#t=641" target="_blank" rel="noopener">回到原视频 (00:10:41)</a></p>
+</div>
+
+<p>而且<strong>现在产业链也比较成熟了</strong>——<strong>前排的板基本都是这些概念</strong>。也就是说，这不是零星的偶发事件，而是一条<strong>标准化、可以反复复制的流水线</strong>：找到消息 → 卡住时点 → 拉前排 → 周末吹票 → 同花顺加概念 → 周一/周二兑现。这一周里的<strong>抗原检测</strong>（毅昌科技）、<strong>数字确权</strong>（人民网、佳华科技）都是同一个模子里出来的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_56.avif" alt="今天是周五，周末产业链估计还会继续吹" loading="lazy">
+  <p class="video-caption">📷 今天是周五，周末产业链估计还会继续吹<br><a href="video_source.mp4#t=656" target="_blank" rel="noopener">回到原视频 (00:10:56)</a></p>
+</div>
+
+<p>课的最后还给了一个实时的提醒：<strong>昨天（12 月 1 日）出的数字确权，今天是周五，周末估计他们还会有所行动、还会吹一吹</strong>。这句话本身就是最好的证明——<strong>你甚至可以按这条时间表去预判吹票的时点</strong>，因为它的排期是公开的、可推演的。</p>
+<h2 id="12">12 大消息上头条，小消息必须自己去找</h2>
+<p>回到第 1 章的问题：<strong>同花顺影响力巨大，但延迟一天——这有什么后果？</strong> 最后一节给出了最实际的答案。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_28.avif" alt="同花顺会把房地产这类大消息放在头条" loading="lazy">
+  <p class="video-caption">📷 同花顺会把房地产这类大消息放在头条<br><a href="video_source.mp4#t=688" target="_blank" rel="noopener">回到原视频 (00:11:28)</a></p>
+</div>
+
+<p><strong>房地产的一些大消息，同花顺还会放一下、放在头条</strong>，这样大家都知道房地产有一个很好的利好。这是同花顺作为信息平台的正常功能，也是它影响力的来源。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_42.avif" alt="抗原检测、数字确权这类小利好，同花顺不会推" loading="lazy">
+  <p class="video-caption">📷 抗原检测、数字确权这类小利好，同花顺不会推<br><a href="video_source.mp4#t=702" target="_blank" rel="noopener">回到原视频 (00:11:42)</a></p>
+</div>
+
+<p>但<strong>对于一些小的利好——就像抗原检测，还有这一次的数据知识产权——它在同花顺是不会给你推的</strong>，<strong>你必须自己去找</strong>。<strong>要不然他轮动过来，你完全看不懂。</strong></p>
+<p>这是整节课最后也是最实用的一条结论：</p>
+<table>
+<thead>
+<tr>
+<th>消息级别</th>
+<th>同花顺的处理</th>
+<th>散户处境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>房地产级别的大消息</td>
+<td>放头条，主动推给你</td>
+<td>你和大家同时知道，没有时差可赚</td>
+</tr>
+<tr>
+<td>抗原检测、数字确权这类小利好</td>
+<td>不推，慢一天加概念</td>
+<td>你要么自己提前挖到，要么就只能在山顶看懂</td>
+</tr>
+</tbody>
+</table>
+<p><strong>同花顺的延迟性，对大消息无害，对小消息致命。</strong> 而弱势行情里能赚钱的机会，恰恰全是小消息级别的——因为大消息人人皆知，小消息才有信息差。所以「在弱势里慢一步」这件事的真正含义是：<strong>消息方面比较慢了</strong>，而不是技术不够、反应不够。</p>
+<p><em>(参考时间: 00:11:54)</em> 上一课讲的是<strong>同花顺的影响力比较大</strong>；这一课讲的是<strong>有人在利用这个巨大的影响力</strong>。看懂产业链吹票的时间表，不是为了去模仿它，而是为了在周一开盘看到「新概念涨幅第一」的时候，多问一句：<strong>这个概念，是谁在周四晚上准备的？</strong></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

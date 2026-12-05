@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盘口与滑点：股票价格的形成机制与短线交易的盘口损耗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">盘口与滑点：股票价格的形成机制与短线交易的盘口损耗</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：1股票开户和手续费（盘口）</li>
+<li><strong>视频时长</strong>：00:08:58</li>
+<li><strong>核心内容</strong>：买卖五档盘口如何框定股价区间、成交明细与最新价的关系、一段与二段滑点的形成过程与损耗测算，以及盘口费的最终去向</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">盘口：股价由买卖双方的挂单决定</a></li>
+<li><a href="#2">一段滑点：短线一进一出的盘口损耗</a></li>
+<li><a href="#3">二段滑点：扫货之后盘口突变</a></li>
+<li><a href="#4">二段滑点的成因与盘口费的去向</a></li>
+</ol>
+<h2 id="1">1 盘口：股价由买卖双方的挂单决定</h2>
+<h3 id="11">1.1 价格不是一个固定的数</h3>
+<p>课程首先纠正一个常见直觉：股票的价格并不是固定的，不会"钉"在 3.01 元或者 3.00 元上。它由资金决定——确切地说，由买卖双方资金的意愿决定。</p>
+<p>用一个最简单的例子：有人在 3.01 元挂出 100 万的卖单，有人在 3.00 元挂出 100 万的买单。买方的全部力量并不愿意出 3.01 元去买，只愿意出 3.00 元；而卖方最低也只肯按 3.01 元卖。两边始终达不成一致，这个"互相对峙、没有成交"的状态，就是<strong>盘口</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="手写五档盘口：卖一3.01与买一3.00各挂100万" loading="lazy">
+  <p class="video-caption">📷 手写五档盘口：卖一3.01与买一3.00各挂100万<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<h3 id="12">1.2 买一到买五、卖一到卖五</h3>
+<p>买卖双方的挂单意愿，在行情软件里排成一个价格阶梯：</p>
+<ul>
+<li><strong>买一</strong>：买方愿意出的最高价格，也就是最优先成交的买价（例中为 3.00 元）；</li>
+<li><strong>买二到买五</strong>：买方愿意出的更次一级、也就是更低的买入价格，每个价位上都有资金排队；</li>
+<li><strong>卖一</strong>：卖方愿意出的最低价格（例中为 3.01 元）；</li>
+<li><strong>卖二到卖五</strong>：卖方想卖得更高而依次排在后面的价位，同样都挂着资金。</li>
+</ul>
+<p>因此，例中这只股票的价格并不落在某一个固定的点上，而是处在买方愿意出的最高价与卖方愿意出的最低价之间——3.00 元到 3.01 元的区间内。</p>
+<h3 id="13">1.3 成交明细与最新价</h3>
+<p>行情软件还有一个"明细"栏目，逐笔展示成交记录。假设某个时刻，有人以 3.01 元的价格买入一个单位的这只股票，系统价格立刻显示 3.01 元；过了一秒，又有人以 3.00 元的价格卖出一个单位，软件随即显示回 3.00 元。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="以3.01成交一笔，系统价格随即显示3.01" loading="lazy">
+  <p class="video-caption">📷 以3.01成交一笔，系统价格随即显示3.01<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_30.avif" alt="明细栏目中3.01与3.00两笔成交的记录" loading="lazy">
+  <p class="video-caption">📷 明细栏目中3.01与3.00两笔成交的记录<br><a href="video_source.mp4#t=150" target="_blank" rel="noopener">回到原视频 (00:02:30)</a></p>
+</div>
+
+<p>所以屏幕上的"股价"只是最近一笔成交的价格：每笔主动买入或主动卖出成交一次，它就在买一与卖一之间的区间里跳动一次。股票的价格不是固定的，而是在一个区间内运行。</p>
+<h2 id="2">2 一段滑点：短线一进一出的盘口损耗</h2>
+<h3 id="21">2.1 立刻买入：以卖一价成交</h3>
+<p>现在以买方的身份来买这只股票。如果挂 3.00 元的买单，就要排在那笔 100 万买单的后面，"等轮到你，不知道猴年马月"。课程假设我是一位判断这只股票立刻就要上涨的短线玩家，等不起，那就不能排在后面，而应直接去买卖方挂着的货：以 3.01 元立刻挂单，吃掉卖一。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="短线买入直接吃卖一，成本即卖一价3.01" loading="lazy">
+  <p class="video-caption">📷 短线买入直接吃卖一，成本即卖一价3.01<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>也就是说，<strong>买入价格就是卖一的价格</strong>，我的成本是 3.01 元。</p>
+<h3 id="22">2.2 立刻卖出：砸给买一</h3>
+<p>假设过了 10 分钟，我认为它接下来又要暴跌，改变主意要立刻卖出。此时卖一 3.01 元的位置还压着 100 万的卖单，如果我也挂 3.01 元去卖，就得排在这 100 万后面，肯定卖不出去。短线玩家卖出一般是<strong>砸盘</strong>——直接砸给买一，以 3.00 元的价格卖给排在那里的买单，这样才能立刻成交离场。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="急于离场时只能立刻卖给买一的3.00" loading="lazy">
+  <p class="video-caption">📷 急于离场时只能立刻卖给买一的3.00<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<h3 id="23">2.3 一分钱的损耗，就是"滑点"</h3>
+<p>3.01 元买入、3.00 元卖出，一进一出，损耗了一分钱。这就是股票的<strong>盘口费</strong>：买的时候以卖一的价格成交，卖的时候以买一的价格成交，这个价差是结构性的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="一分钱的盘口损耗，外汇市场称为滑点" loading="lazy">
+  <p class="video-caption">📷 一分钱的盘口损耗，外汇市场称为滑点<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>课程强调：无论这笔交易间隔几分钟、几个小时，还是隔夜几天，这一分钱的盘口损耗在你成交的那一刻就已经决定。拿长线的人也许因为股价翻了一倍而感觉不到它，但这分损耗始终客观存在。它在外汇市场上有个更形象的说法——<strong>滑点</strong>。</p>
+<h2 id="3">3 二段滑点：扫货之后盘口突变</h2>
+<h3 id="31">3.1 一个中间很空的盘口</h3>
+<p>前面讲的是一段滑点，课程接着讲<strong>二段滑点</strong>。把盘口换一种设定：分界线仍是买卖双方愿意出的最高价与最低价，但挂单数量变了：</p>
+<ul>
+<li>买一 3.00 元，只有 <strong>5 万</strong>的买单；</li>
+<li>买二 2.99 元，挂着 <strong>100 万</strong>；</li>
+<li>卖一 3.01 元，挂着 <strong>100 万</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_30.avif" alt="二段滑点的盘口设定：买一3.00仅5万，买二2.99挂100万" loading="lazy">
+  <p class="video-caption">📷 二段滑点的盘口设定：买一3.00仅5万，买二2.99挂100万<br><a href="video_source.mp4#t=330" target="_blank" rel="noopener">回到原视频 (00:05:30)</a></p>
+</div>
+
+<p>此时我作为短线客要扫货，不能等，直接往上买、吃掉卖一的货，成本仍是 3.01 元。</p>
+<h3 id="32">3.2 天有不测风云：撤单与下压</h3>
+<p>刚买进去，行情突然变坏：愿意买的也不买了，把 5 万的买单撤掉；卖方也不愿再按 3.01 元卖，把 100 万的卖单撤下来、下压到 3.00 元。盘口随之变成——分界线落在 3.00 元与 2.99 元之间，两边各挂着 100 万的单子：一边愿意以 100 万卖，一边愿意以 100 万买，依旧达不成一致。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="买方撤单、卖方下压后，盘口变为3.00与2.99各挂100万" loading="lazy">
+  <p class="video-caption">📷 买方撤单、卖方下压后，盘口变为3.00与2.99各挂100万<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="33-066-6600">3.3 两分钱的损耗：0.66% 与 6600 元</h3>
+<p>大事不好，大量股票在下跌，持仓成本在 3.01 元的你也很恐慌。此时想卖：如果排在 3.00 元那笔 100 万卖单的后面，肯定卖不出去，只能直接砸给 2.99 元的买单，以 2.99 元卖出。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="恐慌之下想立刻卖出，只能砸给2.99的买单" loading="lazy">
+  <p class="video-caption">📷 恐慌之下想立刻卖出，只能砸给2.99的买单<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<p>于是整个过程是 3.01 元买入、2.99 元卖出，损耗 0.02 元——两分钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_00.avif" alt="3.01买入、2.99卖出，全程差0.02元" loading="lazy">
+  <p class="video-caption">📷 3.01买入、2.99卖出，全程差0.02元<br><a href="video_source.mp4#t=420" target="_blank" rel="noopener">回到原视频 (00:07:00)</a></p>
+</div>
+
+<p>这两分钱放在 3 元的股价里是什么概念？课程当场算了一笔账：<strong>总亏损约 0.66%</strong>。如果投入的是 100 万，这一进一出就要亏掉 <strong>6600 元</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="亏损测算：0.66%，100万本金亏6600元" loading="lazy">
+  <p class="video-caption">📷 亏损测算：0.66%，100万本金亏6600元<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h2 id="4">4 二段滑点的成因与盘口费的去向</h2>
+<h3 id="41">4.1 两个成因</h3>
+<p>课程总结，产生二段滑点最主要的原因有两点：</p>
+<ol>
+<li><strong>中间的单子比较空</strong>——买一只有 5 万，紧挨着的承接力量很薄；</li>
+<li><strong>大事在扫完货之后突然变坏</strong>——卖方的单子必须往下压。</li>
+</ol>
+<p>两者叠加的结果：你本来只需要损耗一个价位（一分钱）的盘口费；但卖方下压了一个单位，你就得跟着他再下压一个单位卖出。一分钱的盘口损耗，加上因卖方下压而多出的一分钱，合计两个价位——两分钱的盘口损耗。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="二段滑点成因：一档盘口费加上跟随下压的一档" loading="lazy">
+  <p class="video-caption">📷 二段滑点成因：一档盘口费加上跟随下压的一档<br><a href="video_source.mp4#t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<h3 id="42">4.2 盘口费交给了谁</h3>
+<p>按课程的说法，盘口损耗是一个很可怕的东西：炒股最主要的亏损来源其实不是手续费，而是盘口滑点的损耗。那么这笔盘口费最终交给了谁？答案是<strong>托单</strong>——那些提前把单子挂在盘口上托着的人。急性子的人买时吃卖一、卖时砸买一，把价差交了出去；而在那里托着单子排队等待的人，自己并不需要付这笔盘口费，等于收下了你交的钱。</p>
+<h3 id="43">4.3 散户的处境</h3>
+<p>课程最后话锋一转：我们作为散户，不是大机构、也不是大资金，一般做不到"托着买"。本课讲到这里结束，散户面对盘口损耗的应对方式，留待后续课程展开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_53.avif" alt="盘口费交给提前挂单的托单，散户不是大机构" loading="lazy">
+  <p class="video-caption">📷 盘口费交给提前挂单的托单，散户不是大机构<br><a href="video_source.mp4#t=533" target="_blank" rel="noopener">回到原视频 (00:08:53)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

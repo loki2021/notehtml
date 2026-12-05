@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岭南转债"点火"复盘：负溢价转股逻辑与"千年老妖"推演</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">岭南转债"点火"复盘：负溢价转股逻辑与"千年老妖"推演</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：125.岭南转债 桃哥大战千年老妖，他们真的存在</li>
+<li><strong>视频时长</strong>：00:10:48</li>
+<li><strong>核心内容</strong>：可转债溢价率的含义（负溢价转股与高溢价风险）、岭南转债 2024 年 8 月退市恐慌中的逐日复盘，以及"强拉转债带正股"的博弈逻辑链。涉及具体证券的内容均为课程案例复盘，非操作建议。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1-2">开场类比：《流浪地球2》的"点火"</a></li>
+<li><a href="#2">背景：退市恐慌与涨跌幅错位</a></li>
+<li><a href="#3-20-50">溢价率的含义：-20% 与 +50%</a></li>
+<li><a href="#4">案例复盘：岭南转债的三个交易日</a></li>
+<li><a href="#5">第三天的"必胜逻辑链"</a></li>
+<li><a href="#6">验证："他们真的存在"</a></li>
+</ol>
+<h2 id="1-2">1 开场类比：《流浪地球2》的"点火"</h2>
+<h3 id="11">1.1 电影情节：危机时刻的坚定点火</h3>
+<p>课程开场用电影《流浪地球 2》作类比：当时地球面临毁灭危机，需要点火把月球炸掉，但网络还没有连上，没有网肯定炸不了。现场大部分指挥官都不看好，中国指挥官（周喆直）却坚定地要求点火，并且非常坚定地说"我们的人一定可以完成任务"。</p>
+<p>课程对这一幕的解读是：这句话其实并不是对现场的人说的，而是对幕后的那个人说的——点火之后，明明根本不可能连上的网络突然就连上了，其实是幕后的人工智能 MOSS 在背后操作。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="流浪地球2"点火"情节与课程类比" loading="lazy">
+  <p class="video-caption">📷 流浪地球2"点火"情节与课程类比<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<h3 id="12">1.2 对应到行情：岭南股份的"点火"</h3>
+<p>课程把这一幕对应到 A 股：岭南股份在大部分资金都预判要跌四个一字跌停的情况下，突然"点火"拉升了。讲师自述，在前一天全网极度恐慌的情况下，自己选择了把转债转成股票，而且全网"明牌"（公开亮明操作），主要理由是相信 A 股也应该有一些"幕后的人"——虽然从来没有见过，但相信他存在，也就是说会来点火。</p>
+<p>课件同时放出了岭南股份 2024 年 8 月 9 日的行情截图：开盘 0.91 元（即跌停价附近，较前收盘约 -10%），随后被资金一路买起，收至 1.11 元（+9.90%，涨停），换手率 26.31%，成交金额约 3.87 亿元，拉升处贴着红色的"点火"标签；旁边配上 MOSS 的剧照和字幕"这是莫斯的回答"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_00.avif" alt="MOSS剧照与岭南股份8月9日"点火"行情截图" loading="lazy">
+  <p class="video-caption">📷 MOSS剧照与岭南股份8月9日"点火"行情截图<br><a href="video_source.mp4#t=60" target="_blank" rel="noopener">回到原视频 (00:01:00)</a></p>
+</div>
+
+<p>需要说明：本课涉及的岭南股份（002717）、岭南转债（128044）均为课程案例，以下内容是讲师对行情的主观复盘与推演，不构成任何操作建议。</p>
+<h2 id="2">2 背景：退市恐慌与涨跌幅错位</h2>
+<h3 id="21-1">2.1 低于 1 元退市与连续一字跌停</h3>
+<p>课程先交代背景：证监会大力清退垃圾股，按课程口径，"低于 1 元"这一类退市占了退市方式的 90%。"低于 1 元、20 个交易日退市"的制度造成了非常大的恐慌情绪，会导致股票连续一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_00.avif" alt="退市制度背景与转债的预判逻辑" loading="lazy">
+  <p class="video-caption">📷 退市制度背景与转债的预判逻辑<br><a href="video_source.mp4#t=120" target="_blank" rel="noopener">回到原视频 (00:02:00)</a></p>
+</div>
+
+<h3 id="22-20cm-10cm">2.2 转债是对正股的预判：20cm 对 10cm</h3>
+<p>在转债这一边要明白：可转债本质上是对正股的一个预判。主板股票每天最多跌 10%（"10cm"），而转债每天能跌 20%（"20cm"）。所以如果总共要跌 40%：股票这边需要 4 个跌停，转债只用 2 个跌停，就提前完成了下跌的目标。</p>
+<h2 id="3-20-50">3 溢价率的含义：-20% 与 +50%</h2>
+<h3 id="31-20-20-25">3.1 溢价率 -20%：便宜 20% 买入，转股获利 25%</h3>
+<p>溢价率为 -20%，代表买可转债比买正股便宜 20%。举例：本来买这些股票要花 125 元，但买可转债 100 元就能买到（因为可转债可以转成股票）。买的价格便宜了 20%，把转债转成股票之后就获利 25%——100 元比 125 元少 20%，而 125 元比 100 元多 25%，类似于"亏 50% 要涨 100% 才能回本"的不对称关系。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_30.avif" alt="溢价率-20%的含义讲解" loading="lazy">
+  <p class="video-caption">📷 溢价率-20%的含义讲解<br><a href="video_source.mp4#t=210" target="_blank" rel="noopener">回到原视频 (00:03:30)</a></p>
+</div>
+
+<p>这个数字的另一面是：溢价率 -20% 意味着资金预判正股还要再跌 20%。而这种情况一般出现在股票两个一字跌停的时候——此时转债也已经吃了两个 20cm 的跌停，把正股 4 个跌停（约 40%）的跌幅提前跌完了；正股其实还要再跌两天，转债则已经提前跌完。</p>
+<h3 id="32-50">3.2 溢价率 +50%：转债偏贵，拉上去也会跌回原点</h3>
+<p>反过来，如果溢价率为 +50%，就相当于买转债比买股票贵 50%：买股票可能只要花 100 元，买可转债却要花 150 元，非常不划算。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="溢价率+50%与高溢价转债的风险提示" loading="lazy">
+  <p class="video-caption">📷 溢价率+50%与高溢价转债的风险提示<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>所以讲师过去一直讲：溢价率高的可转债，拉上去也一定会跌回原点附近——因为它本身就偏贵，那个时候的拉升是情绪的作用，后面会很快理性地跌回来。</p>
+<h2 id="4">4 案例复盘：岭南转债的三个交易日</h2>
+<h3 id="41-8-7-1100">4.1 8 月 7 日：11:00 早早封死跌停</h3>
+<p>课程进入案例：8 月 8 日，岭南转债出现了前面讲的情形——溢价率接近 -20%（约 -18%），正股是两个一字跌停，刚好符合"股票两个一字跌停时，溢价率约 -20%"的框架。讲师补充：这个框架针对的是一字跌停的情形，正常的跌停不至于把溢价率打到那么多。</p>
+<p>再往前看 8 月 7 日：岭南转债早上 11:00 就早早封死了 -20% 跌停（前收 92.933 元，跌停价 74.346 元）。转债一个 20cm 跌停相当于股票两个跌停，而正股当时才第一个一字跌停——这代表资金预判岭南股份绝对不止两个一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_00.avif" alt="岭南转债8月7日分时：11:00早早封死跌停" loading="lazy">
+  <p class="video-caption">📷 岭南转债8月7日分时：11:00早早封死跌停<br><a href="video_source.mp4#t=300" target="_blank" rel="noopener">回到原视频 (00:05:00)</a></p>
+</div>
+
+<h3 id="42-8-8-1457">4.2 8 月 8 日：14:57 才摸到跌停</h3>
+<p>到了 8 月 8 日，正股第二个一字跌停，转债却拖到了最后——14:57（临近收盘）才刚刚摸到 -20% 的跌停价（59.477 元），当天基本是跌不动、止跌了。</p>
+<p>两天累计：转债从 92.933 元跌到 59.477 元，累计约 -36%，大致相当于正股 4 个一字跌停的跌幅。也就是说，资金基本预判：岭南股份跌 4 个一字跌停就差不多了，不会偏差特别多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="岭南转债8月8日分时：14:57才摸到跌停" loading="lazy">
+  <p class="video-caption">📷 岭南转债8月8日分时：14:57才摸到跌停<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="43">4.3 止跌企稳的位置代表资金的预判</h3>
+<p>课程由此提炼观察方法（课件红字）：<strong>转债止跌企稳的位置，其实代表了资金对正股下跌幅度的预判。</strong> 转债在哪里止跌，就说明资金认为正股的总跌幅大概对应到哪里。</p>
+<h2 id="5">5 第三天的"必胜逻辑链"</h2>
+<h3 id="51-0-10-8">5.1 开局：转债 0% 对正股 -10%，溢价率收窄到 -8%</h3>
+<p>关键点是第三天（8 月 9 日）开盘：退市恐慌情绪还在延续，正股开盘即 -10%（第三个一字跌停开盘，0.91 元）；转债假设涨幅为 0（维持在前收盘 59.477 元）。前一天溢价率是 -18%，正股再跌 10%、转债不跌的格局下，溢价率变为约 -8%。</p>
+<p>课程认为，溢价率从 -18% 收窄到 -8% 之后，此时存在一个"必胜的逻辑链"——但它需要有资金来引导。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="第三天开盘：转债0%与正股-10%的格局" loading="lazy">
+  <p class="video-caption">📷 第三天开盘：转债0%与正股-10%的格局<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<h3 id="52-1">5.2 逻辑链①：强拉转债带正股</h3>
+<p>第一环是"强拉转债带正股"。假如把转债强拉 10 个点（从 0 到 +10%），溢价率就从 -8% 变为约 +2%——此时买正股反而比买转债便宜 2 个点了。</p>
+<p>正股本来陷在退市情绪的恐慌里，但转债拉了 10 个点之后，正股反而显得"便宜"了，这会带动正股的恐慌情绪立马褪去（讲师的原话是"本身就是人心作祟"）：跌停板上的压单会撤单，还会出现一些小单开始买入。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="逻辑链①强拉转债带正股" loading="lazy">
+  <p class="video-caption">📷 逻辑链①强拉转债带正股<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="53-2">5.3 逻辑链②：正股脉冲带转债</h3>
+<p>第二环是"正股脉冲带转债"。正股被买开跌停以后会有一个脉冲——本身已经三个一字跌停，这种时候打开跌停，脉冲幅度会很高，不管是冲到 0 个点还是 5 个点。</p>
+<p>假设正股从 -10% 冲到 +5%（涨了 15 个点），会带动转债从 +10% 再冲到 +15%（也是 15 个点），溢价率仍然约为 -8%——此时买转债又比买正股便宜 8%，资金转而去买转债，前期拉抬的资金随便就能出货。</p>
+<p>按课程的推演：强拉转债到 10 个点的人，不光不会亏钱，还会因为正股的脉冲把转债再带到更高的 15 个点，随便出货、稳赚不赔（"稳赚不赔"为课程原话）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_30.avif" alt="逻辑链②正股脉冲带转债" loading="lazy">
+  <p class="video-caption">📷 逻辑链②正股脉冲带转债<br><a href="video_source.mp4#t=510" target="_blank" rel="noopener">回到原视频 (00:08:30)</a></p>
+</div>
+
+<h3 id="54-15-35">5.4 收益测算：潜伏转债 +15%，转股 +35%</h3>
+<p>讲师自述"没有那么多钱"，无法自己点火；虽然前面没有先例，但他相信这个逻辑链：中国这么多聪明人，最少有一个既懂这个逻辑、资金又非常大的人会来点火——虽然没见过，但相信他存在。课程标题里的"千年老妖"，就是对这些假想中"既懂逻辑又有大资金"的幕后聪明人的戏称。</p>
+<p>在这个逻辑链下，课程给出两档测算：</p>
+<ol>
+<li>前一天潜伏转债，可以获利 15%；</li>
+<li>更大胆一点，前一天把转债转成股票，能获利 35%——转股本身获利 22 个点（溢价率 -18%，相当于 100 元买到价值约 122 元的股票），再加上当天涨停的 10 个点，复利下来约 35 个点。</li>
+</ol>
+<p>所以讲师在前一天极度恐慌的情况下选择了转股，并且公开"明牌"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="收益测算与"千年老妖"的信念" loading="lazy">
+  <p class="video-caption">📷 收益测算与"千年老妖"的信念<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h2 id="6">6 验证："他们真的存在"</h2>
+<h3 id="61-931-62-66">6.1 9:31 的成交明细：62 元到 66 元的拉升痕迹</h3>
+<p>讲师认为，此后的行情验证了"千年老妖"的存在——"中国股市确实存在一些非常聪明的人……我不知道他们是谁，但他们确实做到了我推理的事情。"</p>
+<p>证据是 9 点 31 分（开盘后近 10 秒钟）的成交明细：突然大量资金涌入，成交价沿 62.581、63.490、63.700、64.413、65.640、66.481 元逐笔抬升，末档较首档上涨约 6%，其中 65.640 元一笔的成交量明显放大。课程认为，短短 10 秒内能有这么强的实力，肯定是有人主动"点火"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_00.avif" alt="9:31成交明细：从62.581元拉到66.481元" loading="lazy">
+  <p class="video-caption">📷 9:31成交明细：从62.581元拉到66.481元<br><a href="video_source.mp4#t=600" target="_blank" rel="noopener">回到原视频 (00:10:00)</a></p>
+</div>
+
+<h3 id="62">6.2 分时复盘：吸货、拉升、正股打开跌停</h3>
+<p>从岭南转债当天的分时图看：早上先"吸"了一分多钟的货，小横盘之后突然拉升；随后正股脉冲、打开跌停，又把转债继续往上带，带到约 +15 个点。课程推测，这批资金在这个过程中把货慢慢出掉了，"做得比较稳妥"。</p>
+<p>后面正股还在继续拉伸，转债也跟着再往上冲：行情软件截图显示，岭南转债升至 70.276 元（+18.16%，转股价值 77.143 元，溢价率 -8.90%），已接近 20% 的涨停价；正股岭南股份当天封至涨停，收于 1.11 元（+9.90%），换手率 26.31%，全天成交约 3.87 亿元。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="岭南转债8月9日分时与行情截图（+18.16%）" loading="lazy">
+  <p class="video-caption">📷 岭南转债8月9日分时与行情截图（+18.16%）<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h3 id="63">6.3 课程结论</h3>
+<p>课程最后以"桃哥大战千年老妖，他们真的存在"收束：讲师（自称"桃哥"）通过岭南转债这一次操作，验证了自己推理的逻辑链——市场上存在既懂逻辑又有大资金的"千年老妖"，他们会在极端恐慌中出现并"点火"。</p>
+<p>需要客观指出：以上是讲师对单一个案的主观复盘与解读，"必胜逻辑链""稳赚不赔"等均为课程原话，不代表可复现的交易规律；岭南转债当时的极端负溢价与正股的退市风险、转债自身的信用风险密切相关。相关内容仅作课程案例记录，非操作建议。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

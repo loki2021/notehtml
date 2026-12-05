@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>板块退潮期的「活口」：回流龙、撤退龙与坑人龙的识别与规避</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">板块退潮期的「活口」：回流龙、撤退龙与坑人龙的识别与规避</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：77 回流龙撤退龙坑人龙</li>
+<li><strong>视频时长</strong>：00:17:10</li>
+<li><strong>核心内容</strong>：把大盘级别的「抢跑龙」套路缩小到一个题材板块，推导出退潮期的特殊龙头——回流龙（又称撤退龙、活口、掩护龙、退潮龙）；讲清它的三个前提、它为什么没有领导力、为什么「坑人」；用基建板块的甘咨询、三羊马与内蒙新华、顺控发展与华亚智能三组案例复盘；给出「高位接回流龙是散户亏损一大根源，比抄底杂毛亏得多」的结论与「退潮分歧第一天就进、顶住压力、及时跑」的实操口径；最后辨析回流龙与补涨龙在盘口强度上的差别。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面文字不符，已按视频画面逐处校正。主要校正如下——「大盘飞击入了大宝顶」→「大盘<strong>非极弱的大暴跌</strong>」（板书原文）；「骨灾」→「<strong>股灾</strong>」；「全体毁灭跌停机下跌」→「<strong>全体毁灭跌停式下跌</strong>」；「小兵点」→「<strong>小冰点</strong>」（板书原文，指大盘非极弱暴跌形成的小冰点）；「大盘后遇反弹」→「大盘<strong>后续</strong>反弹」；「强跑拉板」→「<strong>抢跑</strong>拉板」；「火口」→「<strong>活口</strong>」；「掩護龍」→「<strong>掩护龙</strong>」；「机墙」→「<strong>极强</strong>」；「极弱机强龙」→「<strong>极弱极强龙</strong>」；「情绪总农头」→「情绪<strong>总龙头</strong>」；「图南发展」→「<strong>湖南发展</strong>」；「干资寻 / 干咨询」→「<strong>甘咨询</strong>」；「三阳马 / 三洋马 / 三亚马」→「<strong>三羊马</strong>（001317）」；「副牌是在 29 号」→「<strong>复牌</strong>是在 29 号」；「挥流龙 / 挥流反台」→「<strong>回流龙 / 回流反弹</strong>」；「刺心 / 刺星谷 / 刺青」→「<strong>次新</strong>（次新股）」；「骨滑压智能」→「<strong>华亚智能</strong>（003893）」；「遞开」→「<strong>低开</strong>」；「苗板」→「<strong>秒板</strong>」；「超底杂毛」→「<strong>抄底</strong>杂毛」；「手板」→「<strong>首板</strong>」；「补掌龙」→「<strong>补涨龙</strong>」；「盘口墙」→「盘口<strong>强</strong>」；「低卫进 / 高卫进」→「<strong>低位</strong>进 / <strong>高位</strong>进」；「一层两层」→「<strong>一成两成</strong>」；「超级超级大行星」→「超级超级<strong>大行情</strong>」；「超退龙」→「<strong>撤退龙</strong>」；「大腰骨」→「<strong>大妖股</strong>」。个别句子识别破碎（如「他即使有他的 GBA 很低」），已按上下文保守改写，未作事实添加。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">从大盘抢跑龙到板块回流龙：同一个套路的缩小版</a></li>
+<li><a href="#2">五个名字，一个作用：掩护龙头撤退</a></li>
+<li><a href="#3">为什么说回流龙「坑人」：没有领导力，只为套利</a></li>
+<li><a href="#4-a">案例一：基建板块的甘咨询——A 杀杀回原点</a></li>
+<li><a href="#5">案例二：三羊马与内蒙新华——顶到退潮结束，却出不去了</a></li>
+<li><a href="#6">案例三：顺控发展与华亚智能——命好，多顶了两个板</a></li>
+<li><a href="#7">实操口径：买得极早、顶住压力、及时跑</a></li>
+<li><a href="#8">高位接回流龙，是散户亏损的一大根源</a></li>
+<li><a href="#9">退潮期该做什么：首板、一进二、高切低，仓位要小</a></li>
+<li><a href="#10">回流龙与补涨龙的区别：差在盘口强度上</a></li>
+</ol>
+<h2 id="1">1 从大盘抢跑龙到板块回流龙：同一个套路的缩小版</h2>
+<p>上一课讲的是<strong>大盘级别</strong>的套路。回顾一下：大盘在非极弱的大暴跌里，因为某个原因导致某个板块股灾、全体毁灭式跌停下跌——就像 3 月的中概、10 月的半导体。这种时候往往会出现大部分个股都绿的<strong>小冰点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_10.avif" alt="板书：大盘非极弱大暴跌、某个板块股灾、3 月中概与 10 月半导体" loading="lazy">
+  <p class="video-caption">📷 板书：大盘非极弱大暴跌、某个板块股灾、3 月中概与 10 月半导体<br><a href="video_source.mp4#t=10" target="_blank" rel="noopener">回到原视频 (00:00:10)</a></p>
+</div>
+
+<p>于是就有人问：这种时候会不会有资金<strong>提前抢跑、抢位</strong>？答案是会。套路是这样的：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_22.avif" alt="板书：等资金回流大盘，利用大盘后续反弹助攻，随后加速暴拉、随后出货" loading="lazy">
+  <p class="video-caption">📷 板书：等资金回流大盘，利用大盘后续反弹助攻，随后加速暴拉、随后出货<br><a href="video_source.mp4#t=22" target="_blank" rel="noopener">回到原视频 (00:00:22)</a></p>
+</div>
+
+<ol>
+<li>在大盘暴跌、个股普绿的小冰点里，先手资金<strong>抢跑抢位</strong>，把某只票拉起来；</li>
+<li>等资金回流大盘、大盘出现<strong>后续反弹</strong>的时候，利用大盘的反弹继续<strong>助攻</strong>这只票；</li>
+<li>随后加速暴拉，把<strong>家数（连板家数）打爆</strong>，把赚钱效应做出来；</li>
+<li>随后<strong>出货</strong>。</li>
+</ol>
+<p>这个套路是可行的，上一课我们看的就是这类标的（课上口述了两只抢跑龙的名字，画面未展示）。<em>(参考时间: 00:00:36)</em></p>
+<p>那么<strong>同样的原理，把范围更小——小到一个板块</strong>，能不能成立？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_44.avif" alt="板书：同样的原理，范围更小，小到一个板块" loading="lazy">
+  <p class="video-caption">📷 板书：同样的原理，范围更小，小到一个板块<br><a href="video_source.mp4#t=44" target="_blank" rel="noopener">回到原视频 (00:00:44)</a></p>
+</div>
+
+<p>如果要在一个题材板块里复刻这个套路，条件就变了。板块级别的抢跑，不是随便找个板块就能做，它必须同时满足两条：</p>
+<ul>
+<li><strong>上涨的时候很猛</strong>（行情大）。你不能随便挑一个板块——只有那些上涨时极其凶猛的板块，才有资金愿意在它跌下来之后回来「捞」它。</li>
+<li><strong>预期已经走完了</strong>。板块的上涨逻辑已经兑现得差不多了，龙头该涨的都涨完了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_02.avif" alt="板书：上涨的时候很猛、预期已经走完了" loading="lazy">
+  <p class="video-caption">📷 板书：上涨的时候很猛、预期已经走完了<br><a href="video_source.mp4#t=62" target="_blank" rel="noopener">回到原视频 (00:01:02)</a></p>
+</div>
+
+<p>而这类板块有个通性：<strong>一般跌两天，就会有资金来做回流反弹</strong>。为什么？因为它曾经涨得很猛，给市场留下了深刻的印象——所有人都记得「这个板块很能涨」，所以一跌下来，就有人愿意去接。</p>
+<p>于是问题就来了：<strong>如果我在板块大跌的第一天就抢跑拉板，等板块回流反弹的时候出货，是否可行？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_24.avif" alt="板书：板块大跌第一天抢跑拉板，等板块回流反弹出货，是否可行" loading="lazy">
+  <p class="video-caption">📷 板书：板块大跌第一天抢跑拉板，等板块回流反弹出货，是否可行<br><a href="video_source.mp4#t=84" target="_blank" rel="noopener">回到原视频 (00:01:24)</a></p>
+</div>
+
+<p>可行。而且这在股票里有个专门的名字——<strong>回流龙</strong>。<em>(参考时间: 00:01:31)</em></p>
+<h2 id="2">2 五个名字，一个作用：掩护龙头撤退</h2>
+<p>这只票在市场上有很多叫法，讲师一口气列了五个：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_34.avif" alt="板书：回流龙 / 撤退龙 / 活口 / 掩护龙 / 退潮龙" loading="lazy">
+  <p class="video-caption">📷 板书：回流龙 / 撤退龙 / 活口 / 掩护龙 / 退潮龙<br><a href="video_source.mp4#t=94" target="_blank" rel="noopener">回到原视频 (00:01:34)</a></p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>叫法</th>
+<th>强调的是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>回流龙</strong></td>
+<td>它赌的是板块的<strong>回流反弹</strong>，钱是从回流那天赚的</td>
+</tr>
+<tr>
+<td><strong>撤退龙</strong></td>
+<td>它帮的是<strong>龙头撤退</strong>——龙头出货要靠它</td>
+</tr>
+<tr>
+<td><strong>活口</strong></td>
+<td>它给整个板块留下了一个<strong>还没死的念想</strong></td>
+</tr>
+<tr>
+<td><strong>掩护龙</strong></td>
+<td>掩护龙头在高位把货派掉</td>
+</tr>
+<tr>
+<td><strong>退潮龙</strong></td>
+<td>从<strong>时期</strong>上讲，它出现在退潮期</td>
+</tr>
+</tbody>
+</table>
+<p>这五个名字是同一件事，讲师特别强调：「这些都是一样的」——<strong>名字就代表了它的作用</strong>。</p>
+<h3 id="21">2.1 它真正的功能：让龙头出货更顺</h3>
+<p>为什么市场愿意去拉这么一条龙？因为它的上涨<strong>确实会让龙头出货出得更好一点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_52.avif" alt="板书：它的上涨会让龙头出货更好出，因为板块还留有一个活口" loading="lazy">
+  <p class="video-caption">📷 板书：它的上涨会让龙头出货更好出，因为板块还留有一个活口<br><a href="video_source.mp4#t=112" target="_blank" rel="noopener">回到原视频 (00:01:52)</a></p>
+</div>
+
+<p>道理很朴素：板块里还留着一个活口，场外的资金就会觉得「这个板块没死透、还有机会」，于是愿意进场接盘——而龙头正好趁这个流动性把货派掉。这对整个板块也是有利的。所以资金做回流龙，<strong>目标当然是赚钱，但客观上它承担了「掩护龙头撤退」的功能</strong>。</p>
+<h3 id="22">2.2 它的目标只有一个：等到板块回流那天出货</h3>
+<p>不管怎么叫，它<strong>都是为了出货</strong>，是资金来套利的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_27.avif" alt="板书：不管怎么叫都是为了出货，等到板块回流那一天出货" loading="lazy">
+  <p class="video-caption">📷 板书：不管怎么叫都是为了出货，等到板块回流那一天出货<br><a href="video_source.mp4#t=147" target="_blank" rel="noopener">回到原视频 (00:02:27)</a></p>
+</div>
+
+<p>于是这里有一条硬逻辑：</p>
+<ul>
+<li>如果板块<strong>回流了</strong> → 龙头也反弹了 → 活口就可以出货了；</li>
+<li>如果板块<strong>不回流</strong> → 那就继续<strong>一直顶</strong>，顶到板块回流为止。</li>
+</ul>
+<p>为什么必须硬顶？因为<strong>没有人来接</strong>。你作为活口，大部队（板块回流资金）还没回来你就自己跑了，市场上肯定没有人接这个票。所以想出货，最好的时点就是<strong>等到板块回流、龙头也反弹的那一天</strong>——不然资金就白拉了。</p>
+<h3 id="23">2.3 它的前提：行情必须大</h3>
+<p>既然要硬顶到板块回流，那这条龙<strong>自己得先扛过整个退潮期</strong>——它还得拉两三个板才等得到。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_02.avif" alt="板书：回流龙能扛到板块回流反弹，它还得拉两三个板" loading="lazy">
+  <p class="video-caption">📷 板书：回流龙能扛到板块回流反弹，它还得拉两三个板<br><a href="video_source.mp4#t=182" target="_blank" rel="noopener">回到原视频 (00:03:02)</a></p>
+</div>
+
+<p>所以<strong>小行情的板块绝对不会有这种东西</strong>：即使有，它的位置也很低，可能连一个板都拉不出来。也就是说，「上涨的时候很猛」这个前提不能省——<strong>行情大，板块行情比较大</strong>，才有回流龙生存的土壤。</p>
+<h2 id="3">3 为什么说回流龙「坑人」：没有领导力，只为套利</h2>
+<p>但是这种回流龙<strong>比较坑人</strong>。<em>(参考时间: 00:03:24)</em> 为什么？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_33.avif" alt="板书：坑人——它改变不了板块走完的事实" loading="lazy">
+  <p class="video-caption">📷 板书：坑人——它改变不了板块走完的事实<br><a href="video_source.mp4#t=213" target="_blank" rel="noopener">回到原视频 (00:03:33)</a></p>
+</div>
+
+<p>最根本的一条：<strong>它改变不了板块已经走完这个事实</strong>。它只是为了套利才留这么一个活口；一个活口难道能改变一个板块走完的事实吗？一般改变不了，肯定改变不了。所以回流龙<strong>纯粹是资金为了套利而来、为了坑人而来</strong>的。</p>
+<p>你能抓到它，你也能赚；但你<strong>必须及时走</strong>——你及时买了，就一定要及时走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_00.avif" alt="板书：坑人、只为套利、即使买及时走、领导力" loading="lazy">
+  <p class="video-caption">📷 板书：坑人、只为套利、即使买及时走、领导力<br><a href="video_source.mp4#t=240" target="_blank" rel="noopener">回到原视频 (00:04:00)</a></p>
+</div>
+
+<h3 id="31">3.1 它没有领导力</h3>
+<p>回流龙的<strong>领导力偏差，基本没有领导力</strong>。这一点要和上一课的内容对照着看：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_14.avif" alt="板书：极弱极强龙是整个 A 股的情绪总龙头，是打开高度的一个龙" loading="lazy">
+  <p class="video-caption">📷 板书：极弱极强龙是整个 A 股的情绪总龙头，是打开高度的一个龙<br><a href="video_source.mp4#t=254" target="_blank" rel="noopener">回到原视频 (00:04:14)</a></p>
+</div>
+
+<ul>
+<li><strong>极弱极强龙</strong>：那是整个 A 股的<strong>情绪总龙头</strong>，是<strong>打开高度</strong>的一条龙。哪怕是这种非极弱的大暴跌，某一个板块毁灭了、造成大盘的一个小冰点，<strong>国脉</strong>这种票还能引领起来一波主线行情。</li>
+<li><strong>回流龙</strong>：某一个板块里做的回流龙，<strong>只是为了套利</strong>，没有什么领导力。</li>
+</ul>
+<p>这是两者最本质的差别：<strong>一个打开高度、一个只吃回流</strong>。</p>
+<h3 id="32">3.2 「看着很强的龙」，放大视角可能只是回流龙</h3>
+<p>讲师由此给出一个更冷的提醒：现在的股市相当黑暗——<strong>有一些你觉得可能很强的龙，你把它放到更广的视角来看，它只不过是一条回流龙</strong>。</p>
+<p>它的资金并不是像<strong>湖南发展</strong>那样拉一个<strong>主升龙</strong>、打开一个情绪周期；它只是资金做套利的一个东西。分不清这两者，就会在最危险的位置接最后一棒。</p>
+<h2 id="4-a">4 案例一：基建板块的甘咨询——A 杀杀回原点</h2>
+<p>先看第一组。前面我们讲过一个<strong>湖南发展</strong>，这是最近的例子。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_57.avif" alt="板书：湖南发展的上涨从极弱开始一直拉，拉到极强也没停，5 月 17 日见顶" loading="lazy">
+  <p class="video-caption">📷 板书：湖南发展的上涨从极弱开始一直拉，拉到极强也没停，5 月 17 日见顶<br><a href="video_source.mp4#t=297" target="_blank" rel="noopener">回到原视频 (00:04:57)</a></p>
+</div>
+
+<p>湖南发展的上涨是从极弱开始的，一直拉，拉到极强也没停；终于到了 <strong>5 月 17 号</strong>，拉了快一个月，停了，开始跌了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_12.avif" alt="湖南发展日线：从极弱一路拉到 5 月 17 日见顶" loading="lazy">
+  <p class="video-caption">📷 湖南发展日线：从极弱一路拉到 5 月 17 日见顶<br><a href="video_source.mp4#t=312" target="_blank" rel="noopener">回到原视频 (00:05:12)</a></p>
+</div>
+
+<p>它作为一个<strong>基建板块</strong>的龙头，龙头一跌，基建板块就到了可能拉出一条回流龙（也就是坑人龙）的时候。这时候资金选择的是<strong>甘咨询</strong>。</p>
+<p>看细节：湖南发展<strong>回调的第一天、跌停的第一天</strong>——龙头这么跌，肯定就是退潮了。<strong>龙头的暴跌肯定是个退潮</strong>。但就在同一天，<strong>甘咨询拉了一个板</strong>。5 月 17 号这一天，甘咨询拉板，而龙头湖南发展是<strong>跌停</strong>的。</p>
+<p>这时候它就<strong>只是一个套利的龙</strong>。等到湖南发展哪天止跌了——也就是那天情绪开始转好了——它就砸了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="湖南发展（左）与甘咨询（右）对照：龙头跌停那天活口拉板，随后直接 A 杀回原点" loading="lazy">
+  <p class="video-caption">📷 湖南发展（左）与甘咨询（右）对照：龙头跌停那天活口拉板，随后直接 A 杀回原点<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<p><strong>很坑的</strong>。你看它在这个位置是做 <strong>A 杀</strong>的，直接杀回到原点。<em>(参考时间: 00:06:18)</em></p>
+<p>这一组是回流龙最标准的形态：退潮第一天抢跑拉板 → 龙头止跌那天砸盘 → A 杀回原点。<strong>没有例外，只有快慢</strong>。</p>
+<h2 id="5">5 案例二：三羊马与内蒙新华——顶到退潮结束，却出不去了</h2>
+<p>第二组是<strong>三羊马</strong>（001317）。作为当时的大妖，它肯定是有撤退龙的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_56.avif" alt="三羊马（001317）日线：复牌在 29 号，之后一路下跌" loading="lazy">
+  <p class="video-caption">📷 三羊马（001317）日线：复牌在 29 号，之后一路下跌<br><a href="video_source.mp4#t=416" target="_blank" rel="noopener">回到原视频 (00:06:56)</a></p>
+</div>
+
+<p>三羊马这个大妖，<strong>复牌是在 29 号</strong>，后面就一路跌。它对应的回流龙是<strong>内蒙新华</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_21.avif" alt="内蒙新华日线：三羊马跌停那天它直接上板，把三羊马都给卡了" loading="lazy">
+  <p class="video-caption">📷 内蒙新华日线：三羊马跌停那天它直接上板，把三羊马都给卡了<br><a href="video_source.mp4#t=441" target="_blank" rel="noopener">回到原视频 (00:07:21)</a></p>
+</div>
+
+<p>内蒙新华是一只<strong>次新</strong>票，它在 <strong>29 号直接上板</strong>，把这个三羊马都给「卡」了。但问题在于：三羊马作为整个行情的大领导，<strong>如果它不行了，那这一波基本就结束了</strong>——因为它太高了，<strong>从 30 块钱拉到 100 多</strong>，本身就透支了，而且它<strong>只是个物流股</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_36.avif" alt="板书：三羊马作为大领导如果不行了，这一波基本就结束了" loading="lazy">
+  <p class="video-caption">📷 板书：三羊马作为大领导如果不行了，这一波基本就结束了<br><a href="video_source.mp4#t=456" target="_blank" rel="noopener">回到原视频 (00:07:36)</a></p>
+</div>
+
+<h3 id="51">5.1 活口的两难：必须顶，但顶完出不去</h3>
+<p>于是就出现一个非常难受的局面：<strong>三羊马下一天要杀，但内蒙新华没有杀</strong>，它继续往上顶。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_52.avif" alt="三羊马分时与内蒙新华：龙头下一天要杀，活口没有杀而是继续顶" loading="lazy">
+  <p class="video-caption">📷 三羊马分时与内蒙新华：龙头下一天要杀，活口没有杀而是继续顶<br><a href="video_source.mp4#t=472" target="_blank" rel="noopener">回到原视频 (00:07:52)</a></p>
+</div>
+
+<p>为什么必须顶？<strong>它没有办法，它也得顶</strong>。它不顶的话，那就直接天地了。所以哪怕三羊马在这个地方<strong>加速跌停</strong>，它还是得顶。</p>
+<p>但是<strong>直到最后，它要出货的时候，出不去了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_18.avif" alt="内蒙新华见顶：出货出不去，直接按死" loading="lazy">
+  <p class="video-caption">📷 内蒙新华见顶：出货出不去，直接按死<br><a href="video_source.mp4#t=498" target="_blank" rel="noopener">回到原视频 (00:08:18)</a></p>
+</div>
+
+<p>出不去就<strong>按死</strong>了。所以做这个<strong>也是有风险的，风险很大</strong>。</p>
+<h3 id="52">5.2 次新做回流龙尤其危险：筹码太活跃</h3>
+<p>为什么次新做回流龙特别难？讲师的判断是：<strong>次新股成绩还是有限</strong>——它的<strong>波动太大、筹码太活跃</strong>了。</p>
+<p>所以次新这个品种：</p>
+<ul>
+<li>做<strong>跟风</strong>挺好——涨得快；</li>
+<li>做<strong>补涨</strong>也挺好——也涨得快；</li>
+<li>做<strong>龙头</strong>也可以；</li>
+<li>但做这种<strong>回流标的</strong>就<strong>不太好</strong>了，因为它出货的时候不好出。</li>
+</ul>
+<p>你想，主力肯定出不来。到最后这个票<strong>也可能算自救</strong>吧，反正再坑一批人——也不知道主力亏没亏，反正在这个位置接的人<strong>肯定被坑死了</strong>。</p>
+<h2 id="6">6 案例三：顺控发展与华亚智能——命好，多顶了两个板</h2>
+<p>第三组在次新里面。<strong>顺控发展</strong>是碳中和那一波的绝对大妖股。<em>(参考时间: 00:09:09)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_12.avif" alt="顺控发展日线：碳中和的绝对大妖股" loading="lazy">
+  <p class="video-caption">📷 顺控发展日线：碳中和的绝对大妖股<br><a href="video_source.mp4#t=552" target="_blank" rel="noopener">回到原视频 (00:09:12)</a></p>
+</div>
+
+<p>它到顶了以后，那肯定也有人去拉回流龙——就是套利，等哪一天顺控回流了就出货。讲师在这里有一句很直白的评价：「<strong>这些人都坏得很，就光想着怎么坑散户</strong>。」</p>
+<p>所以那时候上的是一只<strong>华亚智能</strong>（003893）。顺控的小弟很多，这里只是举了一个。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_40.avif" alt="顺控发展（左）与华亚智能（右）：顺控 4 月十几号开始跌，华亚智能刚上市就开始涨" loading="lazy">
+  <p class="video-caption">📷 顺控发展（左）与华亚智能（右）：顺控 4 月十几号开始跌，华亚智能刚上市就开始涨<br><a href="video_source.mp4#t=580" target="_blank" rel="noopener">回到原视频 (00:09:40)</a></p>
+</div>
+
+<p>时间线很清楚：<strong>顺控是 4 月十几号开始跌，华亚智能刚上市它就开始涨</strong>——所以在顺控跌的时候，华亚智能就一直涨。谁接最后一棒，谁肯定死，而且死得很惨。</p>
+<h3 id="61">6.1 命好：次新回流太猛，多给了两个板</h3>
+<p>但<strong>华亚智能的命比较好</strong>——后面次新回流的比较厉害，它在 <strong>4 月 22 号又拉了一个秒板</strong>。<em>(参考时间: 00:10:06)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_12.avif" alt="华亚智能 4 月 22 日拉秒板" loading="lazy">
+  <p class="video-caption">📷 华亚智能 4 月 22 日拉秒板<br><a href="video_source.mp4#t=612" target="_blank" rel="noopener">回到原视频 (00:10:12)</a></p>
+</div>
+
+<p>而 <strong>4 月 23 号</strong>，次新有很多票都开得非常好；像<strong>顺控这一天是高开，都没有低开</strong>——前一天那种拉伸，一般都是要低开的，但它没有低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_24.avif" alt="顺控发展（左，003039）与华亚智能（右，003893）：这几天也是高开都没有低开" loading="lazy">
+  <p class="video-caption">📷 顺控发展（左，003039）与华亚智能（右，003893）：这几天也是高开都没有低开<br><a href="video_source.mp4#t=624" target="_blank" rel="noopener">回到原视频 (00:10:24)</a></p>
+</div>
+
+<p>所以<strong>华亚智能就趁这时候赶紧砸盘</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_38.avif" alt="板书：这种回流龙很坑，早盘有时候很猛，然后说破板就稀里哗啦死得很惨" loading="lazy">
+  <p class="video-caption">📷 板书：这种回流龙很坑，早盘有时候很猛，然后说破板就稀里哗啦死得很惨<br><a href="video_source.mp4#t=638" target="_blank" rel="noopener">回到原视频 (00:10:38)</a></p>
+</div>
+
+<p>你看它早盘有时候很猛，然后<strong>说破板就稀里哗啦，死得很惨</strong>。</p>
+<h3 id="62">6.2 为什么它能多顶两个板</h3>
+<p>一般意义上的回流龙，都是拉个三四个板，就在回流那一天砸了。但华亚智能运气比较好，赶上<strong>次新因为行情太大、回流比较猛</strong>，所以又给它多顶了俩。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_57.avif" alt="板书：赶上次新行情太大回流比较猛，又多顶了俩" loading="lazy">
+  <p class="video-caption">📷 板书：赶上次新行情太大回流比较猛，又多顶了俩<br><a href="video_source.mp4#t=657" target="_blank" rel="noopener">回到原视频 (00:10:57)</a></p>
+</div>
+
+<p>等到回流最好的时候，<strong>另一波资金也砸了</strong>——所以最后接盘的人就很惨。</p>
+<p>但这种是<strong>超级超级大行情才有可能出现</strong>的；一般的话，回流龙能拉三四个板就差不多了。</p>
+<h3 id="63-4-20">6.3 按标准口径，它本该在 4 月 20 号就撤</h3>
+<p>所以讲师的结论是：一般情况下，它作为一个回流龙，<strong>在 20 号顺控回流了以后就应该走了</strong>，差不多就结束了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_20.avif" alt="板书：一般情况下回流龙在 20 号顺控回流后就应该撤了" loading="lazy">
+  <p class="video-caption">📷 板书：一般情况下回流龙在 20 号顺控回流后就应该撤了<br><a href="video_source.mp4#t=680" target="_blank" rel="noopener">回到原视频 (00:11:20)</a></p>
+</div>
+
+<p>但是次新的回流确实比较好，而<strong>华亚智能作为一个板位还不错的票</strong>——它作为一个<strong>四板的位置</strong>，位置还挺好——所以在回流的时候<strong>又被资金看上</strong>，又拉了一个板。</p>
+<p>一般情况下<strong>这种谁敢进</strong>？这又很有实力的才能进。所以它赶紧拉一个秒板，<strong>下一天就坑人出货了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_52.avif" alt="华亚智能 4 月 22 日秒板后次日出货" loading="lazy">
+  <p class="video-caption">📷 华亚智能 4 月 22 日秒板后次日出货<br><a href="video_source.mp4#t=712" target="_blank" rel="noopener">回到原视频 (00:11:52)</a></p>
+</div>
+
+<p><strong>所以这种回撤一定要规避掉。</strong> 因为本身这个板块的龙头都已经走完了，板块预期已经走完了——它拉一条回流龙，<strong>也只是为了坑人而已</strong>。</p>
+<h2 id="7">7 实操口径：买得极早、顶住压力、及时跑</h2>
+<p>那这种票到底能不能做？讲师的态度是：<strong>水平特别高、有把握抓到的，你再做</strong>；而且必须<strong>低位进，不能高位进</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_08.avif" alt="板书：水平要求高——回流是出货点；做错，退潮没顶住，爆亏；没领导力" loading="lazy">
+  <p class="video-caption">📷 板书：水平要求高——回流是出货点；做错，退潮没顶住，爆亏；没领导力<br><a href="video_source.mp4#t=728" target="_blank" rel="noopener">回到原视频 (00:12:08)</a></p>
+</div>
+
+<p>具体的入口口径只有一条：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_22.avif" alt="板书：基本都是在板块大分歧的第一天，盘口最强的那个抢跑拉板" loading="lazy">
+  <p class="video-caption">📷 板书：基本都是在板块大分歧的第一天，盘口最强的那个抢跑拉板<br><a href="video_source.mp4#t=742" target="_blank" rel="noopener">回到原视频 (00:12:22)</a></p>
+</div>
+
+<ul>
+<li><strong>时间</strong>：板块大跌的第一天，或者说<strong>大分歧的第一天</strong>；</li>
+<li><strong>标的</strong>：那一天<strong>盘口最强</strong>的那一个——<strong>抢跑拉板、盘口强、分时最强</strong>的那一个；</li>
+<li><strong>之后</strong>：然后就一直顶。</li>
+</ul>
+<h3 id="71">7.1 为什么这么难</h3>
+<p>做这个需要很高的水平，难在两处：</p>
+<ol>
+<li><strong>在退潮的第一天敢于去买，本身就有风险。</strong> 板块第一天大跌，你凭什么确定它就是「退潮」而不是「洗盘」？这一买是在跟整个板块的下跌方向对赌。</li>
+<li><strong>新手的反应都很慢。</strong> 很有可能等到龙头回流的那一天再去接——那就坑了。</li>
+</ol>
+<p>为什么不能等？因为<strong>回流是出货点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_14.avif" alt="板书：回流是出货点——龙头回流了、龙头变强了一下，是出货点" loading="lazy">
+  <p class="video-caption">📷 板书：回流是出货点——龙头回流了、龙头变强了一下，是出货点<br><a href="video_source.mp4#t=794" target="_blank" rel="noopener">回到原视频 (00:13:14)</a></p>
+</div>
+
+<p>这一点必须刻在脑子里：<strong>龙头回流了、龙头变强了一下，那个时点就是出货点</strong>。你如果把它理解成「行情回来了，可以追了」，你就正好接在资金派货的位置上。</p>
+<p>所以<strong>一定要买也要买得很早</strong>，反正这个很难做，需要很有经验。做错了——<strong>退潮没顶住</strong>——那也是爆亏的。</p>
+<p>再加上前面说的：这种股<strong>还没有领导力</strong>。</p>
+<h2 id="8">8 高位接回流龙，是散户亏损的一大根源</h2>
+<p>把前面三个案例串起来看，讲师给出一个很重的结论。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_47.avif" alt="板书：三条回流龙，三个都是接近天地板" loading="lazy">
+  <p class="video-caption">📷 板书：三条回流龙，三个都是接近天地板<br><a href="video_source.mp4#t=827" target="_blank" rel="noopener">回到原视频 (00:13:47)</a></p>
+</div>
+
+<p><strong>三条回流龙，三个都是接近天地板</strong>。所以这个真的就只是资金为了套利、提高自己的赚钱效率，才创造出来这么一种机会——<strong>主要是以坑人为主</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_02.avif" alt="板书：高位接回流龙是散户亏损的一大根源" loading="lazy">
+  <p class="video-caption">📷 板书：高位接回流龙是散户亏损的一大根源<br><a href="video_source.mp4#t=842" target="_blank" rel="noopener">回到原视频 (00:14:02)</a></p>
+</div>
+
+<p>于是：<strong>高位接回流龙，是散户亏损的一大根源</strong>。它比<strong>抄底杂毛</strong>亏得还要多。</p>
+<h3 id="81">8.1 为什么比抄底杂毛还惨</h3>
+<p>把两种亏法放在一起比：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_24.avif" alt="板书：杂毛退潮跌 5 个点；回流龙天地加一字" loading="lazy">
+  <p class="video-caption">📷 板书：杂毛退潮跌 5 个点；回流龙天地加一字<br><a href="video_source.mp4#t=864" target="_blank" rel="noopener">回到原视频 (00:14:24)</a></p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>退潮时的典型结局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>抄底杂毛</strong></td>
+<td>退潮里顶多就是跌 5 个点，5 个点 5 个点地阴跌</td>
+</tr>
+<tr>
+<td><strong>高位接回流龙</strong></td>
+<td><strong>天地板，再加上一字</strong>，直接砸穿</td>
+</tr>
+</tbody>
+</table>
+<p>杂毛跌起来是<strong>阴跌</strong>——慢、钝、不致命；而回流龙是<strong>天地加一字</strong>——一次就把你打穿。所以从亏损幅度上讲，<strong>它比抄底杂毛亏得还要多</strong>。</p>
+<h3 id="82">8.2 想赚这个钱，只有退潮第一天进</h3>
+<p>所以板块退潮的时候，如果你真想赚钱：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_44.avif" alt="板书：退潮抄杂毛肯定亏（阴跌）；回流龙必须在退潮分歧第一天就进" loading="lazy">
+  <p class="video-caption">📷 板书：退潮抄杂毛肯定亏（阴跌）；回流龙必须在退潮分歧第一天就进<br><a href="video_source.mp4#t=884" target="_blank" rel="noopener">回到原视频 (00:14:44)</a></p>
+</div>
+
+<ul>
+<li><strong>退潮抄杂毛，肯定亏</strong>——阴跌，跑不赢；</li>
+<li><strong>回流龙必须在退潮分歧的第一天就进</strong>，要不然不好进，基本进不去；</li>
+<li>因为你<strong>第一天进不去，它后面就加速了，不给你机会了</strong>——本来就是为了坑人，还不使劲拉嘛。</li>
+</ul>
+<p>所以这条路的完整要求是：<strong>你得顶住退潮的压力，还得及时跑</strong>。你跑慢了也是死。反正这玩意儿<strong>就是属于偷鸡</strong>——这个资金是来偷鸡的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="板书：资金偷鸡——人家是偷鸡，等到回流来坑人" loading="lazy">
+  <p class="video-caption">📷 板书：资金偷鸡——人家是偷鸡，等到回流来坑人<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<p><strong>人家是偷鸡，等到回流来坑人。</strong> 你一旦把自己当成「跟主力一起偷鸡的人」，而忘了自己其实是那只鸡，结局就定了。</p>
+<p>也正因为如此，<strong>你才会发现「为什么这板块明明回流了，哎这个龙头却天地了」</strong>——就是这个原因。</p>
+<h2 id="9">9 退潮期该做什么：首板、一进二、高切低，仓位要小</h2>
+<p>既然回流龙这么坑，那江湖上讲的「退潮做首板、做一进二」到底对不对？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_36.avif" alt="板书：很多大佬说退潮做首板、做一进二" loading="lazy">
+  <p class="video-caption">📷 板书：很多大佬说退潮做首板、做一进二<br><a href="video_source.mp4#t=936" target="_blank" rel="noopener">回到原视频 (00:15:36)</a></p>
+</div>
+
+<p>讲师的判断是：<strong>这句话本身没问题，挺好的</strong>。因为<strong>退潮的时候高标肯定死了</strong>，那这个时候你只能做一下这种回流龙——</p>
+<p><strong>但是他没有讲这个回流龙很坑人啊。</strong> 回流龙要做错了肯定死。而首板、一进二如果说退潮的时候顶不住，顶不住这个压力那也是亏呀。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_58.avif" alt="板书：回流龙做错了肯定死；首板一进二顶不住也是亏" loading="lazy">
+  <p class="video-caption">📷 板书：回流龙做错了肯定死；首板一进二顶不住也是亏<br><a href="video_source.mp4#t=958" target="_blank" rel="noopener">回到原视频 (00:15:58)</a></p>
+</div>
+
+<p>所以讲师的总体态度是：<strong>一般退潮的时候还是谨慎，就别做了</strong>。真顶不住就算了——<strong>为什么非得去赚这个钱呢</strong>？万一顶不住这个压力，那下一天也是暴跌。</p>
+<h3 id="91">9.1 首板、高切低可以做，但仓位要小</h3>
+<p>再往细了说，江湖上讲「退潮做首板、做一进二、做高切低」——<strong>都可以，挺好的</strong>。首板本身就是低位，反正<strong>首板什么时候做都没啥问题</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_22.avif" alt="板书：江湖上讲的退潮做首板一进二、高切低挺好的" loading="lazy">
+  <p class="video-caption">📷 板书：江湖上讲的退潮做首板一进二、高切低挺好的<br><a href="video_source.mp4#t=982" target="_blank" rel="noopener">回到原视频 (00:16:22)</a></p>
+</div>
+
+<p>但关键在于：<strong>一定要进得快</strong>。进得慢的话，回流龙加速是很快的。</p>
+<p>而且讲这个话的人，<strong>他肯定也会讲仓位要小</strong>——<strong>一成两成娱乐一下就可以</strong>，因为退潮很难做。万一这一个回流龙没能顶住退潮压力、炸板了，<strong>我的天，那就完了</strong>。</p>
+<h3 id="92">9.2 退潮期的完整决策链</h3>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[板块龙头暴涨后首次暴跌] --&gt; B{这是退潮还是洗盘}
+  B --&gt;|判断为退潮| C[退潮第一天 / 大分歧第一天]
+  C --&gt; D{敢不敢进}
+  D --&gt;|水平高、有把握| E[进当天盘口最强的抢跑拉板票]
+  D --&gt;|新手 / 反应慢| F[放弃，退潮期不参与]
+  E --&gt; G[一直顶，顶住退潮压力]
+  G --&gt;|顶不住炸板| H[爆亏 / 次日暴跌]
+  G --&gt;|顶到板块回流| I[回流即出货点，立即走]
+  F --&gt; J[可选：首板 / 一进二 / 高切低]
+  J --&gt; K[仓位一成两成，进得要快]
+  I --&gt; L[走慢了 = 天地加一字]
+</code></pre></div>
+
+<h2 id="10">10 回流龙与补涨龙的区别：差在盘口强度上</h2>
+<p>最后一点，也是最容易被混淆的一点：<strong>回流龙跟补涨龙比，它是没有补涨龙的盘口强的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_59.avif" alt="板书：退潮抄杂毛肯定亏（阴跌）；回流龙必须在退潮分歧第一天就进；江湖上退潮做首板、一进二" loading="lazy">
+  <p class="video-caption">📷 板书：退潮抄杂毛肯定亏（阴跌）；回流龙必须在退潮分歧第一天就进；江湖上退潮做首板、一进二<br><a href="video_source.mp4#t=1019" target="_blank" rel="noopener">回到原视频 (00:16:59)</a></p>
+</div>
+<p>原因在于两者所处的<strong>阶段</strong>完全不同：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>补涨龙</strong></th>
+<th><strong>回流龙</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行情阶段</td>
+<td>行情<strong>还没有走完</strong></td>
+<td>板块预期<strong>已经走完</strong></td>
+</tr>
+<tr>
+<td>龙头状态</td>
+<td>龙头<strong>还没有退潮</strong>，处在<strong>横盘</strong></td>
+<td>龙头<strong>已经暴跌退潮</strong></td>
+</tr>
+<tr>
+<td>盘口强度</td>
+<td>盘口<strong>强</strong>（有承接、有后劲）</td>
+<td>盘口<strong>弱</strong>（全靠资金硬顶）</td>
+</tr>
+<tr>
+<td>资金目的</td>
+<td>一起把行情做上去</td>
+<td><strong>套利、掩护龙头撤退、坑人</strong></td>
+</tr>
+<tr>
+<td>出货时点</td>
+<td>行情继续，逻辑还在</td>
+<td><strong>板块回流那天就是出货点</strong></td>
+</tr>
+<tr>
+<td>领导力</td>
+<td>有一定领导力</td>
+<td><strong>基本没有领导力</strong></td>
+</tr>
+<tr>
+<td>典型结局</td>
+<td>有溢价</td>
+<td><strong>天地板 + 一字，A 杀回原点</strong></td>
+</tr>
+</tbody>
+</table>
+<p>一句话概括：<strong>补涨龙是在行情里做增量，回流龙是在行情结束后做减量。</strong> 前者的盘口强是市场给的，后者的「强」是资金硬顶出来的——顶得住才有命，顶不住就是爆亏。</p>
+<p>而这正是本课反复强调的那条底线：<strong>回流是出货点</strong>。任何时候看到「板块回流了、龙头变强了」，第一反应应该是「资金要走了」，而不是「行情回来了」。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

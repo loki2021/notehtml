@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word 答疑：一字跌停、可转债与盘口细节</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="word">Word 答疑：一字跌停、可转债与盘口细节</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：81 word答疑</li>
+<li><strong>视频时长</strong>：00:31:04</li>
+<li><strong>核心内容</strong>：围绕板块一字跌停、可转债隔夜套利、情绪周期划分、盘口封单与托单、题材预期与试盘信号，逐条回答学员提问</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">板块一字跌停：隔夜还是次日竞价</a></li>
+<li><a href="#2-5000">从零认识 5000 只股票</a></li>
+<li><a href="#3">新增概念的抓取速度与信息延迟</a></li>
+<li><a href="#4">大退潮与极弱周期怎么区分</a></li>
+<li><a href="#5">可转债溢价率与强赎条件</a></li>
+<li><a href="#6">撤退龙与国改风向标</a></li>
+<li><a href="#7">个股答疑：华夏幸福、跌停次日买与解禁</a></li>
+<li><a href="#8">盘口：跳空、封单、撤单与托单</a></li>
+<li><a href="#9">妖债、隔夜与脱离正股</a></li>
+<li><a href="#10">中字头与中国特色估值体系</a></li>
+<li><a href="#11_1">热点板块、试盘与抢跑龙</a></li>
+<li><a href="#12_1">可转债的技术细节</a></li>
+<li><a href="#13_1">原始股与一级市场</a></li>
+</ol>
+<h2 id="1">1 板块一字跌停：隔夜还是次日竞价</h2>
+<h3 id="11">1.1 一个板块很难出现一堆一字跌停</h3>
+<p>学员的问题是：某个工具能不能用来判断「一个板块出现一堆一字跌停」。课程的回答是，这种情形基本不存在，因为 A 股流动性很好。一般一个板块里能有一个一字跌停，就已经算很差了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="板块一字跌停的提问与回答" loading="lazy">
+  <p class="video-caption">📷 板块一字跌停的提问与回答<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>真正要处理的是下一步：正股一字跌停、对应的可转债也一字跌停之后，隔夜它打开，怎么参与。</p>
+<h3 id="12">1.2 转债可以隔夜，股票要另想办法</h3>
+<p>可转债的答案比较直接：转债隔夜，第二天打开就走。因为转债和正股的联动足够强，正股跌停、转债也跌停，次日打开是相对确定的路径。</p>
+<p>股票不一样。股票与股票之间的关联性弱很多，同一板块里的一只票一字跌停，不代表同板块其他票第二天会高开。所以只有两个选择：</p>
+<ul>
+<li>隔夜做它的转债；</li>
+<li>或者第二天竞价去买它所在板块的股票。</li>
+</ul>
+<h3 id="13">1.3 恩捷股份与宁德时代的对照</h3>
+<p>课程举的近期例子是恩捷股份 11 月 22 日一字跌停、板块跟着跌。11 月 23 日看宁德时代：宁德时代当天并没有高开，只是盘中回调一下之后又被拉起来，11 月 23 日的板块指数也是先下探、后面才起来。</p>
+<p>这就带出一个现实问题：如果做隔夜，中间那一段下探你扛不扛得住。课程明确说，这种情形需要回测，不能只凭「板块强」就推演到个股。</p>
+<h3 id="14">1.4 单板块脱离不了大盘</h3>
+<p>课件反复强调，单个板块再强，也脱离不了大盘走势。大盘反映的是最高的情绪，把大盘判断对，其他基本都没问题；而一个板块上面还压着大盘这股力量。所以股票这条路径的结论是：先回测，再决定做不做。</p>
+<h2 id="2-5000">2 从零认识 5000 只股票</h2>
+<h3 id="21">2.1 学员的诉求</h3>
+<p>有学员说自己对股票完全不认识，希望把 5000 只股票的主营业务和业务比例整理成一张表，最好把竞争格局也加进去，看起来更清楚。</p>
+<p>课程认为这很正常：刚入市的人一般只认识海天、茅台这类耳熟能详的公司，别的都不认识，可能连以岭药业（连花清瘟）都不知道。课程答应后面由自己来做这张表。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="关于整理 5000 只股票主营业务的提问" loading="lazy">
+  <p class="video-caption">📷 关于整理 5000 只股票主营业务的提问<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<h3 id="22">2.2 这件事的意义</h3>
+<p>这一条本身不是交易方法，但它说明答疑的定位：先把「这家公司靠什么赚钱」弄清楚，再谈题材和盘口。后面所有关于板块、转债、预期的讨论，都建立在认识标的的基础上。</p>
+<h2 id="3">3 新增概念的抓取速度与信息延迟</h2>
+<h3 id="31">3.1 不必一只一只去爬</h3>
+<p>学员提到课程里说，同事爬几百只有可转债的股票会有很高延迟，问为什么一定要每一只都爬。课程的回应是：可以用关键词先做「新增概念」的检索，再对检索结果爬取，这样只需要爬一个界面，时间可以压缩到几秒以内。这是把全量抓取换成增量抓取。</p>
+<p>关于封 IP 的问题，课程给出的方案是 IP 池：一个池内备 50 个 IP，每搜索一次就通过循环函数换一个 IP，这样 50 个 IP 循环使用，可以避开风控。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="新增概念抓取方案与时间戳核对" loading="lazy">
+  <p class="video-caption">📷 新增概念抓取方案与时间戳核对<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<h3 id="32-12">3.2 同花顺「公司前线」延迟约 12 分钟</h3>
+<p>课程指出，学员说的应该是同花顺的公司前线，它本身是有延迟的。课程这边几个程序员实测过，延迟大约 12 分钟。</p>
+<p>关键在于它延迟的是谁：公司前线本质是一条新闻，它延迟于公告。也就是说，公告先出，新闻后出，新闻再被人看到。这一点决定了抓新闻永远是慢的那一环。</p>
+<h3 id="33">3.3 市面上的「新增概念服务」靠什么赚钱</h3>
+<p>市面上这类新增概念服务一般收费 500 到 600 元，形式是拉一个群、给你发新增概念的消息。延迟小的三到十分钟，慢的三十分钟都有，延迟一定存在。</p>
+<p>课程提醒要看宣传方式：他们只拿成功的案例说事。一天一百多个新增概念股，总有一个会涨，哪个涨停了就宣传哪个，然后引导你付费。付费之后不会退，因为他确实「提供了服务」。</p>
+<h3 id="34">3.4 垒知转债的实测时间</h3>
+<p>课程展示了自己的实测：两名学员爬到的垒知转债新增时间是 13:29:08，而同花顺的公司前线一直拖到 41 分钟之后才出来。课程因此强调：别抓新闻，新闻是最慢的，看到新闻就是给别人抬轿子。</p>
+<h3 id="35">3.5 可以一起把延迟降下来</h3>
+<p>课程说这个小组里现在只有四五个人，包括自己，服务器目前两台，还在继续弄。如果有程序员愿意一起研究，可以拉进群，目标是把延迟降得更低。</p>
+<h2 id="4">4 大退潮与极弱周期怎么区分</h2>
+<h3 id="41">4.1 一字跌停本身很少出现</h3>
+<p>学员的疑问是：有的板块退潮了，但看大盘周期并不算弱，这种大退潮和极弱周期怎么区分，因为大退潮时也有很多跌停或者一字跌停的票。</p>
+<p>课程先纠正前提：一字跌停的票很少出现。所以看到一字跌停扎堆，先要判断它是哪一种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="关于大退潮与极弱周期区分的提问" loading="lazy">
+  <p class="video-caption">📷 关于大退潮与极弱周期区分的提问<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="42">4.2 极弱期的一字跌停：有利空、有原因</h3>
+<p>极弱期大致出现在 1 月、4 月、7 月、10 月底。这段时间如果一字跌停多，性质是不一样的：它是正常走势凭空变成一字跌停，而且背后有利空逻辑，对板块的毁灭性很大。因为大家都知道它为什么跌，所以这种跌是「有共识的跌」。</p>
+<h3 id="43">4.3 退潮期的情绪加速一字：不是利空</h3>
+<p>另一类是退潮期的情绪加速一字。它不是因为利空，而是涨得高了、情绪加速，所以基本下一天就打开。这类一字对高标影响也大，但它是可以把握的：一字跌停的高标在次日打开，对整个高标群体是一种好的变化，于是可以做隔夜转债套利——跌停的高标里总有一些正常跌停但还有转债的标的。</p>
+<p>课程也提醒，退潮期一字跌停其实没那么多，只是 11 月确实有几个板块涨得高了一点，才出现加速跌停，一般并不多见。</p>
+<h3 id="44">4.4 跌停数函数的版本问题</h3>
+<p>有学员反馈跌停数这个函数不能正常使用。课程的回答是版本不同的问题，已经改好通用版本，当晚发到百度云。</p>
+<h3 id="45">4.5 次弱周期：一个利空毁灭一个板块</h3>
+<p>次弱周期的定义是：一个明确的利空毁灭了一个板块，中军也跟着跌停，把大盘往下带。这里的「中军」指板块内最有辨识度的大市值股票，例如半导体的北方华创。</p>
+<p>案例有两个：3 月中概股被美国说要摘牌、连阿里巴巴都要摘，每天跌停；10 月美国制裁半导体，半导体板块毁灭了两天。这种领跌板块止跌之后，大盘也能反弹。所以次弱周期不用太在乎，它只是领跌的那个板块比较强而已。</p>
+<h2 id="5">5 可转债溢价率与强赎条件</h2>
+<h3 id="51">5.1 溢价率高低不能推正股空间</h3>
+<p>学员问：转债的溢价率越高，是不是说明正股潜在上涨空间越大。课程的回答是：没有关系。可转债是完全跟随正股的，转债转股溢价率的高低、正负，对正股的涨跌不产生任何影响。</p>
+<p>溢价率只描述转债价格相对转股价值贵了多少，它衡量的是转债自己的性价比，不是正股的空间。</p>
+<h3 id="52-130">5.2 公司想强赎，必须先拉到转股价的 130%</h3>
+<p>课程补充了一个真正值得看的变量：有些公司想赎回转债，就必须达到转股价的 130%，并且要求 30 个交易日中有 15 个交易日满足，才具备强赎条件。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="溢价率、转股价值与强赎条件" loading="lazy">
+  <p class="video-caption">📷 溢价率、转股价值与强赎条件<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<p>所以当股价离 130% 还很远、暂时赎不回转债时，公司有动力去拉升股价。观察这一点，比观察溢价率更有意义。</p>
+<h3 id="53">5.3 主导的永远是股票</h3>
+<p>课程把结论收得很干脆：转债只是跟着股票走，永远只是跟随，主导的永远是股票。因此不要用「溢价率高」去反推「正股要涨」，方向反了。</p>
+<h2 id="6">6 撤退龙与国改风向标</h2>
+<h3 id="61-b">6.1 B 站旧资料还在</h3>
+<p>有学员问 B 站原来发的材料还在不在。课程回答还在，但大多是 10 年前的老资料，已经过时，没有必要；如果确实想看，可以传。</p>
+<h3 id="62">6.2 什么是撤退龙</h3>
+<p>学员问：同样是地产股，龙一龙二都歇菜了，深振业 A 反而强势封板，这是什么？课程说这个问题直接问到定义上：这就是撤退龙。</p>
+<p>撤退龙的定义是：在退潮的时候买，等板块回流的时候他就走了，本质是坑散户。也就是说，它不是新一轮行情的领头羊，而是板块退潮阶段的最后一棒。</p>
+<h3 id="63">6.3 中国联通一字涨停，怎么预判到国企而不是通信</h3>
+<p>11 月 22 日中国联通一字巨量涨停。学员第一反应是通信板块异动，于是去做盛路转债套利，但盛路并没有冲高；到 11 点 50 分才发出《专家：国企估值偏低 亟需完善契合国企特点的估值方法》这篇文章。学员因此问：怎么根据联通涨停提前预判资金会选择国企板块的北方、中钢等转债，而不是通信、5G 等板块？</p>
+<p>课程给的第一条依据是涨速榜：看可转债的涨速榜、正股的涨速榜，会发现涨的都是国企。涨速榜是市场已经做出的反应。</p>
+<p>第二条依据是消息的时间：11 月 21 日易会满就已经讲了估值体系，而且其余中字头当时已经明显异动。消息在前、异动在后，方向并不难判断。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="中国联通涨停与国企估值提问" loading="lazy">
+  <p class="video-caption">📷 中国联通涨停与国企估值提问<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="64">6.4 风向标看辨识度</h3>
+<p>学员问国改的风向标是联通还是中油资本。课程选联通：因为联通辨识度很高，中油资本的辨识度还是低一点。风向标的核心不是谁涨得多，而是市场一眼能认出来的是谁。</p>
+<h2 id="7">7 个股答疑：华夏幸福、跌停次日买与解禁</h2>
+<h3 id="71">7.1 华夏幸福：低位的博一把</h3>
+<p>学员说房地产最近政策有利好、允许房企融资，自己 2019 年 30 多元卖掉的华夏幸福，现在 2.8 元想重仓买，问能不能有起色。</p>
+<p>课程的回答是：这个股跌得很惨，原来也是房地产里的好股，现在确实跌得惨；它在极强的周期里已经反弹了几十个点。这种买入方式本质上是「搏一把」——单车搏一搏变摩托。课程明确说自己不会做这类波段，平时一般不拿，只等到极强的时候做一把，例如 10 月 31 日、4 月 27 日那种位置。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="华夏幸福的长周期走势" loading="lazy">
+  <p class="video-caption">📷 华夏幸福的长周期走势<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>课程也承认，不敢说它没有可能起来，而且股价确实挺低；但自己只做自己的模式，这种位置就只是这种定位。</p>
+<h3 id="72">7.2 一个跌停之后第二天再买，需要什么条件</h3>
+<p>学员观察到课程有时是一个跌停之后第二天早上跌很多才买，问这个时机看的是什么，是板块情绪还是别的。</p>
+<p>课程确认确实有这种买法，但条件很高，要同时满足三条：很看好这个个股的逻辑、也看好它所在的板块、对大盘也看好。三者缺一，这个买法就不成立。</p>
+<h3 id="73">7.3 解禁：先分清次新股大额解禁与老股票小解禁</h3>
+<p>解禁意味着一部分限售股即将可以卖出。卖出需要资金承接，承接不够就会砸出价格下跌，所以短期看肯定是利空。</p>
+<p>但要分两种：</p>
+<ul>
+<li><strong>次新股的大额解禁</strong>，基本肯定是利空，课程举例出现过解禁后两个一字跌停；</li>
+<li><strong>老股票的小解禁</strong>，可能被提前消化——本来解禁量就不大，股价提前跌过，真到解禁时反而不影响。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="解禁的两种情形" loading="lazy">
+  <p class="video-caption">📷 解禁的两种情形<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h2 id="8">8 盘口：跳空、封单、撤单与托单</h2>
+<h3 id="81">8.1 指数为什么老是大跳空</h3>
+<p>学员问最近指数老是跳空高开、低开，感觉特别多。课程给的原因很直接：美股波动也大；再加上一到周末，「放开」的消息就很多，符合预期就高开，不及预期就低开。所以这是消息密度高带来的正常现象，不用过度解读。</p>
+<h3 id="82">8.2 封单撤单会影响转债吗</h3>
+<p>学员问：100 万封单，但分时一直没有成交，此时有 10 万手左右撤掉，会不会影响转债。</p>
+<p>课程的回答是：加封单肯定是好影响，撤单肯定是坏影响，两者都会影响大家第二天竞价的预期。但判断标准不是撤了多少，而是有没有改变「下一天能开出一字强度」这个预期；只要这个预期没被改变，债还会恢复。如果是瞬间撤单，那肯定还是有影响的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="封单、撤单对次日竞价预期的影响" loading="lazy">
+  <p class="video-caption">📷 封单、撤单对次日竞价预期的影响<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="83">8.3 新天转债与正股为什么差这么多</h3>
+<p>学员问新天正股和转债为什么差这么多。课程的解释是：这是转债在尝试独立，但尝试得有点早，因为转债的流动性还不如 4 月，仍在恢复过程中。所以这只是先驱，不代表转债已经能稳定脱离正股。</p>
+<h3 id="84">8.4 多少资金能平开拉涨停，不用自己算</h3>
+<p>学员问：盘子是 10 个亿的情况下，多少资金能从平开拉到涨停。课程说这得看筹码活跃度，筹码越活跃越容易。</p>
+<p>但更实际的做法是不用算：买一个 Level2，它会直接显示上方压单总额，上面挂了多少金额都会告诉你。</p>
+<h3 id="85">8.5 托单为什么都会被砸穿</h3>
+<p>课程先讲老理论：托单的作用是让人觉得买方力量很强、没法轻易砸穿；而大部分时候，这就是一层纸，逻辑和压单分析类似——托单那几千万手在大资金眼里不算什么，甚至可能是绝佳的出货位置，一次可以出掉几万手，比搭个平台慢慢出货快得多。</p>
+<p>托单还能吸引散户：散户会觉得下面有资金托着、股价难跌，这时候买入很安全；有点研究的散户会把单挂在托单位置、甚至低一两档，新手则直接高一两档买进去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="托单的作用与出货逻辑" loading="lazy">
+  <p class="video-caption">📷 托单的作用与出货逻辑<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<p>大多数托单会被砸穿，原因有两个：真想吃货的大资金是直接跨价位扫单的，挂托单说明大资金自己也在犹豫；另一个可能是诱惑散户进来接盘，方便自己出货。</p>
+<p>课程最后补了一句：这是老理论了。现在的新生代游资都是直接顶一字，根本不看这些；在极强周期或者板块预期很强的时候，压单、托单都会被吃掉，所以不必太关注。</p>
+<h2 id="9">9 妖债、隔夜与脱离正股</h2>
+<h3 id="91">9.1 贵州百灵：隔夜看的是明天能不能一字</h3>
+<p>学员问贵州百灵今天一字、说来很猛，能不能隔夜它的转债。课程的回应是先纠正视角：今天看的是明天。</p>
+<p>贵州百灵的走势是：周一从正常 K 线直接跳空一字，周五还是正常走势，经过周末的利好（山东也不扫码了之类）加上它自己的利好，才跳空一字涨停，今天也是高开。但隔夜要判断的是明天能不能继续一字，而百灵很明显明天没有一字，所以这个隔夜不成立。</p>
+<h3 id="92">9.2 小盘妖债的拉高与杀猪</h3>
+<p>学员问溢利转债这种小盘妖债的跳水怎么理解。课程的回答很干脆：妖债拉那么高了，该收割了。</p>
+<p>溢利转债的剩余规模只有 5000 万，是仅次于横河转债的最小盘子，所以有资金提前埋伏，拉高之后杀猪式出货、忽悠散户来接。第一根线基本就把货出完了，等散户把价格杀下来，他再接回去。这个债已经杀过好几次，拉高就是一刀十个点。</p>
+<p>同一类还有天康转债：剩余规模也很小，明显有资金在做。课程提示这些在第六节课的 PPT 里都有，并明确说这种债不要看，没有意思。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="小盘妖债的走势与剩余规模" loading="lazy">
+  <p class="video-caption">📷 小盘妖债的走势与剩余规模<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<h3 id="93">9.3 新天转债为什么一点不跟正股</h3>
+<p>学员问新天转债跟的中军是不是以岭药业，涨得很猛、一点不跟正股，是不是预期给得太好了。课程确认资金是想把它打造成「药的妖债」，但自己看有点费劲。</p>
+<p>另一个问法是：新天转债被超越个股的力量带动，该怎么思考？课程的答案归到新课的框架：脱离正股。转债尝试走独立行情，但脱离正股还是很难，所以这只是尝试，不是常态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="溢利转债与相关提问" loading="lazy">
+  <p class="video-caption">📷 溢利转债与相关提问<br><a href="video_source.mp4#t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<h2 id="10">10 中字头与中国特色估值体系</h2>
+<h3 id="101-11-21">10.1 11 月 21 日的重磅发言</h3>
+<p>学员问中字头为什么最近这么火。课程直接把消息原文摆出来：11 月 21 日，证监会主席易会满在 2022 金融街论坛年会上发表重磅发言，提出要深入研究成熟市场估值理论的适用场景，探索建立具有中国特色的估值体系，促进市场资源配置功能更好发挥；估值高低直接体现市场对上市公司的认可程度；上市公司尤其是国有上市公司，一方面要练好内功、加强专业化战略性整合，另一方面要强化公众公司意识、主动加强投资者关系管理，让市场更好地认识企业内在价值。</p>
+<p>课程对这段话的解读是：这不就是在教你炒股吗——他就是告诉你国企低估了。于是新生代资金直接给中国联通拉翻倍：21 号喊，22 号就涨停，回调完继续干。</p>
+<h3 id="102">10.2 预期管理：兑现之后看能不能超预期</h3>
+<p>学员问预期管理怎么做，比如放开的预期从 9 月就开始炒药，然后上周末多地放宽政策，现在算预期落地了吗。</p>
+<p>课程的回答是：这肯定是逐步落地，不是一次性落地。预期出现一波兑现以后，也就是先落地一下，接下来要看能不能超预期；如果能超预期，还能再拉。</p>
+<p>课程用以岭药业举例：缩量、价格又涨，股价又涨了 20%，都快 50 块了；再比如九安医疗，业绩出来了，股价还是涨。这类就是兑现之后继续超预期的走法。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="预期兑现与超预期的提问" loading="lazy">
+  <p class="video-caption">📷 预期兑现与超预期的提问<br><a href="video_source.mp4#t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<h3 id="103">10.3 移动联通电信三兄弟为什么强</h3>
+<p>学员说移动、联通、电信这三兄弟怎么强势起来了，感觉没发生什么。课程的回答是：可不是没发生什么——11 月 21 日证监会主席重磅发言，这就是原因。同一个消息，在通信运营商这种低估值国企上被资金直接放大。</p>
+<h2 id="11_1">11 热点板块、试盘与抢跑龙</h2>
+<h3 id="111">11.1 中国武夷为什么能打开跌停</h3>
+<p>学员问中国武夷为什么能打开跌停，前一天还是 50 万手封一字跌停。课程拆了两点：50 万手也就 2 亿，并不是一个天文数字；如果再跌停，有人愿意买、有人不愿意卖，而且地产已经回调 3 天了。资金面和位置共同决定了这个跌停能被打开。</p>
+<h3 id="112">11.2 快速看清一个热点板块的兴起</h3>
+<p>学员问怎么快速看清一个热点板块的兴起。课程的步骤是：</p>
+<ol>
+<li>先找到上涨是有预期的，也就是新闻、消息层面的预期，它一定有个原因；</li>
+<li>再挖掘核心标的；</li>
+<li>最后给连板股排队。</li>
+</ol>
+<p>课程强调，现在 5000 多只股票不可能随便涨，先找到逻辑最重要；而逻辑能走多远，主要看预期的持续性。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="热点板块的挖掘顺序" loading="lazy">
+  <p class="video-caption">📷 热点板块的挖掘顺序<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<h3 id="113">11.3 上机数控失火为什么没跌停</h3>
+<p>学员问上机数控失火、还死了人，为什么没跌停。课程先纠正细节：不止死了一个人，死了五个，但他是 500 亿市值的大公司，而且是周末出的消息，已经善后了。死五个人损失 50 亿总不至于，所以不构成跌停级别的事件。</p>
+<p>判断这类事件要看公司体量：如果是个几十亿的小公司，生产线停了，那就是跌停的量级。</p>
+<h3 id="114-20">11.4 20 厘米的正股，先问能不能封住</h3>
+<p>学员问法本转债下午看不准，给的信息是大盘有跌停高标、法本涨停又没什么概念，所以没做，最后果然炸了。</p>
+<p>课程把问题拉回最基础的一层：20 厘米的正股能封住吗？先别看他下一天，先数一数 20 厘米的正股有几个能封住的。20 厘米的炸板天天有，板块一弹不行，啪就炸了，万兴科技也是同样的例子。</p>
+<h3 id="115">11.5 预判日内板块走强，不能只看涨速榜</h3>
+<p>学员问预判日内某个板块走强，是不是根据板块和个股的涨速来决定。课程的回答是：绝对不是，要有坚定的逻辑。现在将近 5100 只股票，看涨速榜会看晕；明年还要加速发行，排队都排了 1000 多只。全市场有上证、深证、科创板、创业板、北交所五个板，靠翻榜单一辈子翻不完。</p>
+<h3 id="116">11.6 试盘信号：特一药业与天鹅股份</h3>
+<p>学员问怎么看出一只股票的试盘信号，举了特一药业 10 月 26 日的首板、天鹅股份 10 月 13 日的首板。</p>
+<p>特一药业：10 月药就在炒作了，特一能拉首板是因为止咳药逻辑，算试盘，毕竟有逻辑。9 月 27 日就有放开的预期，那天新闻都在大肆吹捧未来有可能放开，他作为止咳药肯定要涨；涨停之后再看逻辑有没有被认可，认可就起来了。这条是马后炮看，但逻辑链是完整的。</p>
+<p>天鹅股份：更像试盘，因为事后看他后面的 K 线，操纵痕迹明显。它是在大盘极弱的那一天先拉上去又跌下来，抢跑了——大盘还没完全止跌，他就直接拉板，下一天还能顶一字，这个动作太明显。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_30.avif" alt="天鹅股份的试盘 K 线" loading="lazy">
+  <p class="video-caption">📷 天鹅股份的试盘 K 线<br><a href="video_source.mp4#t=1710" target="_blank" rel="noopener">回到原视频 (00:28:30)</a></p>
+</div>
+
+<h3 id="117">11.7 抢跑龙的动作高度一致</h3>
+<p>课程把这类动作叫抢跑龙，并说它们的形态出奇一致：保利联合也是在大盘最热的时候就强化了；湖南发展更典型，4 月 25 日还能逆势上板，4 月 26 日开一字，到大盘极强时，它已经三连板占据最高位置。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_15.avif" alt="湖南发展的三连板位置" loading="lazy">
+  <p class="video-caption">📷 湖南发展的三连板位置<br><a href="video_source.mp4#t=1755" target="_blank" rel="noopener">回到原视频 (00:29:15)</a></p>
+</div>
+
+<h2 id="12_1">12 可转债的技术细节</h2>
+<h3 id="121">12.1 一只股票可以对应两个转债</h3>
+<p>学员问某个股的两个转债，是不是这个股票发了两次债。课程确认：随着可转债发行量增加，出现了两个转债对应同一只股票的现象，即同一企业发行多期可转债，初步统计有 8 个，其中 5 个是正股对应两只可转债。</p>
+<p>原因是公司有两个项目，两个项目都要钱，先融了一个项目的钱，后来又报证监会融了另一个，证监会要批三个东西，所以能批下来。</p>
+<p>课程展示了一张对照表，包括九州转 2 与九州转债、万顺转 2 与万顺转债、鹰 19 转债与山鹰转债、N 凤 21 转债与新凤转债等。但真正还在做的只剩万顺：其他几只已经赎回或不做了，所以只需要看万顺和万顺二，一般做万顺。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_30.avif" alt="一股两债的对照表" loading="lazy">
+  <p class="video-caption">📷 一股两债的对照表<br><a href="video_source.mp4#t=1530" target="_blank" rel="noopener">回到原视频 (00:25:30)</a></p>
+</div>
+
+<h3 id="122">12.2 为什么溢价率高反而波动收益低</h3>
+<p>学员问为什么可转债利率高的，波动收益反而更低。课程先纠正用词：溢价率不是利率，它是转股后的损失。</p>
+<p>溢价率高，说明转股价值很小，转股就亏钱，谁愿意转？所以它和正股的联系就变小了，波动自然更小。除非是妖债，否则溢价率高的转债波动会小一些。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_00.avif" alt="溢价率与转股价值的关系" loading="lazy">
+  <p class="video-caption">📷 溢价率与转股价值的关系<br><a href="video_source.mp4#t=1620" target="_blank" rel="noopener">回到原视频 (00:27:00)</a></p>
+</div>
+
+<h2 id="13_1">13 原始股与一级市场</h2>
+<h3 id="131">13.1 还没解禁的董事长持股就是原始股</h3>
+<p>学员问现在还有没有原始股。课程回答有：没有解禁的、董事长的那些股份都是原始股，成本很低。所以解禁的时候就有套现动机，会减持一点。</p>
+<p>这也是前面解禁问题的一个延伸：次新股的大额解禁之所以杀伤力大，是因为卖出方拿的是极低成本甚至接近零成本的筹码。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="关于原始股与解禁减持的提问" loading="lazy">
+  <p class="video-caption">📷 关于原始股与解禁减持的提问<br><a href="video_source.mp4#t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<h3 id="132">13.2 上市才是最赚钱的一段</h3>
+<p>课程讲了自己原来公司的例子：董事长当年身价也就一般，听说还是卖了房子才创业；公司上市之后，身价变成几十个亿。办公室里平时年薪几十万的副总，上市后财务总监三个亿股份、销售总监两点六个亿，各种总监都发财了。课程自己所在部门的副总没进十大股东，但年轻一些，几千万也是有的。</p>
+<p>课程因此总结：上市才是玩一级市场，那才是玩创投，转得最快。上市之前股份一毛不值，上市之后就能卖给股民。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

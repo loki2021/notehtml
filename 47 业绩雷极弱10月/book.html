@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>业绩雷与极弱周期：2022 年 10 月底的大底反转</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="2022-10">业绩雷与极弱周期：2022 年 10 月底的大底反转</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：47 业绩雷极弱10月</li>
+<li><strong>视频时长</strong>：00:28:34</li>
+<li><strong>核心内容</strong>：2022 年 10 月底三季报业绩雷引爆极弱周期的全过程——从一字跌停名单里锁定最弱的双星新材、确认 10 月 31 日周期大底后的反转，以及打板、补涨、弱转强、转债联动等战法为何只在强周期里有效</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">引子：周期打开后的肥行情</a></li>
+<li><a href="#2">不是战法的错，是周期的错</a></li>
+<li><a href="#3">强周期联动链：神奇制药案例拆解</a></li>
+<li><a href="#4-a">黑洞集团：业绩雷对 A 股的全面摧毁</a></li>
+<li><a href="#5-10-28">锁定最弱：10 月 28 日的一字跌停名单</a></li>
+<li><a href="#6">周期大底确认与抢跑</a></li>
+<li><a href="#7-a">结语：折磨散户的 A 股与下一波极弱周期</a></li>
+</ol>
+<h2 id="1">1 引子：周期打开后的肥行情</h2>
+<h3 id="11-177">1.1 一波吃到 177 万的位置</h3>
+<p>课程开场，老师先复盘 2022 年 4 月底到 6 月那波"逆天改命"的行情：极弱周期把中证 500 和新能源 ETF 砸出一个完美位置，他当时连发动态、发视频提示"抄中证 500、抄新能源 ETF"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="金辰股份从 40.84 低点反弹翻倍的日线" loading="lazy">
+  <p class="video-caption">📷 金辰股份从 40.84 低点反弹翻倍的日线<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<p>画面里的金辰股份从历史高点 201.14 一路跌到 40.84，又在 5—6 月的反弹中重新站回 100 元附近。老师这一波两三个月赚到 177 万，胜率约 75%。他反复强调的不是赚了多少，而是这种位置走出来的往往不是几天的反弹，而是持续一到两个月的行情——把五、六两个月搞定，收益就远超上班。</p>
+<p>这种"可遇不可求"的机会背后是一个判断：A 股从来不缺机会，流动性是够的，缺的是识别周期位置的眼睛。</p>
+<h3 id="12">1.2 妖股只在周期打开后出现</h3>
+<p>周期打开的另一个标志，是各种"奇怪的 K 线"成批出现。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="集泰股份妖股拉升后回落的日线" loading="lazy">
+  <p class="video-caption">📷 集泰股份妖股拉升后回落的日线<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>以集泰股份为代表的妖龙，在周期打开后直接从低位平台干上去，一路涨到 6 月 30 日前后。老师指出：这些巨大、奇怪的 K 线只在周期激活以后才会出现，平时根本看不到；体量不大的标的也能借一波行情把市值干上去。</p>
+<h2 id="2">2 不是战法的错，是周期的错</h2>
+<h3 id="21">2.1 激活之后，涨停变得容易</h3>
+<p>很多人骂"打板害人"，老师的回应是：打板本身没错，错的是周期。在大部分弱周期里，二板、三板都很难见到，打板进去就是"光杆司令"，没有助攻，下一天大概率就是死。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="神奇制药五连板、封单巨大的日线" loading="lazy">
+  <p class="video-caption">📷 神奇制药五连板、封单巨大的日线<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<p>而在激活的周期里完全不一样：个股的波动率被激活，涨停变得容易——神奇制药一涨停，后排一排医药股全体助攻，梯队立刻形成，行情很容易走好。神奇制药这波从 5 元平台一路五连板干到 11.76。</p>
+<h3 id="22-ah">2.2 板块与 AH 联动：三湘印象五连板</h3>
+<p>周期激活后，联动会从个股扩散到板块、甚至跨市场。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="三湘印象低位五连板的日线" loading="lazy">
+  <p class="video-caption">📷 三湘印象低位五连板的日线<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>以房地产板块的三湘印象为例：一旦激活就很容易开一字板，关键是后排很容易助攻它。而且 A 股一起来，港股也被激活，整个市场"活"起来了——A 股助攻港股、港股助攻 A 股，相互抬轿，很多战法在这种时候都适用，而且容错率很大。</p>
+<p>老师总结：战法一定要在最好的时候用，其余时间就是等。平时各种下跌、各种"死"，都是为了等下一个极弱位置赶出来的机会。</p>
+<h3 id="23">2.3 "弱转强"为何变成骗局：周期到底了</h3>
+<p>不少人学过"弱转强"战法：老师教的时候"咔咔咔往上涨"，自己一用就变成"弱转强、咔咔咔往下跌"，连吃三十个跌停，于是得出结论"老师的战法都是骗局、A 股不可能赚钱"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="德展健康冲高回落的日线，口播提示周期已经到底" loading="lazy">
+  <p class="video-caption">📷 德展健康冲高回落的日线，口播提示周期已经到底<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>课程在这里给出关键修正：<strong>不是战法的错，是周期的错</strong>。同时口播强调（转写原话为"11 月 31 号"，按上下文应为 10 月 31 日）：注意，大周期在 10 月 31 日已经到底了。想一想为什么 10 月 28 日跌得那么惨——那个位置一定有超越市场自身的力量在起作用；同理，后面周期开启后的上涨，也是超越自身力量的推动。中间那一段只是弱周期，庄家各自为战。</p>
+<h2 id="3">3 强周期联动链：神奇制药案例拆解</h2>
+<h3 id="31">3.1 补涨龙战法在对的周期里复活</h3>
+<p>周期打开、个股激活之后，补涨战法就有了用武之地。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="神奇制药五连板及老师标注的日线" loading="lazy">
+  <p class="video-caption">📷 神奇制药五连板及老师标注的日线<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<p>天鹅股份被停牌"关门"之后，市场需要一只沪市 6 字头的补涨标的来对标高度。神奇制药被资金选中，走出五连板、妖魔鬼怪式的 K 线，一路补涨到七八板的高度。老师强调：同样一套补涨战法，放在弱周期里就是接盘战法——一根大阴线直接垮下来；放在强周期里，它确实能补涨、能成。</p>
+<h3 id="32">3.2 日内龙排队与尚荣链条</h3>
+<p>强周期里要把股票和股票、股票和转债当成一整条链来看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="尚荣医疗日线与分时，被龙头带着走" loading="lazy">
+  <p class="video-caption">📷 尚荣医疗日线与分时，被龙头带着走<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<p><strong>日内龙</strong>就是谁先涨停谁最强。神奇制药作为医疗板块的日内龙、补涨龙，直接带动后排的尚荣医疗（"小菜尚荣"）跟着涨停。这时候根本不用单独分析尚荣——它是跟着神奇走的，都是医药、都是医疗。尚荣医疗正股的竞价高开与否，完全取决于神奇制药的封板质量：神奇稳开一字，尚荣医疗即使自身很弱，也能被带到竞价高开。</p>
+<h3 id="33">3.3 竞价弱转强：五个概念的串联</h3>
+<p>课程强调最重要的一个概念——竞价的弱转强（转写为"零盘高开"），也就是 9 点 20 分之后（竞价不可撤单阶段）出现好的变化。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="尚荣转债冲高后的日线，讲解竞价弱转强" loading="lazy">
+  <p class="video-caption">📷 尚荣转债冲高后的日线，讲解竞价弱转强<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<p>以尚荣转债为例，这条链是串起来的：神奇制药封单一度达到 150 万手（口播数据），出现了好的变化；它又完成了<strong>跨级别</strong>——从正常涨停跨到一字涨停，向上跳了一级；于是它能以一字板带动整个医疗板块的竞价高开；散户买不到神奇，就转去买尚荣转债；最终造成尚荣转债竞价高开、当日成交放大到 0.6 亿（口播数据）。</p>
+<p>老师把这拆成五个环节：<strong>日内龙排队（谁先涨停谁最强）、跨级别、股票与股票之间的影响、竞价高开、股票与转债的联系</strong>。每一个都很简单，但要像解高考最后一道大题那样把它们串起来——想一步到位是不可能的，整条链都得学扎实。</p>
+<h3 id="34">3.4 特一转债：周期打开就是送钱</h3>
+<p>同样的打法可以平移到特一转债。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="特一转债冲高到 194.882 的日线" loading="lazy">
+  <p class="video-caption">📷 特一转债冲高到 194.882 的日线<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<p>周期一打开，特一转债作为龙一，先是狭义用法——别人助攻它；然后赌它跨级别（从正常涨停跨向一字）。它之所以能跨级别，还是因为周期打开后不再是"光杆司令"：后排容易助攻，个股又容易涨停。当天特一转债 7 个点到手；因为周期强、助攻多，老师选择隔夜，第二天助攻资金蜂拥，先冲到 19 个点，再隔夜再赚。</p>
+<h3 id="35">3.5 补涨龙带起特一药业</h3>
+<p>神奇制药这只"大哥"补涨能开一字，又把特一药业带了起来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="特一药业一路拉升、最高 24.84 的日线" loading="lazy">
+  <p class="video-caption">📷 特一药业一路拉升、最高 24.84 的日线<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>特一药业那一天能涨停，就是因为神奇够强、能带它——当然也怪它们自己都很活跃。这一波是相辅相成：极强周期打开以后，各个股票都很活跃，很容易走出非常好的行情，各种战法都适用，怎么用怎么可以。</p>
+<h2 id="4-a">4 黑洞集团：业绩雷对 A 股的全面摧毁</h2>
+<h3 id="41">4.1 周期不对时，随便找一只都是伤害</h3>
+<p>要理解 10 月底发生了什么，先看 4 月底的预演：随便找一只平时干干净净的股票，都会被"黑洞集团"（一字跌停的业绩雷群体）拽下来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="中银绒业被白框标注的下跌段，从高位一路砸下" loading="lazy">
+  <p class="video-caption">📷 中银绒业被白框标注的下跌段，从高位一路砸下<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<p>中银绒业平时好好的一只股，多年建立的平台，就因为 4 月 25、26 日（跌停最多那两天）被黑洞集团拽下来——人家本来好好的，得罪谁了？拽下来之后，一旦止跌就是暴力反弹、直接弱转强。老师强调：随便找一只都是这个形态，说明这种摧毁是<strong>全面性的摧毁</strong>。</p>
+<h3 id="42">4.2 摧毁是全面性的</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="川大智胜月线，从高点长期下落后低位企稳" loading="lazy">
+  <p class="video-caption">📷 川大智胜月线，从高点长期下落后低位企稳<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<p>再看川大智胜：本来挺正常的一只股，从 12 元跌到 9 元——就问你这该不该反弹？一旦它们自己止跌，就是哗哗的反弹，根本不用想。只不过这只股本身质地一般，反弹的幅度有限。</p>
+<h2 id="5-10-28">5 锁定最弱：10 月 28 日的一字跌停名单</h2>
+<h3 id="51">5.1 五只有影响力的大票</h3>
+<p>正式进入本次课程的主案例：2022 年 10 月底，三季报（转写为"J-Ball"，即季报）业绩雷集中引爆。10 月 28 日，用条件选股回查一字跌停名单，出来五只很有影响力的股票。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="条件选股结果：五只一字跌停的大市值股票" loading="lazy">
+  <p class="video-caption">📷 条件选股结果：五只一字跌停的大市值股票<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<p>名单里：楚江新材，百亿以上市值；日发精机，也是很大的股票；双星新材，盘子很大，当日一字跌停，封单一百多万手（口播数据）；汇通能源是重组失败的票，走势与行情无关——重组失败无论什么行情都要继续跌，所以直接剔除。剔除之后，<strong>最弱的就是双星新材：它封单最大，基本堵死了</strong>。这一步先把"最弱"锁定，别的先不看。</p>
+<h3 id="52">5.2 回查数据与缩量跌停集团</h3>
+<p>能引起极弱周期的，必须是有影响力的股票，而且要能连续吃好几个一字跌停（比如前面的亚联发展）。老师用条件选股逐日回查数据：先查 10 月 29 日——发现是周六，没有数据，于是改查 10 月 31 日（周一）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="条件选股对话框：回查一字跌停数据" loading="lazy">
+  <p class="video-caption">📷 条件选股对话框：回查一字跌停数据<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<p>10 月 30 日之后的名单里又出来明泰铝业——多大的一只股票，直接被带死。同时要注意<strong>缩量跌停集团</strong>：比如多氟多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="多氟多日线，随板块一起被砸" loading="lazy">
+  <p class="video-caption">📷 多氟多日线，随板块一起被砸<br><a href="video_source.mp4#t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<p>多氟多在板块内跟着双星新材、楚江新材一起缩量跌停。想一想多氟多在板块里的地位——如果它跌 10 个点，整个化工链条的气息都会崩掉，同板块的联创股份本来还是高开的，也被直接带了下来。所以最弱的还是双星新材：它封单最大。</p>
+<h3 id="53">5.3 封单最大者最弱：双星新材</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="自选列表中双星新材最弱、封单最大" loading="lazy">
+  <p class="video-caption">📷 自选列表中双星新材最弱、封单最大<br><a href="video_source.mp4#t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<p>到 10 月 31 日已经能看出关键变化：双星新材<strong>不放量了，下一天会打开</strong>——所以下一天就是周期的底。至于康隆达这种小封单的，以及明泰铝业，下一天也都会打开，不用再纠结。</p>
+<h3 id="54">5.4 最后的雷已经爆完</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="双星新材从 28.58 跌到 9.65 后修复的日线" loading="lazy">
+  <p class="video-caption">📷 双星新材从 28.58 跌到 9.65 后修复的日线<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<p>到 10 月 31 日为止，所有的雷都爆完了，最后一颗雷已经落地。往后不会再有新的、更弱的雷加入——这一把就是明牌，而且未来不会再有。</p>
+<h2 id="6">6 周期大底确认与抢跑</h2>
+<h3 id="61-10-31">6.1 10 月 31 日见底，上证直接起飞</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="上证指数从 2885.09 反弹到 3145.75 的 V 形反转" loading="lazy">
+  <p class="video-caption">📷 上证指数从 2885.09 反弹到 3145.75 的 V 形反转<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<p>上证指数被业绩雷直接挤到 2885.09，"真的挤不动了"。10 月 31 日当天早盘稍微一探就直接往上，极强周期启动得非常稳：开盘加不到仓，还给了一次回踩的机会，再不加就真的飞了。之后连涨四天，收复到 3145.75 附近，后面再没有后顾之忧，是一波非常强的上升。</p>
+<h3 id="62">6.2 锁定最弱的两个要点与雷的时间边界</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="上证指数长周期走势，用于讲解雷的时间边界" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期走势，用于讲解雷的时间边界<br><a href="video_source.mp4#t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<p>老师把方法论收敛成两点：</p>
+<ol>
+<li><strong>先赌定谁是最弱的</strong>——黑洞集团里影响力最大、封单最大的那只；</li>
+<li><strong>想清楚黑洞集团还会不会再加入新的、比最弱还弱的雷</strong>——也就是明确"最后一颗雷"的时间。</li>
+</ol>
+<p>用历史数据验证：这一波到 10 月 31 日基本不会再有新雷；往前看 4 月那一波，基本到 4 月 26 日查一查就都爆完了；再往前那个位置，一直到 1 月底都没有。所以这个位置是比较稳的赢面。</p>
+<h3 id="63">6.3 提前抢跑：下一天所有一字跌停解除</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="三张分时图：双星新材 10 月 28 日封单 51 万手、10 月 31 日 26 万手，明泰铝业 18 万手" loading="lazy">
+  <p class="video-caption">📷 三张分时图：双星新材 10 月 28 日封单 51 万手、10 月 31 日 26 万手，明泰铝业 18 万手<br><a href="video_source.mp4#t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<p>回看封单数据：双星新材 10 月 28 日封单 51 万手，肯定还要一字跌停；到 10 月 31 日周一回来，明泰铝业 18 万手跌停、双星新材 26 万手——<strong>这个位置其实已经有人在撬了，只是没撬开</strong>，那就算"开了"：因为它早晚要开，下一天所有的一字跌停都会解除掉。</p>
+<p>前面已经死了那么多票，这时候还在乎那根十字星干什么？直接干就是了。10 月 31 日就可以提前抢跑：即使买错了一天，第二天一根大阳线也就解决了；下一天市场直接开门往上冲，涨四天。哪怕 11 月 1 日才进也来得及——总之就是干。</p>
+<h3 id="64">6.4 双星撬开那一刀就是周期底</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="国证 2000 指数：小盘股平时走势绵弱" loading="lazy">
+  <p class="video-caption">📷 国证 2000 指数：小盘股平时走势绵弱<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<p>小盘股在双星新材被撬开的那一下，基本就已经确定是周期底了。小盘股平时病病殃殃，涨也只是小阳线；被激活以后行情才打得开、才够爽——前一天小盘股已经提前反弹一个点，下一天直接一根大阳线起飞。</p>
+<p>上证被挤到 2885 之后又回到原来的位置，说明真的跌不动了。茅台都趴成那个样子了——周期马上就要来，"毛子"能不涨吗？药哥能不涨吗？中药、创新药，各种医药都能用同样的逻辑推出来。</p>
+<h2 id="7-a">7 结语：折磨散户的 A 股与下一波极弱周期</h2>
+<h3 id="71">7.1 大部分周期你用都是错的</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_30.avif" alt="上证指数长周期走势，讲解散户被反复折磨" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期走势，讲解散户被反复折磨<br><a href="video_source.mp4#t=1530" target="_blank" rel="noopener">回到原视频 (00:25:30)</a></p>
+</div>
+
+<p>很多人 7 月到 9 月输了不少钱，到现在反而不敢买了。A 股"很操蛋"的地方在于：大部分周期里你用任何战法都是错的；弱周期把大家弄得不敢买，最后还要再吓唬一下、让人彻底绝望，然后行情起来得非常快——一般就四根阳线爬起来，等你想跟的时候就开始坑你。这就是折磨散户的节奏。</p>
+<p>破解办法只有一个：在周期里多学战法、多积累。战法越多越好、懂得越多越好——行情一好，把这些都打出来就是提款。听老师的话买医药的，这个周期内谁都涨，很难不挣钱。</p>
+<h3 id="72">7.2 学无止境：天鹅的启示与添一把火</h3>
+<p>课程结尾，老师提醒：这波行情走完，学习的脚步不能停。其他大神的战法也要去学，不断提高理解力，方便未来"提款"。有的大神分享收费很贵（几万块），但只要对方是真心分享，学一下也值得——知识是无价的，它给你的是全新的视角。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_00.avif" alt="天鹅股份从 10.36 低位被拉起的日线" loading="lazy">
+  <p class="video-caption">📷 天鹅股份从 10.36 低位被拉起的日线<br><a href="video_source.mp4#t=1620" target="_blank" rel="noopener">回到原视频 (00:27:00)</a></p>
+</div>
+
+<p>下一波极弱周期已经很明确。以天鹅股份为例：黑马看着天鹅都流口水——流通盘子只有八九个亿，名字又好（动物），大盘弱的时候明显有资金吸筹，3900 万一天就能拉一个板。10 月 31 日双星新材被资金撬开的那天，天鹅当天就已经行动了：5000 万拿下一个板，自己实际只花了一半的钱，其余都是跟风盘。</p>
+<p>打首板的资金量并不大，去引导一只票并不难，<strong>关键是必须在对的周期去引导</strong>——让大盘来助攻你，下一天再顺势引导一下，市场就帮你把它送上去了。未来玩转债的时候甚至可以自己点个火：市场正缺资金的时候，我们作为一股良性的力量，帮市场添一把火。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

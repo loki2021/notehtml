@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>强势助攻与强度增强：助攻梯队如何决定龙头与转债的强度</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">强势助攻与强度增强：助攻梯队如何决定龙头与转债的强度</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：33 强势助攻 增加强度</li>
+<li><strong>视频时长</strong>：00:22:10</li>
+<li><strong>核心内容</strong>：以特一药业（2022 年 11 月）和华森制药（2022 年 10 月）两个案例讲解"助攻"如何增强龙头强度——助攻梯队的数量与质量、通过最后涨停助攻的封单跟踪可转债走势、后排崩盘的多米诺风险，以及指数（异动新规）作为更大级别的助攻</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1-10">案例：特一药业——封单只有 10 万手，为什么还敢隔夜</a></li>
+<li><a href="#2">后排恩惠与多米诺风险</a></li>
+<li><a href="#3">助攻如何传导到可转债</a></li>
+<li><a href="#4">案例：华森制药——放量二板为什么还能开一字</a></li>
+<li><a href="#5">总结：助攻梯队的数量与质量</a></li>
+</ol>
+<h2 id="1-10">1 案例：特一药业——封单只有 10 万手，为什么还敢隔夜</h2>
+<h3 id="11">1.1 背景：缩量涨停、助攻与题材正</h3>
+<p>课程从上一课的特一药业（002728）说起。这是一只止咳药题材的股票：放开预期比较大的时候，炒药的方向很容易被资金认可，课程的原话是"题材很正"。11 月 9 日特一药业缩量涨停、当天有两个助攻，于是 11 月 10 日开出一字板——盘面的涨停记录显示，11 月 9 日和 11 月 10 日这两天都是在 9:25 的开盘集合竞价就封上涨停。</p>
+<p>问题在于：11 月 10 日这个一字的封单只有 10 万手。按课程的一般口径，封单这么小的一字板属于"必死无疑"的格局，正常情况下是绝对不会隔夜的。可老师当天不但拿了，尾盘还把转债买回来继续隔夜——本课要回答的就是：为什么敢。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="特一药业日K线与盘口：涨停收盘，字幕"我为什么敢继续隔夜"" loading="lazy">
+  <p class="video-caption">📷 特一药业日K线与盘口：涨停收盘，字幕"我为什么敢继续隔夜"<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="特一药业涨停记录：11月9日、11月10日均于9:25集合竞价封板" loading="lazy">
+  <p class="video-caption">📷 特一药业涨停记录：11月9日、11月10日均于9:25集合竞价封板<br><a href="video_source.mp4#t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<h3 id="12-11-10">1.2 找助攻：11 月 10 日的助攻梯队</h3>
+<p>课件把分析拆成两问：<strong>①他自己</strong>——只是一字，自身强度一般；<strong>②助攻</strong>——肯定有人助攻他。于是在 11 月 10 日的盘面里逐条记录助攻的上板时间：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>个股</th>
+<th>课程点评</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:27</td>
+<td>龙津药业</td>
+<td>没怎么放量，强度好</td>
+</tr>
+<tr>
+<td>10:31</td>
+<td>众生药业</td>
+<td>缩量加速板（第一次没封住、第二次成功）</td>
+</tr>
+<tr>
+<td>13:00</td>
+<td>盘龙药业</td>
+<td>放了量，属于被人带的</td>
+</tr>
+<tr>
+<td>14:29</td>
+<td>双成药业</td>
+<td>从 -4 拉到 +10，拉了 14 个点</td>
+</tr>
+<tr>
+<td>14:54</td>
+<td>精华制药</td>
+<td>从 +3 拉到 +10 的尾盘板；11 月 9 日已助攻过一次</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_45.avif" alt="课件：①他自己 ②助攻，逐条记录助攻上板时间" loading="lazy">
+  <p class="video-caption">📷 课件：①他自己 ②助攻，逐条记录助攻上板时间<br><a href="video_source.mp4#t=225" target="_blank" rel="noopener">回到原视频 (00:03:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="课件：11月10日助攻梯队（双成 -4→+10、精华 +3→+10）" loading="lazy">
+  <p class="video-caption">📷 课件：11月10日助攻梯队（双成 -4→+10、精华 +3→+10）<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<p>课程逐一点评板的质量：龙津药业缩量涨停，是很强的一种板，下一天基本高开 6 个多点；众生药业同样缩量，第一次封板没成功、第二次封住——课程强调"别看封单，只要缩量就是加速板"；盘龙药业放量，是被人带的；双成药业从 -4 直接拉到 +10，等于把前面几只的强度又整体加强了一遍；精华制药在尾盘又把整个梯队再加强了一次。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_15.avif" alt="众生药业日K线：缩量助攻板" loading="lazy">
+  <p class="video-caption">📷 众生药业日K线：缩量助攻板<br><a href="video_source.mp4#t=315" target="_blank" rel="noopener">回到原视频 (00:05:15)</a></p>
+</div>
+
+<h3 id="13">1.3 五只股拱卫特一</h3>
+<p>课件把结论总结成一句话：<strong>五只股拱卫特一</strong>。封单虽然只有 10 万手，但被这样一个梯队拱卫，强度已经足够下一天再开一个一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="课件：5只股拱卫特一" loading="lazy">
+  <p class="video-caption">📷 课件：5只股拱卫特一<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>下一天的走势验证了这个判断：众生药业开出一字（课程的说法是"连老三都开一字了"），双成、精华大幅高开，连精华这种尾盘"偷鸡"板也是高开，龙津高开 6 个点（人气不足没人接，但日内强度与众生差不了几分钟）。既然老三都开一字，特一自然开出更强的一字。</p>
+<h3 id="14">1.4 尾盘竞价与隔夜的取舍</h3>
+<p>特一转债当日完全跟随助攻节奏走强，尾盘拉升、收在当天高点。课程特别提到一个细节：转债已经拉到 19 个点这么高的情况下，尾盘集合竞价都没有回落，买单接近一个亿——课程把它解读为 14:57 有资金打开软件一看"特一这小弟这么多"，进场干了一把。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="特一转债日K线与11月10日分时" loading="lazy">
+  <p class="video-caption">📷 特一转债日K线与11月10日分时<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="特一转债11月10日分时：尾盘拉升、收在当天高点" loading="lazy">
+  <p class="video-caption">📷 特一转债11月10日分时：尾盘拉升、收在当天高点<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<p>课程同时给出清醒的注脚：一般情况下绝对不会做这种隔夜——封单确实不大，一字板要求下一天必须再开一字，是有输的可能的；对多数人的建议是做盘中就好（两个封单一旦企稳，转债肯定要上一段）。这种极端助攻组合很少见，但出现时要有这个意识。</p>
+<h2 id="2">2 后排恩惠与多米诺风险</h2>
+<h3 id="21">2.1 受了后排太多恩惠</h3>
+<p>课件接着写下两行结论：<strong>特一受后排恩惠</strong>；特一后面带不动后排，后排一旦崩——后排可以一直拱卫特一，但不可能一直助攻下去。特一前一天被他们拱卫、当天又被他们拱卫，后排不可能一直涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="课件：特一受后排恩惠、后排一旦崩" loading="lazy">
+  <p class="video-caption">📷 课件：特一受后排恩惠、后排一旦崩<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<h3 id="22">2.2 多米诺骨牌：有一个崩就全崩</h3>
+<p>一旦后排有一个崩了，就是多米诺骨牌、全崩。课程用后续走势演示这条链条：众生药业崩掉之后，作为情绪标杆又把榕基软件（002474，当时的 Web3.0 概念人气股）也带崩——榕基软件早盘还封在涨停上，午后 14:10 起被直接砸到跌停，从 11.28 一路砸到 9.23；连打 20 厘米板的福石控股（300071，创业板）也炸板，排队打到板的人当天亏 10 个点。课程的结论是：看盘不能孤立地看，一定要联系地看。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="榕基软件：早盘封涨停、午后14:10被砸到跌停" loading="lazy">
+  <p class="video-caption">📷 榕基软件：早盘封涨停、午后14:10被砸到跌停<br><a href="video_source.mp4#t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="福石控股：20cm涨停后炸板巨量回落，打板者亏10个点" loading="lazy">
+  <p class="video-caption">📷 福石控股：20cm涨停后炸板巨量回落，打板者亏10个点<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<h3 id="23">2.3 高度越高，死得越惨</h3>
+<p>特一药业是这轮一字板里极少数走完的：按课程的统计口径，正常情绪加速的一字板，死亡概率约 93%–95%；特一是那 20 个里唯一存活的一个。特一转债冲高到 200 元附近后快速回落，课程的原话是"高度越高死的越惨"——下一天还去接盘的人想不通：特一已经开过一字，不可能再开一个一字，"你都拱我几次了，后排股还能涨几个涨停？过一不过三"。课程的态度是这种时候直接获利走人。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="特一转债日K线：冲高至200元附近见顶回落" loading="lazy">
+  <p class="video-caption">📷 特一转债日K线：冲高至200元附近见顶回落<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="特一转债次日分时：午后走弱、尾盘加速下杀" loading="lazy">
+  <p class="video-caption">📷 特一转债次日分时：午后走弱、尾盘加速下杀<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h2 id="3">3 助攻如何传导到可转债</h2>
+<h3 id="31-a">3.1 可转债代表 A 的强度：看最弱的那只</h3>
+<p>课件把方法论写成一串问答：后排股助攻 A、造成 A 的强度增加，那会影响可转债走势吗？肯定会——<strong>可转债代表了 A 的强度</strong>。怎么表现出来？<strong>看最弱</strong>：假如有三只助攻股，就看最后涨停的那只，它的封单变化会直接影响转债走势——封单稳，转债就往上走；封单大幅减少，说明拱卫不住、要炸板，也就是 A 的强度在减弱，转债随之下跌。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="课件：可转债代表A的强度，看最弱/最后涨停者的封单变化" loading="lazy">
+  <p class="video-caption">📷 课件：可转债代表A的强度，看最弱/最后涨停者的封单变化<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<h3 id="32">3.2 特一转债的分时跟随</h3>
+<p>11 月 10 日的盘面把这套传导演示得很完整：龙津上板时特一转债拉了一下；众生上板后又冲了一波；这两只稳了之后转债才真正往上走；下午盘龙涨停、再助攻一把；双成涨停、又助攻一把——助攻越多，转债越往上走。课程原话：特一自己一开始没涨，"六个点就能横着"，等助攻的两只稳了才往上走，完全跟随后排走。</p>
+<p>中间也有一次波动的例子：盘龙的封单从 2.9 万手变到 2.4 万手，转债应声跳了一下；随后双成从 -4 拉到 +10，这个跨度实在太大、对特一的增强太强，转债就一直往上走了。</p>
+<p>课程在这里点破一个常见误区：很多人不理解为什么特一封单那么少、转债还能涨这么多——问题出在"你光看特一了，没看旁边的"。他的强度不只由自己决定，还由跟他千千万万相互影响的股票决定，而且不只是同板块的。</p>
+<h2 id="4">4 案例：华森制药——放量二板为什么还能开一字</h2>
+<p>第二个案例来自上一课（2022 年 10 月 18 日）：华森制药放量二板——放量的第二个涨停，10:04 上板，课程称这个板很漂亮。按道理，放量二板应该没有溢价，下一天却开出一字，原因还是助攻：盘龙药业 10:14 强势助攻（课程称这个板"绝对屌"、非常强势），精华制药 10:47 再助攻一次。两个强势助攻，就可以"博一博"了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="课件：华森制药放量二板、按道理应该没溢价" loading="lazy">
+  <p class="video-caption">📷 课件：华森制药放量二板、按道理应该没溢价<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="课件：盘龙10:14强势助攻、精华10:47" loading="lazy">
+  <p class="video-caption">📷 课件：盘龙10:14强势助攻、精华10:47<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="华森制药日K线：放量二板、涨停收盘（27.17 元）" loading="lazy">
+  <p class="video-caption">📷 华森制药日K线：放量二板、涨停收盘（27.17 元）<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<p>华森转债同日被助攻到 +3，但大部分人看不懂助攻程度，看到放量反而把转债卖了，尾盘转债只涨一两个点；下一天华森制药大幅高开大涨、开出一字——课程称之为"跨了一个级别"。封单也只有四五万手，但放量二板被两只这么强的股票助攻、且助攻方没有炸板，下一天大幅高开基本没有悬念，课程原话是"不管他开不开一字，肯定是亏不了的"。</p>
+<h2 id="5">5 总结：助攻梯队的数量与质量</h2>
+<h3 id="51-a">5.1 数量越多、质量越高，A 的强度越大</h3>
+<p>课件最终总结成两条：<strong>助攻梯队数量越多，A 的强度越大；助攻质量越高，A 的强度越大</strong>——既要数量、也要质量。课程用双成药业从 -4 拉到 +10 的例子说明什么叫质量：从水下 4 个点直接拉到涨停，等于把前面所有助攻股又往上顶了 14 个点，课程形容为"感动中国"。这种极端高质量加高数量的助攻对龙头影响非常大，但很少见。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="课件：助攻梯队数量越多/质量越高 → A强度越大" loading="lazy">
+  <p class="video-caption">📷 课件：助攻梯队数量越多/质量越高 → A强度越大<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h3 id="52">5.2 可转债看最后一个助攻</h3>
+<p>此时可转债的走势，就看<strong>最后一个助攻</strong>的封板封单质量强度——最后排不炸，前排都是安全的，基本看最后一个就可以。数量越多、质量越高，转债的日内上涨高度也越大：转债代表 A 的强度，A 强度大，下一天高开就多，转债高开也多，又反映到当天的日内走势。</p>
+<h3 id="53">5.3 弱板块与指数也是助攻</h3>
+<p>弱板块也有助攻的作用——效果没有同板块那么好，但同样是助攻。而<strong>指数比以往都更重要</strong>：按异动新规的口径，指数上涨时，股票 3 个涨停才算异动；指数下跌时，2 个涨停就异动；4 次异动基本就是停牌。指数上涨给了股票更大的异动空间，等于同时提供了弱板块助攻和发挥空间，所以指数本身就是更大级别的助攻。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="课件总结页：助攻梯队、转债看最后助攻封单、弱板块与指数" loading="lazy">
+  <p class="video-caption">📷 课件总结页：助攻梯队、转债看最后助攻封单、弱板块与指数<br><a href="video_source.mp4#t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<p>课程的收尾结论：以后所有的行情都要围绕指数看——<strong>指数不行，妖股也起不来</strong>。至于怎么看指数的周期，是后面课程的内容。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="课件：指数的助攻不仅提供弱板块助攻，还提供异动空间" loading="lazy">
+  <p class="video-caption">📷 课件：指数的助攻不仅提供弱板块助攻，还提供异动空间<br><a href="video_source.mp4#t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

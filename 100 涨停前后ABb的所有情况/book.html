@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>涨停前后的所有情况：龙头、跟风与可转债的三个时间窗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">涨停前后的所有情况：龙头、跟风与可转债的三个时间窗</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：100 涨停前后ABb的所有情况</li>
+<li><strong>视频时长</strong>：00:56:12</li>
+<li><strong>核心内容</strong>：以「A=龙头正股、B=跟风股、小b=跟风股的可转债」三个标的为轴，把板块的四种进攻方式（自然涨停→跨一字、自然涨停→开不出一字、一字→一字、一字→开不出一字）与三个时间窗（龙头时间、跟风时间、转债时间）做成交叉矩阵；逐一用春兴精工与今飞凯达、浪潮软件与翠微股份、新华制药与盘龙药业、神奇制药与特一药业、川大智胜与湖北广电、西安饮食与全聚德、中国医药与众生药业、美诺华等真实案例，推导每个格子里「能不能进、什么价位进、什么时候必须跑」；最后给出四种进攻方式的强弱排序与一份 5000 只个股的业务说明在线文档用法。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，专有名词、同音字与数字大量与画面不符，已按视频画面与行情软件显示逐处校正。主要校正如下——「证股 / 正骨」→<strong>正股</strong>；「客人债 / 客转债 / 转站 / 转载 / 转捷 / 币债」→<strong>可转债</strong>；「掌钉 / 掌听 / 掌心 / 长停 / 长天」→<strong>涨停</strong>；「椅子 / 依自 / 依次 / 遗址 / 衣子」→<strong>一字</strong>；「离开 / 遞开 / 避开」→<strong>低开</strong>；「损 / 水耗」→<strong>损耗</strong>；「文青经工 / 春行经工 / 春行金工 / 春行进攻」→<strong>春兴精工</strong>（002547）；「金飞凯达 / 经飞凯达」→<strong>今飞凯达</strong>（002863），「经飞转债」→<strong>今飞转债</strong>；「翠薇股份」→<strong>翠微股份</strong>（603123）；「神奇之药」→<strong>神奇制药</strong>（600613）；「穿大之圣」→<strong>川大智胜</strong>（002253）；「湖北光链」→<strong>湖北广电</strong>（000665），「胡广转债」→<strong>湖广转债</strong>；「风雨柱」→<strong>风语筑</strong>；「中卫医药 / 中威要」→<strong>中国医药</strong>（600056）；「精灵换练」→<strong>精华制药</strong>；「海绒」→<strong>海容冷链</strong>；「奥克马」→<strong>澳柯玛</strong>；「主任业务」→<strong>主营业务</strong>；「巨量风灯 / 风呐 / 风单」→<strong>巨量封单 / 封单</strong>；「神王家 / 颜面」→<strong>胜算 / 赢面</strong>；「炸版」→<strong>炸板</strong>；「腰骨」→<strong>妖股</strong>；「43 面开花」→<strong>四面开花</strong>；「贝城 / 北辰」疑为某游资席位代号，保留原音。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">问题的来处与本课的分析框架</a></li>
+<li><a href="#2">涨停之后的四种可能：只有一种能买</a></li>
+<li><a href="#3">不必等涨停：预判与「三个时间」的实操含义</a></li>
+<li><a href="#4-1">进攻方式①：自然涨停 → 下一天跨一字（三个时间全都有肉）</a></li>
+<li><a href="#5-2">进攻方式②：自然涨停 → 下一天开不出一字（一日游）</a></li>
+<li><a href="#6-3">进攻方式③：一字 → 一字（只有跟风时间）</a></li>
+<li><a href="#7-4">进攻方式④：一字 → 下一天开不出一字（板块团灭）</a></li>
+<li><a href="#8">四种进攻方式总表与强弱排序</a></li>
+<li><a href="#9-5000">附录：5000 只个股的业务说明在线文档</a></li>
+<li><a href="#10">一页速查</a></li>
+</ol>
+<h2 id="1">1 问题的来处与本课的分析框架</h2>
+<p>这节课是接着一位学员的提问往下讲的。提问的原文写在课程文档第 32 条（画面左上角为腾讯文档，标题「4000家公司2022.12.13.xlsx」）：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_05.avif" alt="学员提问原文：可转债作为 B 品种跟随正股 A" loading="lazy">
+  <p class="video-caption">📷 学员提问原文：可转债作为 B 品种跟随正股 A<br><a href="local?t=425" target="_blank" rel="noopener">回到原视频 (00:07:05)</a></p>
+</div>
+
+<blockquote>
+<p>桃总，有个问题想问一下，因为可转债作为 B 品种是跟随正股 A 的，然后获利点在于正股的升级对于可转债的影响。假设一个正股日内从正常走向涨停，这个应该算作升级对吧，那么应该是提前预判这个股会冲涨停，然后提前进入它的可转债，正股涨停的时候砸可转债。还是说另一种，此时正股已经涨停，而且封单比较稳，再选择进入它的可转债，等冲高再获利了结，最后问一下日内的胜率和盈亏比跟周期相关么？</p>
+</blockquote>
+<p>这段提问里其实藏着三个问题：<strong>正股涨停之后，它的可转债到底还能不能买？</strong>如果能买，是等涨停之后封单稳了再买，还是提前预判、正股涨停那一刻就砸？以及这种日内做法的胜率和盈亏比跟大盘周期是什么关系？</p>
+<p>讲师的回答是：这个问题问得还可以，但「正股已经涨停之后」的所有可能性，其实已经被穷举完了——<strong>一共只有四种情况</strong>，不需要再靠猜。要把这四种情况说清楚，先约定三个代号和三个时间。</p>
+<h3 id="11-abb">1.1 三个标的：A、B、小b</h3>
+<table>
+<thead>
+<tr>
+<th>代号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>板块的<strong>龙一</strong>（龙头正股）</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>板块里的<strong>跟风股</strong></td>
+</tr>
+<tr>
+<td><strong>小b</strong></td>
+<td>跟风股 B 发行的<strong>可转债</strong></td>
+</tr>
+</tbody>
+</table>
+<p>为什么只讨论 B 和小b，而不把龙一自己的可转债（可以叫「大A」）单独拎出来？讲师给的理由很实在：</p>
+<ul>
+<li>龙一的可转债<strong>判断起来最简单</strong>——龙一下一天能开一字，它就行；龙一不能开一字，它就不行。不需要考虑别人，只看 A 自己。</li>
+<li>一个板块通常<strong>只有一条龙一</strong>，它有可转债的概率并不那么大；而板块里的跟风股可能有一堆，其中带可转债的会很多。</li>
+<li>但小b（跟风股的可转债）<strong>是要看龙一的</strong>，所以它才是真正需要细讲的那一个。</li>
+</ul>
+<h3 id="12">1.2 三个时间：龙头时间、跟风时间、转债时间</h3>
+<p>这是本课最核心的一组概念，全课所有结论都挂在它上面：</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  A[龙头时间&lt;br/&gt;龙一涨停之前&lt;br/&gt;还能参与龙头] --&gt; B[跟风时间&lt;br/&gt;跟风股涨停之前&lt;br/&gt;还能参与跟风]
+  B --&gt; C[转债时间&lt;br/&gt;跟风股已经涨停&lt;br/&gt;只能参与可转债]
+</code></pre></div>
+
+<ul>
+<li><strong>龙头时间</strong>：日内龙一涨停之前、还能参与龙头的那段时间。</li>
+<li><strong>跟风时间</strong>：跟风股涨停之前、还能参与跟风股的那段时间。</li>
+<li><strong>转债时间</strong>：跟风股也涨停了、连跟风股都买不到了，只剩下可转债可以玩的那段时间。</li>
+</ul>
+<h3 id="13">1.3 三个前提条件</h3>
+<p>在展开之前，讲师先划掉了两类「不值得讨论」的板块，把讨论范围收窄到最常见的那种：</p>
+<ol>
+<li><strong>连龙一都没法涨停的板块</strong>——那只是个轮动，不算进攻形态。</li>
+<li><strong>龙一涨停了、但一个跟风涨停都没有的板块</strong>——这种板块其实很弱，它只会停留在「跟风时间」这一个阶段（跟风一直都没涨停），压根到不了转债时间，所以第三种情况不需要讨论。</li>
+</ol>
+<p>于是真正要讨论的板块形态是：<strong>龙一能涨停、跟风也能涨停、并且跟风还带一只可转债</strong>。这种情况在 A 股相当常见，因为「每个板块总得有个可转债吧，而且很多」。</p>
+<p><em>(参考时间: 00:07:35)</em> 顺带回答提问里「正股涨停时砸可转债」这个动作：可以，而且完全没有问题——但更根本的问题是，根本不必等到涨停以后再判断、再买，那有点太晚了。</p>
+<h2 id="2">2 涨停之后的四种可能：只有一种能买</h2>
+<p>先把「正股已经涨停之后还能不能买」这件事穷举干净。讲师说，我们已经把所有的可能都写下来了，<strong>一共就这四种</strong>，不可能再超出这个范围。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_22.avif" alt="涨停之后的四种可能：一张四行的分类表" loading="lazy">
+  <p class="video-caption">📷 涨停之后的四种可能：一张四行的分类表<br><a href="local?t=22" target="_blank" rel="noopener">回到原视频 (00:00:22)</a></p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>进攻方式</th>
+<th>龙一（龙头）的表现</th>
+<th>跟风股</th>
+<th>跟风股的可转债</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 自然涨停 → 下一天跨一字</strong></td>
+<td>能跨一字</td>
+<td>盘中安全</td>
+<td>盘中安全，<strong>可买</strong></td>
+</tr>
+<tr>
+<td><strong>② 自然涨停 → 下一天开不出一字</strong></td>
+<td>跨不了一字</td>
+<td>废</td>
+<td>废</td>
+</tr>
+<tr>
+<td><strong>③ 一字 → 一字</strong></td>
+<td>维持同强度一字</td>
+<td>只能盘中涨，竞价靠自己</td>
+<td>靠自己，基本没戏</td>
+</tr>
+<tr>
+<td><strong>④ 一字 → 下一天开不出一字</strong></td>
+<td>维持不了一字</td>
+<td>废</td>
+<td>废</td>
+</tr>
+</tbody>
+</table>
+<p>结论只有一句：<strong>能买的只有第一种</strong>。也就是板块龙一以自然涨停启动、下一天能跨一字，这时候它的跟风股、跟风股的可转债都绝对能买；其余三种都不行。</p>
+<h3 id="21">2.1 为什么「一字到一字」带不动跟风的竞价</h3>
+<p>第③种是最容易被误解的一种。龙一今天一字、下一天还能一字，听起来比第①种更猛，为什么反而不行？</p>
+<p><em>(参考时间: 00:04:29)</em> 讲师的解释是<strong>级别</strong>的问题：一字涨停到一字涨停，它<strong>不是跨级别</strong>。它带不了跟风股的竞价，只能让跟风股在盘中上涨——它的力量已经全部用到「盘中的正反馈」里去了，用完了，第二天竞价上它帮不上忙。</p>
+<p>所以跟风股只能靠自己。而跟风股自己第二天开一字的概率有多大？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_50.avif" alt="春兴精工：自然涨停后加速开一字" loading="lazy">
+  <p class="video-caption">📷 春兴精工：自然涨停后加速开一字<br><a href="local?t=170" target="_blank" rel="noopener">回到原视频 (00:02:50)</a></p>
+</div>
+
+<h3 id="22">2.2 春兴精工与今飞凯达：那个「下一天还能开一字」的小弟</h3>
+<p>这种情况不是没有，但极少，讲师特意举了一个真实案例：<strong>春兴精工</strong>（一体化压铸）。</p>
+<ul>
+<li><strong>周五</strong>：春兴精工是板块里最早涨停的。</li>
+<li><strong>周末</strong>：同花顺又给它加了一个概念，「万千宠爱于一身」，于是它开了好几个一字。</li>
+<li><strong>周一</strong>：今飞凯达作为它的跟风股，周五本来是正常涨停、转债也跟着涨；周一加速了——因为买不到春兴精工，大家就转去买今飞凯达。</li>
+<li><strong>下一天</strong>：今飞凯达居然真的开出了一个一字。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_58.avif" alt="今飞凯达：跟风涨停后下一天开出一字" loading="lazy">
+  <p class="video-caption">📷 今飞凯达：跟风涨停后下一天开出一字<br><a href="local?t=178" target="_blank" rel="noopener">回到原视频 (00:02:58)</a></p>
+</div>
+
+<p>这时候<strong>今飞转债</strong>就纯属靠它自己了：周一又涨了三四十个点，下一天开一字又高开了十几个点，这一波前前后后涨了将近 50 个点，价格直接从 100 多一点干到 200 多。</p>
+<p>但讲师反复强调：<strong>这种很少，你不用期待它出现，基本不太可能。</strong>实话讲，一个龙一以一字涨停启动，它的小弟大概率下一天也是开不出一字的；小弟自然涨停了，下一天再开一字很难——小弟能连三个板就有点过分了，第三个板还是个一字就更过分。</p>
+<p>所以他为了不让学员把这种事当成常态，直接把表格里「跟风股还能开一字」这一栏<strong>删掉</strong>了。</p>
+<h3 id="23">2.3 一个反问：龙一跨不了一字，小弟能开一字吗？</h3>
+<p><em>(参考时间: 00:05:00)</em> 有同志可能会接着问：那有没有可能龙一以自然涨停启动、下一天开不出一字，反倒是跟风股开了一字？</p>
+<p>基本没有这种可能。龙一自然涨停下一天都开不出一字，小弟更不行。逻辑是单向的：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[龙一自然涨停] --&gt; B{下一天能否跨一字}
+  B --&gt;|能| C[板块竞价方向向上，盘中抢筹]
+  C --&gt; D[跟风股与可转债都安全]
+  C --&gt; E[小弟才有可能开一字&lt;br/&gt;但开不开都不重要]
+  B --&gt;|不能| F[小弟更不可能开一字&lt;br/&gt;跟风与转债都废]
+</code></pre></div>
+
+<p>这里还有一个很关键的思维取舍：只要龙一自然涨停、下一天能跨一字，<strong>你根本不需要考虑跟风股前一天封单怎么样、它自己能不能开一字</strong>——能开最好，但基本开不出来，这不重要。因为龙一下一天的竞价方向就是往上走，就是抢；只要龙头给力就没问题，龙头不给力那就不行了。</p>
+<h2 id="3">3 不必等涨停：预判与「三个时间」的实操含义</h2>
+<p>四个格子讲完之后，剩下的事情就是机械地往里套——你看哪个股票套在哪个位置，它能不能行。这就全了。</p>
+<ul>
+<li><strong>跟风能挣钱的只有第①种。</strong></li>
+<li><strong>龙头必须跨一字</strong>：你作为一个板块龙头，下一天开不了一字，那你就白当了，你的竞价方向肯定是往下砸。</li>
+</ul>
+<p><em>(参考时间: 00:06:28)</em> 但这里有个现实问题：我们总不能非得等它涨停了以后再判断、再买吧，那也有点太晚了。很多时候其实说白了，我们一看这个板块可以，说不定竞价就买跟风了——前面也讲过「跟风龙」，买不到龙头的时候那就上跟风。</p>
+<p>所以完全不用等跟风涨停了以后再去买它的可转债，那也未免太慢了。<strong>可以预判这个股票大概率能冲个涨停，提前进入它的可转债，然后正股涨停的时候砸</strong>，这个操作是没有问题的。</p>
+<p><em>(参考时间: 00:11:15)</em> 而「提前」这件事，在日内其实是分段的。三个时间窗的实操含义是：</p>
+<ul>
+<li><strong>龙头时间</strong>（龙一涨停之前）：这是以最低成本进龙头的最好时间，但往往极短。</li>
+<li><strong>跟风时间</strong>（跟风股涨停之前）：可以低进跟风股，也可以低进跟风股的可转债。</li>
+<li><strong>转债时间</strong>（跟风股涨停之后）：只剩可转债能玩。</li>
+</ul>
+<p>一个总的成本原则贯穿全课：<strong>始终以最低的成本进</strong>。控制成本就是赚钱，买得低那就多赚钱。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  S[开盘] --&gt; T1[龙头时间：以最低成本进 A&lt;br/&gt;或低进 B / 小b]
+  T1 --&gt; T2[跟风时间：以最低成本进 B&lt;br/&gt;或低进 小b]
+  T2 --&gt; T3[转债时间：只剩 小b]
+  T3 --&gt; X{板块进攻方式}
+  X --&gt;|① 自然涨停跨一字| Y[小b 可隔夜&lt;br/&gt;板块竞价向上]
+  X --&gt;|②③④| Z[小b 在跟风涨停那一刻&lt;br/&gt;就是卖点]
+</code></pre></div>
+
+<h2 id="4-1">4 进攻方式①：自然涨停 → 下一天跨一字（三个时间全都有肉）</h2>
+<p>这是四种进攻方式里唯一「三个时间都能参与」的一种，讲师把它称为「四面开花」。下面按龙头时间、跟风时间、转债时间的顺序，把这一格里的实操细节全部摊开。</p>
+<h3 id="41">4.1 龙头时间：名义上是「一分钟」，实际往往连一分钟都没有</h3>
+<p><em>(参考时间: 00:11:38)</em> 板块以①的方式进攻时，龙头时间就是日内龙一还没涨停的那段时间。这时候你当然应该以最低的成本进龙头，这是最好的时间——但问题是它<strong>极短</strong>。</p>
+<p>讲师说得很直白：这种下一天能开一字的涨停，<strong>基本只会给你一分钟时间进，只有这一分钟。</strong></p>
+<p>他举的例子是<strong>浪潮软件</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_22.avif" alt="浪潮软件：数字货币龙一，高开 8 个点直接秒板" loading="lazy">
+  <p class="video-caption">📷 浪潮软件：数字货币龙一，高开 8 个点直接秒板<br><a href="local?t=742" target="_blank" rel="noopener">回到原视频 (00:12:22)</a></p>
+</div>
+
+<ul>
+<li>数字货币当天出了一个机会，浪潮软件<strong>高开 8 个点</strong>。</li>
+<li>这种情况下「一分钟」都算好的，甚至<strong>连一分钟都没有</strong>——你只能靠<strong>竞价</strong>。</li>
+<li>为什么？因为<strong>你没有通道</strong>。讲师提到「北辰」是有通道的，普通散户没有。</li>
+<li>你要是 9:25 以后才挂单，<strong>你有延迟</strong>，等你报上去已经没你的份了。</li>
+</ul>
+<p>所以讲师的结论是：<strong>所谓「龙头时间」，还不如叫「竞价时间」。</strong>不过龙头涨停毕竟还需要几秒钟，这几秒也算龙头时间——而且这几秒你必须「尽快切进去」，因为龙头下一天能开一字，你必须切。</p>
+<p><em>(参考时间: 00:13:17)</em> 但这里有个前提：你得<strong>判断出这个题材怎么样</strong>。也就是说龙一的单子 9:30 以前肯定要挂出去，不然抢不到。</p>
+<h3 id="42">4.2 龙头时间里，跟风也在冲</h3>
+<p><em>(参考时间: 00:13:32)</em> 龙头时间并不等于「只能买龙头」。因为<strong>龙头涨停之前，跟风股也在往上冲</strong>。所以在龙头时间里，你进跟风股、或者进跟风股的可转债，<strong>都没有问题</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="翠微股份：1 月 17 日数字货币跟风，龙头时间里还有机会进" loading="lazy">
+  <p class="video-caption">📷 翠微股份：1 月 17 日数字货币跟风，龙头时间里还有机会进<br><a href="local?t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>讲师拿<strong>翠微股份</strong>（603123）举例：1 月 17 号这一天翠微肯定也有涨，<strong>还有时间进、还能进</strong>——因为浪潮软件肯定是要飞的。这时候翠微还有机会（数字货币的），<strong>要是再晚就没机会了，人家就封死了，下一天也起飞了。</strong></p>
+<h3 id="43-15">4.3 跟风时间：做跟风龙只有 15 分钟</h3>
+<p><em>(参考时间: 00:14:12)</em> 到了跟风时间，如果你做的是「跟风龙」（板块里最强的那个跟风），<strong>你的时间也很难</strong>，基本就是 <strong>15 分钟</strong>，再往后就没什么机会了。</p>
+<p>但这里有个很有用的补充：<strong>当最强的那个跟风买不到的时候，其实还有别的跟风</strong>，别的跟风还是有机会的。</p>
+<ul>
+<li>核心原则始终是<strong>以最低的成本进</strong>。</li>
+<li>「我们得控制成本，<strong>控制成本就是赚钱</strong>，买得低那就多赚钱。」</li>
+</ul>
+<h3 id="44">4.4 转债时间：这一格里可以拿尾盘隔夜</h3>
+<p><em>(参考时间: 00:14:57)</em> 最后到了转债时间（跟风股都买不到了），你<strong>还是以最低的成本进</strong>可转债。</p>
+<p>关键区别在于：<strong>这一格里的小b可以拿到尾盘隔夜。</strong></p>
+<p>理由链条是这样的：</p>
+<ol>
+<li>龙一下一天能<strong>跨一字</strong>；</li>
+<li>于是整个板块的<strong>竞价方向是往上</strong>的；</li>
+<li>竞价向上，就不用担心跟风的可转债会<strong>低开</strong>；</li>
+<li>所以第一天拉多少都安全。</li>
+</ol>
+<p>讲师强调：这就正好是前面讲的第①种情况——因为它能让 B 不低开、让小b也不低开。<strong>「所以这种情况下，你的转债其实是很爽的。」</strong></p>
+<p>一句话总结这一格：<strong>从开盘一直到跟风涨停之前，龙头时间可以买、跟风时间可以买、转债时间也可以买，都可以买。</strong></p>
+<h3 id="45">4.5 新华制药与盘龙药业：三个时间各能吃多少</h3>
+<p><em>(参考时间: 00:15:48)</em> 讲师接着举第二个例子，方便理解：<strong>新华制药</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_53.avif" alt="新华制药：缩量涨停，下一天要开一字" loading="lazy">
+  <p class="video-caption">📷 新华制药：缩量涨停，下一天要开一字<br><a href="local?t=953" target="_blank" rel="noopener">回到原视频 (00:15:53)</a></p>
+</div>
+
+<ul>
+<li>新华制药一个<strong>缩量涨停</strong>，下一天要开一字；<strong>精华制药</strong>也是同样的形态。</li>
+<li><strong>龙头时间基本就是一分钟</strong>，你买不进就没有了。</li>
+<li>龙头涨停的这一分钟，<strong>你最好是干龙头</strong>——这需要你<strong>预判</strong>。如果你不敢预判、不敢直接买、缺乏预判的能力，那龙头时间你就做不了。「没有你反应的时间，必须很快。」</li>
+</ul>
+<p><em>(参考时间: 00:16:29)</em> 如果你反应不过来，龙头已经涨停了，那就进入<strong>跟风时间</strong>，这时候<strong>盘龙药业</strong>是一个不错的跟风。</p>
+<ul>
+<li>新华制药两天就拿到四个点。</li>
+<li>这时候你进盘龙的<strong>正股</strong>，或者进盘龙的<strong>可转债</strong>，都还可以。</li>
+<li>「转债也是有时间、也是有机会的，都给你机会了。」</li>
+</ul>
+<p><em>(参考时间: 00:16:55)</em> 但是<strong>有的人怂</strong>，怂到不敢去买跟风股、不敢去买盘龙药业，害怕有变数。后果是：</p>
+<ul>
+<li>可能 15 分钟、<strong>20 分钟盘龙就涨停了</strong>；</li>
+<li>这时候你连跟风股也买不到了，<strong>要买只能买 300 的跟风</strong>（也就是创业板）；</li>
+<li>于是你被迫进入<strong>转债时间</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_29.avif" alt="盘龙转债：龙头跟风都错过之后，5~8 个点进，后面拉到 18 个点" loading="lazy">
+  <p class="video-caption">📷 盘龙转债：龙头跟风都错过之后，5~8 个点进，后面拉到 18 个点<br><a href="local?t=1049" target="_blank" rel="noopener">回到原视频 (00:17:29)</a></p>
+</div>
+
+<ul>
+<li>盘龙转债这个位置大概 <strong>5~8 个点</strong>，后面涨到 <strong>18 个点</strong>。「你只能这么玩了，没有办法。」</li>
+<li>因为龙头你也没参与到、跟风你也没参与到。</li>
+<li>而龙头既然能自然涨停、下一天能开一字，<strong>龙头肯定是秒板的、基本是缩量秒板</strong>——要不然它怎么能开一字呢？新华制药的缩量就太明显了，比平时都小。</li>
+</ul>
+<h3 id="46">4.6 神奇制药与特一药业：转债选手最吃香的一天</h3>
+<p><em>(参考时间: 00:18:52)</em> 第三个例子是<strong>神奇制药</strong>，这是前面讲过的「技术性高开」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_56.avif" alt="神奇制药：技术性高开，秒板补涨龙" loading="lazy">
+  <p class="video-caption">📷 神奇制药：技术性高开，秒板补涨龙<br><a href="local?t=1136" target="_blank" rel="noopener">回到原视频 (00:18:56)</a></p>
+</div>
+
+<ul>
+<li>背景是<strong>众生药业</strong>那些暴跌：众生本来可能要开一个<strong>一字跌停</strong>，最后接近没有低开，于是<strong>板块整体的竞价方向非常向上</strong>，周一竞价转强。</li>
+<li>神奇制药被当成板块里那几个跌停股之外的一个「客人」来做，<strong>暴动最大、竞价抢得最凶</strong>，直接<strong>秒板</strong>。</li>
+<li>它同时是一个<strong>补涨龙</strong>，形态非常漂亮：板块预期没走完、逻辑大家都认可，走补涨逻辑、盘口抢。</li>
+<li>于是神奇制药成了板块的<strong>日内龙一</strong>。</li>
+</ul>
+<p><strong>龙头时间</strong>：这种你也没有多长时间，<strong>竞价就得买</strong>；竞价买不完的话，竞价之后<strong>三两秒</strong>还有可能能进去，再不然就进不去了——因为<strong>封单太大</strong>，这个位置的封单已经搞到<strong>接近 100 万手</strong>，很明显的一个补涨龙，量缩得有点过分。</p>
+<p><strong>跟风时间</strong>：这时候<strong>特一药业</strong>作为跟风，还有机会。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_05.avif" alt="特一药业：低进能吃 10 个点" loading="lazy">
+  <p class="video-caption">📷 特一药业：低进能吃 10 个点<br><a href="local?t=1205" target="_blank" rel="noopener">回到原视频 (00:20:05)</a></p>
+</div>
+
+<ul>
+<li>这时候进特一，<strong>低进是可以的，其实能吃 10 个点</strong>。</li>
+<li>大问题是很多同志<strong>不敢进</strong>（「怂」），或者看盘的时候在开会，<strong>错过了</strong>。</li>
+<li>错过以后两分钟，一看特一已经拉得挺高了，<strong>也不愿意追了</strong>，时间又过去了。</li>
+<li>结果特一<strong>没用十分钟就涨停了</strong>，跟风时间也错过了。</li>
+</ul>
+<p><strong>转债时间</strong>：那你就只能进<strong>特一转债</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_50.avif" alt="特一转债：8 个点进，尾盘拉到 20 个点" loading="lazy">
+  <p class="video-caption">📷 特一转债：8 个点进，尾盘拉到 20 个点<br><a href="local?t=1250" target="_blank" rel="noopener">回到原视频 (00:20:50)</a></p>
+</div>
+
+<ul>
+<li>特一转债那个时候才拉了没几个点，大概 <strong>8 个点左右</strong>。</li>
+<li>但这时候你能预判神奇制药能开一字、并且<strong>后排都在助攻</strong>，越晃越稳，最后确定能开一字。</li>
+<li>于是<strong>尾盘又涨到 20 个点</strong>。</li>
+</ul>
+<h3 id="47">4.7 这一格的三条结论</h3>
+<p><em>(参考时间: 00:21:11)</em> 从神奇制药和特一药业这个案例，讲师给出三条结论：</p>
+<ol>
+<li><strong>转债做得好，可以比跟风股赚得多。</strong> 因为可转债毕竟是「广义被龙头影响」，一开始可能才四五个点，到后面会拉到十几个点；你进跟风股的话，真的不如转债多——<strong>可能龙头也不如转债多</strong>。「所以这种情况下，转债选手是很吃香的，因为转债选手挣的是最多的。」</li>
+<li><strong>能打龙还是打龙。</strong> 龙头有可能开两个一字。像神奇制药这一天还是一字，只是盘中后面炸了一下；切龙头下一天一字直接挣 10 个点。</li>
+<li><strong>稳妥的选手</strong>就做「拿到尾盘隔夜」这种可转债，<strong>挣 10 个点也是没问题的</strong>。</li>
+</ol>
+<p><em>(参考时间: 00:22:00)</em> 所以这一格的完整操作序列是：</p>
+<table>
+<thead>
+<tr>
+<th>你的条件</th>
+<th>参与什么</th>
+<th>收益来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>敢预判、反应快</td>
+<td>切<strong>龙头 A</strong></td>
+<td>下一天一字，直接挣 10 个点</td>
+</tr>
+<tr>
+<td>龙头没切到</td>
+<td>切<strong>跟风 B</strong></td>
+<td>跟风被龙头带竞价，下一天不低开</td>
+</tr>
+<tr>
+<td>跟风也没切到</td>
+<td>切<strong>可转债 小b</strong></td>
+<td>尾盘隔夜，板块竞价向上</td>
+</tr>
+<tr>
+<td>都不行</td>
+<td>什么都不做</td>
+<td>——</td>
+</tr>
+</tbody>
+</table>
+<p><strong>「总之全天都是赚钱的时间。」</strong> 讲师把这一格的写法简化成一个词：<strong>低进</strong>——三个时间都是「以最低的成本进」。</p>
+<h2 id="5-2">5 进攻方式②：自然涨停 → 下一天开不出一字（一日游）</h2>
+<p><em>(参考时间: 00:22:37)</em> 第二种进攻方式是：板块龙一以<strong>自然涨停</strong>启动，但<strong>下一天开不出一字</strong>。讲师对它的评价很不客气：「<strong>②是一种很傻的进攻方式</strong>，这种就是一日游了，第二天就基本回调了。」</p>
+<h3 id="51">5.1 龙头时间：进龙头是最宽裕的</h3>
+<ul>
+<li>这种情况下龙一的涨停速度<strong>没那么快</strong>，所以<strong>龙头时间比较宽裕</strong>。</li>
+<li>也就是说，一日游的板块<strong>最好进龙头</strong>——「一日游就要手快，一定要干得猛、干得快」。</li>
+</ul>
+<h3 id="52">5.2 跟风时间：必须先算「损耗」</h3>
+<p><em>(参考时间: 00:23:08)</em> 进跟风就麻烦了。核心在于一个词：<strong>损耗</strong>。</p>
+<blockquote>
+<p><strong>什么叫「大于损耗」？你要保证你第一天的盈利，大于第二天的损耗。</strong></p>
+</blockquote>
+<p>具体是两层：</p>
+<ol>
+<li><strong>第一天的尾盘回落</strong>；</li>
+<li><strong>第二天的低开</strong>。</li>
+</ol>
+<p>即使这个跟风股当天涨停了，在②这种进攻方式下，它下一天也<strong>高开不了</strong>，基本是低开；即使前一天涨停了，也可能是个<strong>烂板</strong>，下一天会低开挺多。所以你一定要考虑清楚：<strong>能不能大于损耗</strong>。</p>
+<ul>
+<li>进跟风之后，你还要考虑「进去以后能不能出得来」。</li>
+<li>讲师的说法是：「很多人就是玩这种追高跟风亏的，损耗没考虑清楚——<strong>当天回落、下一天低开，然后又舍不得走，亏了。</strong>」</li>
+<li>到了<strong>跟风时间</strong>（龙头已经涨停之后），<strong>就不能再进跟风了</strong>，因为这时候即使涨停，损耗也挺大，基本不能进。</li>
+<li>「当然我还是那句话：如果你觉得能大于损耗，你也可以进，都看你自己。」</li>
+</ul>
+<h3 id="53">5.3 转债时间：跟风涨停那一刻就是卖点</h3>
+<p><em>(参考时间: 00:24:01)</em> 那转债呢？转债在这一格里<strong>没有问题</strong>，你就以最低的成本进。</p>
+<p>关键的讲师反问很有力：</p>
+<blockquote>
+<p>「因为这跟风既然能涨停，你都能预判它能涨停了、你都敢进它的正股了、你都敢隔夜了，<strong>你为什么不进可转债呢？</strong>」</p>
+</blockquote>
+<p>但是——<strong>跟风股涨停的那一刻，就是转债的卖点</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph LR
+  S[② 一日游板块] --&gt; P[跟风涨停之前&lt;br/&gt;转债都可以进]
+  P --&gt; Q[跟风涨停那一刻&lt;br/&gt;转债 = 卖点]
+  Q --&gt; R[日内最高点&lt;br/&gt;赶紧砸]
+</code></pre></div>
+
+<p>理由很硬：<strong>龙头下一天都开不了一字，你这个跟风价一定更不行。</strong> 而跟风涨停的那一刻，正是<strong>散户最冲动往上买的时候</strong>，你要赶紧砸。</p>
+<p><em>(参考时间: 00:24:37)</em> 讲师特别对比了第①格和第②格的区别：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>第①格（跨一字）</th>
+<th>第②格（一日游）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跟风涨停那一刻的转债</td>
+<td><strong>不一定是卖点</strong>，短期可能冲高回落，但<strong>尾盘还会涨</strong></td>
+<td><strong>就是卖点</strong>，也就是日内最高点</td>
+</tr>
+<tr>
+<td>能不能隔夜</td>
+<td>能，板块竞价向上</td>
+<td>不能，板块竞价向下</td>
+</tr>
+</tbody>
+</table>
+<p>「当然如果这个板块情绪非常好，也不一定是日内卖点，也可能还往上冲冲，但你要记住<strong>基本是这样</strong>。」</p>
+<h3 id="54">5.4 如果跟风根本没涨停：追跟风基本凉凉</h3>
+<p><em>(参考时间: 00:25:09)</em> 还有一种更差的情形：<strong>连跟风都没法涨停</strong>。</p>
+<ul>
+<li>这时候你在<strong>龙头时间</strong>进，<strong>胜算、赢面都不大</strong>——因为你要考虑第一天的尾盘回落，还有第二天的低开。</li>
+<li>这种时候如果去追跟风，<strong>基本上凉凉</strong>。「因为连跟风都涨停不了，那这个板块太垃圾了。」</li>
+<li>讲师的原话：「一日游也算垃圾中的垃圾。你一日游的话，只有一个龙头涨停，连个跟风涨停的都没有，那这板块真的是垃圾透了。」</li>
+</ul>
+<h3 id="55">5.5 这一格的完整结论</h3>
+<p><em>(参考时间: 00:26:46)</em> 讲师把②这一格的写法也简化了：</p>
+<ul>
+<li><strong>卖点：转债时间即转债的卖点</strong>——「刚进转债时间，转债时间就结束了，就是卖点，赶紧跑路，日内最高点，不能玩了。」</li>
+<li><strong>一日游最好进龙头</strong>，时间比较宽裕。</li>
+<li><strong>进跟风一定要考虑损耗</strong>，可能会亏。</li>
+<li><strong>选择转债也不错</strong>：在跟风涨停以前转债都可以进，只有跟风涨停那一刻是冲高的卖点。</li>
+</ul>
+<h3 id="56">5.6 四种方式的收益分布对比</h3>
+<p><em>(参考时间: 00:27:25)</em> 讲到这里讲师做了一次小结：</p>
+<table>
+<thead>
+<tr>
+<th>进攻方式</th>
+<th>龙头时间</th>
+<th>跟风时间</th>
+<th>转债时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 自然涨停 → 跨一字</strong></td>
+<td>有肉</td>
+<td>有肉</td>
+<td>有肉</td>
+</tr>
+<tr>
+<td><strong>② 自然涨停 → 开不出一字（一日游）</strong></td>
+<td><strong>只有这里有肉</strong></td>
+<td>追进去基本挂（损耗太大）</td>
+<td>跟风涨停那一刻就是卖点</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>「最爽的还是龙头自然涨停、下一天能开一字，这样龙头自己是一字我们赚钱；跟风它只要能涨停，下一天因为龙头会带它竞价——<strong>跨一个级别带它一个竞价</strong>——板块竞价都向上走，它也不会低开，它的转债也不会低开。」</li>
+<li>「板块只要够牛，这三个时间都有肉；但是一日游<strong>只有龙头时间</strong>有肉。」</li>
+<li>龙头涨停以后，跟风会一下子往上涨，你只要那时候追，<strong>你就基本挂了</strong>，因为损耗太大：即使能涨停，下一天也不会有一字；涨停不了的话，回落加第二天低开，<strong>亏大了</strong>。</li>
+<li>转债还是<strong>有一点肉的</strong>，但必须在<strong>跟风涨停的那一刻立马跑</strong>。</li>
+</ul>
+<h2 id="6-3">6 进攻方式③：一字 → 一字（只有跟风时间）</h2>
+<p><em>(参考时间: 00:28:50)</em> 第三种进攻方式：<strong>龙一今天一字涨停，下一天还能维持同强度的一字</strong>。</p>
+<h3 id="61">6.1 为什么这一格「没有龙头时间」</h3>
+<ul>
+<li>板块龙一一开始就是一字，<strong>开盘就封死</strong>，你根本买不到。</li>
+<li>所以<strong>根本不存在龙头时间</strong>——讲师在表格里把这一格标成黄色，等于「无」。</li>
+<li>结论：<strong>一字进攻只存在跟风时间。</strong></li>
+</ul>
+<h3 id="62">6.2 跟风时间：以最低成本进跟风股，或进跟风的债</h3>
+<p><em>(参考时间: 00:29:13)</em> 既然龙头买不到，那这时候<strong>应该赶紧以最低的成本进跟风</strong>——进跟风的正股、或者进跟风的可转债，都可以，这个不难理解。</p>
+<h3 id="63">6.3 为什么这一格「没有转债时间」</h3>
+<p><em>(参考时间: 00:29:25)</em> 但<strong>一旦跟风股涨停的那一刻，转债基本也就没得玩了</strong>，因为这时候转债又是一个<strong>卖点</strong>。</p>
+<p>理由是本课反复强调的那一条：</p>
+<blockquote>
+<p><strong>一字到一字带不了跟风的竞价，只能带跟风的盘中上涨。</strong></p>
+</blockquote>
+<ul>
+<li>龙一的力量已经全部用到「跟风股盘中的正反馈」里去了。</li>
+<li>第二天跟风股的竞价，龙一帮不上忙。</li>
+<li>而我们<strong>忽略「跟风股下一天能开一字」</strong>这种情况（前面春兴精工/今飞凯达那种例外，基本不可能）。</li>
+<li>既然跟风股下一天开不了一字，它的转债<strong>竞价方向就不行</strong>、<strong>就不赚钱</strong>。</li>
+</ul>
+<p>所以这一格里，<strong>真正赚钱的就是跟风时间</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>时间窗</th>
+<th>③ 一字 → 一字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>龙头时间</td>
+<td><strong>无</strong>（龙一一字开盘，买不到）</td>
+</tr>
+<tr>
+<td>跟风时间</td>
+<td><strong>有肉</strong>——低进跟风股，或低进跟风的债</td>
+</tr>
+<tr>
+<td>转债时间</td>
+<td><strong>无</strong>——跟风涨停那一刻转债就是卖点</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:30:36)</em> 讲师提醒：即使龙一下一天还能开一字，<strong>跟风股也没有转债时间</strong>，因为跟风股主要就是<strong>不能被龙一带竞价</strong>。「无数次强调：可以带它盘中涨的。」</p>
+<ul>
+<li>所以这种情况下你<strong>赶紧进跟风股</strong>，进跟风股还不错，进跟风股的债也可以，都没问题；</li>
+<li>但是<strong>转债时间没法做</strong>——也就是跟风都买不到的时候，转债就没法玩了，<strong>都是卖点、跑路</strong>。</li>
+</ul>
+<h3 id="64">6.4 案例一：川大智胜与湖北广电、湖广转债、风语筑</h3>
+<p><em>(参考时间: 00:34:30)</em> 讲师举的第一个例子是<strong>川大智胜</strong>（002253）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_40.avif" alt="川大智胜：元宇宙利好，一字涨停启动" loading="lazy">
+  <p class="video-caption">📷 川大智胜：元宇宙利好，一字涨停启动<br><a href="local?t=2080" target="_blank" rel="noopener">回到原视频 (00:34:40)</a></p>
+</div>
+
+<ul>
+<li>背景是元宇宙：上海发了一个利好，要促进元宇宙发展 3500 个亿。</li>
+<li>川大智胜<strong>以一字涨停启动</strong>，是名牌的利好。</li>
+<li>讲师坦承这种一般<strong>持续性不大</strong>，因为元宇宙本身已经很烂了、<strong>板位也过高</strong>。</li>
+<li>但它下一天<strong>还是开了一个巨量封单的一字</strong>——好，一字到一字。</li>
+</ul>
+<p>于是：这时候我们<strong>没有龙头时间</strong>，我们有的就是<strong>跟风</strong>。</p>
+<p>很巧的是，<strong>最强的两个跟风正好都有可转债</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_04.avif" alt="湖北广电：11 月 2 日高开秒板，下一天竞价平开" loading="lazy">
+  <p class="video-caption">📷 湖北广电：11 月 2 日高开秒板，下一天竞价平开<br><a href="local?t=2104" target="_blank" rel="noopener">回到原视频 (00:35:04)</a></p>
+</div>
+
+<p><strong>湖北广电</strong>（000665）：</p>
+<ul>
+<li>11 月 2 号<strong>高开秒板</strong>；</li>
+<li>下一天竞价是<strong>平开</strong>的；</li>
+<li>所以你进湖北广电<strong>亏不了钱，只能说亏不了钱</strong>。</li>
+</ul>
+<p><strong>湖广转债</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_22.avif" alt="湖广转债：跟风涨停前还有升级的预期，7~8 个点涨到十几个点" loading="lazy">
+  <p class="video-caption">📷 湖广转债：跟风涨停前还有升级的预期，7~8 个点涨到十几个点<br><a href="local?t=2122" target="_blank" rel="noopener">回到原视频 (00:35:22)</a></p>
+</div>
+
+<ul>
+<li>前面说了，一字到一字<strong>是没有转债时间的</strong>，必须要在<strong>跟风股涨停以前</strong>（也就是跟风时间）走。</li>
+<li>在湖广转债涨停之前，它还能有<strong>一个升级的预期</strong>，从<strong>七八个点涨到十几个点</strong>。</li>
+<li><strong>只要一涨停，转债就是卖点，立刻就要卖</strong>——因为它<strong>没有预期了</strong>，下一天开不了一字，所以要赶紧跑，<strong>慢了就完蛋了</strong>。</li>
+</ul>
+<p><strong>风语筑</strong>：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_11.avif" alt="风语筑：跟风股自己开了一字" loading="lazy">
+  <p class="video-caption">📷 风语筑：跟风股自己开了一字<br><a href="local?t=2171" target="_blank" rel="noopener">回到原视频 (00:36:11)</a></p>
+</div>
+
+<ul>
+<li>风语筑作为<strong>跟风股</strong>，居然也<strong>开了一个一字</strong>。</li>
+<li>那这样就<strong>更完蛋</strong>了：它作为一个跟风都直接涨停了，连<strong>跟风时间都没有</strong>——我们连参与这个跟风的时间都没有可能了。</li>
+<li>所以<strong>风语转债开盘就是卖点</strong>。「因为他开盘就涨停了，他没有预期了，下一天又不可能开一字，直接就是卖点。」</li>
+</ul>
+<h3 id="65">6.5 案例二：西安饮食与全聚德</h3>
+<p><em>(参考时间: 00:38:21)</em> 第二个例子是<strong>西安饮食</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_28.avif" alt="西安饮食：缩量跨一字，封单非常强" loading="lazy">
+  <p class="video-caption">📷 西安饮食：缩量跨一字，封单非常强<br><a href="local?t=2308" target="_blank" rel="noopener">回到原视频 (00:38:28)</a></p>
+</div>
+
+<ul>
+<li>西安饮食<strong>自然涨停跨一字</strong>，这个是安全的，<strong>缩量跨一字</strong>是安全的。</li>
+<li>它这一天一字，<strong>封单非常强</strong>，很多人觉得下一天还能再跨一个一字，这时候跟风还好。</li>
+<li>但<strong>这一天就不行了</strong>：不用等他尾盘炸板，<strong>上午跟风肯定就跳了</strong>——因为他不可能开三个一字的，「哪有这种好事，这么高了」。</li>
+</ul>
+<p>跟风是<strong>全聚德</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_39_16.avif" alt="全聚德：西安饮食缩量板时还有机会进，下一天高开上冲收涨停" loading="lazy">
+  <p class="video-caption">📷 全聚德：西安饮食缩量板时还有机会进，下一天高开上冲收涨停<br><a href="local?t=2356" target="_blank" rel="noopener">回到原视频 (00:39:16)</a></p>
+</div>
+
+<ul>
+<li>在西安饮食<strong>第一个缩量板</strong>的时候，你进全聚德还可以，<strong>还有机会，因为它板很快</strong>。</li>
+<li>下一天西安饮食跨了个一字，<strong>全聚德是高开的</strong>（1~1.5 个点左右），然后上冲，<strong>最后收了个涨停</strong>。</li>
+<li>为什么？因为市场看好<strong>西安饮食下一天还能一字</strong>，而且这一天很多<strong>妖股</strong>都跟着涨停了。</li>
+<li>但是西安饮食<strong>下一天不能再一字了</strong>。</li>
+</ul>
+<p>所以这一段是：</p>
+<ul>
+<li>西安饮食<strong>一字到一字</strong>的时候，跟风股<strong>只有跟风时间</strong>，还能跟着涨；</li>
+<li>一旦龙一<strong>不能再一字</strong>，那就是<strong>高开低走</strong>。</li>
+</ul>
+<p>讲师的归纳：<strong>西安饮食作为一个缩量龙头，从一个自然涨停到一字、一字又再到一字</strong>——</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>进攻方式</th>
+<th>龙头</th>
+<th>跟风</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然涨停 → 一字</td>
+<td><strong>①号</strong></td>
+<td>安全</td>
+<td>安全</td>
+</tr>
+<tr>
+<td>一字 → 一字</td>
+<td><strong>③号</strong></td>
+<td>安全（但买不到）</td>
+<td>比较安全，只有跟风时间</td>
+</tr>
+<tr>
+<td>再往后的那一天</td>
+<td>④号</td>
+<td>开不出一字</td>
+<td>高开低走</td>
+</tr>
+</tbody>
+</table>
+<h3 id="66">6.6 案例三：中国医药与众生药业、精华制药</h3>
+<p><em>(参考时间: 00:40:35)</em> 第三个例子是<strong>中国医药</strong>（600056），最近也拉出了一个「自然涨停跨一字」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_40_41.avif" alt="中国医药：周四自然涨停，周五封单给到 50 万手" loading="lazy">
+  <p class="video-caption">📷 中国医药：周四自然涨停，周五封单给到 50 万手<br><a href="local?t=2441" target="_blank" rel="noopener">回到原视频 (00:40:41)</a></p>
+</div>
+
+<ul>
+<li>周四是<strong>①号进攻方式</strong>（自然涨停）；</li>
+<li>周五这个<strong>封单非常漂亮、非常大</strong>：他平时基本总量成交也就 100 万手，但这个地方<strong>封单能给到 50 万手</strong>就非常大了。</li>
+<li>所以周一<strong>有很大的一字开一字的希望</strong>。</li>
+<li>结论：他的跟风股<strong>自然涨停到一字是比较安全的</strong>，<strong>一字到一字也比较安全的</strong>。</li>
+</ul>
+<p>跟着最近的就是<strong>众生药业</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_41_06.avif" alt="众生药业：自然涨停跨一字时走得很高，回落后尾盘给挣，次日高开涨停" loading="lazy">
+  <p class="video-caption">📷 众生药业：自然涨停跨一字时走得很高，回落后尾盘给挣，次日高开涨停<br><a href="local?t=2466" target="_blank" rel="noopener">回到原视频 (00:41:06)</a></p>
+</div>
+
+<ul>
+<li>自然涨停跨一字的时候，众生也是<strong>走了一个很高</strong>，稍微回落，<strong>尾盘给予挣钱</strong>；</li>
+<li>到周五<strong>高开涨停</strong>。</li>
+<li>基本跟全聚德、包括<strong>精华制药</strong>都是一样的：<strong>能维持住不跳水</strong>，下一天能一字跨一字，那就<strong>再给予一个挣钱</strong>。</li>
+<li>所以即使中国医药周一不能一字，你在周五进众生<strong>能发得过来</strong>，周五一样会挣一笔大钱。</li>
+<li>只是中国医药的<strong>封单太多</strong>了；众生作为一个跟风里最近的龙，<strong>十分钟就涨停了</strong>。</li>
+<li>当然他的跟风是很多的，特效药做的也有个<strong>七八家</strong>，那七八家都是涨的。</li>
+</ul>
+<h3 id="67-1103">6.7 案例四：美诺华与美诺转债——「11:03 就是顶」</h3>
+<p><em>(参考时间: 00:45:00)</em> 讲师再举一个一字到一字的例子，还是以最近的<strong>特效药</strong>为例，龙头是<strong>中国医药</strong>。</p>
+<ul>
+<li>中国医药这一波<strong>一字</strong>，下周有很大的开一字的预期。</li>
+<li>这时候要找他的跟风股里<strong>有转债的</strong>：众生没有转债，<strong>美诺华</strong>是有转债的（做原料药）。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_45_31.avif" alt="美诺华：中国医药一字时的跟风股，11:03 上板" loading="lazy">
+  <p class="video-caption">📷 美诺华：中国医药一字时的跟风股，11:03 上板<br><a href="local?t=2731" target="_blank" rel="noopener">回到原视频 (00:45:31)</a></p>
+</div>
+
+<p>时间划分非常清楚：</p>
+<ul>
+<li><strong>跟风时间</strong> = <strong>11:03 左右</strong>；</li>
+<li>之后就是<strong>转债时间</strong>了——虽然他这个<strong>炸板</strong>了，但我们也认为是转债时间。</li>
+<li>所以他的转债<strong>能玩的也就是在他上板之前</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_45_51.avif" alt="美诺转债：高点一定在 11:03，之后就没有转债时间了" loading="lazy">
+  <p class="video-caption">📷 美诺转债：高点一定在 11:03，之后就没有转债时间了<br><a href="local?t=2751" target="_blank" rel="noopener">回到原视频 (00:45:51)</a></p>
+</div>
+
+<p>美诺转债的走势验证了这一点：</p>
+<ul>
+<li><strong>高点一定是在 11:03</strong>，因为在这个之后就没有转债时间了，<strong>这就是顶了，就要卖了</strong>。</li>
+<li>那后面为什么又拉起来了？<strong>是板块情绪</strong>——隔了个<strong>午盘</strong>。</li>
+<li>也就是说中午的时候很多人觉得中国医药买不到，就进来抢了一下，<strong>11:29~11:30 拉了一个高点</strong>，但后面就不行了。</li>
+</ul>
+<p>所以这个案例的操作顺序是：</p>
+<ol>
+<li>买不到中国医药，最好<strong>赶紧在跟风时间去买众生</strong>（这是最好的）；</li>
+<li>实在不行，进个<strong>美诺华</strong>也没啥，进个<strong>美诺转债</strong>也没什么——毕竟跟风时间里，转债也好、股也好，进都没啥问题；</li>
+<li>但是在<strong>跟风股涨停了以后，到转债时间就完了</strong>，直接就结束了，你就没法玩债了——<strong>日内高点就是卖点</strong>，下一天又开不了一字，你还玩什么。</li>
+</ol>
+<h3 id="68">6.8 转债时间能做的只有一个</h3>
+<p><em>(参考时间: 00:46:47)</em> 讲师在这里给出了全课最干脆的一句结论：</p>
+<blockquote>
+<p><strong>转债时间能做的只有一个：就是龙一自然涨停、下一天能开一字，以①的进攻方式进攻才可以。其余三种都不能做。</strong></p>
+</blockquote>
+<p>也就是说，<strong>跟风涨停以后都不能做债了</strong>：</p>
+<ul>
+<li><strong>不能隔夜</strong>——隔夜就是亏钱；</li>
+<li><strong>不能做日内</strong>——日内就是高点。</li>
+</ul>
+<h2 id="7-4">7 进攻方式④：一字 → 下一天开不出一字（板块团灭）</h2>
+<p><em>(参考时间: 00:47:05)</em> 第四种是<strong>最失败的一种进攻方式</strong>：龙一以一字涨停启动，<strong>下一天还开不出一字</strong>。</p>
+<ul>
+<li>这种板块基本就是<strong>高开低走</strong>。</li>
+<li>讲师直接说：「我把这个地方也删掉」——因为这种<strong>连个跟风时间都没了</strong>。</li>
+<li>「高开低走很坑的，也不要去指望龙一这么差的情况下，还能指望他的跟风股再涨停，这个很难了，我们忽略掉。」</li>
+<li>所以④这种方式是<strong>最失败的</strong>：<strong>什么都没法做，做什么亏什么，必亏。</strong></li>
+</ul>
+<h3 id="71-4">7.1 ④的三个时间全灭</h3>
+<table>
+<thead>
+<tr>
+<th>时间窗</th>
+<th>④ 一字 → 开不出一字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>龙头时间</td>
+<td><strong>无</strong>（龙一一字开盘，买不到）</td>
+</tr>
+<tr>
+<td>跟风时间</td>
+<td><strong>基本无</strong>（跟风高开低走，涨停概率极低）</td>
+</tr>
+<tr>
+<td>转债时间</td>
+<td><strong>无</strong>（跟风都涨停不了，转债没有预期）</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:48:11)</em> 讲师补充解释为什么④的跟风时间也基本没有：</p>
+<ul>
+<li>龙一一字涨停、下一天开不出一字，<strong>它的跟风股基本是高开低走</strong>的。</li>
+<li>涨停不了的话，<strong>回落加第二天的低开，亏大了</strong>。</li>
+<li>「这种时候你进跟风也是亏钱，他很容易高开低走。」</li>
+</ul>
+<h3 id="72">7.2 更常见的是「龙一自然涨停 → 一字 → 再开不出一字」</h3>
+<p><em>(参考时间: 00:37:22)</em> 讲师提醒一个更常见的变体：<strong>一个板块的龙一，他可能前一天开了个自然涨停，下一天可能开了个一字，那再下一天他开不出一字了</strong>——这时候板块内的跟风基本是<strong>低开高走</strong>，说白了<strong>能涨停的都很少</strong>，大部分是涨停不了的。</p>
+<p>所以：</p>
+<ul>
+<li>这种情况下你说还能考虑一个转债？<strong>基本也不可能</strong>，因为他下一天都开不了一字了，<strong>谁还会把跟风股拉涨停呢？</strong></li>
+<li>这种「起一字、下一天又开不了一字」的，<strong>基本这时候板块就会高开低走</strong>，转债也没有机会做，跟风也不可能涨停。</li>
+</ul>
+<h3 id="73-4">7.3 板块强度不大的时候，最坑人的就是④</h3>
+<p><em>(参考时间: 00:44:31)</em> 讲师做了一个很实用的归纳：</p>
+<blockquote>
+<p><strong>板块强度不大的时候，最坑人的就是这个——容易开一字。</strong> 容易开一字完蛋了，下一天开不了一字，这板块直接高开低走；下一天低开完蛋，直接完蛋。</p>
+</blockquote>
+<p>对比一下：</p>
+<ul>
+<li><strong>② 自然涨停下一天开不出一字</strong>：除了龙头不坑人，别的都会坑。</li>
+<li><strong>④ 一字下一天开不出一字</strong>：<strong>进啥啥亏，必死</strong>。「这就是开一字最坑人的一日游。」</li>
+</ul>
+<p>而且讲师指出④的辨识度其实很高：「这种④的情况一般还是不多，而且<strong>很明显大家都不会去</strong>，因为<strong>平地起一字，板块高开太多</strong>嘛。」</p>
+<h3 id="74-242">7.4 ②和④的对比：②还有一线生机</h3>
+<p><em>(参考时间: 00:48:36)</em> 那么②和④到底差在哪？差在<strong>龙头时间</strong>：</p>
+<ul>
+<li><strong>④</strong>：龙一是一字开盘，你<strong>根本没有龙头时间</strong>，只能干看着。</li>
+<li><strong>②</strong>：龙一自然涨停，<strong>还有龙头时间</strong>，你还能在龙头涨停之前进去搏一把。</li>
+</ul>
+<p>而且②的跟风股<strong>涨停的概率虽然不高但还有</strong>（④基本没有）：</p>
+<ul>
+<li>②的情况下你得<strong>预判它涨停</strong>，<strong>因为它涨停了就是卖点</strong>——你得冒很大的风险。</li>
+<li>讲师说得很实在：「理论上是有这种能赚钱的可能，<strong>但是我问你，你要冒多少的风险呢？</strong> 你要冒很大的风险啊。」所以他把这一格<strong>标黑</strong>——不是不能做，是风险收益比太差。</li>
+</ul>
+<p><strong>结论：如果龙一自然涨停、下一天开不出一字，你基本上只有在龙头时间才能做</strong>——</p>
+<ul>
+<li><strong>进跟风股</strong>？要考虑损耗。</li>
+<li><strong>进债</strong>？还好——龙头涨停之前你能进去，龙头涨停那一刻跟风股的债也得涨；龙头你进去了，下一天基本不会低开，毕竟是板块龙一。</li>
+<li>所以<strong>只有龙头时间才能做</strong>。</li>
+</ul>
+<h2 id="8">8 四种进攻方式总表与强弱排序</h2>
+<h3 id="81">8.1 全课总表：三种进攻方式 × 三个时间窗</h3>
+<p><em>(参考时间: 00:53:15)</em> 讲到最后，讲师把整张表完整捋了一遍——「就怕同志们晕」。这就是本课的核心结论表：</p>
+<table>
+<thead>
+<tr>
+<th>进攻方式</th>
+<th>龙头时间（A 涨停前）</th>
+<th>跟风时间（B 涨停前）</th>
+<th>转债时间（B 涨停后，小b）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>① 自然涨停 → 跨一字</strong>（四面开花）</td>
+<td>✅ 有肉，最短只有一分钟</td>
+<td>✅ 有肉，跟风龙约 15 分钟</td>
+<td>✅ <strong>有肉，可隔夜</strong>（板块竞价向上）</td>
+</tr>
+<tr>
+<td><strong>② 自然涨停 → 开不出一字</strong>（一日游）</td>
+<td>✅ <strong>唯一有肉的地方</strong>，时间较宽裕</td>
+<td>⚠️ 必须算<strong>损耗</strong>（尾盘回落 + 次日低开）</td>
+<td>❌ 跟风涨停那一刻<strong>就是卖点</strong></td>
+</tr>
+<tr>
+<td><strong>③ 一字 → 一字</strong>（大行情）</td>
+<td>❌ <strong>无</strong>（龙一一字开盘）</td>
+<td>✅ <strong>唯一有肉的地方</strong>，低进跟风股或跟风的债</td>
+<td>❌ <strong>无</strong>，跟风涨停即卖点</td>
+</tr>
+<tr>
+<td><strong>④ 一字 → 开不出一字</strong>（团灭）</td>
+<td>❌ <strong>无</strong></td>
+<td>❌ 基本无（高开低走，涨停概率极低）</td>
+<td>❌ <strong>无</strong></td>
+</tr>
+</tbody>
+</table>
+<p>讲师对①②③④的强弱排序是明确的：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A["① 自然涨停 → 跨一字&lt;br/&gt;（四面开花）"] --&gt;|最强| B["③ 一字 → 一字&lt;br/&gt;（只有跟风时间）"]
+  B --&gt;|次之| C["② 自然涨停 → 开不出一字&lt;br/&gt;（只有龙头时间）"]
+  C --&gt;|最弱| D["④ 一字 → 开不出一字&lt;br/&gt;（团灭）"]
+</code></pre></div>
+
+<ul>
+<li><strong>①最好</strong>：「自然涨停到一字，四面开花的，龙头时间、跟风时间、转债时间都不错。」</li>
+<li><strong>③次之</strong>：好在跟风股的<strong>日内强度很大</strong>，但只有跟风时间。</li>
+<li><strong>②较弱</strong>：「一日游，只有龙头时间才有肉。」</li>
+<li><strong>④最弱</strong>：进啥啥亏，必死。</li>
+</ul>
+<h3 id="82-13">8.2 ①和③到底差在哪</h3>
+<p><em>(参考时间: 00:42:00)</em> 讲师专门对比了①和③，这是最容易搞混的一组：</p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>① 自然涨停 → 跨一字</th>
+<th>③ 一字 → 一字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>好处</strong></td>
+<td>好在<strong>转债时间</strong>——跟风股的可转债非常好</td>
+<td>好在<strong>跟风股强度不错</strong>，日内强度很大</td>
+</tr>
+<tr>
+<td><strong>龙头能不能进</strong></td>
+<td>能进</td>
+<td><strong>肯定没法进</strong></td>
+</tr>
+<tr>
+<td><strong>跟风能不能进</strong></td>
+<td>能进</td>
+<td>能进</td>
+</tr>
+<tr>
+<td><strong>转债能不能进</strong></td>
+<td>能进</td>
+<td><strong>不能</strong>，直接就是卖点</td>
+</tr>
+<tr>
+<td><strong>第二天的板块竞价方向</strong></td>
+<td><strong>往上走，是抢竞价的</strong></td>
+<td><strong>往下走</strong></td>
+</tr>
+<tr>
+<td><strong>为什么</strong></td>
+<td>前一天自然涨停、下一天开一字，<strong>会抢一下竞价</strong>，力量有富余</td>
+<td>力量已经<strong>全部给到跟风股日内的上涨</strong>了，第二天竞价帮不上忙</td>
+</tr>
+</tbody>
+</table>
+<p>讲师的原话总结：</p>
+<blockquote>
+<p>「自然涨停到一字，他是<strong>既能给到龙头时间，又能给到跟风时间，又能给到转债时间，还能在第二天竞价帮一下</strong>。但一字到一字<strong>只能帮跟风股日内的一个上涨，帮不了第二天竞价了</strong>。」</p>
+</blockquote>
+<h3 id="83">8.3 为什么很多人天天亏钱</h3>
+<p><em>(参考时间: 00:50:55)</em> 讲师最后点出了散户最典型的亏钱模式：</p>
+<blockquote>
+<p>「很多人为啥天天亏，『我亏得要死』。你一般都是<strong>看见这个龙头涨停了，而这个龙头并不强</strong>，你又<strong>进跟风了</strong>——那你不亏钱吗？肯定亏的。股市那么多坑。」</p>
+</blockquote>
+<p>对应到表里就是：<strong>你在②或④的板块里，等龙头涨停之后才去追跟风。</strong></p>
+<p>正确做法只有一句：<strong>板块强度大（①）的肉比较多；板块强度不大（②）必须在龙头涨停之前进，晚了就不行了。</strong></p>
+<h3 id="84">8.4 本课的框架回顾</h3>
+<p><em>(参考时间: 00:53:15)</em> 讲师做了最后的框架确认：</p>
+<ul>
+<li>「我们现在①②③④的进攻方式涉及到龙头、跟风、可转债；跟风的可转债涉及到了<strong>龙头涨停之前的时间、跟风涨停之前的时间</strong>，还有<strong>跟风涨停以后怎么玩转债的时间</strong>，这相当全面了。」</li>
+<li>四种进攻方式 × 三个时间窗 = 一张完整的矩阵，「不可能再超出这个范围了」。</li>
+<li>遇到任何标的，只需要<strong>往表里套</strong>：「你看哪个股票套在哪个地方，它能不能行，这就全了。」</li>
+</ul>
+<div class="highlight"><pre><span></span><code>graph TD
+  Q[看到一只涨停股] --&gt; R{它的板块进攻方式是哪种}
+  R --&gt;|①| S1[三个时间都能参与&lt;br/&gt;转债可隔夜]
+  R --&gt;|②| S2[只在龙头涨停前进&lt;br/&gt;跟风要算损耗，转债逢高砸]
+  R --&gt;|③| S3[只做跟风时间&lt;br/&gt;低进跟风股或跟风的债]
+  R --&gt;|④| S4[什么都不做&lt;br/&gt;进啥啥亏]
+</code></pre></div>
+
+<h2 id="9-5000">9 附录：5000 只个股的业务说明在线文档</h2>
+<p><em>(参考时间: 00:53:33)</em> 课程最后，讲师介绍了他随课发的一份配套资料——一个已经做好的<strong>在线文档</strong>，里面是 <strong>5000 只个股的主营业务说明</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_53_40.avif" alt="5000 只个股的业务说明在线文档" loading="lazy">
+  <p class="video-caption">📷 5000 只个股的业务说明在线文档<br><a href="local?t=3220" target="_blank" rel="noopener">回到原视频 (00:53:40)</a></p>
+</div>
+
+<h3 id="91">9.1 文档的形态与用法</h3>
+<ul>
+<li>这是一份在线表格，<strong>5000 只个股都在里面</strong>，每只股票写一行<strong>主营业务</strong>。</li>
+<li>讲师先拿<strong>海容冷链</strong>做了个示范：「他就是卖超市的冰淇淋柜子」，通俗一点，还截了个图。</li>
+<li>表格可以<strong>随便拉</strong>（列宽、顺序），「这个不重要，我们要的是内容」。</li>
+<li><strong>可以导出成文档</strong>：在页面上点导出，可以导出为<strong>本地表格</strong>，这样你就在自己的电脑里填也可以。</li>
+<li>也可以直接在上面用 <strong>Ctrl+F 查找</strong>：好比你想写「贵州茅台」，它就会自动给你搜到那个位置，你就写就可以了。</li>
+<li>「当然这个茅台不用写吧，我这（写的是）白酒嘛，这种我们都懂，这种就无所谓。」</li>
+</ul>
+<h3 id="92">9.2 「评价」这一列才是重点</h3>
+<p>除了主营业务，还有一列<strong>评价</strong>，可以自己写。讲师以海容冷链为例，写了一份很实在的评价：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_54_07.avif" alt="海容冷链的评价示例" loading="lazy">
+  <p class="video-caption">📷 海容冷链的评价示例<br><a href="local?t=3247" target="_blank" rel="noopener">回到原视频 (00:54:07)</a></p>
+</div>
+
+<ul>
+<li>不了解他的话，就先看<strong>业绩增速</strong>：利润增速约 20%；<strong>定增和发可转债拿了 20 个亿</strong>，账面现金比较多。</li>
+<li>但是<strong>客户很单一</strong>——就是给<strong>伊利、蒙牛</strong>卖柜子。</li>
+<li><strong>工资很低</strong>（5000 左右），采购一个铁皮加压缩机组装起来，就是个<strong>组装厂</strong>。</li>
+<li><strong>常驻员工 400 人，其余都是季节工</strong>。</li>
+<li><strong>几个副总能力可以</strong>，基本都是靠副总了，陪着吃饭喝酒拉个大单。</li>
+<li>但副总现在<strong>年龄很大了，也有股份的钱了，只想着减持赚钱</strong>，基本能混一天是一天，都是让年轻人去拼了。</li>
+<li>结论：「只能说<strong>不至于沦为硬壳股</strong>，毕竟还有业绩增速在，但是这个企业<strong>只能说是在冷链里面还凑合</strong>——当然是比<strong>澳柯玛</strong>强一点的。」</li>
+</ul>
+<h3 id="93">9.3 写评价的要求</h3>
+<p><em>(参考时间: 00:55:38)</em> 讲师对学员的要求很宽松但很明确：</p>
+<ul>
+<li>「反正就是<strong>有自己了解的企业、自己行业的可以帮忙写一些</strong>。」</li>
+<li>「因为很多新手确实有一些企业，<strong>我都不了解他具体业务</strong>。」</li>
+<li>「总之就是<strong>了解多少写多少，随便写</strong>，你不用怕写得多，这个不重要。」</li>
+<li>「大家就当<strong>看个百科全书</strong>也可以，以后大家知道哪个企业是干啥的，说不定还方便找工作呢。」</li>
+<li>最后点名：「尤其是问我那几个新手啊，就那你们那 <strong>10 个人，你们得好好写</strong>，你们了解到晚上写，我这可是替你们弄了啊。」</li>
+</ul>
+<blockquote>
+<p><strong>编者注</strong>：这份 5000 只个股的业务说明文档，正是本课提问环节里出现的「4000 家公司 2022.12.13.xlsx」的延续版本，是课程配套的长期协作资料，与前面的交易框架无关，但属于同一套课程体系。</p>
+</blockquote>
+<h2 id="10">10 一页速查</h2>
+<table>
+<thead>
+<tr>
+<th>你的处境</th>
+<th>该怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>板块龙一<strong>自然涨停</strong>，你判断下一天能<strong>跨一字</strong></td>
+<td>全力参与：竞价切龙头 → 切不到切跟风 → 再切不到切跟风的可转债；<strong>转债可拿尾盘隔夜</strong></td>
+</tr>
+<tr>
+<td>板块龙一<strong>自然涨停</strong>，但你判断下一天<strong>开不出一字</strong>（一日游）</td>
+<td>只在<strong>龙头涨停前</strong>参与，且优先<strong>进龙头</strong>；进跟风必须算损耗；转债在<strong>跟风涨停那一刻全部砸掉</strong></td>
+</tr>
+<tr>
+<td>板块龙一<strong>一字涨停</strong>，下一天还能<strong>一字</strong></td>
+<td>龙头买不到，只做<strong>跟风时间</strong>：低进跟风股，或低进跟风的债；<strong>跟风涨停那一刻转债就是卖点</strong></td>
+</tr>
+<tr>
+<td>板块龙一<strong>一字涨停</strong>，下一天<strong>开不出一字</strong></td>
+<td><strong>什么都不做</strong>，进啥啥亏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>全课一句话</strong>：四种进攻方式 × 三个时间窗，转债时间只有①能做，其余三种在跟风涨停那一刻就得跑。</p>
+<p><em>(全课结束，视频时长 00:56:12)</em></p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

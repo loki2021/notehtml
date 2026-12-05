@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>怎么选标的方向：个股还是容量？</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">怎么选标的方向：个股还是容量？</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：127.怎么选标的方向-个股？容量？</li>
+<li><strong>视频时长</strong>：00:22:54</li>
+<li><strong>核心内容</strong>：从「8% 容量 vs 92% 小盘」的市场结构出发，讲清不同月份该选小盘（个股／2000）还是容量（宽容量／窄容量）；用 2024 年 2 月、6 月、9 月，以及 2023 年 7 月、2021 年 1 月几段行情复盘验证，并延伸到可转债节奏、「抱团」与概率游戏的仓位纪律</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">开场：两个反复被问的问题</a></li>
+<li><a href="#2-8-92">市场结构：8% 的容量与 92% 的小盘</a></li>
+<li><a href="#3">容量怎么做：月份规律、流动性与成长／红利</a></li>
+<li><a href="#4-2024">2024 年的三大错误</a></li>
+<li><a href="#5-2023-7">案例：2023 年 7 月政治局喊话</a></li>
+<li><a href="#6-2024-9-24">案例：2024 年 9 月 24 日央行喊话后买什么</a></li>
+<li><a href="#7">转债、红盘率与抱团</a></li>
+<li><a href="#8-2021">案例：2021 年初的容量抱团</a></li>
+<li><a href="#9-11">名牌、11 月与概率纪律</a></li>
+</ol>
+<h2 id="1">1 开场：两个反复被问的问题</h2>
+<p>课程开场先在课件上贴出三张「喊话记录」：2 月 8 日国证 2000 浮盈 17% 时还说年后小股继续欢天喜地；7 月 5 日「创业板 1600 买了」；9 月 24 日「创业板 +5.5%，央行消息立功」。讲师借这三张图提出本节要重讲一遍的两个经典问题：</p>
+<ol>
+<li>为什么 6 月底 7 月初进创业板能「无伤」赚钱？标的怎么考虑的？为什么不去中证 2000？</li>
+<li>为什么 9 月的牛市里很多人不赚钱、跑输指数？</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_46.avif" alt="开场课件：三张喊话记录与本节要回答的两个问题" loading="lazy">
+  <p class="video-caption">📷 开场课件：三张喊话记录与本节要回答的两个问题<br><a href="video_source.mp4#t=46" target="_blank" rel="noopener">回到原视频 (00:00:46)</a></p>
+</div>
+
+<p>这两个问题在课程里都被视为「学过课就应该会」的基础：113 节讲过大市值／容量，前面多节课讲过极弱极强与月份规律，所以本节相当于把整套框架串成一次「选标的」总复习。</p>
+<h2 id="2-8-92">2 市场结构：8% 的容量与 92% 的小盘</h2>
+<h3 id="21-a500-5000">2.1 A500 与剩下的 5000 只</h3>
+<p>课件把 A 股按数量粗分为两块：</p>
+<ul>
+<li><strong>大市值（大票／容量／赛道／行业）</strong>：约占股票数量的 8%，大约就是 A500——不是上证 500、不是深证 500，就是 A 股最大的 500 只；</li>
+<li><strong>小市值／小盘</strong>：约占 92%，也就是剩下的约 5000 只。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_46.avif" alt="8% 容量与 92% 小盘的划分" loading="lazy">
+  <p class="video-caption">📷 8% 容量与 92% 小盘的划分<br><a href="video_source.mp4#t=106" target="_blank" rel="noopener">回到原视频 (00:01:46)</a></p>
+</div>
+
+<p>平均股价约等于国证 2000，它被这 92% 的小盘股主导，而小盘股本身波动就大——所以平均股价代表的其实就是小盘股。</p>
+<h3 id="22">2.2 极弱极强是小盘的规律</h3>
+<p>按课程的框架，极弱极强讲的是小盘股的问题：它根本影响不了两万亿市值的工商银行，中国移动、中国神华、宁德这类大票也很难被撬动。因此说「2 月、5 月、11 月行情好」，说的是小市值（国证 2000 这类两千指数），而不是大市值。</p>
+<p>3 月被单独拎出来：震荡大，是「大震」月份，谁波动都比较大。课件还补了一句「看银行走势就懂了」——银行这类大票的节奏与小盘相反。</p>
+<h2 id="3">3 容量怎么做：月份规律、流动性与成长／红利</h2>
+<h3 id="31-2511-2000">3.1 除了 2、5、11 月，不碰 2000</h3>
+<p>课程结论很直接：<strong>除了 2 月、5 月、11 月，其余月份绝对不能碰 2000 这个指数</strong>——大概率是赔的。真要做 ETF，就去做容量，不要做 2000。这就是前面十几节课反复讲的问题。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_46.avif" alt="月份规律与容量框架课件" loading="lazy">
+  <p class="video-caption">📷 月份规律与容量框架课件<br><a href="video_source.mp4#t=166" target="_blank" rel="noopener">回到原视频 (00:02:46)</a></p>
+</div>
+
+<h3 id="32">3.2 做容量要感知流动性</h3>
+<p>麻烦在于：容量没有 2000 那种月份规律。所以做容量，需要对 A 股流动性状态的感知，课件给了两个抓手：</p>
+<ul>
+<li><strong>解禁</strong>：解禁金额代表一种砸盘的力量，要感知它的反转点。课程给出的量级：近两年每年约 3 万亿，之后逐年递减（明年约 2 万亿、后年约 1 万亿）。</li>
+<li><strong>成交额</strong>：前面讲过 4000 亿是最小成交额，「不会再跌」了——量化资金越来越多，仅券商那边就有 2000 亿（那种自动做 T 的资金）。从流动性上能感觉到这是一个底部区。</li>
+</ul>
+<p>对旧赛道（消费、医药、新能源）来说，做容量确实比较难，除非出现一个新赛道（像去年的人工智能），或者一个大家都看得到成交额的大行情。</p>
+<h3 id="33">3.3 容量分成长与红利</h3>
+<p>容量又分好多行业，课件归成两类：</p>
+<ul>
+<li><strong>成长赛道</strong>：新能源、消费医药、科技；</li>
+<li><strong>红利中字</strong>：高股息的中字头（比如发电企业）。</li>
+</ul>
+<p>两者方向相反：成长估值低、分红少；红利原来分红大。</p>
+<h3 id="34-6">3.4 所以 6 月切创业板</h3>
+<p>把上面的框架套到 6 月：①不去 2000——2、5、11 月才去；②不去红利中字——它已经拉了两年；剩下的就是去成长标的，也就是创业板。至于「为什么不怕跌」，课程承认这里需要一点经验：一是波浪理论，二是对流动性的感觉（4000 亿最小成交额、量化的存在），再加上经历过几次，所以判断「这回亏不了钱」。</p>
+<h2 id="4-2024">4 2024 年的三大错误</h2>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_16.avif" alt="2024 年三大错误课件" loading="lazy">
+  <p class="video-caption">📷 2024 年三大错误课件<br><a href="video_source.mp4#t=316" target="_blank" rel="noopener">回到原视频 (00:05:16)</a></p>
+</div>
+
+<h3 id="41-1">4.1 错误一：1 月极弱之后去抄容量大股</h3>
+<p>1 月极弱之后，该抄的是 2000，而不是中证 500、创业板、上证 50 这些容量大股。课程以中证 2000（ETF）举例：这一波从 0.64 反弹到接近 1 元，整整 50 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_46.avif" alt="通达信里对比上证50 的走势" loading="lazy">
+  <p class="video-caption">📷 通达信里对比上证50 的走势<br><a href="video_source.mp4#t=346" target="_blank" rel="noopener">回到原视频 (00:05:46)</a></p>
+</div>
+
+<p>而容量那边：上证 50 除了 2 月初反弹那几根 K 线，从 2 月 22 日开始就不涨了；中证 500 也主要是 2 月 8 日护盘资金拉权重那天涨了一下，后面基本没涨。2000 则不一样，一直往上走。如果 2 月 8 日买的是 500、50，后面就没享受到小盘的修复。</p>
+<h3 id="42-6-9">4.2 错误二：6 月到 9 月大力玩个股／小盘</h3>
+<p>6 月到 9 月不该大力玩个股，更不该拿小盘指数（2000）。弱周期里没有量，接不住小盘股的解禁——过去发了那么多新股，只能「无量长征」。2 月到 5 月拉那么多，之后肯定要跌。</p>
+<p>按课程的说法，弱周期里赢面只有 10%，天天做肯定出问题：「你看这个曲线，80 个点，没了。」——弱势期小盘的代价就摆在那张曲线图上。</p>
+<h3 id="43-9">4.3 错误三：9 月底去玩题材、玩个股</h3>
+<p>9 月底也不该把资金压上去玩题材、玩个股——9 月拉的依然是容量。玩容量，无论 50 还是成长、中字头还是成长，看个人偏好，反正比玩 2000 强；而这一波里最重要的还是证券大金融，所以讲师直接切证券去了。</p>
+<p>课件用一句绿色总结收束三大错误：<strong>「2、5、11 月玩大票，其余时间玩小票，那肯定亏死你——极强全错过，长征全赶上。」</strong></p>
+<h2 id="5-2023-7">5 案例：2023 年 7 月政治局喊话</h2>
+<p>2023 年 7 月 24 日政治局喊话「活跃资本市场」。当时是几月份？7 月，市场还在「长征」里。能买个股吗？不能。买什么？必然是容量——这种消息证券最受益，那就切证券。「很多人死在个股上」，就是没理解弱周期里该切什么。</p>
+<p>课件的对比图很直观：</p>
+<ul>
+<li><strong>中证 2000（平均股价口径）</strong>：7 月 25 日只拉了一根阳线，后面横住、转跌；</li>
+<li><strong>证券</strong>：7 月 25 日第一根阳线之后，一直涨。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_46.avif" alt="2023年7月25日后证券与平均股价走势对比" loading="lazy">
+  <p class="video-caption">📷 2023年7月25日后证券与平均股价走势对比<br><a href="video_source.mp4#t=586" target="_blank" rel="noopener">回到原视频 (00:09:46)</a></p>
+</div>
+
+<p>所以 7 月还是弱周期，要买容量，最好能买「贴得住」的窄容量。至于怎么找核心，课程举的例子是券商板块里当时最强的那只（口播音近「首创证券」）——很多人那个时候还在做个股，连券商都没做，那就做错了。</p>
+<h2 id="6-2024-9-24">6 案例：2024 年 9 月 24 日央行喊话后买什么</h2>
+<h3 id="61-2000">6.1 买 2000 的，赚钱了也是「外行」</h3>
+<p>这次 2024 年 9 月 24 日央行喊话以后，买 2000 的，即使这几天赚钱了，也是外行。最起码应该上容量：</p>
+<ul>
+<li><strong>宽容量</strong>：上证 50、创业板；</li>
+<li><strong>窄容量（行业 ETF）</strong>：证券 ETF。</li>
+</ul>
+<p>课件给出同一天的数据对比：上证 50 已经直接新高（2571.08 点、+2.92%），中证 2000 同日 2472.20 点、-1.05%，还在下面。为啥创业板涨 10 个点、2000 才 4 个点？因为 9 月拉的依然是权重、容量。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_31.avif" alt="上证50与中证2000 走势对比课件" loading="lazy">
+  <p class="video-caption">📷 上证50与中证2000 走势对比课件<br><a href="video_source.mp4#t=631" target="_blank" rel="noopener">回到原视频 (00:10:31)</a></p>
+</div>
+
+<h3 id="62">6.2 权重搭台，个股唱戏</h3>
+<p>按课件的说法：除了 A500 之外的其余 5000 只股票，本身根本涨不动，「纯是蹭」——沪深 300 很猛、创业板很猛，宁德时代那批新能源行业票都是容量，不是小盘。要不是这波权重拉得多，2000 也涨不起来。所以「股民回本了吗」这个问题并不成立：中证 2000 至少要涨回 2023 年 11 月的位置才算回来，而 50 已经新高了。</p>
+<p>课件接着给出节奏判断：<strong>10 月底才是中证 2000 起来的时候——权重搭台，个股唱戏</strong>。权重可能歇一下，但整体还是可以的；到 10 月底，个股就开始做了。</p>
+<h3 id="63">6.3 讲师的这波操作</h3>
+<p>个人操作上，讲师提到自己买的是香港证券 ETF——一只跟踪港股券商板块、支持 T+0 的品种（转写误作「香港中线 ETF」）：星期四买进去，直接「格局」到周五，卖都没卖。至于抖音上很多人喊「踏空」，在课程看来就是外行话：9 月都不知道要做权重，跑去买小盘个股，踏的哪门子空？平时根本不买这些容量股，看它们涨也没什么好踏空的。真要做妖股，妖股会在 10 月底再涨一波，那个行情不会小。</p>
+<h2 id="7">7 转债、红盘率与抱团</h2>
+<h3 id="71">7.1 红盘率低的时候才有抱团</h3>
+<p>炒股本身是个概率游戏，要尽量把自己放进赢面高的环境里。红盘率以 92% 的小盘股为主，所以红盘率的规律，就是课程里极弱极强那套规律。</p>
+<p>经常说的「抱团」，建立在红盘率低的情况下。红盘率什么时候低？课件给的分布：1 月、4 月（6 月还好），6、7、8、9、10 月越来越差，再加一个 12 月。在这些月份里，市场会走两条抱团路线：</p>
+<ol>
+<li><strong>抱团妖股</strong>；</li>
+<li><strong>抱团容量</strong>——容量也是一种抱团办法。</li>
+</ol>
+<h3 id="72">7.2 可转债的节奏</h3>
+<p>转债的问题也一并讲了：转债指数同样属于那 92% 小盘股的范畴。所以跟着个股做转债，同样是 2、5、11 月（加上 3 月大震、反弹较好的月份）行情好；其余时间只能做独立债——次新债或小盘妖债。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_46.avif" alt="转债节奏与独立债课件" loading="lazy">
+  <p class="video-caption">📷 转债节奏与独立债课件<br><a href="video_source.mp4#t=826" target="_blank" rel="noopener">回到原视频 (00:13:46)</a></p>
+</div>
+
+<p>课件特别警告：在「长征」里跟着个股做转债，除了 125 节讲的「一刀流」（一次能赚 50 个点的那种机会），其余长期高频做法一定是送死——就像「300 万做到 6 万」的那个案例。原因还是概率：红盘率只有 10%，要相信概率，A 股是概率游戏，「20 天亏 18 天」就是这么来的。</p>
+<h2 id="8-2021">8 案例：2021 年初的容量抱团</h2>
+<h3 id="81-1">8.1 冰火两重天的 1 月</h3>
+<p>课件回放 2021 年：12 月底上证 50 等权重起飞，代表市场容量非常好；1 月份还是好的，但 2 月过完年（10 号以后）容量就崩了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_46.avif" alt="国证2000 2021 年前后的走势复盘" loading="lazy">
+  <p class="video-caption">📷 国证2000 2021 年前后的走势复盘<br><a href="video_source.mp4#t=946" target="_blank" rel="noopener">回到原视频 (00:15:46)</a></p>
+</div>
+
+<p>以平均股价（国证 2000）为例：在放水很大、容量股包括茅台都一路往上走的环境里，国证 2000 从 1 月 6 号开始跌，1 月底又来一波极弱，一直跌——标准的冰火两重天：</p>
+<ul>
+<li>1 月是典型的<strong>容量抱团</strong>：抱团的时候 2000 不行，92% 的小盘股在跌；当时买容量、参与抱团的那批人赚大了；</li>
+<li>拿个股的人则亏大钱，「亏得想跳楼」。</li>
+</ul>
+<h3 id="82-2">8.2 2 月初的反转</h3>
+<p>紧接着 2 月初出现反转：小盘拉了一大波，一直到 3 月份都还可以；反而上证 50 那边崩了一大波，到 3 月初才崩完。</p>
+<p>这里课程下的结论是：<strong>在错误的时间没有选对标的，选了错误的标的，流动性再好你也赚不了钱。</strong></p>
+<h3 id="83">8.3 位置低才拉得起来</h3>
+<p>回头看这波 2000 之所以能赚钱：第一，位置本身比较低；第二，流动性还可以。但但凡把标的拉到高位再这么玩，会死得很惨——流动性再好还是会亏。很多人炒股一直亏，就是一直踏不对节奏，流动性再好也在亏大钱。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_46.avif" alt="长期指数走势：位置高低的意义" loading="lazy">
+  <p class="video-caption">📷 长期指数走势：位置高低的意义<br><a href="video_source.mp4#t=1066" target="_blank" rel="noopener">回到原视频 (00:17:46)</a></p>
+</div>
+
+<h2 id="9-11">9 名牌、11 月与概率纪律</h2>
+<h3 id="91">9.1 这波的「名牌」</h3>
+<p>这波政治局一喊话，课程的应对是两选一：</p>
+<ul>
+<li>第一，直接干创业板——这是讲师「名牌」买的标的，点位都公开讲过；</li>
+<li>第二，研究券商怎么走，就在券商里做；不敢上，就做 T+0。</li>
+</ul>
+<p>到了 10 月底：券商还是可以的；个股就要开始做了——每年的 11 月连板会起来。课件举的例子：2022 年的天鹅股份、去年的天龙股份（12 连板），都是当年 11 月的连板妖股。按课程观点，今年 11 月的个股行情也会非常强。</p>
+<h3 id="92-2511">9.2 为什么 2、5、11 月最宽松</h3>
+<p>最宽松的三个月份就是 2、5、11 月，理由有三层：</p>
+<ul>
+<li><strong>没有雷</strong>：没有任何业绩雷（10 月底还要出三季报业绩，躲过这段就干净了）；</li>
+<li><strong>位置低</strong>：1 月、4 月、10 月跌完之后位置都很低，各自都消化过；</li>
+<li><strong>政策氛围宽松</strong>：本身没雷，不用担心；再加上极弱下跌激活了一些成交，有启动迹象。</li>
+</ul>
+<p>所以课程判断：A 股 11 月一定有行情——即使没有国家政策，也能拉一大波。「前面跌得有多狠，后面拉得有多猛。」</p>
+<h3 id="93">9.3 概率游戏的复盘纪律</h3>
+<p>炒股本身是概率游戏，复盘也要分环境：</p>
+<ul>
+<li>像国证 2000 单日都能涨两个点的那种行情，赢面按课程算法约 95%——这种时候好好复盘没有问题，买错了也是赚（无非赚多赚少），买对了就是大赚（类似 2、3 月份）；</li>
+<li>但在「长征」里，赢面只有 10%，复盘越勤快可能亏得越多——这种时候就应该管住手。</li>
+</ul>
+<p>今年四五千亿成交的行情里，个股损耗相当大，课程认为这种损耗没有必要：买对了可能都不一定赚钱，买错了肯定大亏。</p>
+<h3 id="94">9.4 收尾：别再问「指数起来了个股没起来」</h3>
+<p>「为什么指数起来了、个股没起来」——看月份就知道了。当初国证 2000 拉那么多的时候，个股都翻倍回来了，指数还没回到 3300；现在无非是大票这边涨得多、个股没涨——风水轮流转。</p>
+<p>课程最后重申：操作全部按课程框架来，全是「明牌」。往后银行存款利率 1% 的时代，股票肯定还是要做的；身处「众生相」里逃不掉，那就按月份安排参与节奏——某些月份可以不做，但按课程的观点，「别告诉我你 2 月份也不玩」。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

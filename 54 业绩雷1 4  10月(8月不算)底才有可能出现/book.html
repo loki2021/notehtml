@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月底的业绩雷与股市黑洞：一字跌停如何把整个市场拽下去</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">月底的业绩雷与股市黑洞：一字跌停如何把整个市场拽下去</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：54 业绩雷1 4  10月(8月不算)底才有可能出现</li>
+<li><strong>视频时长</strong>：00:17:59</li>
+<li><strong>核心内容</strong>：真正杀伤力最大的下跌不是跌停家数多，而是"前一天一字跌停、下一天继续巨量封单一字跌停"这种极稀有的形态；五到十个这样的黑洞就能把整个市场的股票不受控制地拽下去，而它们几乎只出现在 1 月底、4 月底、7 月底、10 月底——因为业绩雷集中在月底</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，书中的专有名词一律按课件与行情软件画面校正，包括：一字跌停（字幕作"椅子跌停/异字跌停/依自跌停"）、巨量封单（"剧量/俱俩/贵量封单"）、封单（"分单/封带"）、上证指数（"上正直数/上车指数"）、大阴线（"大陰险/大鹰"）、影响极大（"引力极大"）、爱因斯坦（"爱因斯兰"）、尾盘（"伪盘"）、流动性（"零供应"）、企稳（"气吻/欺闻/骑稳"）、妖股行情（"腰骨行情"）、三羊马（"三安马/三亚马"）、陕西金叶（"陕西经验/陕西金业"）、亚联发展（画面为 *ST亚联，002316）、宝馨科技（"宝鑫科技"）、中证500（"中正500"）、抄底（"超底"）、东数西算（"东树西算"）、双星新材（"双星行财"）、明泰铝业（"明太铝叶"）、楚江新材（"楚江行财/楚江星才"）、爆雷（"雷暴"）、系统性风险（"系统运风险"）、医药（"一要"）、牛股（"牛骨"）、桃哥（"陶哥/涛哥"）、3300 点（"3300年"）。字幕中"预营"（约 13:41）与"还开错货"（约 12:51）两处无法确认对应标的或词义，书中未采用；"吉祥周期"（约 15:23）按讲师一贯的医药逻辑校为"集采周期"，存疑。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">一字跌停的四种形态：哪一种对板块的杀伤力最大</a></li>
+<li><a href="#2-42">"极弱"这个词很贵：42 个正常跌停不等于极弱</a></li>
+<li><a href="#3">从"影响极大"到"股市黑洞"：五个到十个就够吸住全场</a></li>
+<li><a href="#4">黑洞消失之后：被拽下去的股票会"不受控制地往上"</a></li>
+<li><a href="#5">为什么都是月底：业绩雷的时间规律</a></li>
+<li><a href="#6-2022-1">2022 年 1 月的完整复盘：从妖股行情到月底的百万级封单</a></li>
+<li><a href="#7-1-21">讲师自己的提醒：1 月 21 日深夜的那条视频</a></li>
+<li><a href="#8">集采周期与医药：一直在打的明牌</a></li>
+</ol>
+<h2 id="1">1 一字跌停的四种形态：哪一种对板块的杀伤力最大</h2>
+<h3 id="11">1.1 课件上的第一行：一只股想把板块带下去</h3>
+<p>这一课从一个已经很熟的模型接着往下推：<strong>一只股（领涨股）想把整个板块带下去</strong>，它能用的手段无非三种——暴跌、正常盘中跌停、一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课件第 1 页：一只股想把板块带下去 / 一字跌停" loading="lazy">
+  <p class="video-caption">📷 课件第 1 页：一只股想把板块带下去 / 一字跌停<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>课程一开场，讲师先在行情软件上把上证指数的日线调出来，K 线上方叠加的是每天的跌停家数。他抛出问题：一字跌停的影响是不是最大的？我们是不是要么暴跌、要么暴跌、要么正常盘中跌停？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_05.avif" alt="上证指数日线叠加每日跌停家数标注" loading="lazy">
+  <p class="video-caption">📷 上证指数日线叠加每日跌停家数标注<br><a href="video_source.mp4#t=5" target="_blank" rel="noopener">回到原视频 (00:00:05)</a></p>
+</div>
+
+<h3 id="12">1.2 封单不大，等于暗示"今天开盘就会打开"</h3>
+<p>顺着原来学过的分类往下走。一字跌停这一支里，第一种是<strong>继续巨量一字跌停</strong>：第一天跌停的封单就很大，大家都看得出来还得继续跌，两到三个一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="课件页：一字跌停的三种分支与"影响最大"的那一条" loading="lazy">
+  <p class="video-caption">📷 课件页：一字跌停的三种分支与"影响最大"的那一条<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<p>第二种是<strong>封单不大</strong>的。封单不大意味着什么？意味着今天大概率开盘就打开一下。第三种是<strong>低开</strong>的。</p>
+<p>而<strong>高开的直接就别看了</strong>——讲师说得很干脆："高开的咱就别看了，行吗？那肯定没影响啊。"</p>
+<h3 id="13">1.3 结论：影响最大的是"下一天还是继续巨量封单的一字跌停"</h3>
+<p>那么在这几种形态里，哪几个对板块的影响最大？讲师自问自答：肯定是<strong>继续巨量一字跌停</strong>。</p>
+<p>因为这种形态意味着：当天就是第一天的跌停，封单就很大，大家都看得出来还得继续跌；两到三个一字之后，<strong>板块内的股票就死心了</strong>——他都没有救了，肯定就往下跌。</p>
+<p>所以推论是：只有"一字跌停，而且下一天还是继续巨量封单的一字跌停"这一种，影响是最大的。<strong>我们要找股市里这种极限的下跌力量，那肯定是找这一种。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件页：以茅台为例，巨量封单一字跌停会让板块内的股票死心" loading="lazy">
+  <p class="video-caption">📷 课件页：以茅台为例，巨量封单一字跌停会让板块内的股票死心<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h3 id="14">1.4 茅台的类比：为什么"死心"是关键</h3>
+<p>讲师用茅台做类比：假如茅台今天<strong>封单极大、一字跌停</strong>，下一天还要一字跌停——你说其余的白酒能不跌停吗？</p>
+<p>而且下一天一看，茅台还是巨量封单，那它们不继续跌嘛。所以尤其是最好第一个一字跌停、又还要继续跌两三个，这样板块内的股票<strong>起码是死心了</strong>，肯定要跟着跌，而且没有任何上涨的可能。</p>
+<p>反过来，如果大家都知道他下一天可能就要打开了——今天一字跌停，明天可能就要打开——<strong>这种影响就不是很大</strong>，基本上跌一天就行了。</p>
+<p>所以讲师强调："我们要的是那种最最最极弱的。"这种形态的引力（影响）极大，而"极弱"就是最弱的行情。</p>
+<h2 id="2-42">2 "极弱"这个词很贵：42 个正常跌停不等于极弱</h2>
+<h3 id="21">2.1 极强行情里，你根本看不到跌停</h3>
+<p>正常跌停（盘中跌停）是很稀有的事，"一字跌停、下一天还能继续巨量封单一字跌停"就更稀有了。讲师随手举当下的行情：最近行情好的时候，每天才几个跌停——一个、两个、三个、四个。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_12.avif" alt="上证指数日线：这一天 42 个正常跌停" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：这一天 42 个正常跌停<br><a href="video_source.mp4#t=132" target="_blank" rel="noopener">回到原视频 (00:02:12)</a></p>
+</div>
+
+<p>这就是极强行情里面的样子：<strong>基本看不到跌停</strong>，以至于都让你忘了过去的 8、9 月份的弱周期。</p>
+<h3 id="22-89-0">2.2 8、9 月的弱周期：跌停很多，但一字跌停是 0</h3>
+<p>8、9 月份的弱周期是什么样子？每天都 21 个正常跌停、25 个正常跌停、42 个正常跌停、55 个正常跌停——<strong>跌停还有 55 个</strong>。</p>
+<p>但是你看有一字跌停吗？讲师指着统计栏说："我们下面这个零，零个一字啊。"</p>
+<p>所以结论很硬：<strong>能够"一字跌停、下一天还继续巨量封单一字跌停"这种形态很稀有，影响是非常大的。</strong></p>
+<p>讲师在这里特意警告用词："你不要看到什么跌停就在那个地方想什么极弱啊，这个'极'字很珍贵的，你不要瞎讲啊。"</p>
+<h2 id="3">3 从"影响极大"到"股市黑洞"：五个到十个就够吸住全场</h2>
+<h3 id="31">3.1 爱因斯坦的假想：引力放大到比太阳大很多很多</h3>
+<p>推演到这里，讲师把物理学的类比搬了出来。我们是不是围着太阳转？太阳质量很大，我们都围着它转。</p>
+<p>爱因斯坦想过一个问题：如果有一天这个引力再放大、放大、放大、放大，放大到一种非常大——但他也不是无穷的，只是说比一般的太阳要大很多很多——那可能就<strong>所有的星星都围着他转了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="上证指数日线：从 3700 一路塌到 3300" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：从 3700 一路塌到 3300<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<h3 id="32">3.2 五个到十个这样的"股"，就形成股市的黑洞</h3>
+<p>把这个类比换回股市：<strong>如果有五到十个这样的一字跌停</strong>，那这个影响就很大了，基本相当于宇宙中的黑洞——他都能影响所有的板块了。</p>
+<p>前提是下一天还得继续巨量封单、继续巨量封单一字跌停。这样的话，他就会形成一个<strong>股市的黑洞</strong>。</p>
+<p>理论上是不是这样？讲师给出的验证路径是：先从这个地方找到他，再找到他，然后这个地方我们再找到他，五到十个这样的，是不是就能形成跟宇宙黑洞一样的东西。</p>
+<h3 id="33">3.3 中国长城：不该跌的位置突然暴跌</h3>
+<p>验证的方法是随便找一只股去看。讲师找的是<strong>中国长城</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_50.avif" alt="中国长城（000066）日线：低位突然出现不受控制的下跌" loading="lazy">
+  <p class="video-caption">📷 中国长城（000066）日线：低位突然出现不受控制的下跌<br><a href="video_source.mp4#t=470" target="_blank" rel="noopener">回到原视频 (00:07:50)</a></p>
+</div>
+
+<p>他指着图上几个位置说：你像这种位置他为啥突然嘎嘎跌？那肯定是被人影响了。他自己正常走的是这种走法，他突然这么暴跌，肯定是超越他自身的力量，那肯定是一种很强的力量。</p>
+<p>这个地方也是——他凭什么这个地方跌大阴线？这不正常。为什么这个地方这么低了，又跌更大阴线？它都是一样的。</p>
+<h3 id="34-370033003208280029802800">3.4 上证指数的三次塌方：3700→3300、3208→2800、2980→2800</h3>
+<p>同样的道理放到上证指数上，三次塌方都被逐一点名：</p>
+<ul>
+<li>这一次可是跌到 3300 点，原来我们还在 3700，跨就 3300 了；</li>
+<li>这一次本来我们还在 3200 吧，3208，你看跨就 2800 了，这是 400 点；</li>
+<li>这地方我们还在 2980，一天就到、就破 2900 了，到 2800 了。</li>
+</ul>
+<p>讲师说：我们最后通过观测，也证明了这一点——<strong>它是客观存在的</strong>，而且我们还可以继续用理论推。</p>
+<h2 id="4">4 黑洞消失之后：被拽下去的股票会"不受控制地往上"</h2>
+<h3 id="41">4.1 一旦那些无限下降的力量消失，股票自己就被激活了</h3>
+<p>继续用理论往下推：一旦你看这个东西无限下降、引领我们这些股票下跌的这些东西<strong>一旦消失了</strong>，那你像这些股票——它影响是因为被那些无限下降、下降速度特别特别大、无限大的那种一字跌停他们一堆给带的。</p>
+<p>他们一旦消失了，那这些股票本身，你看他都激活了呀。人家本身就说话，平时是小跌，都不参与进来，这次是没办法被那黑洞、他们那些黑洞无限下跌，他也不得不被牵扯的。</p>
+<h3 id="42">4.2 盘中有反弹，只是引力太大</h3>
+<p>讲师指着图补充：其实这些股票盘中都有反弹，只是最后没有办法——<strong>引力太大了</strong>，他们的下降太快，黑洞的下降太快了。</p>
+<p>这地方也是，你会发现这些股票他都是不情愿的，其实也没有办法了，他身体不受控制地下跌的。你看这又跌了 8 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_45.avif" alt="上证指数日线：10 月 27 日、10 月 28 日的位置" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：10 月 27 日、10 月 28 日的位置<br><a href="video_source.mp4#t=525" target="_blank" rel="noopener">回到原视频 (00:08:45)</a></p>
+</div>
+
+<h3 id="43-20-7">4.3 20 块钱的股票跌到 7 块钱：这是维度问题</h3>
+<p>"其实玩股票玩到这种地步基本都崩溃了吧"，讲师说，我看 20 块钱的股票咔就跌到 7 块钱了，不能理解。</p>
+<p>为什么都跌得那么低了还能跌？你经常问这个问题的时候，<strong>就是说明你考虑的维度还不够大</strong>。就一个问题，很多时候你从当下的维度去看，解决不了，往往问题在另外一个维度你能解决。</p>
+<p>那肯定是有超越他自身的那种力量把他往下拽，但是这种力量一旦消失了，像他本身也被激活了。</p>
+<h3 id="44">4.4 装死装不了，加仓也加不动</h3>
+<p>散户平时还能装死——成交量很小，这地方装不了死了。因为他们本身就套很多了，加仓也好，你会发现他怎么也加不到，没有办法，加仓也没有用。</p>
+<p>你看这地方这么大一个量加，也发现最后还是跌。所以这一段你会发现他即使放量，肯定有很多人买——有量有买有卖嘛——<strong>不受控制的往下跌</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="上证指数 2019—2020 年日线：1 月 21、22、23 日与 2 月 3 日的位置" loading="lazy">
+  <p class="video-caption">📷 上证指数 2019—2020 年日线：1 月 21、22、23 日与 2 月 3 日的位置<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>这一段也是不受控制的，你看量很大，这两个量非常大，不受控制的往下跌。<strong>未来自然也会不受控制的往上</strong>，不方便涨啊。</p>
+<h3 id="45">4.5 弹簧与弹弓：外力一撤，反向打回去</h3>
+<p>这时候已经超越了人性了。你接也好，你发现接不动；你这个位置砸也好，你也发现砸不动了。</p>
+<p>那如果这些消失了呢？那是不是立马转极强啊？可以理解吧。</p>
+<p>讲师用<strong>弹簧和弹弓</strong>做类比：你给他一个不属于他的外力，把他往后拉，他肯定会被往后；但是一旦这个外力消失了，他是不是往后一打呀。</p>
+<p>而且最弱的那些都只跌了——你看他们其余的那些，还不比最弱的那些都不跌了。强吧？那他们最起码是涨呀。<strong>最弱的那些都不跌了，那不嘎嘎往上找。</strong></p>
+<h2 id="5">5 为什么都是月底：业绩雷的时间规律</h2>
+<h3 id="51">5.1 复盘：这些可怕的一字跌停都落在哪些日子</h3>
+<p>讲师把时间轴一个一个点出来：</p>
+<ul>
+<li>这是 10 月 27、10 月 28；</li>
+<li>这呢，4 月 21、4 月 22、4 月 25、4 月 26、4 月 27；</li>
+<li>我们看这个，一字了，1 月 24、1 月 25、1 月 26、1 月 27、1 月 28；</li>
+<li>7 月 26、7 月 27、7 月 28；</li>
+<li>再往前面，这种最直接：1 月 21、1 月 22、1 月 23、2 月 3；1 月 28、1 月 29、1 月 30。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_32.avif" alt="上证指数日线：把这些可怕的一字跌停的日期逐个点出来" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：把这些可怕的一字跌停的日期逐个点出来<br><a href="video_source.mp4#t=572" target="_blank" rel="noopener">回到原视频 (00:09:32)</a></p>
+</div>
+
+<p><strong>是不是都是月底啊？</strong></p>
+<h3 id="52">5.2 因为月底容易爆雷</h3>
+<p>为什么都是月底才能够形成这种可怕的一字啊？<strong>因为月底容易爆雷嘛，月底才爆雷啊。</strong> 各种雷不管是业绩还是什么的，都是在月底啊。</p>
+<p>所以月底的话才会出来这种黑洞，其余的情况都不至于这么大的级别——他不可能是连续说多个这种一字。</p>
+<h3 id="53-2015-a">5.3 2015 年股灾是历史意外；现在的 A 股流动性非常好</h3>
+<p>唯一的例外是 2015 年股灾，但那是一个历史的意外，我们现在不会有那种行情，我们不存在那种行情。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_22.avif" alt="2015 年 7 月 9 日上证指数分时：尾盘全体涨停" loading="lazy">
+  <p class="video-caption">📷 2015 年 7 月 9 日上证指数分时：尾盘全体涨停<br><a href="video_source.mp4#t=622" target="_blank" rel="noopener">回到原视频 (00:10:22)</a></p>
+</div>
+
+<p>也就是这一段股票大量一字跌停的时候，这一天只跌了，那就你看<strong>尾盘就全体涨停</strong>——前面那么多的行情都还能再涨一涨。但这种不用考虑，我们 A 股不存在这种情况，<strong>现在的 A 股流动性非常好</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_38.avif" alt="上证指数日线：现在的 A 股流动性非常好" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：现在的 A 股流动性非常好<br><a href="video_source.mp4#t=638" target="_blank" rel="noopener">回到原视频 (00:10:38)</a></p>
+</div>
+
+<h3 id="54">5.4 千万不要随便说"极弱行情"</h3>
+<p>平时的话，你可以看到是没有什么一字跌停的。讲师再次强调："你千万不要随便的去说什么极弱行情，好吧，这个很可怕的。平时是没有什么极弱的，哪有这种东西。"</p>
+<p>这是五个一字跌停、带了 62 个正常跌停的行情，这 62 个正常跌停——我们看现在啊，两个正常跌停，这种三个正常跌停，今天才一个。</p>
+<p>平时你根本就离开 0000 都没有一字跌停了，<strong>我们现在是极强区</strong>，所以跌停都没有的，一字跌停更是没有了。</p>
+<h3 id="55-89-55">5.5 8、9 月有 55 个跌停，但依然没有一字跌停</h3>
+<p>你要这平时的话，去 8 月 9 月就不一样嘛。8 月 9 月你看 55 个跌停，但是 55 个正常跌停，他也没有说这个是有一个一字呀，没有吧，平时哪有什么一字跌停，不存在了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="上证指数日线叠加每日跌停家数：跌停很多，但一字跌停是 0" loading="lazy">
+  <p class="video-caption">📷 上证指数日线叠加每日跌停家数：跌停很多，但一字跌停是 0<br><a href="video_source.mp4#t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<p>尤其是那种能连续跌好多个的——那个一字就是今天一字、明天还是巨量一字——<strong>这种更不存在了</strong>。就算有个一字跌停，明天也打开了。</p>
+<p>所以千万千万不要把那种就是没有啥一字跌停的、只是说日内情绪很差、那么 36 个跌停的，那就叫<strong>弱周期</strong>。他每天十几个跌停，多的时候 30 多个，这指数大跌下这很正常，他并不是一字跌停的那种。</p>
+<h2 id="6-2022-1">6 2022 年 1 月的完整复盘：从妖股行情到月底的百万级封单</h2>
+<h3 id="61-12">6.1 12 月初：小盘股是牛市</h3>
+<p>把时间拨回 2022 年年初。平时还没有什么一字跌停，没有吧，<strong>但是赚钱效应是可以看得很清楚</strong>的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_33.avif" alt="上证指数日线：2021 年 12 月，九安医疗、三羊马带出的妖股行情" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：2021 年 12 月，九安医疗、三羊马带出的妖股行情<br><a href="video_source.mp4#t=753" target="_blank" rel="noopener">回到原视频 (00:12:33)</a></p>
+</div>
+
+<p>你可以看到 12 月初是不是非常好。就别说一字跌停了，就一个两个跌停。这说明什么？<strong>小盘股是牛市</strong>——是不是九安医疗、三羊马他们带的妖股行情。</p>
+<h3 id="62-12-20">6.2 12 月 20 日：掉队的开始变多</h3>
+<p>但是就是从 <strong>12 月 20 号</strong>开始，跌停开始变多了。对了，那说明有一些掉队了呀——什么陕西金叶，他们开始掉队了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_43.avif" alt="上证指数日线：2021 年 12 月 20 日之后跌停家数开始变多" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：2021 年 12 月 20 日之后跌停家数开始变多<br><a href="video_source.mp4#t=763" target="_blank" rel="noopener">回到原视频 (00:12:43)</a></p>
+</div>
+
+<p>掉队了以后，一直到 <strong>1 月 12 号</strong>开始，短线又恢复了一小段。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_50.avif" alt="上证指数日线：1 月 12 日短线情绪小幅恢复" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：1 月 12 日短线情绪小幅恢复<br><a href="video_source.mp4#t=770" target="_blank" rel="noopener">回到原视频 (00:12:50)</a></p>
+</div>
+
+<h3 id="63-1-21-1-24">6.3 1 月 21 日、1 月 24 日：那就真不行了</h3>
+<p>然后呢，到了月底，<strong>1 月 21 号、1 月 24 号，那就真不行了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_55.avif" alt="上证指数日线：1 月 21 日、1 月 24 日，2022 年 1 月跌停家数达到 55 家" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：1 月 21 日、1 月 24 日，2022 年 1 月跌停家数达到 55 家<br><a href="video_source.mp4#t=775" target="_blank" rel="noopener">回到原视频 (00:12:55)</a></p>
+</div>
+
+<p>亚联发展那一个跌停，<strong>百万级封单</strong>，肯定是要跌了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_03.avif" alt="上证指数日线：2022 年 1 月 25 日，百万级封单" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：2022 年 1 月 25 日，百万级封单<br><a href="video_source.mp4#t=783" target="_blank" rel="noopener">回到原视频 (00:13:03)</a></p>
+</div>
+
+<p>然后上证指数 27 号又砸一根大阴线。你别看这个就两个点，<strong>个股可是跌了很惨</strong>，黄线在下面很多。</p>
+<h3 id="64-28">6.4 亚联发展 28 号肯定要打开；这一波就可以了</h3>
+<p>讲师接着推：亚联发展 28 号肯定就要打开了，对吧，这波就可以了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_18.avif" alt="上证指数日线叠加每日跌停家数：这一波跌到 3356.56 一带" loading="lazy">
+  <p class="video-caption">📷 上证指数日线叠加每日跌停家数：这一波跌到 3356.56 一带<br><a href="video_source.mp4#t=798" target="_blank" rel="noopener">回到原视频 (00:13:18)</a></p>
+</div>
+
+<h3 id="65">6.5 极弱越低才出现</h3>
+<p>所以<strong>极弱越低、越低才出现</strong>。真正的极弱行情、真正的 A 股最弱的行情、最可怕的下跌，都是在越低的位置。因为只有越低才可能出现那种：前一天一字跌停，下一天又继续一字跌停，下一天又一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_42.avif" alt="上证指数日线：4 月那一段，2863.65 的阶段低点" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：4 月那一段，2863.65 的阶段低点<br><a href="video_source.mp4#t=822" target="_blank" rel="noopener">回到原视频 (00:13:42)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_45.avif" alt="\*ST国华（002077）日线：前一天本来跌很多了，下一天一字还一字" loading="lazy">
+  <p class="video-caption">📷 \*ST国华（002077）日线：前一天本来跌很多了，下一天一字还一字<br><a href="video_source.mp4#t=825" target="_blank" rel="noopener">回到原视频 (00:13:45)</a></p>
+</div>
+
+<p>这一次就 4 月的吧。你可知道那一天多少是这样的股票——<strong>我们亚联发展也是，都是百万级的封单</strong>，多令市场绝望。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="\*ST亚联（002316，原亚联发展）日线：连续一字跌停与百万级封单" loading="lazy">
+  <p class="video-caption">📷 \*ST亚联（002316，原亚联发展）日线：连续一字跌停与百万级封单<br><a href="video_source.mp4#t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<h2 id="7-1-21">7 讲师自己的提醒：1 月 21 日深夜的那条视频</h2>
+<h3 id="71">7.1 视频标题与发布时间</h3>
+<p>这一段讲师直接把自己的 B 站视频翻出来作为证据。视频标题是《嘿，2022 最大的利空业绩雷要爆，裸奔的高位过气概念垃圾股》，发布时间是 <strong>2022 年 1 月 22 日凌晨 03:31</strong>——也就是 <strong>1 月 21 号晚上（深夜）</strong>发的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_08.avif" alt="讲师 1 月 22 日凌晨发布的视频页：2022 最大的利空业绩雷要爆" loading="lazy">
+  <p class="video-caption">📷 讲师 1 月 22 日凌晨发布的视频页：2022 最大的利空业绩雷要爆<br><a href="video_source.mp4#t=848" target="_blank" rel="noopener">回到原视频 (00:14:08)</a></p>
+</div>
+
+<p>讲师说：我是不是专门提醒今年要爆雷啊，而且我专门讲了，我说今年我会挣大钱。</p>
+<h3 id="72-gg">7.2 评论区："龙头还可以、小票 gg 了吗"</h3>
+<p>视频下面有人问："桃哥的意思是龙头还可以、小票 gg 了吗？"——回答只有"小票 gg"。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_37.avif" alt="视频评论区：桃哥的意思是龙头还可以小票 gg 了吗" loading="lazy">
+  <p class="video-caption">📷 视频评论区：桃哥的意思是龙头还可以小票 gg 了吗<br><a href="video_source.mp4#t=877" target="_blank" rel="noopener">回到原视频 (00:14:37)</a></p>
+</div>
+
+<p>所以讲师在这里收束：<strong>想想啊，一字跌停啊，黑洞的力量、集团的力量那多可怕呀</strong>，个股都不受控制的下跌，我不得赶紧提醒吗？就是在极弱之前赶紧连夜、深夜提醒，很担心呀。</p>
+<h3 id="73-2">7.3 满仓过春节 → 节后反弹 → 2 月中东数西算</h3>
+<p>提醒之后给出的操作口径是：<strong>爆雷啊，满仓过春节，不出意外，节后反弹。</strong></p>
+<p>反弹完之后，那一波 2 月中后的<strong>东数西算</strong>还是很爽的。</p>
+<h3 id="74-4-27-9-12-500">7.4 4 月 27 日 9 点 12 分：中证 500 今天可以抄底了</h3>
+<p>然后再说到 500。讲师翻出另一条视频《中证 500 今天可以抄底了》，发布时间是 <strong>2022 年 4 月 27 日 09:12</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_16.avif" alt="《中证 500 今天可以抄底了》视频页，2022 年 4 月 27 日 09:12 发布" loading="lazy">
+  <p class="video-caption">📷 《中证 500 今天可以抄底了》视频页，2022 年 4 月 27 日 09:12 发布<br><a href="video_source.mp4#t=916" target="_blank" rel="noopener">回到原视频 (00:15:16)</a></p>
+</div>
+
+<p>讲师说：特别担心不敢抄，<strong>9 点 12 分赶紧发视频</strong>。</p>
+<h2 id="8">8 集采周期与医药：一直在打的明牌</h2>
+<h3 id="81">8.1 集采周期 + 医药的业绩预期</h3>
+<p>接着上面那条 4 月 27 日的视频往下讲。讲师说：然后这一次马上<strong>集采周期</strong>，再加上医药的业绩预期——我提前就搞了茅台、也加了医药，这也是加医药吧。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_23.avif" alt="讲师的视频列表页：按发布时间回看自己的判断" loading="lazy">
+  <p class="video-caption">📷 讲师的视频列表页：按发布时间回看自己的判断<br><a href="video_source.mp4#t=923" target="_blank" rel="noopener">回到原视频 (00:15:23)</a></p>
+</div>
+
+<p>对吧，补医药，这医药我真是一直讲预期太好。</p>
+<h3 id="82-10-28">8.2 10 月 28 日：宝馨科技跌停，企稳之后大盘反弹</h3>
+<p>而且专门讲了：不过没事，<strong>他们企稳，大盘立马反弹</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_38.avif" alt="10 月 28 日视频的评论区：宝馨科技跌停，但他们企稳，大盘立马反弹" loading="lazy">
+  <p class="video-caption">📷 10 月 28 日视频的评论区：宝馨科技跌停，但他们企稳，大盘立马反弹<br><a href="video_source.mp4#t=938" target="_blank" rel="noopener">回到原视频 (00:15:38)</a></p>
+</div>
+
+<p>这是 28 号的——大盘是等他们企稳了以后，对吧，就反弹了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="评论区：大盘是等他们企稳了以后就反弹" loading="lazy">
+  <p class="video-caption">📷 评论区：大盘是等他们企稳了以后就反弹<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="83-10-31">8.3 10 月 31 日：又专门讲要补医药</h3>
+<p>然后 31 号又专门讲了<strong>要补医药</strong>，下面都叫"医药题材"。我还是说可以分析的好啊。</p>
+<h3 id="84">8.4 只要方向对，赚钱一点问题都没有</h3>
+<p>讲师在这里给了一句总结："真的就一直打名牌局，我跟讲股市这个地方人太多了，你这个只要方向对，赚钱一点问题都没有。"</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_46.avif" alt="上证指数日线：这一波行情的当前位置" loading="lazy">
+  <p class="video-caption">📷 上证指数日线：这一波行情的当前位置<br><a href="video_source.mp4#t=1006" target="_blank" rel="noopener">回到原视频 (00:16:46)</a></p>
+</div>
+
+<p>你看从这儿买怎么玩你怎么赚，天天都是涨，天天都是赚。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

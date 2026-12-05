@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「普通下跌」与「极弱」的分界：2022 年 3 月、4 月、10 月三次下跌的复盘</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="2022-3-4-10">「普通下跌」与「极弱」的分界：2022 年 3 月、4 月、10 月三次下跌的复盘</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：55 2022年普通下跌原因(3月 7到10月)</li>
+<li><strong>视频时长</strong>：00:17:39</li>
+<li><strong>核心内容</strong>：把 2022 年三段性质完全不同的下跌拆开对比——3 月上海封城预期引发的「预期型下跌」、4 月底业绩雷叠加出来的「极弱／完全摧毁」、10 月半导体被制裁引发的「突发事件型下跌」，并给出「极弱可以无脑做、普通下跌必须靠理解」的实操分界</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，书中的专有名词一律按行情软件画面校正，包括：上证指数（999999）、双星新材（字幕作"双星星才／双云心财"）、北方华创（字幕作"划创／姓创／北方那样"，画面为 002371）、拓荆科技（字幕作"拓经科技"，画面为 688072）、中国长城（字幕作"中国常常"，画面为 000066）、中通客车（字幕作"中通可撤"，画面为 000957）、东方财富（300059）、天风证券（字幕作"天风挣劝"）、亚联发展（002751）、中概互联 ETF（159605）、券商（字幕作"劝伤"）、可转债（字幕作"客转站／客人爱"）、同花顺（字幕作"童话顺"）、妖股（字幕作"腰股"）、医药（字幕作"一要"）、破净（字幕作"破镜"）、极强（字幕作"机枪"）、权重股（字幕作"全中骨"）、盘面（字幕作"排面"）、赚钱效应（字幕作"转机效应／专业效应"）、K 线（字幕作"亏线"）、跌完涨（字幕作"電玩掌"）、奇数年／偶数年（字幕作"基数年／技术年"）、阿尔茨海默症（字幕作"二字海默症"）。字幕中「天气里也」「干锋里」两处无法确认对应标的或词义，书中未采用。</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">先把「普通下跌」从「极弱」里摘出来</a></li>
+<li><a href="#2-10">10 月这一波：半导体被制裁的「突发事件型下跌」</a></li>
+<li><a href="#3">完全摧毁之后，才有极强行情</a></li>
+<li><a href="#4">三月：上海封城预期，比疫情本身更可怕</a></li>
+<li><a href="#5">四月底：真正的极弱，将近一千家跌停</a></li>
+<li><a href="#6">极弱无脑，普通下跌要理解</a></li>
+<li><a href="#7">突发事件型下跌：自带预期，指数也能反弹</a></li>
+<li><a href="#8">一字跌停的毁灭力量：为什么极弱「没得谈」</a></li>
+<li><a href="#9">为什么这个位置不能乐观：可转债新规、券商崩业绩、妖股新规</a></li>
+<li><a href="#10">上涨的三个必要条件：新赛道、新预期、流动性</a></li>
+<li><a href="#11_1">奇数年与偶数年：明年的行情不会像今年这样</a></li>
+<li><a href="#12_1">再论分界：极弱是「跌完涨」，普通下跌要综合分析</a></li>
+<li><a href="#13-3">炒的是确定性：为什么不去 3 月做长线</a></li>
+</ol>
+<h2 id="1">1 先把「普通下跌」从「极弱」里摘出来</h2>
+<h3 id="11">1.1 弱周期里也有能做的窗口</h3>
+<p>这一课要讲的是 2022 年那几段<strong>不属于极弱、但同样值得复盘</strong>的下跌。讲师一开场先给了一个反直觉的观察：平时 A 股的弱周期其实并不算低——尤其这一波，每天跌停还是蛮多的，不太好做。但你又可以看到，<strong>这个位置这几天是「零个一字、零个跌停」</strong>，转向也肯定不错。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="上证指数日线，右侧统计栏显示涨停 0 家、跌停 0 家" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，右侧统计栏显示涨停 0 家、跌停 0 家<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>也就是说，弱周期里并不是每一天都同样难受，「零个一字、零个跌停」的窗口反而是转向的窗口。</p>
+<h3 id="12">1.2 月中暴跌的典型形态：某个板块爆雷，缩量跌停带下来</h3>
+<p>讲师接着问了一个结构性的问题：在<strong>月中</strong>如果出现这种暴跌，是不是一般是<strong>缩量跌停</strong>引起的？</p>
+<p>答案的链条是这样的：某个板块爆雷，里面有一些<strong>中军股</strong>跌得非常非常多，以至于<strong>秒跌停</strong>——虽然还不至于一字跌停，但秒跌停的力量也很大，也会影响到自己板块、影响到一些别的板块。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_29.avif" alt="上证指数日线，讲师提问月中暴跌是否由缩量跌停引起" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师提问月中暴跌是否由缩量跌停引起<br><a href="video_source.mp4#t=29" target="_blank" rel="noopener">回到原视频 (00:00:29)</a></p>
+</div>
+
+<p>关键在于层级：<strong>秒跌停还没有到「形成黑洞」的那种力量</strong>，还没那么惨，它只是确实把指数往下带了。这样的话后面会有一个几天的反弹，并不影响后面的走势——「即使再把它杀下来，反正这几天反弹也还不错」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_47.avif" alt="上证指数日线叠加 2022 年 10 月 19 日分时小窗，讲师说明指数被带下去" loading="lazy">
+  <p class="video-caption">📷 上证指数日线叠加 2022 年 10 月 19 日分时小窗，讲师说明指数被带下去<br><a href="video_source.mp4#t=47" target="_blank" rel="noopener">回到原视频 (00:00:47)</a></p>
+</div>
+
+<h3 id="13">1.3 找准病根：是谁带弱的？黄白线分离不等于极弱</h3>
+<p>讲师强调：不管是怎么个弱法、怎么个极弱，<strong>只要是跌停引起来的那种弱，你都要找准病根</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_17.avif" alt="上证指数日线，讲师指出黄线不由自主往下走" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师指出黄线不由自主往下走<br><a href="video_source.mp4#t=77" target="_blank" rel="noopener">回到原视频 (00:01:17)</a></p>
+</div>
+
+<p>这个位置弱是谁带的？<strong>双星新材</strong>带的。本来黄白线还在一起，后面你看<strong>黄线不由自主往下走了</strong>。</p>
+<p>但讲师马上给了一条重要的反向提醒：<strong>你不能说所有的黄白线分离都是极弱，那不是的</strong>。小盘股跌本来也是很正常的事；有一些妖股可能涨高了，后面跌，那不也很正常吗？白线你可以理解为<strong>权重股</strong>，黄线你可以理解为<strong>平均的个股</strong>，所以黄白线分离本来就很正常。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_47.avif" alt="上证指数日线，讲师确认这一波最弱的是双星新材" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师确认这一波最弱的是双星新材<br><a href="video_source.mp4#t=107" target="_blank" rel="noopener">回到原视频 (00:01:47)</a></p>
+</div>
+
+<p>所以这个位置，<strong>最弱的就是双星新材</strong>——「月底嘛，爆雷了」。</p>
+<h2 id="2-10">2 10 月这一波：半导体被制裁的「突发事件型下跌」</h2>
+<h3 id="21-10-10">2.1 10 月 10 日北方华创的缩量跌停</h3>
+<p>紧接着这一段，讲师把画面切到了<strong>半导体</strong>——「一个非常大的一个下杀」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_03.avif" alt="北方华创（002371）日线，2022 年 10 月 10 日缩量跌停" loading="lazy">
+  <p class="video-caption">📷 北方华创（002371）日线，2022 年 10 月 10 日缩量跌停<br><a href="video_source.mp4#t=123" target="_blank" rel="noopener">回到原视频 (00:02:03)</a></p>
+</div>
+
+<p>画面上是<strong>北方华创（002371）</strong>的日线。讲师指着 10 月 10 日这一根：<strong>你可以看到它是一个缩量跌停，很厉害</strong>；后面又是一个<strong>放量跌停</strong>。但这个放量跌停其实下一天基本只跌了一点——「就让它只跌的话，它是最弱的，它是引导这一波行情下跌的」。</p>
+<p>这里讲的正是「缩量跌停 vs 放量跌停」在极弱判定上的差别：真正把行情往下带的是前面那个<strong>缩量跌停</strong>，后面那个放量跌停反而是力量释放后的余波。</p>
+<h3 id="22-20-16">2.2 拓荆科技：第一天 20 个点，第二天 16 个点</h3>
+<p>第二个例子是<strong>拓荆科技（688072）</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_23.avif" alt="拓荆科技（688072）日线，第一天跌 20 个点" loading="lazy">
+  <p class="video-caption">📷 拓荆科技（688072）日线，第一天跌 20 个点<br><a href="video_source.mp4#t=143" target="_blank" rel="noopener">回到原视频 (00:02:23)</a></p>
+</div>
+
+<p>讲师读的画面数字非常具体：<strong>第一天跌了 20 个点，第二天 16 个点</strong>。其余的半导体个股本来也就是被它带下来的。</p>
+<h3 id="23">2.3 部分摧毁：只能带出个别板块，持续性远不如完全摧毁</h3>
+<p>这一波的反弹「也挺不错，也挺强，肯定比前面这种要强的多」，但<strong>跟极弱、极强比还是差很多</strong>——「他也还凑合，还凑合，你别指望这种机会很少的」。讲师给了一个很实际的概率判断：<strong>一个板块爆那么大的雷，像北方华创那样，你基本遇不到</strong>。</p>
+<p>而且这种行情说实话<strong>只能带动个别板块</strong>，个别板块点火还点错了，<strong>也就华创一个走出来了</strong>。所以它的持续性没有像「完全摧毁」那么好，<strong>它只是部分影响了一下</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_02.avif" alt="上证指数日线，十字光标停在下跌段，讲师指出只能带动个别板块" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，十字光标停在下跌段，讲师指出只能带动个别板块<br><a href="video_source.mp4#t=182" target="_blank" rel="noopener">回到原视频 (00:03:02)</a></p>
+</div>
+
+<h2 id="3">3 完全摧毁之后，才有极强行情</h2>
+<p>对照着看：<strong>完全摧毁</strong>是后面的这一段。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_17.avif" alt="上证指数日线，讲师指出完全摧毁之后走出一波极强行情" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师指出完全摧毁之后走出一波极强行情<br><a href="video_source.mp4#t=197" target="_blank" rel="noopener">回到原视频 (00:03:17)</a></p>
+</div>
+
+<p>完全摧毁了以后，走出一波<strong>极强行情</strong>——每天都是个位数的这种涨停跌停，<strong>持续长度非常久</strong>，讲师说「这已经快三周了」，所以这三周的<strong>赚钱效应是拉满的</strong>。</p>
+<p>这句话是本课的核心对照表：</p>
+<table>
+<thead>
+<tr>
+<th>下跌类型</th>
+<th>摧毁程度</th>
+<th>后续行情</th>
+<th>赚钱效应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>极弱（业绩雷）</td>
+<td>完全摧毁</td>
+<td>极强行情，持续近三周</td>
+<td>拉满</td>
+</tr>
+<tr>
+<td>突发事件（半导体被制裁）</td>
+<td>部分摧毁</td>
+<td>只有个别板块走出来</td>
+<td>凑合，可做但机会少</td>
+</tr>
+<tr>
+<td>预期型（上海封城）</td>
+<td>指数股跌，个股未被摧毁</td>
+<td>反弹「也就那样」</td>
+<td>一般</td>
+</tr>
+</tbody>
+</table>
+<p><strong>普通下跌不会给你极强行情</strong>——这正是它比极弱难做的根本原因。</p>
+<h2 id="4">4 三月：上海封城预期，比疫情本身更可怕</h2>
+<h3 id="41">4.1 只要坏预期给出来，就一直跌</h3>
+<p>第三段是 <strong>3 月份</strong>。原因是<strong>上海疫情要封城</strong>——当时外面一直在讨论到底封不封。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_40.avif" alt="上证指数日线，2022 年 3 月的连续下跌段" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，2022 年 3 月的连续下跌段<br><a href="video_source.mp4#t=220" target="_blank" rel="noopener">回到原视频 (00:03:40)</a></p>
+</div>
+
+<p>讲师的关键判断是：<strong>你别管讨论封不封，只要你把这个预期给了，是不是就麻烦了</strong>。结果就是各种跌、一直跌，<strong>一直跌到 3 月 15 号</strong>，「没办法了」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_49.avif" alt="上证指数日线，讲师指出只要给出封城预期就会一直跌" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师指出只要给出封城预期就会一直跌<br><a href="video_source.mp4#t=229" target="_blank" rel="noopener">回到原视频 (00:03:49)</a></p>
+</div>
+
+<p>「因为股市啊，这个预期真的是可怕——你只要有一个坏预期，他真的跌得很惨。」</p>
+<h3 id="42-3-16">4.2 3 月 16 日政治局开会：坏预期被终结</h3>
+<p>为了终结这种坏预期，<strong>3 月 16 号政治局开会</strong>，然后明确说<strong>金融没有问题</strong>，直接开始反弹。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_05.avif" alt="上证指数日线叠加 2022 年 3 月 16 日分时图，讲师讲解政治局开会" loading="lazy">
+  <p class="video-caption">📷 上证指数日线叠加 2022 年 3 月 16 日分时图，讲师讲解政治局开会<br><a href="video_source.mp4#t=245" target="_blank" rel="noopener">回到原视频 (00:04:05)</a></p>
+</div>
+
+<p>所以这一段下跌的<strong>源头</strong>就是：<strong>上海的封城对整个经济的影响</strong>。</p>
+<h3 id="43">4.3 政治局会议里真正被点名的是中概股与国际资本</h3>
+<p>这里有一个「非常需要注意」的细节：政治局开会专门提到了一个<strong>对中概股、对国际资本的一些消息</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_25.avif" alt="中概互联 ETF（159605）2022 年 3 月 16 日分时，午后直线拉升" loading="lazy">
+  <p class="video-caption">📷 中概互联 ETF（159605）2022 年 3 月 16 日分时，午后直线拉升<br><a href="video_source.mp4#t=265" target="_blank" rel="noopener">回到原视频 (00:04:25)</a></p>
+</div>
+
+<p>结果就是<strong>中概互联直接涨停</strong>，并且<strong>下一天开一字涨停</strong>，再下一天又涨停、又高开五六个点，<strong>这一波直接反弹了 50 个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="中概互联 ETF（159605）日线，3 月 16 日放量涨停" loading="lazy">
+  <p class="video-caption">📷 中概互联 ETF（159605）日线，3 月 16 日放量涨停<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>所以这一波上涨带动的，<strong>更多的还是中概股、港股的一个暴力反弹</strong>。当然「我们 A 股跟港股都是共振的」，所以<strong>还是需要非常关注领涨的这些板块的动向</strong>。</p>
+<h3 id="44">4.4 每一波行情都有它的领涨板块</h3>
+<p>讲师把视角拉长到几年：每一波行情都领涨——这次是<strong>医药</strong>，四月底是<strong>新能源</strong>，去年是<strong>新能源</strong>，再去年就是那些原来没有涨的<strong>医药跟消费</strong>一样。</p>
+<p>为什么是它们？因为<strong>它们原来业绩非常好，一直没有涨，流动性不够</strong>；后面基金进来了以后给予它流动性了，它就能有合理的估值了。</p>
+<p>讲师用<strong>破净股</strong>做了一次流动性论证：本来那些消费股业绩那么好、估值过去那么低，<strong>就是因为缺钱</strong>；到 2018 年甚至跌到<strong>破净</strong>。「什么概念？很离谱了，你说一个股市哪有那么多破净股？」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_21.avif" alt="中概互联 ETF（159605）日线，讲师用缺钱解释估值为何这么低" loading="lazy">
+  <p class="video-caption">📷 中概互联 ETF（159605）日线，讲师用缺钱解释估值为何这么低<br><a href="video_source.mp4#t=321" target="_blank" rel="noopener">回到原视频 (00:05:21)</a></p>
+</div>
+
+<blockquote>
+<p>「那你说明没有钱。有钱的话，估值不会那么低的。」</p>
+</blockquote>
+<p>所以<strong>现在你就基本见不到什么破净股了</strong>。</p>
+<h3 id="45">4.5 这一波做中概的人最赚，但反弹力度「也就那样」</h3>
+<p>所以不论是什么反弹，<strong>你都要关注领涨的板块</strong>。这一波的话，<strong>做中概的人肯定是最赚的</strong>——因为相当于政治局给了你一个明确的信号，<strong>要送你钱</strong>；下午那肯定就是这消息一出来就一直涨呗。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_05.avif" alt="上证指数日线，讲师评价 3 月这一波反弹的力度" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师评价 3 月这一波反弹的力度<br><a href="video_source.mp4#t=365" target="_blank" rel="noopener">回到原视频 (00:06:05)</a></p>
+</div>
+
+<p>「然后预期被终结了，那就起飞了。但是这波好像其实还凑合吧，还凑合，<strong>但是反弹的力度也就那样，也就那个样子</strong>。」</p>
+<p>原因讲得非常清楚：<strong>因为它本身这个下跌是没有摧毁个股的下跌</strong>——你看黄白线基本差不多，是<strong>指数股在跌</strong>，只是指数股在跌而已，大家都差不多。<strong>所以那该来的还是会来。</strong></p>
+<h2 id="5">5 四月底：真正的极弱，将近一千家跌停</h2>
+<h3 id="51">5.1 「今年雷多了去了」</h3>
+<p>真正的极弱在 <strong>4 月底</strong>。讲师的说法很直白：<strong>今年雷多了去了，那该报就报了，所以这个地方完全摧毁了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_30.avif" alt="上证指数日线，讲师指出 4 月底的完全摧毁" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师指出 4 月底的完全摧毁<br><a href="video_source.mp4#t=390" target="_blank" rel="noopener">回到原视频 (00:06:30)</a></p>
+</div>
+
+<p><strong>将近一千家跌停</strong>——而且讲师特别注明了统计口径：「我还没统计 ST；要统计 ST，再把创业板、科创板统计上，这一千都不止。<strong>我是指统计的主板</strong>。」</p>
+<h3 id="52-4-26-200">5.2 4 月 26 日：只剩 200 家跌停，一字板却要打开了</h3>
+<p>到 <strong>4 月 26 号</strong>这一天，盘面出现了反转的信号：<strong>只剩 200 家跌停</strong>，还有 9 个一字——但是这 9 个一字<strong>下一天都要打开了</strong>，<strong>亚联发展也要打开了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_50.avif" alt="上证指数日线，2022 年 4 月 26 日前后" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，2022 年 4 月 26 日前后<br><a href="video_source.mp4#t=410" target="_blank" rel="noopener">回到原视频 (00:06:50)</a></p>
+</div>
+
+<p>「所以就我提前预判了。所以就是，<strong>这种下跌还是需要对盘面的理解</strong>。」</p>
+<h2 id="6">6 极弱无脑，普通下跌要理解</h2>
+<h3 id="61">6.1 极弱为什么「无脑」</h3>
+<p>讲师把两种下跌的难度做了一个明确区分。</p>
+<p><strong>极弱</strong>就是无脑——「就无脑，他很简单：<strong>一字跌停很显眼、数量少，但是谁最强你很容易判断</strong>」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_13.avif" alt="上证指数日线，讲师说明极弱无脑、一字跌停很显眼" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师说明极弱无脑、一字跌停很显眼<br><a href="video_source.mp4#t=433" target="_blank" rel="noopener">回到原视频 (00:07:13)</a></p>
+</div>
+
+<p><strong>普通下跌</strong>则需要你对盘面有理解，也就是对各种综合的理解——预期啊、各种之类的，或者一种突发事件对整个盘面的影响。「那需要你对这个股市的理解深一点，他不是像这种这么无脑。」</p>
+<h3 id="62-k">6.2 不要指望把所有 K 线都预测出来</h3>
+<p>讲师给了一条心态上的底线：<strong>你想把所有的 K 线都能预测出来，这是不现实的</strong>。</p>
+<p>最典型的就是 3 月这一段：<strong>如果上海没有疫情，那这个 K 线不可能走成这个样子</strong>，他有可能是别的走法了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_47.avif" alt="上证指数日线带十字光标与数据窗，讲师指出没有上海疫情 K 线不会这样走" loading="lazy">
+  <p class="video-caption">📷 上证指数日线带十字光标与数据窗，讲师指出没有上海疫情 K 线不会这样走<br><a href="video_source.mp4#t=467" target="_blank" rel="noopener">回到原视频 (00:07:47)</a></p>
+</div>
+
+<h3 id="63-4">6.3 但 4 月底这一段，年初就讲过</h3>
+<p>反过来，<strong>4 月底这么走，是我年初就讲过了</strong>。</p>
+<p>「你们有兴趣可以去看一下我 1 月 20 多号有一个视频，叫 A 股今年什么什么雷，我说<strong>小盘股可能要覆灭一下</strong>，这讲得非常清楚。」</p>
+<h3 id="64-2">6.4 这一段讲师自己没亏：抓住 2 月反弹做东数西算</h3>
+<p>「然后这种行情我倒没亏啊，因为赶紧抓住 2 月份这种反弹，<strong>东数西算</strong>赶紧做，然后这种反弹也做一下。所以到了 4 月底我不光没亏，还是挣了小几十个点。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_17.avif" alt="上证指数日线，讲师讲抓住 2 月反弹做东数西算" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师讲抓住 2 月反弹做东数西算<br><a href="video_source.mp4#t=497" target="_blank" rel="noopener">回到原视频 (00:08:17)</a></p>
+</div>
+
+<p>而且那个时候题材还比较多——「要上海疫情是不是会炒一下疫情的这种，要什么的还是不错的」。</p>
+<h3 id="65">6.5 完全摧毁是「正常走势」，极弱反而跌透了</h3>
+<p>这一段是全课最反直觉的判断：<strong>完全摧毁级别的下跌，说白了是正常走势</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_40.avif" alt="上证指数日线，从 3200 点砸到 2800 点" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，从 3200 点砸到 2800 点<br><a href="video_source.mp4#t=520" target="_blank" rel="noopener">回到原视频 (00:08:40)</a></p>
+</div>
+
+<p>「这种完全摧毁级别的，一下子从<strong>三千两百点砸到两千八百点</strong>，这种极弱的这种跌法，那你他肯定跌透了，对吧，那才好。他是<strong>完全摧毁</strong>这种，都是说白了正常走势。不论走的多弱、走的多什么，他还是一个正常的走势，他也自然有他自己的赚钱效应。」</p>
+<blockquote>
+<p>「你也不是说非这个极强极弱不做了，这种也能做，<strong>你需要点自己的理解</strong>。」</p>
+</blockquote>
+<h3 id="66">6.6 部分摧毁的隐患：它即使跌了还可能再跌</h3>
+<p>为什么普通下跌更难？因为<strong>他是部分摧毁</strong>——<strong>他即使跌了还可能再跌</strong>；「他不像极弱这么确定、完全摧毁」。</p>
+<h2 id="7">7 突发事件型下跌：自带预期，指数也能反弹</h2>
+<h3 id="71-2022">7.1 2022 年日常的下跌，多数是突发事件导致</h3>
+<p>讲师把 2022 年日常的下跌做了一个归因：<strong>我们日常的这种下跌也好，上海的这种疫情的下跌也好，他是由突发事件所导致的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_26.avif" alt="上证指数长周期日线，讲师把日常下跌归因于突发事件" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期日线，讲师把日常下跌归因于突发事件<br><a href="video_source.mp4#t=566" target="_blank" rel="noopener">回到原视频 (00:09:26)</a></p>
+</div>
+
+<ul>
+<li><strong>半导体被制裁</strong>——「美国不是列了个名单吗，什么北方华创啊什么的，要制裁他」，这种导致的下跌；</li>
+<li><strong>上海疫情</strong>——它带有<strong>疫情对经济影响的预期</strong>：上海毕竟是几千万人的城市，是我们 GDP 增长比较快的地方、主要的一个贡献的地方，那它的影响自然是有。</li>
+</ul>
+<h3 id="72">7.2 突发事件自带预期：一旦止跌，指数也能反弹</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_38.avif" alt="上证指数日线，讲师讲解突发事件下跌自带预期" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师讲解突发事件下跌自带预期<br><a href="video_source.mp4#t=578" target="_blank" rel="noopener">回到原视频 (00:09:38)</a></p>
+</div>
+
+<p>这是本课最有操作价值的一条：<strong>这种突发事件的下跌，他自带预期；一旦它止跌了，指数也能反弹</strong>。但是因为是<strong>部分摧毁</strong>，<strong>只能小反弹一下</strong>，力度也还可以，也可以做。</p>
+<p>疫情这一段同样如此：疫情的下跌带有「疫情对经济影响」的预期，后面<strong>政治局开会既然说没事</strong>，给了我们一个预期，那就反弹一下。</p>
+<blockquote>
+<p><strong>所以这种是需要理解的。最简单的肯定是做极强极弱，无脑，因为一字跌停。</strong></p>
+</blockquote>
+<h2 id="8">8 一字跌停的毁灭力量：为什么极弱「没得谈」</h2>
+<h3 id="81">8.1 巨量一字跌停的连续性</h3>
+<p>讲师用一个具体例子讲极弱的力量：<strong>一个股票，如果今天一字跌停，你要记住，如果他明天还是继续巨量一字跌停——他是不光是今天一字跌停，他明天还会巨量一字跌停，说不定后天还会巨量一字跌停。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_22.avif" alt="上证指数日线，讲师举例说明连续巨量一字跌停" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师举例说明连续巨量一字跌停<br><a href="video_source.mp4#t=622" target="_blank" rel="noopener">回到原视频 (00:10:22)</a></p>
+</div>
+
+<h3 id="82">8.2 这种力量已经超越了个股</h3>
+<p><strong>这种对于整个股市的泡沫是毁灭级别</strong>的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_35.avif" alt="中通客车（000957）日线，讲师讲解泡沫被挤干净" loading="lazy">
+  <p class="video-caption">📷 中通客车（000957）日线，讲师讲解泡沫被挤干净<br><a href="video_source.mp4#t=635" target="_blank" rel="noopener">回到原视频 (00:10:35)</a></p>
+</div>
+
+<p>「直接会<strong>挤干净</strong>，它毁灭的非常厉害，<strong>即使到了很低的位置依然能砸一根阴线</strong>。」原因在于：<strong>因为它的力量已经超越了个股，不是说个股说了算了，力量实在太大</strong>。而且「这可不是意志啊，这是好多支，那就没得谈了呀」。</p>
+<h3 id="83">8.3 大盘股抗跌也一样被盖掉</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_56.avif" alt="中国长城（000066）日线，讲师指出大盘股同样抗不住" loading="lazy">
+  <p class="video-caption">📷 中国长城（000066）日线，讲师指出大盘股同样抗不住<br><a href="video_source.mp4#t=656" target="_blank" rel="noopener">回到原视频 (00:10:56)</a></p>
+</div>
+
+<p>「普通的个股你在抗跌，<strong>中国长城这种大盘股都很抗跌，不一样被它盖了 30 个点了</strong>。」</p>
+<h3 id="84">8.4 学员最爱问的问题：极弱会处理了，平时怎么办</h3>
+<p>「所以很多同志就特别想问：极弱的能好好处理一点了，<strong>平时的怎么处理</strong>？你要有一点理解好不好，你要有一点点理解，<strong>你不能一点理解都没有</strong>，你啥都不知道。」</p>
+<p>讲师随即出了一道「理解力测试题」：</p>
+<ul>
+<li>「我就问你这个位置，如果说我们国家发新闻说 <strong>GDP 要增长加快、大放水</strong>什么的，股市都不涨吗？」</li>
+<li>「如果他不 说这些新闻，他说<strong>上海疫情</strong>、<strong>上海要封城</strong>，那他不就跌吗？」</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_24.avif" alt="上证指数长周期日线带数据窗，讲师出题：大放水股市涨不涨" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期日线带数据窗，讲师出题：大放水股市涨不涨<br><a href="video_source.mp4#t=684" target="_blank" rel="noopener">回到原视频 (00:11:24)</a></p>
+</div>
+
+<blockquote>
+<p><strong>「你要带点自己的理解的好吧。」</strong></p>
+</blockquote>
+<h3 id="85">8.5 为什么这一段极弱可以轻松预测</h3>
+<p>相对地，<strong>这一段极弱爆雷，我们可以去很轻松地预测</strong>——因为<strong>去年积累那么多风险，早晚是要爆的</strong>。而「这一段为什么要跌？你自己想」——下面这一节就是答案。</p>
+<h2 id="9">9 为什么这个位置不能乐观：可转债新规、券商崩业绩、妖股新规</h2>
+<h3 id="91">9.1 线索一：可转债新规，直接砍掉券商的一块利润</h3>
+<p>讲师先抛问题：<strong>这个地方是不是可转债新规了？新规了没有？可转债新规了吧。</strong></p>
+<p>然后他打开<strong>同花顺</strong>，看<strong>可转债成交额</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_03.avif" alt="可转债成交额变化，从约 2000 亿掉到 600 亿" loading="lazy">
+  <p class="video-caption">📷 可转债成交额变化，从约 2000 亿掉到 600 亿<br><a href="video_source.mp4#t=723" target="_blank" rel="noopener">回到原视频 (00:12:03)</a></p>
+</div>
+
+<p>画面读数非常具体：平时这个线是 <strong>1945 亿</strong>，左边 <strong>1900 多、1800 多</strong>——「这么多成交额」。</p>
+<p>而讲师前面讲过：<strong>可转债的佣金手续费很低的，券商很赚钱的</strong>；「券商刷可转债，东方财富的话基本利润小十个亿呢」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_25.avif" alt="可转债成交额在新规后被打压到 600 亿" loading="lazy">
+  <p class="video-caption">📷 可转债成交额在新规后被打压到 600 亿<br><a href="video_source.mp4#t=745" target="_blank" rel="noopener">回到原视频 (00:12:25)</a></p>
+</div>
+
+<p>「后面的可转债是不是新规了呀？新规了以后打压了一下炒作，你看可转债只有多少个亿了——<strong>600 个亿</strong>，打压了一下吧。现在当然再慢慢恢复，<strong>800 个亿</strong>了。」</p>
+<blockquote>
+<p><strong>「你想他都两千个亿掉到 600 个亿，影响谁的业绩，是不是影响券商了呀？」</strong></p>
+</blockquote>
+<h3 id="92">9.2 券商自己最清楚，所以东财先崩</h3>
+<p>接着是全课最精彩的推理链——<strong>普通人不知道，券商自己不知道吗？券商上班的员工自己不知道吗，他感觉不到吗？他们多少的利润是可转债挣的？</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_42.avif" alt="上证指数日线，讲师推演券商的处境" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师推演券商的处境<br><a href="video_source.mp4#t=762" target="_blank" rel="noopener">回到原视频 (00:12:42)</a></p>
+</div>
+
+<p>「所以<strong>东财不就崩了吗</strong>，这一段才崩啊，<strong>三季度业绩也是崩</strong>，各种崩呗，没有办法呀。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_50.avif" alt="东方财富（300059）日线，讲师指出这一段才崩" loading="lazy">
+  <p class="video-caption">📷 东方财富（300059）日线，讲师指出这一段才崩<br><a href="video_source.mp4#t=770" target="_blank" rel="noopener">回到原视频 (00:12:50)</a></p>
+</div>
+
+<h3 id="93-a">9.3 线索二：券商都不行，A 股指数也不会好</h3>
+<p>「那你说券商如果都天天走了那么差——随便找点点什么<strong>天风证券</strong>嘛。你看券商都走了那么差的话，那这个 A 股的指数也不会好，对吧。<strong>你多方面看。</strong>」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_58.avif" alt="东方财富（300059）日线，讲师指出券商都走差则指数不会好" loading="lazy">
+  <p class="video-caption">📷 东方财富（300059）日线，讲师指出券商都走差则指数不会好<br><a href="video_source.mp4#t=778" target="_blank" rel="noopener">回到原视频 (00:12:58)</a></p>
+</div>
+
+<h3 id="94">9.4 线索三：股票异动新规，打击高位妖股</h3>
+<p>「还有就是，<strong>股票异动新规也在普及</strong>啊——就是四次异动什么停牌，深市、上交所 10 个板就停牌这种。那对他对于这种<strong>妖股</strong>也是一个打击啊。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_12.avif" alt="上证指数长周期日线，讲师讲股票异动新规打击妖股" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期日线，讲师讲股票异动新规打击妖股<br><a href="video_source.mp4#t=792" target="_blank" rel="noopener">回到原视频 (00:13:12)</a></p>
+</div>
+
+<p>「你想想原来在这个位置这么多妖股，<strong>中通客车</strong>啊，这么多的妖股在高位呢。<strong>如果这个新规出来，他们不就得一直硬跌下去吗</strong>？那他们对指数肯定是不好的。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_22.avif" alt="中通客车（000957）日线，讲师举例高位妖股" loading="lazy">
+  <p class="video-caption">📷 中通客车（000957）日线，讲师举例高位妖股<br><a href="video_source.mp4#t=802" target="_blank" rel="noopener">回到原视频 (00:13:22)</a></p>
+</div>
+
+<blockquote>
+<p><strong>所以在这个位置你就不能那么乐观。</strong></p>
+</blockquote>
+<h2 id="10">10 上涨的三个必要条件：新赛道、新预期、流动性</h2>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_38.avif" alt="上证指数日线，讲师列出上涨的必要条件" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师列出上涨的必要条件<br><a href="video_source.mp4#t=818" target="_blank" rel="noopener">回到原视频 (00:13:38)</a></p>
+</div>
+
+<p>讲师给出了指数向上涨的<strong>硬性前提</strong>：</p>
+<ol>
+<li><strong>首先第一需要的是新行业赛道来带</strong>；</li>
+<li><strong>其次也至少有得有一个旧行业的新预期</strong>；</li>
+<li><strong>流动性也要考虑，流动性的话也要充足</strong>。</li>
+</ol>
+<p>「你连一个领涨的板块都找不到，<strong>你指望他凭什么涨？</strong>」</p>
+<p>流动性的对比非常直白：</p>
+<blockquote>
+<p>「像 <strong>2020 年一周卖 2000 亿基金</strong>那肯定行，<strong>现在就卖 200 个亿</strong>，肯定还是不能太乐观。」</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="上证指数长周期日线，讲师强调流动性也要充足" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期日线，讲师强调流动性也要充足<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<h2 id="11_1">11 奇数年与偶数年：明年的行情不会像今年这样</h2>
+<h3 id="111">11.1 奇数年通常比偶数年行情好一点</h3>
+<p>讲师给了一条经验规律：<strong>一般奇数年要比偶数年行情稍好一点</strong>。他逐年举例：</p>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>奇偶</th>
+<th>行情</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>奇</td>
+<td>互联网新赛道出现的那一年，比 2012 年的熊市好</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>奇</td>
+<td>大牛（蓝筹、周期赛道），比 2014 年好一点</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>奇</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>偶</td>
+<td>熊</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>奇</td>
+<td>不错</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>奇</td>
+<td>还可以</td>
+</tr>
+</tbody>
+</table>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_03.avif" alt="上证指数长周期日线，讲师讲奇数年行情稍好一点" loading="lazy">
+  <p class="video-caption">📷 上证指数长周期日线，讲师讲奇数年行情稍好一点<br><a href="video_source.mp4#t=843" target="_blank" rel="noopener">回到原视频 (00:14:03)</a></p>
+</div>
+
+<h3 id="112">11.2 今年的特征：除了极弱后的极强和预期解除后的反弹，基本没得做</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_30.avif" alt="上证指数日线，讲师总结今年的行情结构" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师总结今年的行情结构<br><a href="video_source.mp4#t=870" target="_blank" rel="noopener">回到原视频 (00:14:30)</a></p>
+</div>
+
+<p>「所以我感觉明年的行情至少肯定不会像今年这样吧——<strong>哐哐的下跌，除了极弱以后的极强、或者说预期解除了以后的这两个行情之外，基本没得做</strong>。那应该还不至于这样。」</p>
+<h3 id="113">11.3 先坚持两三年，把自己的曲线做好</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_45.avif" alt="上证指数日线，讲师谈长期坚持" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师谈长期坚持<br><a href="video_source.mp4#t=885" target="_blank" rel="noopener">回到原视频 (00:14:45)</a></p>
+</div>
+
+<blockquote>
+<p>「所以<strong>先坚持个两年三年，把自己的曲线做好</strong>，这样的话有自然有老板给你投钱。」</p>
+</blockquote>
+<h2 id="12_1">12 再论分界：极弱是「跌完涨」，普通下跌要综合分析</h2>
+<h3 id="121">12.1 极弱是纯粹的极致：跌完涨，跌完涨</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_55.avif" alt="上证指数日线，讲师总结极弱的本质" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师总结极弱的本质<br><a href="video_source.mp4#t=895" target="_blank" rel="noopener">回到原视频 (00:14:55)</a></p>
+</div>
+
+<p>「所以极弱的话，他因为是<strong>完全摧毁</strong>嘛，而且他出现的信号、还有就是出现的时间，因为他本身就是一个很纯粹地达到了一种极致——所以他很无脑，<strong>跌完涨、跌完涨这种</strong>。」</p>
+<h3 id="122">12.2 普通下跌：突发事件产生预期，必须综合分析</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_10.avif" alt="上证指数日线，讲师总结普通下跌的本质" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师总结普通下跌的本质<br><a href="video_source.mp4#t=910" target="_blank" rel="noopener">回到原视频 (00:15:10)</a></p>
+</div>
+
+<p>「但平时的我们这种周期，他就是要他像这种下跌，<strong>那都是突发事件，产生了一种预期，这时候你要综合分析</strong>。你不能说啥都不知道吧，你啥都不知道那不行。」</p>
+<p>把本课的判定逻辑串起来，就是下面这张流程图：</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[出现下跌] --&gt; B{跌停是一字跌停&lt;br/&gt;且数量少、很显眼吗}
+    B -- 是 --&gt; C[极弱：完全摧毁]
+    C --&gt; D[无脑做：谁最强一眼看出]
+    D --&gt; E[跌透后走极强行情&lt;br/&gt;赚钱效应拉满]
+    B -- 否 --&gt; F{是否由突发事件&lt;br/&gt;或坏预期引发}
+    F -- 是 --&gt; G[普通下跌：部分摧毁]
+    G --&gt; H[先找准病根：哪个板块&lt;br/&gt;哪个中军股带弱]
+    H --&gt; I[关注领涨板块动向&lt;br/&gt;预期解除即反弹]
+    I --&gt; J[反弹力度有限&lt;br/&gt;该来的还会来]
+    F -- 否 --&gt; K[仍需综合分析&lt;br/&gt;不可机械套用]
+</code></pre></div>
+
+<h3 id="123">12.3 「你不活该被砸吗」</h3>
+<p>讲师用两个反面案例说明「不知道」的后果：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_30.avif" alt="上证指数日线，讲师举例不知道预期的代价" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师举例不知道预期的代价<br><a href="video_source.mp4#t=930" target="_blank" rel="noopener">回到原视频 (00:15:30)</a></p>
+</div>
+
+<blockquote>
+<p>「就好比人家外面都开始传有疫情了，这个疫情还很可怕，<strong>你都不知道，那你不活该被砸吗</strong>？」</p>
+<p>「那<strong>美股都在熔断了，美股都腰斩了</strong>这一段，那 A 股为啥跌？你还有什么好问的？<strong>美国股是一天跌了 15%，你说 A 股低开四个点正常吗？那太正常了呀。</strong>」</p>
+</blockquote>
+<h3 id="124">12.4 预期不好，比事实更伤人</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_55.avif" alt="上证指数日线，讲师指出开会讨论封城的预期很不好" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师指出开会讨论封城的预期很不好<br><a href="video_source.mp4#t=955" target="_blank" rel="noopener">回到原视频 (00:15:55)</a></p>
+</div>
+
+<p>「所以你说要避开所有下跌，可能吧？可能的，<strong>需要一点理解力</strong>。如果你在这个位置都不知道上海要封城，还在讨论开会、还在开会讨论是否要封，<strong>这个预期很不好</strong>。那你说他凭啥要跌那么惨，对不对。」</p>
+<h3 id="125">12.5 去年攒了那么多风险，今年肯定是要爆的</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_10.avif" alt="上证指数日线，讲师总结风险的积累与释放" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师总结风险的积累与释放<br><a href="video_source.mp4#t=970" target="_blank" rel="noopener">回到原视频 (00:16:10)</a></p>
+</div>
+
+<p>「而且去年接了那么多风险，<strong>今年肯定是要爆的</strong>。这个 4 月份的极弱是一个非常大的级别了。」</p>
+<h2 id="13-3">13 炒的是确定性：为什么不去 3 月做长线</h2>
+<h3 id="131">13.1 极弱完了吃几十个点就够了</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_18.avif" alt="上证指数日线，讲师讲炒的是确定性" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师讲炒的是确定性<br><a href="video_source.mp4#t=978" target="_blank" rel="noopener">回到原视频 (00:16:18)</a></p>
+</div>
+
+<blockquote>
+<p>「那我们炒股<strong>炒的确定性</strong>，那就<strong>极弱完了以后吃几十个点就可以了</strong>。为什么非要在 3 月份去投什么长线？」</p>
+</blockquote>
+<h3 id="132">13.2 为什么要做这么厚的课件：提高宏观理解</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="上证指数日线，讲师解释课件做厚的原因" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师解释课件做厚的原因<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<p>「所以前面的课例我为什么——你看我一个 PPT 一个 PPT 的，我给你接多少图、多少数据、找多少数据——<strong>就是想去提高一下这个宏观的理解</strong>。很多时候<strong>普通的行情还是需要这个理解力的</strong>。」</p>
+<h3 id="133">13.3 这门课贵在哪里</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_45.avif" alt="上证指数日线，讲师对比市面上的课程" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师对比市面上的课程<br><a href="video_source.mp4#t=1005" target="_blank" rel="noopener">回到原视频 (00:16:45)</a></p>
+</div>
+
+<p>讲师对市面上的付费课做了一次直白的对比：</p>
+<blockquote>
+<p>「所以这个批评真的很难做。我告诉你我这个课，你就别说是就是视频——你在外面买一个课啊，你在外面买一节课，他别说视频跟你讲，<strong>但凡能视频跟你讲的哪有小于几千的呀</strong>，而且也就那一两个视频而已。<strong>一般的老师都是卖给你一份文件，里面给你写个三四页的 word 或者 pdf，发给你，也不包你会。</strong>」</p>
+</blockquote>
+<h3 id="134">13.4 把这门课留给下一代</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="上证指数日线，讲师谈课程的长期价值" loading="lazy">
+  <p class="video-caption">📷 上证指数日线，讲师谈课程的长期价值<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<blockquote>
+<p>「我这课，你看我就一个 PPT，前面多少数据要找。<strong>为什么？我就想让你以后也把你这个课留给你儿子、你女儿</strong>，看懂吗？他能够、他也能学得会。」</p>
+<p>「而且就是把这个课给你老爸老妈看，<strong>也能提升醒脑</strong>，对吧，<strong>防止老年痴呆、防止阿尔茨海默症，脑子就动起来了</strong>。他这个我以后就我孩子，我就把我这课给他看。」</p>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

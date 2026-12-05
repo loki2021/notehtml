@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可转债的广义玩法：有转债的正股不是龙一时，先看龙一</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">可转债的广义玩法：有转债的正股不是龙一时，先看龙一</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：44 可转债的广义，先看龙1</li>
+<li><strong>视频时长</strong>：00:23:30</li>
+<li><strong>核心内容</strong>：狭义与广义两套观察框架、"龙一巨量一字→龙二竞价高开→转债高开"的传导链，丽江股份、春兴精工、神奇制药、三湘印象四个实战案例，以及广义玩法成立的极强周期条件</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">从狭义到广义：两套观察框架</a></li>
+<li><a href="#2">案例一：丽江股份的巨量一字，带起众信转债</a></li>
+<li><a href="#3">案例二：春兴精工开一字，今飞凯达跟着走</a></li>
+<li><a href="#4">案例三：神奇制药一字，医药板块转债集体安全</a></li>
+<li><a href="#5-2">案例四：三湘印象开一字，中装转2被带起</a></li>
+<li><a href="#6">看错龙一的风险与反向验证</a></li>
+<li><a href="#7">广义的成立条件：极强周期</a></li>
+</ol>
+<h2 id="1">1 从狭义到广义：两套观察框架</h2>
+<h3 id="11">1.1 狭义：正股与转债的直接联动</h3>
+<p>课程从已经讲过的狭义操作说起。所谓狭义，就是把观察对象限定在两种关系里：正股和可转债、股和股。正股和转债的联动，只有在很低迷的位置上还能靠大幅度高开吃点肉，其余情况都得"跨一字"——正股从自然涨停跨到次日一字板，转债才有最肥的一段；股票更是只能跨一字。连一字板都开不出来的大盘股（茅台、五粮液、恒瑞医药、药明康德这一类）不属于这个玩法，那是大市值趋势资金的阵地，"业绩好就买"，跟涨停接力是两回事——这本来就是短线炒作的局，跨不了一字就谈不上赚。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="课件首页：狭义的两种关系——正股转债与股和股" loading="lazy">
+  <p class="video-caption">📷 课件首页：狭义的两种关系——正股转债与股和股<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>课件这一页把两条路线并列写下：<strong>狭义＝正股转债、股和股；广义＝股→股→转债</strong>。</p>
+<h3 id="12">1.2 狭义玩法的标准剧本</h3>
+<p>狭义正股和转债的玩法，标准剧本是：正股强、别人助攻它，它下一天有一字预期，于是日内当下就买转债套利，也可以隔夜，而且隔夜也能吃肉。这是最好中的最好——正股自然涨停、次日跨一字，转债自然跟着高开。此前课程里的特一药业就是靠这个思路挣过很多。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_50.avif" alt="课件：狭义玩法的标准剧本——正股强、有助攻、次日一字预期" loading="lazy">
+  <p class="video-caption">📷 课件：狭义玩法的标准剧本——正股强、有助攻、次日一字预期<br><a href="video_source.mp4#t=110" target="_blank" rel="noopener">回到原视频 (00:01:50)</a></p>
+</div>
+
+<h3 id="13">1.3 广义：股→股→转债的三级传导</h3>
+<p>问题在于：不是所有有转债的正股，都是板块里第一个涨停的，它不一定是最强。于是设想一个常见局面：</p>
+<ul>
+<li>龙一第一个涨停；</li>
+<li>龙二早上很早就涨停、封得很好，转债也很强；</li>
+<li>后排还有小弟不断助攻。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="课件：龙一、龙二与后排助攻的角色划分" loading="lazy">
+  <p class="video-caption">📷 课件：龙一、龙二与后排助攻的角色划分<br><a href="video_source.mp4#t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>如果下一天龙一能稳一字——从自然涨停跨级别开出巨量一字——它会带动龙二产生<strong>临盘高开</strong>：9:24 到 9:25 之间竞价一路上走，龙二竞价的临盘高开，又直接导致转债临盘高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="课件：龙二竞价临盘高开到转债临盘高开的传导" loading="lazy">
+  <p class="video-caption">📷 课件：龙二竞价临盘高开到转债临盘高开的传导<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>这里最容易被看错的因果是：很多人以为是龙二把转债带起来的，其实不是——是龙一带的。这就是广义的定义：<strong>有可转债的正股不是龙一时，要去看板块龙一</strong>。龙一开出巨量一字、能影响到龙二，龙二的竞价就不会差；而且封单要大，这种传导才稳。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="课件：广义框架——有可转债的正股不是龙一" loading="lazy">
+  <p class="video-caption">📷 课件：广义框架——有可转债的正股不是龙一<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<h3 id="14">1.4 广义比狭义更稳的地方</h3>
+<p>两种框架对比：狭义靠正股自己开一字；广义里正股开不出一字也没关系（当然开一字更好），因为龙一会拉它一把——龙一巨量一字，买不到龙一的资金会在竞价里顶龙二，转债也随之临盘高开。所以广义的容错反而更高：你手里的正股只要身处龙一的板块、身位不算差，第二天的竞价就有龙一兜底。当然，如果你能确定正股明天开一字，那还是狭义直接看它自己最省事。</p>
+<h2 id="2">2 案例一：丽江股份的巨量一字，带起众信转债</h2>
+<h3 id="21">2.1 龙一自然涨停，龙二尾盘烂板</h3>
+<p>第一个例子是 6 月的旅游板块。丽江股份（丽江旅游）自然涨停、板封得挺稳，是板块龙一；众信旅游虽有可转债，却只是龙二、龙三，当天尾盘涨停的板其实并不好——一个烂板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_35.avif" alt="丽江股份日K线：自然涨停、板封得稳的龙一" loading="lazy">
+  <p class="video-caption">📷 丽江股份日K线：自然涨停、板封得稳的龙一<br><a href="video_source.mp4#t=335" target="_blank" rel="noopener">回到原视频 (00:05:35)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_20.avif" alt="众信旅游：龙二的尾盘烂板与次日分时走势" loading="lazy">
+  <p class="video-caption">📷 众信旅游：龙二的尾盘烂板与次日分时走势<br><a href="video_source.mp4#t=380" target="_blank" rel="noopener">回到原视频 (00:06:20)</a></p>
+</div>
+
+<h3 id="22">2.2 缩量更强的一字，与传导结果</h3>
+<p>次日丽江开出更强的一字：极度缩量、封单约 40 万手（约 4.5 亿元），对它而言已经是天量。课程特别回扣此前讲过的规律：一字要想带动板块，必须前一天的封单没那么大、下一天封单比前一天大很多——丽江正是这个形态。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_05.avif" alt="丽江股份次日缩量的一字板与巨量封单" loading="lazy">
+  <p class="video-caption">📷 丽江股份次日缩量的一字板与巨量封单<br><a href="video_source.mp4#t=425" target="_blank" rel="noopener">回到原视频 (00:07:05)</a></p>
+</div>
+
+<p>于是龙一跨级别，把烂板的众信旅游带得高开约五个点（当日收涨 5.5%），众信转债直接高开约八个点。课程用这个例子给广义下了定义：<strong>广义的模式，是板块龙一跨级别——不管怎么跨，影响到板块内其他个股，进而影响到转债，这个跨越的力道非常强</strong>。很多人看错因果，以为是龙二把转债带起来的，其实是龙一带的。</p>
+<h2 id="3">3 案例二：春兴精工开一字，今飞凯达跟着走</h2>
+<h3 id="31">3.1 尾盘烂板的今飞凯达，狭义不敢隔</h3>
+<p>第二个例子是 7 月 15 日（周五）的减速器、机器人概念。春兴精工是板块内第一个涨停的股，自然有一字预期。板块内带可转债的是今飞凯达（炒轮毂、轮胎那一类概念），它周五尾盘才涨停、量也不小——按狭义的标准看这个板，会觉得没有溢价，一般不敢隔。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="今飞凯达日K线：尾盘烂板、量不小的跟风股" loading="lazy">
+  <p class="video-caption">📷 今飞凯达日K线：尾盘烂板、量不小的跟风股<br><a href="video_source.mp4#t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<h3 id="32">3.2 超越个股自身的力量</h3>
+<p>但这样判断是错的。<strong>这个地方存在超越个股自身的力量——板块内龙一的情况要优先于个股本身</strong>：龙一的封单影响的是整个板块的情绪。就像医药板块的龙一如果走天地板，整个医药板块都要遭殃；而普通个股没有这种影响力。所以只要它不是龙一，就别只盯着它自己的板看，去看春兴精工。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="课件：要考虑超越个股自身的力量" loading="lazy">
+  <p class="video-caption">📷 课件：要考虑超越个股自身的力量<br><a href="video_source.mp4#t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>春兴精工下一天既然能开一字，今飞凯达就能隔、不用怕：即便今飞凯达的竞价刚开始高开得不多，9:23 之后最后两分钟也会有人来抢——因为龙一从自然涨停跨到了一字，股票与股票之间的影响力会把它顶上去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="春兴精工日K线：板块内第一个自然涨停" loading="lazy">
+  <p class="video-caption">📷 春兴精工日K线：板块内第一个自然涨停<br><a href="video_source.mp4#t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<h3 id="33">3.3 秒板、封死与次日再高开</h3>
+<p>实际走势兑现了传导链：7 月 18 日（周一）春兴精工开出巨量一字、封单高达 300 万，今飞凯达直接被带得秒板，且因为春兴封得太死，今飞凯达也封得很死、直接往上走；今飞转债高开约三个点，一路涨到十几个点。到了 7 月 19 日，春兴再开出一个更强的一字——量更小、封单更大——今飞转债又高开十几个点、涨到 15%。前一天高开三四个点，隔一天就是十几个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="春兴精工的行情界面：封得太死的一字走势" loading="lazy">
+  <p class="video-caption">📷 春兴精工的行情界面：封得太死的一字走势<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<p>课程给这个例子做的总结是链条本身：<strong>今飞凯达跟着春兴精工走，今飞转债跟着今飞凯达走</strong>——大家一般不愿直接买股票，就买它的转债。如果按狭义去判断今飞凯达，你绝不可能判断出它能走出这样的板：一个尾盘烂板，第二天凭什么高开那么多？凭的就是春兴精工对它产生的、股票与股票之间的影响。</p>
+<h2 id="4">4 案例三：神奇制药一字，医药板块转债集体安全</h2>
+<h3 id="41">4.1 板块龙一：神奇制药缩量四连板</h3>
+<p>第三个例子回到录制前一周的医药板块（11 月 14 日，周一）。石家庄防控放开叠加自身利好，神奇制药早盘大幅高开、秒涨停、缩量最强，走出四连板，是明确的板块龙一；龙二是尚荣医疗（呼吸机等医疗概念），也很早就涨停了；后排还有特一药业、众生药业等一堆涨停助攻。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="神奇制药日K线：医药板块龙一的大幅高开与缩量涨停" loading="lazy">
+  <p class="video-caption">📷 神奇制药日K线：医药板块龙一的大幅高开与缩量涨停<br><a href="video_source.mp4#t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_05.avif" alt="神奇制药四连板封单与特一药业涨停的板块联动" loading="lazy">
+  <p class="video-caption">📷 神奇制药四连板封单与特一药业涨停的板块联动<br><a href="video_source.mp4#t=785" target="_blank" rel="noopener">回到原视频 (00:13:05)</a></p>
+</div>
+
+<h3 id="42">4.2 龙二尚荣医疗：竞价砸不下去</h3>
+<p>尚荣医疗虽然自己涨停很快，但要认清它只是龙二——日内涨停的速度绝对比不过神奇制药。有人觉得"尚荣医疗后排助攻这么多、明天能开一字"，课程直接指出这是很错误的判断：即便看日内涨停速度，龙二也不如龙一。神奇制药这个板封死、封单特别大、加速特别强、后排助攻又大，下一天肯定是一字。</p>
+<p>到了第二天（11 月 15 日，录制当天），神奇制药开出巨量一字、封单一百多万手。此时你根本不用再考虑尚荣医疗自身有多差——它的开盘不可能开得低；即使开得低，神奇制药的一字也会在尾盘竞价把它带起来，尚荣转债也就不会低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="尚荣医疗日K线：龙二的涨停" loading="lazy">
+  <p class="video-caption">📷 尚荣医疗日K线：龙二的涨停<br><a href="video_source.mp4#t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p>事实正是如此：尚荣转债当天抛压高达 5000 万，照样高开 0.61%。只看尚荣自身，按它正股那点封单，转债"不低开五个点才怪"；尚荣医疗早盘 9 点 19 分竞价一度砸到 -2%，最终不但没低开、还高开了 5%——全是神奇制药带的。很多人发现尚荣医疗的竞价在往上走、觉得它可能高开秒板，才进来抢。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="尚荣转债的分时：抛压之下仍被龙一带高开" loading="lazy">
+  <p class="video-caption">📷 尚荣转债的分时：抛压之下仍被龙一带高开<br><a href="video_source.mp4#t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<h3 id="43">4.3 特一药业：炸板放量的后排也能高开</h3>
+<p>特一药业的位置更靠后。它前一天（11 月 14 日）还炸过一次板、放了那么大的量——按狭义的标准，这种量根本不敢隔；但第二天照样高开七个点，特一转债也随之高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="特一药业日K线：炸过板、放巨量的后排" loading="lazy">
+  <p class="video-caption">📷 特一药业日K线：炸过板、放巨量的后排<br><a href="video_source.mp4#t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_50.avif" alt="特一药业与特一转债：巨量炸板之后依然高开" loading="lazy">
+  <p class="video-caption">📷 特一药业与特一转债：巨量炸板之后依然高开<br><a href="video_source.mp4#t=1010" target="_blank" rel="noopener">回到原视频 (00:16:50)</a></p>
+</div>
+
+<p>原因就在神奇制药：买不到神奇的资金，肯定要来买特一；一百多万手的封单，足够让特一药业又大幅度高开。所以不管是特一转债还是尚荣转债，只要有神奇制药这个巨量一字带着，总不会低开；无论拉得多高，第二天都是赚钱的。</p>
+<h3 id="44">4.4 买转债看的是龙一</h3>
+<p>课程在这里把方法论钉死：最好的情况当然是<strong>有转债的股票本身就是龙一</strong>——它是日内龙头、缩量板，转债直接高开七八个点、十个点。但只要它不是龙一，就不能再狭义地只看它，一定要广义地联系到龙一是谁——<strong>现在的股市规则就是只看龙一</strong>。到了特一药业那个时点，龙一已经非常明显：最早涨停的是神奇制药，那它肯定开一字；在此情况下特一药业是安全的，特一转债也是安全的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_35.avif" alt="神奇制药四连板与巨量封单：买特一转债看的是神奇" loading="lazy">
+  <p class="video-caption">📷 神奇制药四连板与巨量封单：买特一转债看的是神奇<br><a href="video_source.mp4#t=1055" target="_blank" rel="noopener">回到原视频 (00:17:35)</a></p>
+</div>
+
+<p>所以<strong>买特一转债，看的不是特一，看的是神奇制药下一天开一字对整个板块内个股的影响</strong>。</p>
+<h2 id="5-2">5 案例四：三湘印象开一字，中装转2被带起</h2>
+<h3 id="51">5.1 房地产龙一的缩量涨停</h3>
+<p>第四个例子是同期（11 月上旬）的房地产板块。三湘印象兼具旅游与房地产属性，是板块内最早涨停的一只股，而且是一个缩量涨停；后排的万科周五从三个点一路涨到十个点助攻它——龙一（两）三个一字的身位已经确定。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="三湘印象：房地产龙一的缩量涨停" loading="lazy">
+  <p class="video-caption">📷 三湘印象：房地产龙一的缩量涨停<br><a href="video_source.mp4#t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<h3 id="52">5.2 烂板跟风股与其转债</h3>
+<p>既然龙一的一字已确定，接下来就是在板块里找谁也涨停了、且带可转债——中装建设。这时你隔中装转2，看的就不是中装建设本身，而是左边的板块龙一三湘印象：周一三湘印象开一字，中装建设还能开得差吗？它前一天的板很烂、放量也不小，第二天照样高开五个点。中装转2高开四五个点、还能冲到六个点——按中装自身，正股高开五个点时转债高开一个点就算不错了，这里全是被三湘印象带起来的，板块里其他转债也一样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_05.avif" alt="中装建设与中装转2：烂板跟风股的转债被带起" loading="lazy">
+  <p class="video-caption">📷 中装建设与中装转2：烂板跟风股的转债被带起<br><a href="video_source.mp4#t=1145" target="_blank" rel="noopener">回到原视频 (00:19:05)</a></p>
+</div>
+
+<h2 id="6">6 看错龙一的风险与反向验证</h2>
+<h3 id="61">6.1 一定要找最早涨停的那一个</h3>
+<p>所以一定要找到板块龙一——很明显，就是<strong>最早涨停的那个</strong>。看错了问题就大了：很可能你选的其实是龙三，连龙二都算不上，然后按狭义去处理，最后赢得不明不白、输得也不明不白。</p>
+<h3 id="62">6.2 隔夜的胜负手在龙一</h3>
+<p>假如你隔夜了特一药业（转债），明天能不能赢，完全要看神奇制药：神奇制药下一天如果开不出巨量的一字、维持不了强度、稍一变弱，特一就会受到非常不好的影响，它的可转债同样如此。神奇制药当时一百多万手封单，下一天如果封单变少，特一就真的很受转弱的影响。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_35.avif" alt="神奇制药的巨量一字板：隔夜转债的胜负手" loading="lazy">
+  <p class="video-caption">📷 神奇制药的巨量一字板：隔夜转债的胜负手<br><a href="video_source.mp4#t=1235" target="_blank" rel="noopener">回到原视频 (00:20:35)</a></p>
+</div>
+
+<p>所以不要看着特一药业当下这个缩量涨停，就觉得它有多牛——它牛，是因为神奇制药把它带了一个高开，然后才缩量。神奇制药走弱，它立刻跟着遭殃。广义玩法把这一层关系说透了：<strong>只要它不是龙一，就一定要去看龙一；龙一从自然涨停跨到一字，它也会好；龙一跨不了级别，它就危险</strong>。</p>
+<h3 id="63">6.3 反向现象的解释</h3>
+<p>很多人玩可转债时不敢隔夜，结果第二天反而高开很多；明明觉得隔夜品种绝对缩量了、下一天要低开，为什么还高开？答案只有一个：存在超越狭义、超越个股自身的力量，而你没有把它考虑进参考标准——是你的参考标准错了。</p>
+<h2 id="7">7 广义的成立条件：极强周期</h2>
+<p>最后课程把广义收束到周期上：板块龙一能开出巨量一字，什么条件下才行？<strong>必须处在极强周期以内</strong>。只有周期激活了这些股票的投机情绪和波动率，板块才会活跃，才容易出现龙一开一字，进而产生广义的传导影响。</p>
+<p>一切的赚钱效应，不管怎么分析，都来自周期、来自板块的活跃、来自这些股票被激活。不然哪有这么容易让房地产的股票"哐哐"地往上开一字——把图拉到左边看，弱周期里它们什么时候开过一字？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_10.avif" alt="三湘印象的巨量封单与 10 月 31 日起的周期反转" loading="lazy">
+  <p class="video-caption">📷 三湘印象的巨量封单与 10 月 31 日起的周期反转<br><a href="video_source.mp4#t=1390" target="_blank" rel="noopener">回到原视频 (00:23:10)</a></p>
+</div>
+
+<p>周期激活了波动率：从 10 月 31 日这个低点往后，这些股票才重新变得活跃、变得有利可图。在周期以内它们特别活跃，套利就容易——课程最后又绕回了周期这个原点。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

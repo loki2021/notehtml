@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>② 看完 111 后面，再把这里先看完 · 进阶之路</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg-page: #f6f7f9;
+    --bg-card: #ffffff;
+    --text-primary: #1f2328;
+    --text-secondary: #57606a;
+    --text-muted: #6e7781;
+    --text-faint: #8b949e;
+    --btn-bg: #f0f1f3;
+    --btn-bg-hover: #e4e6ea;
+    --btn-text: #1f2328;
+    --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+    --shadow-card-hover: 0 2px 4px rgba(15,23,42,.05), 0 14px 34px rgba(15,23,42,.10);
+    --grad-0: linear-gradient(135deg,#dbeafe,#e0e7ff);
+    --grad-1: linear-gradient(135deg,#ede9fe,#fce7f3);
+    --grad-2: linear-gradient(135deg,#dcfce7,#dbeafe);
+    --grad-3: linear-gradient(135deg,#fef3c7,#fce7f3);
+    --fg-0: #1d4ed8; --fg-1: #6d28d9; --fg-2: #15803d; --fg-3: #b45309;
+    --corner-bg: #151513;
+    --corner-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-page: #0d1117;
+      --bg-card: #161b22;
+      --text-primary: #e6edf3;
+      --text-secondary: #b1bac4;
+      --text-muted: #8b949e;
+      --text-faint: #6e7681;
+      --btn-bg: #21262d;
+      --btn-bg-hover: #30363d;
+      --btn-text: #e6edf3;
+      --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+      --shadow-card-hover: 0 2px 4px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.6);
+      --grad-0: linear-gradient(135deg,#1e3a8a,#172554);
+      --grad-1: linear-gradient(135deg,#3b0764,#500724);
+      --grad-2: linear-gradient(135deg,#14532d,#172554);
+      --grad-3: linear-gradient(135deg,#451a03,#500724);
+      --fg-0: #93c5fd; --fg-1: #c4b5fd; --fg-2: #86efac; --fg-3: #fcd34d;
+      --corner-bg: #30363d;
+      --corner-fg: #f0f6fc;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page); color: var(--text-primary);
+    font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.7;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 24px 48px; }
+  header h1 { font-size: 1.9em; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 32px; }
+  header p { color: var(--text-secondary); margin: 6px 0 36px; font-size: .95em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--bg-card); border-radius: 16px; padding: 24px 22px 18px;
+    box-shadow: var(--shadow-card);
+    text-decoration: none; color: inherit;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .badge {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .95em;
+  }
+  .b0 { background: var(--grad-0); color: var(--fg-0); }
+  .b1 { background: var(--grad-1); color: var(--fg-1); }
+  .b2 { background: var(--grad-2); color: var(--fg-2); }
+  .b3 { background: var(--grad-3); color: var(--fg-3); }
+  .card h2 { font-size: 1.06em; font-weight: 600; line-height: 1.5; }
+  .meta { color: var(--text-muted); font-size: .82em; }
+  .grow { flex: 1; }
+  .card { position: relative; }
+  .stretch { position: absolute; inset: 0; z-index: 1; }
+  .actions { position: relative; z-index: 2; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+  .txt:hover { text-decoration: underline; }
+  .btn {
+    display: inline-block; background: var(--btn-bg); color: var(--btn-text); border-radius: 10px;
+    padding: 7px 14px; font-size: .82em; font-weight: 500; text-decoration: none;
+  }
+  .btn:hover { background: var(--btn-bg-hover); }
+  .read.hb0:hover { background: var(--grad-0); }
+  .read.hb1:hover { background: var(--grad-1); }
+  .read.hb2:hover { background: var(--grad-2); }
+  .read.hb3:hover { background: var(--grad-3); }
+  .empty { color: var(--text-muted); }
+  footer { margin-top: 44px; color: var(--text-faint); font-size: .8em; text-align: center; }
+  .github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out; }
+  @keyframes octocat-wave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-25deg); } 40%, 80% { transform: rotate(10deg); } }
+  @media (max-width: 500px) { .github-corner:hover .octo-arm { animation: none; } .github-corner .octo-arm { animation: octocat-wave 560ms ease-in-out; } }
+
+  /* 目录分组 */
+  nav.toc { display:flex; flex-wrap:wrap; gap:10px; margin:26px 0 8px; }
+  nav.toc a { display:inline-flex; align-items:center; gap:8px; padding:9px 15px;
+    border:1px solid var(--text-faint); border-radius:10px; text-decoration:none;
+    color:var(--text-primary); background:var(--bg-card); font-weight:600; font-size:.92em; }
+  nav.toc a:hover { border-color:var(--text-secondary); }
+  .toc-n { color:var(--text-faint); font-weight:400; }
+  .group { margin-top:34px; scroll-margin-top:20px; }
+  .group-title { font-size:1.35em; margin:0 0 4px; letter-spacing:.2px; color:var(--text-primary); }
+  .group-n { font-size:.62em; color:var(--text-faint); font-weight:400; margin-left:8px; }
+  .group-desc { margin:0 0 14px; color:var(--text-muted); font-size:.88em; }
+
+  /* 落地页分组入口 */
+  .hero { text-align:center; padding:34px 0 8px; }
+  .hero h1 { font-size:2.2em; margin:0 0 8px; letter-spacing:2px; color:var(--text-primary); }
+  .hero p { color:var(--text-secondary); margin:0; font-size:1em; }
+  .toc-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:18px; margin:38px 0 0; }
+  .toc-card { display:block; text-decoration:none; padding:26px 24px;
+    background:var(--bg-card); border-radius:16px; box-shadow:var(--shadow-card);
+    border:1px solid transparent; transition:transform .15s, box-shadow .15s; }
+  .toc-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-card-hover);
+    border-color:var(--text-faint); }
+  .toc-card .num { font-size:2.4em; font-weight:700; color:var(--text-faint); line-height:1; }
+  .toc-card .ttl { font-size:1.15em; font-weight:700; color:var(--text-primary);
+    margin:12px 0 6px; }
+  .toc-card .desc { font-size:.86em; color:var(--text-muted); min-height:2.4em; }
+  .toc-card .cnt { display:inline-block; margin-top:14px; padding:4px 12px;
+    border-radius:20px; background:var(--bg-page); color:var(--text-secondary);
+    font-size:.82em; }
+  /* 分组页 */
+  .crumb { margin:26px 0 18px; font-size:.9em; color:var(--text-muted); }
+  .crumb a { color:var(--text-secondary); text-decoration:none; }
+  .crumb a:hover { text-decoration:underline; }
+  .ghead { border-bottom:1px solid var(--text-faint); padding-bottom:18px; margin-bottom:8px; }
+  .ghead h1 { font-size:1.7em; margin:0 0 5px; color:var(--text-primary); }
+  .ghead p { margin:0; color:var(--text-muted); font-size:.92em; }
+  .back { display:inline-block; margin-top:26px; padding:9px 16px; border-radius:10px;
+    background:var(--bg-card); border:1px solid var(--text-faint);
+    color:var(--text-primary); text-decoration:none; font-size:.9em; }
+  .back:hover { border-color:var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">进阶之路</a> / ② 看完 111 后面，再把这里先看完</div>
+    <div class="ghead">
+      <h1>② 看完 111 后面，再把这里先看完</h1>
+      <p>按「没学课」顺序①~⑤ + 108/109/83 · 9 本</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <a class="stretch" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A0%E3%80%91%2095%20%E6%8A%95%E8%B5%84%E6%98%AF%E7%A7%8D%E6%A0%91%20%E6%98%AF%E5%88%BB%E6%84%8F%E5%81%9A%E8%87%AA%E5%B7%B1%E5%96%9C%E6%AC%A2%E7%9A%84%EF%BC%8C%E8%87%AA%E6%88%91%E6%84%9F%E5%8A%A8%E7%9A%84%E6%8A%98%E8%85%BE%EF%BC%8C%E8%BF%98%E6%98%AF%E4%B8%BA%E4%BA%86%E6%88%90%E5%8A%9F%EF%BC%8C%E4%BF%AE%E6%88%90%E6%AD%A3%E6%9E%9C/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">02</div>
+        <h2>1【没学课 也按这个顺序①】 95 投资是种树 是刻意做自己喜欢的，自我感动的折腾，还是为了成功，修成正果</h2>
+        <p class="meta">1【没学课 也按这个顺序①】 95 投资是种树 是刻意做自己喜欢的，自我感动的折腾，还是为了成功，修成正果 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A0%E3%80%91%2095%20%E6%8A%95%E8%B5%84%E6%98%AF%E7%A7%8D%E6%A0%91%20%E6%98%AF%E5%88%BB%E6%84%8F%E5%81%9A%E8%87%AA%E5%B7%B1%E5%96%9C%E6%AC%A2%E7%9A%84%EF%BC%8C%E8%87%AA%E6%88%91%E6%84%9F%E5%8A%A8%E7%9A%84%E6%8A%98%E8%85%BE%EF%BC%8C%E8%BF%98%E6%98%AF%E4%B8%BA%E4%BA%86%E6%88%90%E5%8A%9F%EF%BC%8C%E4%BF%AE%E6%88%90%E6%AD%A3%E6%9E%9C/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A1%E3%80%91%20%20104%20%20%E8%80%81%E8%93%9D%E7%AD%B9%E5%92%8C%E6%96%B0%E8%83%BD%E6%BA%90%E4%B8%A4%E6%B4%BE%2815%E8%8A%82etf%E8%A1%A5%E5%85%85%29/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">03</div>
+        <h2>1【没学课 也按这个顺序②】  104  老蓝筹和新能源两派(15节etf补充)</h2>
+        <p class="meta">1【没学课 也按这个顺序②】  104  老蓝筹和新能源两派(15节etf补充) · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A1%E3%80%91%20%20104%20%20%E8%80%81%E8%93%9D%E7%AD%B9%E5%92%8C%E6%96%B0%E8%83%BD%E6%BA%90%E4%B8%A4%E6%B4%BE%2815%E8%8A%82etf%E8%A1%A5%E5%85%85%29/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A2%E3%80%91%20%20%20%20105.2%20%E8%A1%8C%E4%B8%9A%E5%92%8C%E8%A1%8C%E4%B8%9A%E7%9A%84%E6%A6%82%E5%BF%B5%E7%9A%84%E5%88%86%E7%B1%BB/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">04</div>
+        <h2>1【没学课 也按这个顺序③】    105.2 行业和行业的概念的分类</h2>
+        <p class="meta">1【没学课 也按这个顺序③】    105.2 行业和行业的概念的分类 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A2%E3%80%91%20%20%20%20105.2%20%E8%A1%8C%E4%B8%9A%E5%92%8C%E8%A1%8C%E4%B8%9A%E7%9A%84%E6%A6%82%E5%BF%B5%E7%9A%84%E5%88%86%E7%B1%BB/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A2%E3%80%91%20%20%20105.1%20%E8%A1%8C%E4%B8%9A%E5%92%8C%E8%A1%8C%E4%B8%9A%E7%9A%84%E6%A6%82%E5%BF%B5%E7%9A%84%E5%88%86%E7%B1%BB/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">05</div>
+        <h2>1【没学课 也按这个顺序③】   105.1 行业和行业的概念的分类</h2>
+        <p class="meta">1【没学课 也按这个顺序③】   105.1 行业和行业的概念的分类 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A2%E3%80%91%20%20%20105.1%20%E8%A1%8C%E4%B8%9A%E5%92%8C%E8%A1%8C%E4%B8%9A%E7%9A%84%E6%A6%82%E5%BF%B5%E7%9A%84%E5%88%86%E7%B1%BB/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A3%E3%80%91106%20etf%20%E6%96%B9%E5%90%91%20%20%20%E6%A6%82%E5%BF%B5%20%E5%80%BA.mp4.mp4/book.html" aria-label="开始阅读"></a>
+        <div class="badge b1">06</div>
+        <h2>1【没学课 也按这个顺序④】106 etf 方向   概念 债.mp4.mp4</h2>
+        <p class="meta">1【没学课 也按这个顺序④】106 etf 方向   概念 债.mp4.mp4 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb1" href="1%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%20%E4%B9%9F%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A3%E3%80%91106%20etf%20%E6%96%B9%E5%90%91%20%20%20%E6%A6%82%E5%BF%B5%20%E5%80%BA.mp4.mp4/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="1%20%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%E4%B9%9F%E5%85%88%E7%9C%8B%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A4%E3%80%91107%20%E5%90%8C%E8%8A%B1%E9%A1%BA%E4%B8%8D%E6%A0%87%E6%96%B0%E6%A6%82%E5%BF%B5%EF%BC%8C%E6%A0%87%E4%B9%9F%E6%99%9A%E5%87%A0%E5%A4%A9/book.html" aria-label="开始阅读"></a>
+        <div class="badge b0">01</div>
+        <h2>1 【没学课也先看这个顺序⑤】107 同花顺不标新概念，标也晚几天</h2>
+        <p class="meta">1 【没学课也先看这个顺序⑤】107 同花顺不标新概念，标也晚几天 · 更新于 000001</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb0" href="1%20%E3%80%90%E6%B2%A1%E5%AD%A6%E8%AF%BE%E4%B9%9F%E5%85%88%E7%9C%8B%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E2%91%A4%E3%80%91107%20%E5%90%8C%E8%8A%B1%E9%A1%BA%E4%B8%8D%E6%A0%87%E6%96%B0%E6%A6%82%E5%BF%B5%EF%BC%8C%E6%A0%87%E4%B9%9F%E6%99%9A%E5%87%A0%E5%A4%A9/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="108%20chatgpt%20%E6%A2%AF%E9%98%9F%20%20%20%E5%80%BA%E6%B6%A8%E5%81%9C%E8%84%89%E5%86%B2%E5%85%88%E7%A0%B8%EF%BC%8C%E8%83%BD%E4%B8%80%E5%AD%97%E5%86%8D%E6%8E%A5%EF%BC%8C%E5%A4%A7%E7%9B%98%20%E8%A1%8C%E4%B8%9A%20%E4%B8%AA%E8%82%A1%E5%B7%A6%E4%BE%A7%E5%8F%B3%E4%BE%A7/book.html" aria-label="开始阅读"></a>
+        <div class="badge b2">99</div>
+        <h2>108 chatgpt 梯队   债涨停脉冲先砸，能一字再接，大盘 行业 个股左侧右侧</h2>
+        <p class="meta">108 chatgpt 梯队   债涨停脉冲先砸，能一字再接，大盘 行业 个股左侧右侧 · 更新于 000108</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb2" href="108%20chatgpt%20%E6%A2%AF%E9%98%9F%20%20%20%E5%80%BA%E6%B6%A8%E5%81%9C%E8%84%89%E5%86%B2%E5%85%88%E7%A0%B8%EF%BC%8C%E8%83%BD%E4%B8%80%E5%AD%97%E5%86%8D%E6%8E%A5%EF%BC%8C%E5%A4%A7%E7%9B%98%20%E8%A1%8C%E4%B8%9A%20%E4%B8%AA%E8%82%A1%E5%B7%A6%E4%BE%A7%E5%8F%B3%E4%BE%A7/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="109%20%E8%8A%82%E7%82%B9%20%20%E9%A2%84%E5%88%A4%E7%BA%A2%E5%AE%9D%E4%B9%A6%E6%B5%81%20%E8%B5%84%E8%AE%AF%E8%82%A1%E6%B1%A0%20%E7%BA%A2%E5%AE%9D%E4%B9%A6%E8%AE%A9%E4%B9%B1%E8%BF%BD%E9%AB%98%E7%9A%84%E4%BA%8F%E7%9A%84%E6%9B%B4%E6%83%A8/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">100</div>
+        <h2>109 节点  预判红宝书流 资讯股池 红宝书让乱追高的亏的更惨</h2>
+        <p class="meta">109 节点  预判红宝书流 资讯股池 红宝书让乱追高的亏的更惨 · 更新于 000109</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="109%20%E8%8A%82%E7%82%B9%20%20%E9%A2%84%E5%88%A4%E7%BA%A2%E5%AE%9D%E4%B9%A6%E6%B5%81%20%E8%B5%84%E8%AE%AF%E8%82%A1%E6%B1%A0%20%E7%BA%A2%E5%AE%9D%E4%B9%A6%E8%AE%A9%E4%B9%B1%E8%BF%BD%E9%AB%98%E7%9A%84%E4%BA%8F%E7%9A%84%E6%9B%B4%E6%83%A8/book.html">开始阅读</a></div>
+      </div>
+      <div class="card">
+        <a class="stretch" href="83%20%E8%A7%81%E5%BE%AE%E6%95%B0%E6%8D%AE%2012%E6%9C%887%E5%8F%B7%E6%8A%93%E7%86%8A%E5%8E%BB%E6%B0%A7%E8%83%86%E9%85%B8%E5%90%8D%E5%8D%95/book.html" aria-label="开始阅读"></a>
+        <div class="badge b3">80</div>
+        <h2>83 见微数据 12月7号抓熊去氧胆酸名单</h2>
+        <p class="meta">83 见微数据 12月7号抓熊去氧胆酸名单 · 更新于 000083</p>
+        <div class="grow"></div>
+        <div class="actions"><a class="btn read hb3" href="83%20%E8%A7%81%E5%BE%AE%E6%95%B0%E6%8D%AE%2012%E6%9C%887%E5%8F%B7%E6%8A%93%E7%86%8A%E5%8E%BB%E6%B0%A7%E8%83%86%E9%85%B8%E5%90%8D%E5%8D%95/book.html">开始阅读</a></div>
+      </div>
+    </div>
+    <a class="back" href="index.html">← 返回分组目录</a>
+    <footer>进阶之路 · ② 看完 111 后面，再把这里先看完</footer>
+  </div>
+</body>
+</html>

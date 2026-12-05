@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>偏离值、异动与停牌：10 天 4 次异动的新规则怎么算</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="10-4">偏离值、异动与停牌：10 天 4 次异动的新规则怎么算</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：101 异动新规偏离值(这节不感兴趣可以不看)</li>
+<li><strong>视频时长</strong>：00:38:26</li>
+<li><strong>核心内容</strong>：深市「10 天内 4 次异动即停牌」规则的历史沿革；2022 年 7 月悄悄修改的偏离值算法（由「每日涨幅相加」改为「总涨幅」）；深证 A 指数在偏离值计算中的关键作用；异动指标的公式写法与读法；敬业达、人人乐、万方发展、安奈儿、中通客车的完整复盘；按计算器卡异动的玩法与风险。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，专有名词与数字多处与画面不符，已按视频画面逐处校正。主要校正如下——「偏厉值 / 偏离职 / 便利值 / 偏力值」→<strong>偏离值</strong>；「移动 / 一栋 / 一动」→<strong>异动</strong>；「掌挺 / 长挺 / 掌天 / 长天」→<strong>涨停</strong>；「爹亭 / 爹厅 / 父亲停」→<strong>跌停</strong>；「深圳 A 值 / 深圳一指 / 深圳移植 / 深证 A 纸」→<strong>深证 A</strong>（399107）；「刺青股」→<strong>次新股</strong>；「国防集团」→<strong>国农科技</strong>（601086，画面左上角标题栏可见）；「京兰科技」→<strong>京蓝科技</strong>；「人动控股」→<strong>仁东控股</strong>；「天堡 / 中交」→<strong>天保基建 / 中交地产</strong>（讲义画面）；「中东客车 / 中通客车」→<strong>中通客车</strong>；「建业达 / 金业达 / 建议达 / 敬叶达」→<strong>敬业达</strong>；「蓝天信息」→<strong>南天信息</strong>；「外方发展 / 外汪发展 / 弯弯发展」→<strong>万方发展</strong>；「安奈尔 / 安内尔 / 安德尔 / 安娜」→<strong>安奈儿</strong>（002875）；「抗病毒面罩」→<strong>抗病毒面料 / 抗菌面料</strong>；「熊去养奶酸」→<strong>熊去氧胆酸</strong>；「童话顺 / 通达性」→<strong>同花顺 / 通达信</strong>；「打野为挠」→<strong>答疑文档</strong>（画面为 Word 答疑文档）；「开盘了一批批」→<strong>开盘了 App</strong>；「恩机三气 / NG3 期 / NLNG3 期」→<strong>N 进 3 期</strong>（语音与上下文推定，画面未直接给出该词写法）；「油资 / 优资」→<strong>游资</strong>；「腰骨」→<strong>妖股</strong>；「1.2 亿」→<strong>1.21</strong>；「百分之二十亿」→<strong>21%</strong>；「2001 年 3 月」→<strong>2021 年 3 月</strong>；「8 个百万」→<strong>8 个板</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1">异动与停牌：一条没有明文、只看监管层态度的规则</a></li>
+<li><a href="#2-a">老规则：偏离值是「每天涨幅相加减深证 A」</a></li>
+<li><a href="#3-2022-7-11">2022 年 7 月 11 日：规则被改成了「总涨幅」</a></li>
+<li><a href="#4-a">深证 A 的脾气：弱周期里涨一个点都很难</a></li>
+<li><a href="#5-10-4">「10 天 4 次异动」怎么数：触发日算第一天</a></li>
+<li><a href="#6-k">把异动画到 K 线上：指标怎么读</a></li>
+<li><a href="#7">敬业达：一次完整的「按计算器」推演</a></li>
+<li><a href="#8">人人乐：两个涨停一次异动，有多难受</a></li>
+<li><a href="#9">指数共振：监管层真正想要的东西</a></li>
+<li><a href="#10-st">万方发展（上）：ST 摘帽把指标算乱了，用公告兜底</a></li>
+<li><a href="#11">万方发展（下）：三板才第一次异动，空间就大了</a></li>
+<li><a href="#12">顶一字之后：万方的优势是怎么消失的</a></li>
+<li><a href="#13">安奈儿：回调两天换来的空间，和一封问询函</a></li>
+<li><a href="#14-app">指标代码与两个工具：答疑文档、开盘了 App</a></li>
+<li><a href="#15">市场当前的两种玩法，以及它的风险</a></li>
+<li><a href="#16">停牌多久：第一次一周，复牌后再犯加倍</a></li>
+<li><a href="#17">沪深规则差异与收尾</a></li>
+</ol>
+<h2 id="1">1 异动与停牌：一条没有明文、只看监管层态度的规则</h2>
+<p>异动特停这件事，本来沿用了十几年的偏离值计算方式，在今年（2022 年）被修改了，所以有同学让我专门讲一下。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="国农科技（601086）日线：次新股时代三个涨停就停牌" loading="lazy">
+  <p class="video-caption">📷 国农科技（601086）日线：次新股时代三个涨停就停牌<br><a href="local?t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>先说十几年前的老黄历。我 18 年（2018 年）的时候就知道这个东西：那个年代<strong>次新股三个涨停就停牌</strong>。以画面上这只国农科技这类次新股为例，三个涨停直接停牌，所以第三个涨停往往是涨不出来的——第三个涨停就坑人，因为一涨停就停牌、一被关就停牌，那个年代就是这样。</p>
+<p>到了 2018 年底，规则又松了：连拉 10 个涨停也不再停牌。所以「停牌」这件事<strong>首先是没有一个具体定义的</strong>，全看监管层的态度。</p>
+<p><em>(参考时间: 00:00:44)</em> 真正形成默契是在 2021 年 3 月。那时候市场处在混沌期，反弹的都是低价妖股，比如京蓝科技这种，还有仁东控股。监管层就把仁东控股给关了。当时确实没什么题材，大盘也不太好，都是拉篮筹（大盘股），所以小盘股里出了仁东控股这么一只，拉得很好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_35.avif" alt="讲义页：监管层放开监管、中通客车触发逆鳞、10 天 4 次异动全体停牌" loading="lazy">
+  <p class="video-caption">📷 讲义页：监管层放开监管、中通客车触发逆鳞、10 天 4 次异动全体停牌<br><a href="local?t=155" target="_blank" rel="noopener">回到原视频 (00:02:35)</a></p>
+</div>
+
+<p>但 3 月 8 号那天它停牌了，给的理由到后面就是「四次异动」。所以双方达成一个默契：<strong>四次异动就停牌</strong>。而那个时候大家都不太在意异动，因为按老规则，四次异动是很难触发的——原因就在下一节的偏离值算法里。</p>
+<p>去年（2021 年）新增了 20% 涨跌幅（创业板、科创板），所以大家也没什么妖股失败股，基本没人注意这个东西。</p>
+<p>到了今年，监管层说放开监管，所以上半年基本没有停牌：讲义上写得很清楚，<strong>天保基建、中交地产触发 4 次异动也没有停</strong>。但是<strong>中通客车把监管层伤害了</strong>：我们前面讲过，他卡位之后一直有其余卡位资金助推他往上，拉了 13 个板、触发了 5 次异动，监管层恼了，把他封了。因为监管层觉得「我这么纵容你们，你们竟然不识好脸，顶得那么过分」。</p>
+<p>所以从这一次之后监管层就火了：<strong>以后但凡触发 10 天 4 次异动的，全体停牌</strong>，而且开始出现<strong>批量的重点监管</strong>——这个我们后面讲。</p>
+<h2 id="2-a">2 老规则：偏离值是「每天涨幅相加减深证 A」</h2>
+<p><em>(参考时间: 00:01:23)</em> 要理解为什么过去四次异动很难触发，得先看它的触发方式：</p>
+<blockquote>
+<p><strong>三日或两日以内的偏离值达到 20% 就触发异动。</strong></p>
+</blockquote>
+<p>那偏离值怎么算？它是把<strong>每天的涨幅相加</strong>，再<strong>减去深证 A 的涨幅</strong>：</p>
+<div class="highlight"><pre><span></span><code>老规则偏离值 = (第1日涨幅 + 第2日涨幅 + 第3日涨幅) − (深证A第1日涨幅 + 第证A第2日涨幅 + 深证A第3日涨幅)
+</code></pre></div>
+
+<p>这样一来，只要深证 A 上涨，就得三个涨停才能触发一次异动。因为两个涨停只涨 20%，深证 A 如果涨，那偏离值就不可能大于 20%；所以基本要三个涨停。</p>
+<p>所以过去股票一般是 10 个涨停才可能被封，运气好的话基本就不会触发。</p>
+<h2 id="3-2022-7-11">3 2022 年 7 月 11 日：规则被改成了「总涨幅」</h2>
+<p><em>(参考时间: 00:02:42)</em> 2022 年 7 月 11 日——讲义上写着「载入史册的一天」——山西路桥出异动的时候，有人发现公告里给的偏离值不对。他们换了好几种计算方式，突然发现：<strong>上面偷偷改了异动计算规则</strong>。</p>
+<p>改成了什么？改成用<strong>总涨幅</strong>：</p>
+<div class="highlight"><pre><span></span><code>新规则偏离值 = (3日或2日内的总涨幅) − 深证A同期涨幅
+</code></pre></div>
+
+<p>这里有一个必须记住的细节：假如 1、2、3 号这三天合起来触发了一次异动，那<strong>第二次异动就是从 4 号开始重新计算</strong>，看能不能触发——跟前面的 1、2、3 号已经没有任何关系了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_25.avif" alt="讲义页：新旧算法对比——1.1×1.1=1.21 与 1.1+1.1=1.2" loading="lazy">
+  <p class="video-caption">📷 讲义页：新旧算法对比——1.1×1.1=1.21 与 1.1+1.1=1.2<br><a href="local?t=205" target="_blank" rel="noopener">回到原视频 (00:03:25)</a></p>
+</div>
+
+<p>差别有多大？假设两天连续涨停：</p>
+<div class="highlight"><pre><span></span><code>新规则：1.1 × 1.1 = 1.21  → 涨了 21%
+老规则：1.1 + 1.1 = 1.2   → 涨了 20%
+</code></pre></div>
+
+<p>按原来每天相加算出来是 20%，现在用总涨幅就多了 1 个点，<strong>更容易触发异动</strong>。</p>
+<p>所以结论很要命：<strong>两个涨停如果不想触发一次异动，得深证 A 涨大于 1 个点才可以</strong>——因为 21% 要减掉一个大于 1 的数才能小于 20%。</p>
+<p>而深证 A 在弱周期里涨一个点可不容易。它和创业板差不多，里面基本都是<strong>新能源 + 半导体 + 医药</strong>这三个兄弟，而这三个的节奏又差不多。</p>
+<p>尤其是 A 股现在 5000 只股票，越来越「指数化」（指数化就是趋势化的意思），指数越来越臃肿肥胖。不然也不会有人讲出「3700 点五年内能达到」这种话了。</p>
+<h2 id="4-a">4 深证 A 的脾气：弱周期里涨一个点都很难</h2>
+<p><em>(参考时间: 00:04:12)</em> 这是我截的深证 A 指数。它平时的弱周期就是跌，涨的时候也就那几波，我们都看过：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_14.avif" alt="深证 A 指数截图：弱周期下跌，反弹只有半导体与房地产两波" loading="lazy">
+  <p class="video-caption">📷 深证 A 指数截图：弱周期下跌，反弹只有半导体与房地产两波<br><a href="local?t=254" target="_blank" rel="noopener">回到原视频 (00:04:14)</a></p>
+</div>
+
+<ul>
+<li>这一波是<strong>半导体</strong>那一次，回灭以后反弹；</li>
+<li>这一波是 <strong>10 月底</strong>的反弹；</li>
+<li>这一波是<strong>房地产</strong>那一波（政策放开）带起来的。</li>
+</ul>
+<p>所以指数弱的时候，你想让它涨一个点很难。于是妖股<strong>八板必进</strong>（进监狱）：因为两个涨停肯定触发一次异动——深证 A 不可能涨一个点，21% 减不掉就过不了 20%。所以拉到六板就怕了，五板也拉不动了。</p>
+<h2 id="5-10-4">5 「10 天 4 次异动」怎么数：触发日算第一天</h2>
+<p><em>(参考时间: 00:04:45)</em> 正是这个原因，市场上出现了「<strong>按计算器卡异动</strong>」的玩法。规则是：10 天内 4 次异动就停牌。</p>
+<p>数法的关键只有一句：<strong>触发异动的那一天，算作第一天</strong>。</p>
+<div class="highlight"><pre><span></span><code>第 1 次异动当日 = 第 1 天
+其后 9 天内再触发 3 次异动 = 凑满 10 天 4 次 → 停牌
+</code></pre></div>
+
+<p>要是真被关进去，你的小弟早就死了，出来就是跌停。所以为了躲避，主力肯定要规避。</p>
+<p>而弱势里最常见的形态是：触发第一次异动以后，<strong>前四天就又触发了两次异动</strong>，这样就是三次了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[第 1 次异动 = 第 1 天] --&gt; B[第 2~5 天内又触发 2 次&lt;br/&gt;累计 3 次异动]
+    B --&gt; C{剩下 5、6、7、8、9 这五天}
+    C --&gt;|再触发 1 次| D[凑满 4 次 → 停牌]
+    C --&gt;|全程不触发| E[第 9 天过去&lt;br/&gt;第 1 次异动滑出「最近 10 天」]
+    E --&gt; F[只剩 3 次异动&lt;br/&gt;空间重新打开]
+</code></pre></div>
+
+<p>等第一次异动之后的第 9 天过去，第一次异动就不在「最近 10 天」以内了，那就只剩三次异动，你就可以再往上拉了。</p>
+<p>所以最重要的就是规避后面这几天——<strong>不要触发第四次异动</strong>。</p>
+<h2 id="6-k">6 把异动画到 K 线上：指标怎么读</h2>
+<p><em>(参考时间: 00:06:12)</em> 光靠嘴说不够直观，得弄个指标在回测里显示出来。于是我又找了一位水平比较高的兄弟，跟他讲了这套规则，他负责写指标。我在那儿劝他，这个规则很费劲；最后他就弄出来了，弄出来以后感觉又不太对，<strong>有一个数不对</strong>，一会可以讲一讲。最后问他还有没有必要改，他就没有再改，直接扔过来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_52.avif" alt="异动指标：标注敬业达的第 1、2、3、4 次异动" loading="lazy">
+  <p class="video-caption">📷 异动指标：标注敬业达的第 1、2、3、4 次异动<br><a href="local?t=412" target="_blank" rel="noopener">回到原视频 (00:06:52)</a></p>
+</div>
+
+<p>这样我们就能用指标来看了。它把敬业达的第一次异动、第二次异动、第三次异动、第四次异动都标了出来。</p>
+<p>回到停牌规则本身：第一次异动以后再加上后面 9 天，这是最近的 10 天，这 10 天以内 4 次异动就会停牌。所以<strong>只要触发了第一次异动以后的第 9 天不产生第四次异动，就没问题</strong>。</p>
+<p>所以你看第 9 天那天，主力使劲往下压，就压着刚好不触发第四次异动。等这一天过去，这个第一次异动就消了，因为它不算在最近 10 天以内了；到下一天，最近 10 天就是「这一天 + 过去 9 天」，下一天以后再触发异动也没事了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_00.avif" alt="指标上的两组数字：第一次异动后数 1~9，第二次异动后接着数" loading="lazy">
+  <p class="video-caption">📷 指标上的两组数字：第一次异动后数 1~9，第二次异动后接着数<br><a href="local?t=480" target="_blank" rel="noopener">回到原视频 (00:08:00)</a></p>
+</div>
+
+<p>我们看这个指标，它标了两组数字。前面都是定义，最简单的定义；但这个地方它标的是<strong>数字 1 到 9</strong>，也就是从第一次异动以后开始数天数；下一个数字它标的是<strong>从 7 到 9</strong>，是第二次异动再开始数最新的数字。因为当第一次异动已经过去了以后，第二次异动就当作 10 天以内的第一次异动了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="以 10 月 20 日为基准倒推最近 10 天，回到 9 月 30 日" loading="lazy">
+  <p class="video-caption">📷 以 10 月 20 日为基准倒推最近 10 天，回到 9 月 30 日<br><a href="local?t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<p>我们看具体日期：只要到了 10 月 20 号，加上它自己，距离它最近的 10 天往回数 1、2、3……10，也就是到 9 月 30 号。也就是说，只要到了 10 月 20 号这一天，第一次异动就脱离掉了，以后不会再计算到它，因为最近的 10 天已经脱离到这一天了。</p>
+<p>所以「最近 10 天里最早的那一次异动」变成了 <strong>10 月 10 号</strong>这一次。也就是说这时候 10 月 10 号的这一个异动，我们就算做第一次异动；这个是第二次，这个是第三次。</p>
+<p>而 10 月 20 号这一天，已经是距离 10 月 10 号异动触发以后的<strong>第 8 天</strong>。那这个时候只要渡过第 9 天、只要能不产生异动，它就不会停牌了；而且渡过第 9 天以后，它也可以脱离 10 月 10 号的异动。</p>
+<p>事实上 10 月 21 号是肯定可以不触发异动的，因为它刚刚在第 8 天才触发了一次异动，第 9 天无论如何也不可能一天涨 20 个点。所以只要过去了 10 月 21 号，进入到 10 月 24 号，往回数 1 到 10，这最近的 10 天又把第二次的异动给脱离了。</p>
+<blockquote>
+<p><strong>一句话结论</strong>：从第一次触发异动往后的 9 天构成「最近 10 天」，只要这 10 天的最后一天（触发第一次异动以后的第 9 天）不出现第四次异动，它就不会被停牌；而一旦渡过这最危险的第 9 天，原本的第二次异动就升级成下一个「最近 10 天」里的第一次异动——<strong>新的空间就打开了</strong>。</p>
+</blockquote>
+<p><em>(参考时间: 00:11:01)</em> 但有的同学肯定又会问：它也不能一直往上涨，万一哪天跌了怎么办？你们想得怪好，老想让它一直往上涨。万一庄家直接跑路了，让你们接盘子呢？有可能。</p>
+<p>所以<strong>按计算器是建立在「绝对看好它能上涨」的前提下</strong>：你去按一下计算器，保证它不要触发 10 天 4 次异动就可以了。</p>
+<h2 id="7">7 敬业达：一次完整的「按计算器」推演</h2>
+<p><em>(参考时间: 00:11:26)</em> 从第一次触发以后，你就看这 9 天以内会不会触发 4 次；如果已经触发三次，你又要小心一点了。就以敬业达为例：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_45.avif" alt="敬业达：第一次异动后的 9 天窗口，第二次、第三次异动已出现" loading="lazy">
+  <p class="video-caption">📷 敬业达：第一次异动后的 9 天窗口，第二次、第三次异动已出现<br><a href="local?t=705" target="_blank" rel="noopener">回到原视频 (00:11:45)</a></p>
+</div>
+
+<p>他第一次异动触发了以后，接下来的 9 天里，<strong>前两天就触发了第二次，第 5 天触发了第三次异动</strong>，那剩下的 4 天就绝对不能再触发第四次了。所以就得按计算器，一直按。</p>
+<ul>
+<li>这一天涨了 5.66，下一天涨了 10%，那再下一天就不能大于多少——他专门按得很死，卡得非常死。</li>
+<li>这三天（三日窗口）没有触发的话，就到下一个三天了：<strong>10 月 17、10 月 18、10 月 19</strong>，这三天的偏离值也不能大于 20%，那你就再算：10 月 19 号涨百分之多少，才不能让偏离值大于 20%。</li>
+<li>还得考虑到深证 A，最后肯定会有一个数，<strong>不要超过它就可以了</strong>。只要不超过它，这个股票下周就可以连续涨停、涨停、涨停、涨停、涨停。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="敬业达 10 月 17–19 日三日窗口的偏离值余量" loading="lazy">
+  <p class="video-caption">📷 敬业达 10 月 17–19 日三日窗口的偏离值余量<br><a href="local?t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>当然，这也是非常牛逼的股才能这么玩。如果是垃圾股，说不定还没到「规避异动」这个时候就已经死了。</p>
+<p><em>(参考时间: 00:12:48)</em> 然后敬业达，从 10 月 19 号过去以后，进入到 10 月 20 号以后，就脱离掉第一次异动了，并且打开了空间照常往上走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_10.avif" alt="敬业达：10 月 20 日后脱离第一次异动，K 线上红字标出 7、8、9" loading="lazy">
+  <p class="video-caption">📷 敬业达：10 月 20 日后脱离第一次异动，K 线上红字标出 7、8、9<br><a href="local?t=790" target="_blank" rel="noopener">回到原视频 (00:13:10)</a></p>
+</div>
+
+<p>这个时候因为脱离了这一次异动，所以最近的一次「第一次异动」就变成 10 月 10 号那一次。10 月 10 号我们也数 9 天：1、2、3、4、5、6、7——这个 7 我还给标了个红字，专门标了 7、8、9，也就是只要在这个第 9 天以内不触发 4 次异动就可以。而事实上它也就三次，所以他过了这一天以后，进入到 10 月 24 号，又把 10 月 10 号这一次的异动给脱离了。</p>
+<p>那这样的话，其实他最近的也就两次异动，也就是 10 月 13 号和 12 号这两次异动。<em>（编者说明：此处字幕作「10 月 13 号和 12 号」，与前文 10 月 10 日、10 月 13 日的叙述略有出入，按讲述原样保留。）</em> 而后面他即使在 10 月 25 号又触发了一次异动，也因为他已经脱离了两次异动，最近的也就三次异动；而且后面也就没有再触发异动了。</p>
+<p>但是呢，他却在 <strong>10 月 26 号被停牌</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_00.avif" alt="敬业达 10 月 26 日停牌公告：理由为「公司自己申请停牌」" loading="lazy">
+  <p class="video-caption">📷 敬业达 10 月 26 日停牌公告：理由为「公司自己申请停牌」<br><a href="local?t=840" target="_blank" rel="noopener">回到原视频 (00:14:00)</a></p>
+</div>
+
+<p>上面给的理由是——哦不，应该是公司，他那个公告写的是<strong>公司自己申请停牌</strong>。其实他自己怎么可能申请停牌，应该是上面打电话了吧。所以他也并没有按照「十天四异动」被停，就是监管上也没按那个规则停；应该是觉得敬业达涨得太过分了——毕竟从十几块钱涨到快六十了，他觉得涨太多了，应该是找了个理由：「你已经五次异动了」，我就停你。所以<strong>五次异动就被停牌</strong>，现在好像应该是这个样子。</p>
+<h2 id="8">8 人人乐：两个涨停一次异动，有多难受</h2>
+<p><em>(参考时间: 00:14:31)</em> 我们再看一个最近的<strong>人人乐</strong>。它是因为上证指数很差，是在指数比较弱的时候出现的妖股，所以它非常难受——因为<strong>两个涨停就一次异动</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_40.avif" alt="人人乐日线：两个涨停一次异动，6 板时已累计三次异动" loading="lazy">
+  <p class="video-caption">📷 人人乐日线：两个涨停一次异动，6 板时已累计三次异动<br><a href="local?t=880" target="_blank" rel="noopener">回到原视频 (00:14:40)</a></p>
+</div>
+
+<p>所以 6 个板的时候，它已经三次异动了。也就是说从第一次异动算起，加上第一次异动以后的 4 天，这总共 5 天，它就已经三次异动了。那后面的 5 天就不能触发第四次，所以就很难受。</p>
+<p>它第 5 天还拉了一个板，但是到了第 6 天，你看明显就有点不太敢拉了；到了第 7 天更是不敢拉了，就是专门卡的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_25.avif" alt="人人乐第 7 天：竞价主力使劲往下压，就差那么一点" loading="lazy">
+  <p class="video-caption">📷 人人乐第 7 天：竞价主力使劲往下压，就差那么一点<br><a href="local?t=925" target="_blank" rel="noopener">回到原视频 (00:15:25)</a></p>
+</div>
+
+<p>这一天应该是卡得刚刚好。你看竞价的时候，主力是使劲往下压，就差那么一点就被停牌了。这样的话这三天就没进去，差一点；这三天没进去的话，到了下一天就该算下一个三日窗口了。那这三天里一个 6 个点、有一天涨一个多点，那下一天其实涨停也没有问题，随便拉也不会异动了。但是他也没拉动啊，甚至说到了下一天还直接快跌停了。</p>
+<p>所以按计算器的这个玩法，<strong>你必须得找一只很牛逼的股</strong>，也不是说随便玩的。</p>
+<p>我估计很多人应该是觉得：只要能脱离 10 月 14 号那一次异动，计算三日异动就不把它算进来了；这样的话下三天，因为前两天才涨了 8、9 个点，下一天拉涨停也没关系。所以很多人在这一天下重仓，就是来套利 <strong>N 进 3 期</strong>。</p>
+<p>结果这一天其实并没有大涨，而且在下一 天，大家都核按钮了，往下砸。也就是说其实 N 进 3 期的那一批人，如果走得慢了，他并不赚钱。然后人人乐的话，主要大盘也不行、大盘也下跌，所以 N 进 3 期那一批走得慢了，就被套了。</p>
+<h2 id="9">9 指数共振：监管层真正想要的东西</h2>
+<p><em>(参考时间: 00:16:46)</em> 所以现在就有一个问题：<strong>指数差的时候，空间想象力被压制得很厉害</strong>，8 个板；只有指数大涨的时候，妖股三个涨停才一次异动，空间想象力才大。</p>
+<p>所以现在监管层的目的就是：指数跌的时候让他们老实点，涨的时候可以拉一拉。他应该就是这个目的。</p>
+<p>所以现在<strong>和指数共振已经提到了一个极其重要的位置</strong>了。</p>
+<h2 id="10-st">10 万方发展（上）：ST 摘帽把指标算乱了，用公告兜底</h2>
+<p><em>(参考时间: 00:17:20)</em> 指数就是因为异动新规出来了以后，这个也很差——8、9 月份也是跌了两个月，一直跌到 10 月了（这是 10 号）。自从 10 月 12 号大盘开始反弹，也就是半导体止跌了，大盘开始反弹以后，<strong>空间板才算是打开</strong>，就像这个万方发展。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_45.avif" alt="10 月 12 日大盘反弹后空间板打开：万方发展" loading="lazy">
+  <p class="video-caption">📷 10 月 12 日大盘反弹后空间板打开：万方发展<br><a href="local?t=1065" target="_blank" rel="noopener">回到原视频 (00:17:45)</a></p>
+</div>
+
+<p>然后这个指标我得讲一下。不管是同花顺还是通达信的，它因为函数的问题，它的计算都没有办法处理一种例外——<strong>万方发展是个 ST 股</strong>：它原来 9 月 29 号还是个 ST，但是到了 9 月 30 号它停牌了一天摘帽，摘帽以后就变成正常的股票，可以涨 10 个点了。</p>
+<p>这个时候他这个电脑就找不着停牌前的那一天——本来是取深证 A 的涨幅（按这个第三天，然后处理三天前的涨幅）；但这种情况下，因为它多停牌了一天，就找不着停牌那一天的数据了，所以就乱了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="同花顺异动公告：「股票交易异常波动」写明异动日期" loading="lazy">
+  <p class="video-caption">📷 同花顺异动公告：「股票交易异常波动」写明异动日期<br><a href="local?t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<p>所以对于这种 ST 摘帽的股，你还是有一个办法：就打开同花顺这个公告，它会给你显示的，公告里面会写「<strong>股票交易异常波动</strong>」，那就是异动了，哪一天都会写的。所以你就把那一次的日期当第一次异动来算就可以。</p>
+<p>然后这个万方的话，它因为多了一天这个停牌摘帽，所以软件计算会稍微有点错误，但是这个我以后也不会再出现了，这种太巧合了。</p>
+<p><em>(参考时间: 00:19:15)</em> 所以就是说，如果你遇到了这种情况，你就去同花顺找它那一次异动的公告就可以。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_40.avif" alt="万方发展异动公告：显示 10 月 14 日，落款与评论均为 10 月 13 日" loading="lazy">
+  <p class="video-caption">📷 万方发展异动公告：显示 10 月 14 日，落款与评论均为 10 月 13 日<br><a href="local?t=1180" target="_blank" rel="noopener">回到原视频 (00:19:40)</a></p>
+</div>
+
+<p>他如果在这个公告的时间写的是 <strong>10 月 14 号</strong>，你要记住啊：这个公告的时间是在 <strong>10 月 13 号</strong>就出来了，也就是说它异动是 10 月 13 号。这个公告你点开，你会发现他落款是 10 月 13 号，而且下面的评论也是 10 月 13 号。所以那就 10 月 13 号是第一次异动的时间。他这个地方显示 10 月 14 号，同样说我也不知道为什么他就这个样子，明明是 10 月 13 号的，他就显成 10 月 14 号。</p>
+<h2 id="11">11 万方发展（下）：三板才第一次异动，空间就大了</h2>
+<p><em>(参考时间: 00:20:00)</em> 这个时候万方发展他就牛了。因为他 <strong>10 月 13 号才是第一次异动</strong>，而他的这第一次异动，是不是已经经历<strong>三个涨停</strong>才触发的？这种情况就比较牛啊——那说明深证 A 涨得不错，这三天涨幅大于 1% 了，应该 10 月 12 号就涨了两个多点。</p>
+<div class="highlight"><pre><span></span><code>10 月 11 日涨停 + 10 月 12 日涨停 → 总涨幅 21%
+深证 A 这两天涨 3% 以上 → 偏离值 ≈ 18% &lt; 20% → 不触发异动
+</code></pre></div>
+
+<p>所以它连续<strong>三个涨停</strong>才会触发异动。这样的话万方发展，他第三个涨停以后那肯定就触发一次异动，而这个时候他<strong>三板才第一次异动</strong>，才刚刚第一次异动。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="万方发展：三板才第一次异动" loading="lazy">
+  <p class="video-caption">📷 万方发展：三板才第一次异动<br><a href="local?t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<p>而这个深证 A 那个时候形势非常好，大家都基本觉得这个深证 A 还能往上涨。那这样深证 A 大家都看好还能往上涨 1% 的话，也就是三天最少涨 1% 的话，这时候万方发展是不是第二次异动又有三个板的空间？也就是说再三个板才会触发第二次异动。这样他的话<strong>六板才触发两次异动</strong>，那你让他的空间就大了，直接最少到 10 板。就即使他后面再倒霉，他两个板触发一次异动，再两个板创一次异动，他有 10 板的空间了。这个就非常强了，这个就非常强了。</p>
+<p>而同期的呢那个敬业达——你看敬业达那个时候，<strong>10 月 10 号就两次异动，10 月 13 号都已经三次异动了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_42.avif" alt="敬业达：10 月 10 日两次异动、10 月 13 日三次异动" loading="lazy">
+  <p class="video-caption">📷 敬业达：10 月 10 日两次异动、10 月 13 日三次异动<br><a href="local?t=1302" target="_blank" rel="noopener">回到原视频 (00:21:42)</a></p>
+</div>
+
+<p>说实话，敬业达到后面，他在 10 月 13 号就已经是不是进入了 <strong>N 进 3 期</strong>的那四天了？因为他在触发第一次异动以后的 9 天以内不能触发第四次，而他这个最后四天，他得 N 进 3 期，他就涨不多了。</p>
+<p>然后在敬业达还在 N 进 3 期、相当于空间被封死了的时候，<strong>南天信息</strong>也不太妙，因为本身他们启动就比较早：南天这一边 9 月 30 号刚一次异动，10 月 13 号那一天他已经两次异动了。所以 10 月 13 号的南天信息是两次异动——最近 10 天应该是两次，因为第一次肯定脱离了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_20.avif" alt="南天信息：10 月 13 日最近 10 天内两次异动" loading="lazy">
+  <p class="video-caption">📷 南天信息：10 月 13 日最近 10 天内两次异动<br><a href="local?t=1340" target="_blank" rel="noopener">回到原视频 (00:22:20)</a></p>
+</div>
+
+<p>然后南天信息到 200（高度）就两次异动了，敬业达本身三次异动就肯定 N 进 3 期继续了，被封死了。所以那个时候的万方发展，他是 300 就一次异动，所以他的空间想象力大了。所以在那个时候他下一天，资金就比较（认可）；反正这个时候一对比，他还是有点优势的。</p>
+<p>所以万方发展的话，正好又隔了个周五，这一天又是周五，主力就是进来周末吹一下说他这个空间，就嗷嗷叫就完了，散户也会接的，所以就顶一字就完了。</p>
+<h2 id="12">12 顶一字之后：万方的优势是怎么消失的</h2>
+<p><em>(参考时间: 00:23:15)</em> 所以这个万方发展的主力顶一字后，确实也是在 <strong>10 月 18 号</strong>那一天，<strong>第六板才触发第二次异动</strong>。我们可以看公告，是吧，10 月 19 号——也就是说这个当下 10 月 19 号，应该是 10 月 18 号晚上就发出来了；10 月 18 号才触发第二次异动，也就是六个板了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_30.avif" alt="万方发展异动公告：10 月 18 日触发第二次异动（第六板）" loading="lazy">
+  <p class="video-caption">📷 万方发展异动公告：10 月 18 日触发第二次异动（第六板）<br><a href="local?t=1410" target="_blank" rel="noopener">回到原视频 (00:23:30)</a></p>
+</div>
+
+<p>那个时候深证 A 确确实实是又涨了，那几天又涨了，这样的话万方发展就比较强。后面的话，就是周一回来就是顶一字，又是一字，又是一字。</p>
+<p>所以那个年代散户还是比较单纯：散户那个主力吹什么，他就信什么；主力公众号写啥，他真的顶一字；等着论坛花五毛钱，故意堆水军在那吹，他们就真信。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_15.avif" alt="万方发展 10 月 21 日尾盘被散户顶上板" loading="lazy">
+  <p class="video-caption">📷 万方发展 10 月 21 日尾盘被散户顶上板<br><a href="local?t=1455" target="_blank" rel="noopener">回到原视频 (00:24:15)</a></p>
+</div>
+
+<p>所以一直到 10 月 21 号，又到了下一个周五了，这个万方发展今天尾盘又被散户——反正也不知道怎么回事——给顶板了，竟然还隔周末。他们估计是在按计算器吗？我也搞不懂啊，因为他毕竟六板才二次异动。这可能是在按计算器吧，对着这个深证 A 在那按计算器了。最后按出来的结果应该是涨停也不会触发异动，所以他们就顶了吧，我也搞不懂，反正就是确实顶了个板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_05.avif" alt="敬业达：红字 9 标注第二次异动成为新的第一次异动" loading="lazy">
+  <p class="video-caption">📷 敬业达：红字 9 标注第二次异动成为新的第一次异动<br><a href="local?t=1505" target="_blank" rel="noopener">回到原视频 (00:25:05)</a></p>
+</div>
+
+<p>但是其实到了周末，说敬业达这边：人家在 <strong>10 月 21 号</strong>，是不是正好过了这个 10 月 21 号，他就要脱离第二次异动了？这个红色的 9，是代表脱离第一次异动以后，以原来第二次异动为第一次异动了。然后呢，他后面的这九天，总共加起来十天吧，只要能过去这 10 月 21 号，敬业达就把第二次异动脱离了，那他就剩俩异动了。</p>
+<p>所以这时候万方发展呢，反而就是说——因为本身这个万方发展就是炒这种异动优势上去的，这时候敬业达的异动基本都脱离了，然后万方发展呢就有点尴尬啊，就是他这个优势好像不在了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_52.avif" alt="万方发展周一：一字跌停后低开七八个点" loading="lazy">
+  <p class="video-caption">📷 万方发展周一：一字跌停后低开七八个点<br><a href="local?t=1552" target="_blank" rel="noopener">回到原视频 (00:25:52)</a></p>
+</div>
+
+<p>所以周一直接瞄一把，一字跌停，一字跌停，然后又低开七八个点，所以这一波直接就打回原点了。</p>
+<p>所以我也是感叹市场的这个力量，就真的能忽悠一堆散户，真的点按计算器在那冲。拉了一二三四五六七——这一根十字不算——八个板。最后呢，这些高位的散户同志，光荣地接了盘。</p>
+<h2 id="13">13 安奈儿：回调两天换来的空间，和一封问询函</h2>
+<p><em>(参考时间: 00:26:19)</em> 然后安奈儿的话也是最近一个股，但是他也很不幸，在大盘很一般的情况下，所以他第一次异动<strong>两天就异动</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_35.avif" alt="安奈儿：两天即触发第一次异动，随后回调两天" loading="lazy">
+  <p class="video-caption">📷 安奈儿：两天即触发第一次异动，随后回调两天<br><a href="local?t=1595" target="_blank" rel="noopener">回到原视频 (00:26:35)</a></p>
+</div>
+
+<p>异动了以后呢，他炒的是<strong>抗病毒面料</strong>。反正只要能抗病毒的，现在哎呀，能杀病毒的——你看最近出了多少：什么熊去氧胆酸、抗病毒面料，这又纳了新冠特效药的，全乱了的。反正那个时候呢，这个抗病毒面料公司也是吹啊，瞎吹，公司也说确实有这么回事啊，那就开始了。</p>
+<p>所以开始了以后呢，他本身第一次异动是在 <strong>11 月 21 号</strong>，然后回调了两天。他一回调两天呢，这下子就给了点空间，给了点想象空间——因为这是他第一次异动，第一次异动以后的 9 天内不能超过三次异动，但是他歇了两天，歇了两天的话它空间就大一点了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_35.avif" alt="安奈儿：一个 T 字板之后连续顶一字" loading="lazy">
+  <p class="video-caption">📷 安奈儿：一个 T 字板之后连续顶一字<br><a href="local?t=1655" target="_blank" rel="noopener">回到原视频 (00:27:35)</a></p>
+</div>
+
+<p>所以就一个 T 字板后面就直接顶开一字了，就各种一字，顶开了。顶开了以后呢，这样它是在 <strong>11 月 25 号</strong>，也就是说第一次异动以后的<strong>第四天</strong>也出现了第二次异动。这样的话它已经五天了吧，这样还剩下五、六、七、八、九天，就五天的时间内，不能超过两次异动。</p>
+<p>正好呢赶上 11 月 29 号、11 月 30 号这时候，这个上证他们正好处在一个反弹期，也就是房地产他们往上冲的时候，所以这个时候<strong>三个涨停才触发一次异动</strong>。然后呢还剩下第八天、第九天，这两天也不能触发第四次异动，所以就得看深证 A 了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_30.avif" alt="深证 A 跳空高开：安奈儿第 8、9 天连续涨停也不触发第四次异动" loading="lazy">
+  <p class="video-caption">📷 深证 A 跳空高开：安奈儿第 8、9 天连续涨停也不触发第四次异动<br><a href="local?t=1710" target="_blank" rel="noopener">回到原视频 (00:28:30)</a></p>
+</div>
+
+<p>就他命就非常好：美股正好赶上那一天暴涨了 5% 还是百分之几，<strong>深证 A 直接跳空涨</strong>，所以安奈儿第 8、9 天连续涨停也不会触发第四次异动了，这样就脱离了第一次异动。脱离了第一次异动以后，这个 11 月 25 号就是第一次异动了，这样的话就又开始按计算器了。</p>
+<p>所以它在 12 月 5 号，资金也是比较看好，因为它空间也打开了，这个抗病毒面料反而有人比较认可。这样是在 12 月 5 号的时候又触发了一次异动。这样的话：12 月 5 号触发一次、11 月 30 号触发一次、11 月 25 号触发一次，这样一二三四五六七天，<strong>它后面三天就不能再触发一次异动了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_28.avif" alt="指标红字标出 7、8、9：安奈儿最后三天不能再触发异动" loading="lazy">
+  <p class="video-caption">📷 指标红字标出 7、8、9：安奈儿最后三天不能再触发异动<br><a href="local?t=1768" target="_blank" rel="noopener">回到原视频 (00:29:28)</a></p>
+</div>
+
+<p>然后呢，他在 12 月 6 号是涨了 5 个点，这样下一天拉了个板也没啥，总共才涨 16 个点。所以散户本来还想着把它当个敬业达，继续往上按计算器，下一天按个三四个点，反正别超过偏离值百分之二十就行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="深交所向安奈儿下发问询函：抗病毒面料是否真实有效" loading="lazy">
+  <p class="video-caption">📷 深交所向安奈儿下发问询函：抗病毒面料是否真实有效<br><a href="local?t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<p>结果呢，深交所的同志啊，估计他们也一看，这个有点叼啊，到底是不是真的，所以直接给安奈儿发问询函了：你这个这么牛逼啊，你这个面料能不能真的能抗病毒。所以安奈儿也回答了这个，说这个实验室好像看数据啊是可以啊，理论上是可以的。散户下一天直接砸了，然后他砸了三个跌停啊，其中两个一字。但是最近又有点反弹啊，就看了。</p>
+<h2 id="14-app">14 指标代码与两个工具：答疑文档、开盘了 App</h2>
+<p><em>(参考时间: 00:30:21)</em> 然后这个指标代码我就放在这个<strong>答疑文档</strong>里，你直接复制，把它拉完复制到这个里面，主图就可以。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_26.avif" alt="答疑文档中的异动指标代码，复制到主图即可使用" loading="lazy">
+  <p class="video-caption">📷 答疑文档中的异动指标代码，复制到主图即可使用<br><a href="local?t=1826" target="_blank" rel="noopener">回到原视频 (00:30:26)</a></p>
+</div>
+
+<p>然后这样的话，这个得电脑用啊；手机能不能用我还没试的，手机应该也行，也可以复制过去。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_00.avif" alt="开盘了 App 首页下拉：异动停牌提示" loading="lazy">
+  <p class="video-caption">📷 开盘了 App 首页下拉：异动停牌提示<br><a href="local?t=1860" target="_blank" rel="noopener">回到原视频 (00:31:00)</a></p>
+</div>
+
+<p>然后当然了，你要用手机的话，你想看这个计算器就去那个<strong>开盘了 App</strong>，我们前面提过的。名字是叫开盘了，点首页往下拉，别乱点，首页这个往下拉，就能看到「异动停牌提示」，这是我刚截的。</p>
+<p>然后呢，最近是没有嘛，最近是没有要注意的；但是如果有要注意的，它会直接提醒你，帮你算好。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_12.avif" alt="开盘了 App：敬业达当前涨幅 3.76，并提示涨幅达到多少可能触发停牌" loading="lazy">
+  <p class="video-caption">📷 开盘了 App：敬业达当前涨幅 3.76，并提示涨幅达到多少可能触发停牌<br><a href="local?t=1872" target="_blank" rel="noopener">回到原视频 (00:31:12)</a></p>
+</div>
+
+<p>你看，这个敬业达，它是现在涨幅 3.76，它告诉你最近两日的偏离值是多少，这个无所谓；关键是这个——<strong>涨幅达到多少可能触发停牌</strong>，这个它会不断的动的，不断的动的。所以你到那个时候，你就参考它就行了，你就别自己算，你自己算很慢的。下这个 App，这个是可以看的。</p>
+<h2 id="15">15 市场当前的两种玩法，以及它的风险</h2>
+<p><em>(参考时间: 00:31:31)</em> 然后我感觉这一通讲到最后，普通的同志你学这个也没有用啊——你又不会去买。你想，人人乐那一天为什么非得竞价往下按？因为不按的话就会被停牌。但我感觉你又不会去买那个，一般人也不敢去吧。这就是你要电脑回测，用这个指标就可以；你要是想当天算，直接开盘了拉到下面，这也是直接给你算出来啊。</p>
+<p><em>(参考时间: 00:32:01)</em> 然后市场上的话，现在就主要就是两种：</p>
+<p><strong>第一种：规避异动。</strong> 像妖股这样，5、6、7 这三天不能达到偏离值 20%，还必须按死——就是 <strong>N 进 3 期规避异动</strong>。</p>
+<p><strong>第二种：脱离第一次异动的那一天可能会涨</strong>，因为空间打开了嘛。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_50.avif" alt="敬业达脱离第一次异动后连涨三个板" loading="lazy">
+  <p class="video-caption">📷 敬业达脱离第一次异动后连涨三个板<br><a href="local?t=1970" target="_blank" rel="noopener">回到原视频 (00:32:50)</a></p>
+</div>
+
+<p>你想敬业达，他是在过去这一天脱离了第一次异动——第一次异动以后的第 9 天过去以后，他脱离了第一次异动，这个第一次异动就不算在那了；这样的话他下一天空间打开了，<strong>连涨三个板</strong>。这是脱离异动以后会涨一下。然后脱离第二次异动以后，其实后面也涨了一下。然后安奈儿也是，安奈儿脱离了第一次异动以后，反正也涨了一下吧，虽然说一开盘是瞎砸，后面也拉回来了。</p>
+<p>这个就是市场的一种玩法：脱离了第一次异动以后，理论的空间可能打开了一下，可能会涨。</p>
+<p>哎呦，但是我跟你讲啊，这个谁知道呢，这个东西又没法回测那么多啊。它是新的一个东西，本身就是今年 7 月份才出来才改的，谁知道他到底行不行。只是说过去确实成了，那未来要成不了呢？这个东西知道了人多了，万一被暗死了，对吧，那就不好了呀。</p>
+<p>有的老师这个异动战法课还卖个 1999，哇去。就这东西刚出来的，你就这么懂啊，真是，直接就卖课了，直接还异动战法课，我吓得要死啊。这东西说白了，去那深交所搜搜他的公告的规则，自己学吧学吧就会了，还有必要花钱学。</p>
+<p>所以这种脱离了第一次异动的股，它确实是理论上的上涨空间会变，但总感觉这样听着不太靠谱。而且现在<strong>非常缺乏回测数据</strong>，能回测的就那几个，敬业达那几个，那几个大概率是涨了。</p>
+<p>正好那个人人乐最近，他正好明天就脱离这个第一次异动了，今天已经是第 9 天了，他明天就脱离第一次异动，我看他会不会涨。</p>
+<p>我的感觉是：<strong>股票上涨还是建立在逻辑的基础上</strong>，这种狂按计算器这个办法我觉得还是有风险。我很担心你 N 进 3 期，结果直接公告暴雷了就跌了。所以它还是有很大的潜在风险，因为这种股票本身就是高位股，它本身风险就很大，所以你自己的理解力也很重要——你也得知道这个股为什么涨。</p>
+<h2 id="16">16 停牌多久：第一次一周，复牌后再犯加倍</h2>
+<p><em>(参考时间: 00:35:01)</em> 然后停牌时间刚才没有讲。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[触发 10 天 4 次异动] --&gt; B[第一次停牌：关一周]
+    B --&gt; C[复牌]
+    C --&gt; D{复牌后 10 天内是否再出现 1 次异动}
+    D --&gt;|否| E[恢复正常交易]
+    D --&gt;|是| F[再关回监狱：时间加倍，关两周]
+</code></pre></div>
+
+<p>第一次停牌就触发十天四异动，是<strong>关一周</strong>。停牌一周，然后呢，你被停牌复牌后的 10 天以内，如果再出现一次异动，只要一次就再关回监狱，<strong>时间加倍，关两周</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_35.avif" alt="中通客车复牌后 10 天窗口：第 8 个交易日再次触发异动" loading="lazy">
+  <p class="video-caption">📷 中通客车复牌后 10 天窗口：第 8 个交易日再次触发异动<br><a href="local?t=2135" target="_blank" rel="noopener">回到原视频 (00:35:35)</a></p>
+</div>
+
+<p>就是第一次放出来以后，这是第一天被放出来——第一次进监狱以后被放出来的第一天——然后一二三四五六七八，结果他很不幸啊，在<strong>第八个交易日</strong>就触发了一次异动，又被关进去了，这次关了两周了，很惨啊。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_55.avif" alt="中通客车集合竞价：20 万手买盘、四个多亿" loading="lazy">
+  <p class="video-caption">📷 中通客车集合竞价：20 万手买盘、四个多亿<br><a href="local?t=2155" target="_blank" rel="noopener">回到原视频 (00:35:55)</a></p>
+</div>
+
+<p>然后本来这一天，游资的那个按竞价往下按，结果不知道为啥，反正集合竞价就出来了 <strong>20 万手买盘</strong>，20 万手，四个多亿，也不知道是谁在买，非得把它中通客车给送进去。所以游资就没能压住那个价，没能压住价格。所以当时有很多游资都在骂，也不知道怎么回事，本来是能规避的，结果没压下去。然后就没有办法就关进去两周，出来就是一字跌停了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_32.avif" alt="监管层中午打电话要求卖出，随后一字跌停" loading="lazy">
+  <p class="video-caption">📷 监管层中午打电话要求卖出，随后一字跌停<br><a href="local?t=2192" target="_blank" rel="noopener">回到原视频 (00:36:32)</a></p>
+</div>
+
+<p>结果呢，中通竟然又拉起来了，又拉起来以后监管气死了，监管直接中午打电话：都给我卖掉，不卖掉封你账号啊。都在那跑，跑完以后一字跌停。所以这个地方接盘的散户，又光荣地腰斩了。然后监管层就一直在监管这个中通客车，一直在干他，干的不轻啊。</p>
+<h2 id="17">17 沪深规则差异与收尾</h2>
+<p><em>(参考时间: 00:36:45)</em> 然后我们刚才讲的是深市的：深圳的是 <strong>10 天 4 异动</strong>，但<strong>上海没有这规则</strong>。上海，他好像是 10 个涨停吧——<strong>天鹅股份</strong>是 10 个涨停就停牌了，然后出来一字跌停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_58.avif" alt="天鹅股份：10 个涨停后停牌，复牌一字跌停" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：10 个涨停后停牌，复牌一字跌停<br><a href="local?t=2218" target="_blank" rel="noopener">回到原视频 (00:36:58)</a></p>
+</div>
+
+<p>所以上海的规则现在我也没搞明白啊，到底是 9 板还是 10 板，他也没一个规定。</p>
+<p>然后创业板和 ST 股也有这个停牌的规则，但是算法不一样，他们的算法简单一点，以后我可以提一下，发到这个群里，这个那个就稍微一点就懂了。</p>
+<p>然后这个异动我本来不想讲，我感觉没啥用，但是有五个以上的学员都问我了，所以我会在这个答疑文档那个题目里加一个「感兴趣的」，你可以看看。我感觉这个东西没有什么大用处，而且就为了讲这一个异动，这得录了 40 分钟吧。快这个我弄点钱弄个指标啊，或者怎么着，这个我无所谓；关键是你花 40 分钟，你听这一个东西一点用都没有，我觉得我感觉挺浪费你的时间。</p>
+<p>我这个人我不太喜欢浪费别人时间，所以我讲课都是提前把 PPT 做好，然后直接讲了，这样我效率会高很多。如果直播课的话，你最起码多花五倍以上的时间，可能才有同样的效果，因为你光在那回那些闲话什么的。</p>
+<p>最近新冠传染的也比较多，大家保重身体。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

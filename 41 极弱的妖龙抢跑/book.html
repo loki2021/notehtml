@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极弱的妖龙抢跑：大资金逆势建仓与借极强周期出货</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">极弱的妖龙抢跑：大资金逆势建仓与借极强周期出货</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：41 极弱的妖龙抢跑</li>
+<li><strong>视频时长</strong>：00:24:48</li>
+<li><strong>核心内容</strong>：小资金与大资金在极弱／极强周期中的角色差别、大资金"抢跑"的完整逻辑与时间表、天鹅股份与国脉科技两个案例复盘、小资金在极强第一天的排板应对，以及周期错配时出不去货的反例</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">极弱极强周期里，谁扮演什么角色</a></li>
+<li><a href="#2">抢跑的完整逻辑与时间表</a></li>
+<li><a href="#3">案例：天鹅股份——极弱末端的抢跑妖股</a></li>
+<li><a href="#4">案例：国脉科技与影子南天信息</a></li>
+<li><a href="#5-a">为什么说这是A股自身无解的漏洞</a></li>
+<li><a href="#6">妖龙的换庄、承接与出货</a></li>
+<li><a href="#7">极强周期是所有玩法的共同背景</a></li>
+<li><a href="#8">这门课能帮你避开什么</a></li>
+</ol>
+<h2 id="1">1 极弱极强周期里，谁扮演什么角色</h2>
+<h3 id="11">1.1 复习：极弱不能操作，极强一定要吃到</h3>
+<p>课程先回顾上一节的结论：极弱的几天是单边下跌，不能操作；极强的几天是单边反弹，一定要吃到。而且按课程的判断，未来一个月大盘仍会维持大振幅、高波动率，整体是向好的。</p>
+<h3 id="12">1.2 小资金只能跟随</h3>
+<p>接下来课程提出本节的核心问题：如果我是小资金，不具有超越个股的力量，就只能做跟随——影响不了整个盘面，甚至连个股都影响不了。因此对小资金而言：<strong>极弱绝对不能操作，极强做跟随套利。</strong></p>
+<h3 id="13">1.3 例外：大资金可以抢跑</h3>
+<p>小资金之外存在例外：大资金有超越个股的力量，所以可以抢跑、提前建仓。"抢跑"的含义是：大资金虽然影响不了极弱、极强的整体情绪——那是整个盘面的事——但它能影响<strong>单一个股</strong>。所谓"妖龙"，指的正是这种在极弱末端逆势启动、随后被极强周期放大成连板妖股的龙头。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="课件：小资金跟随与大资金抢跑的差别" loading="lazy">
+  <p class="video-caption">📷 课件：小资金跟随与大资金抢跑的差别<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<h2 id="2">2 抢跑的完整逻辑与时间表</h2>
+<h3 id="21">2.1 大资金的诉求：底部建仓容易，高位出货最难</h3>
+<p>课程接着拆解大资金的诉求：底部建仓、高位出货。底部建仓很简单——有钱想吃就吃；拉高也容易；最难的是高位出货时市场要有承接。如果高位出不了货，建仓就没有意义：把股票拉起来、往下砸着出货，发现没人接，就全完了。</p>
+<h3 id="22">2.2 极强周期激活股性，满足出货要求</h3>
+<p>但极强周期激活了股性——情绪、振幅、波动率、成交量都被激活。情绪大、振幅大、波动大，对应的自然就是成交量大。所以极强周期是大资金的出货窗口，能够满足大资金的出货要求。</p>
+<h3 id="23">2.3 时间表：极弱中后期建仓拉板，极强第一天顺势顶一字</h3>
+<p>由此课程给出大资金抢跑的完整时间表：</p>
+<ol>
+<li>在极弱中后期之前完成建仓；</li>
+<li>在极弱中后期拉涨停——单纯止跌意义不大，资金想多挣，所以选择拉板；</li>
+<li>等极强第一天顶加速，不管是一字板还是缩量板；</li>
+<li>极强当天大盘大涨助攻，顺势顶一字，完全不用担心出货问题——因为极强周期已经把情绪、振幅、波动率、成交量全部激活。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_45.avif" alt="课件：抢跑的完整逻辑与时间表" loading="lazy">
+  <p class="video-caption">📷 课件：抢跑的完整逻辑与时间表<br><a href="video_source.mp4#t=405" target="_blank" rel="noopener">回到原视频 (00:06:45)</a></p>
+</div>
+
+<h2 id="3">3 案例：天鹅股份——极弱末端的抢跑妖股</h2>
+<h3 id="31-1028">3.1 背景：10月28日的极弱盘面</h3>
+<p>案例背景是2022年10月末的行情：上证10月28日肯定是极弱。双星新材作为新能源股，当天一字跌停、封单接近100万手；跟它一起的还有汇通能源等一批股票，把上证的情绪带得很差。10月28日当天跌停100多家，之后还有大量缩量跌停、放量跌停的股票。上证从27号一直跌到31号，11月1日早上才刺透，当天双星新材的跌停也打开了。10月31日连明泰铝业这样强势的有色股都一字跌停，把上证又带下来两个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="上证指数：2022年10月下旬的极弱走势" loading="lazy">
+  <p class="video-caption">📷 上证指数：2022年10月下旬的极弱走势<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_15.avif" alt="明泰铝业：10月31日一字跌停的有色股" loading="lazy">
+  <p class="video-caption">📷 明泰铝业：10月31日一字跌停的有色股<br><a href="video_source.mp4#t=495" target="_blank" rel="noopener">回到原视频 (00:08:15)</a></p>
+</div>
+
+<h3 id="32">3.2 天鹅逆势走强，供销社概念助攻</h3>
+<p>但天鹅股份（603029）不跌：10月31日，周期还没启动它就起来了——可能跟供销社的新闻有关，但课程强调供销社新闻早就出来了，个股自身的节奏才是关键；11月1日继续顶板。课程指出这类抢跑的股有一个共同特征：<strong>一定在早上涨停</strong>——早上涨封板让它领先大盘一个身位。当时大盘还要向下刺透一下，指数可能都翻绿了，天鹅只用几分钟就封板；等确定大盘刺透后要走约四天的极强时，大盘反过来助攻它：供销社概念当天直接涨了八九个点，天鹅被整个极强周期助攻，顺势顶出一字板。庄家也不用担心出货——极强周期里愿意什么时候出就什么时候出。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="天鹅股份：极弱末端逆势反转的日K线" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：极弱末端逆势反转的日K线<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="天鹅股份11月1日封一字板的分时回放" loading="lazy">
+  <p class="video-caption">📷 天鹅股份11月1日封一字板的分时回放<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<h3 id="33-5000">3.3 复盘推演：5000万顶一个板</h3>
+<p>课程随后做了一笔推演，说明这套打法对大资金并不昂贵：只要能看懂极弱跟极强的周期，在极弱末期提前建仓，花5000万顶一个板。下一天甚至不用再顶——极强当天早盘一个小时基本涨不起来，先让里面的抛压自己抛七八分钟，抛完再顺势顶一笔，下午大盘一助攻，就能顺势顶出几个一字，市场绝对是认可的。想稳妥的话，在这中间出货就可以了。</p>
+<p>两个附加条件：</p>
+<ol>
+<li><strong>标的一定要有当下最新、最火的概念</strong>——老概念大家不认可，要炒没炒过的；</li>
+<li><strong>资金充裕程度决定细节</strong>：钱多就在极弱末期直接拉一个、下一天谁砸就吃掉；钱少先让子弹飞五分钟，让最大的一笔抛压砸完再封板，用不了多少钱，课程认为这样是稳赚的。</li>
+</ol>
+<p>天鹅正是符合条件的小盘股：股本才一亿多股、启动前只有十几亿的盘子，流通筹码大部分在董事长手里，5000万的成交额就够玩，市场一点办法都没有——只要A股还存在，这个玩法就无解。但讲师也明确：以他自己的资金量做不到；这种玩法不算操纵市场，只是抢跑——提前预判了市场。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="天鹅股份：股本约1.2亿的小盘数据" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：股本约1.2亿的小盘数据<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<h2 id="4">4 案例：国脉科技与影子南天信息</h2>
+<h3 id="41">4.1 次弱周期：伺候得久，下午才往上走</h3>
+<p>第二个案例国脉科技（002093），背景是次弱周期：上证走了一个次弱，半导体跌得全是缩量跌停。次弱行情伺候得比较久，可能到下午才往上走；极弱行情基本上午就伺候完。10月11日是末期；10月12日下午大盘助攻，把指数从跌两个点左右往上拉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_45.avif" alt="上证指数：10月的次弱走势" loading="lazy">
+  <p class="video-caption">📷 上证指数：10月的次弱走势<br><a href="video_source.mp4#t=765" target="_blank" rel="noopener">回到原视频 (00:12:45)</a></p>
+</div>
+
+<h3 id="42">4.2 国脉提前两板，次弱转次强时顶一字</h3>
+<p>国脉科技的节奏：10月10日拉出第一个板，10月11日（次弱末期）拉第二个板，10月12日——次弱周期要走成次强周期的时候——直接顶出一字板。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="国脉科技：10月10日、11日提前拉出两个板" loading="lazy">
+  <p class="video-caption">📷 国脉科技：10月10日、11日提前拉出两个板<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h3 id="43">4.3 影子票一定要上午涨停</h3>
+<p>课程进一步讲"小弟"（影子票）的做法：钱不多的话小弟可以不做；钱够多，可以再找两只能容纳资金的大容量票一起做——南天信息（000948）就是这类影子。对影子的硬性要求是<strong>必须上午涨停</strong>：像南天信息，如果大资金做，10月12日上午必须涨停，不能等大盘下午助攻了才往上走——那样就顶不出一字了，一定要提前买。</p>
+<p>这样大盘一助攻走到次强周期，也能反弹三四天。次强周期只是激活得不够明显，吃肉的程度不如极弱跟极强——极弱和极强是把整个市场彻底毁灭或彻底激活，程度更完全；但次强大盘肯定也是反弹的。国脉在大盘之前已经起来，下一天市场会帮它顶一字，顶出几个一字后在高位随便出货。如果资金量太大一只票放不下（国脉一直放不下），就再找几只做伴飞：反正国脉一直涨，伴飞的也跟着一直涨，后面一起出货。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_15.avif" alt="南天信息：10月12日上午涨停的分时" loading="lazy">
+  <p class="video-caption">📷 南天信息：10月12日上午涨停的分时<br><a href="video_source.mp4#t=855" target="_blank" rel="noopener">回到原视频 (00:14:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="南天信息：大容量影子票的日K线" loading="lazy">
+  <p class="video-caption">📷 南天信息：大容量影子票的日K线<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<h2 id="5-a">5 为什么说这是A股自身无解的漏洞</h2>
+<h3 id="51">5.1 一年几个周期，庄家就可以休息</h3>
+<p>课程的结论是：在股市有钱就可以为所欲为。一年不需要多费劲——三四个极弱周期，再加三四个其他周期，每个周期做一下，当庄家的就可以休息了。</p>
+<h3 id="52">5.2 散户在绞肉机里</h3>
+<p>而股市大部分时间成交额是不够的：没有激活成交量、没有激活振幅，散户就在这些"绞肉机"里做，很累——需要很好的技术、找很强的题材。像大港股份那一次，做起来就很累：虽然也赶上了风口，但没能真正起来、没开出什么一字，不像国脉、天鹅那样有大盘整个助攻。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="上证指数：2022年内多次下杀、成交未激活的全年走势" loading="lazy">
+  <p class="video-caption">📷 上证指数：2022年内多次下杀、成交未激活的全年走势<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<h3 id="53">5.3 漏洞堵不住，已经有资金在这么玩</h3>
+<p>课程认为这是A股自身没有办法的漏洞：A股要融资，就不能关门；只要资金够大，这个漏洞就存在、堵不住。讲师表示已经看得很清楚，有资金在这么玩——他三年前就把这套逻辑推出来了，但直到今年才看到这种抢跑出现，原来还很少。把极弱极强周期学完，就能看懂大盘：激活以后振幅是相当大的。讲师自己的做法是做跟随——确定极弱已经解除后，吃极强那几天的肉；像新东源这种位置，他也只能抄个低点跟随，不能抢跑，很多时候看着别人吃肉也很羡慕。</p>
+<h3 id="54">5.4 小资金的应对：极强第一天排早盘的板</h3>
+<p>小资金唯一能做的，是在确定极强周期肯定要打开的第一天，关注早盘的板——早盘有可能封住一字的、或者封得快的，排一下单。以10月12日为例：既然笃定那是周期打开的第一天、下午大盘会涨，干脆当天就排进自己觉得最有可能走出来的股。因为大盘后面反正会走极强、会助攻，排进去亏不了钱——再差收个烂板，下一天也出得去；而一旦排成、进去以后上午封住板，就赚大了。实操上选一选，找两只最有潜力的搞进去，基本不会亏。</p>
+<p>但讲师同时提醒：水平不够的学员千万别选——这节课只是讲清这个现象存在、而且合理；它需要钱，没钱就没有超越个股自身的力量。说白了，这就是"提前抄底"的加强版：让市场给你助攻，多顶几个一字而且能随便出货——极强周期不用担心出货，往死里砸市场都接得住，因为市场已经被激活；说不定还会卖飞，甚至被散户洗走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_45.avif" alt="上证指数：10月11日刺透回升——10月12日排单的背景" loading="lazy">
+  <p class="video-caption">📷 上证指数：10月11日刺透回升——10月12日排单的背景<br><a href="video_source.mp4#t=1125" target="_blank" rel="noopener">回到原视频 (00:18:45)</a></p>
+</div>
+
+<h2 id="6">6 妖龙的换庄、承接与出货</h2>
+<h3 id="61">6.1 天鹅的庄可能被洗走了</h3>
+<p>课程最后回到天鹅股份，提出一个有意思的判断：这个庄有可能被洗走了。在11月4日炸板的位置（盘中冲上涨停又回落），这伙人可能就在这里被洗走了；另外一伙人把货接过去往上走——那是更牛的一拨资金，属于"偷鸡派换了个庄"。更大的资金明白周期强在哪里：建仓别的股票很慢，而像这种换手大的票，可以直接在板上把货吃进去——<strong>打板就是因为板上的货多</strong>，吃完接着拉也无所谓。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="天鹅股份：11月4日炸板、庄家可能被洗走的位置" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：11月4日炸板、庄家可能被洗走的位置<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<h3 id="62">6.2 周期对了，怎么砸都接得住</h3>
+<p>之所以敢这么干，是因为极强周期里振幅、波动率、情绪、承接盘全被激活，散户都活了、都愿意接一手——这个时候就出得去货。周期好没办法：市场被激活了，随便买都接得住，炸板也有人接。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="天鹅股份：封死涨停与供销社概念助攻" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：封死涨停与供销社概念助攻<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<h3 id="63">6.3 反例：周期错了，出不去货</h3>
+<p>课程用反例说明周期的重要性：像公元股份，周期不行，大部分股票都在装死、一动不动，拉得起来也出不去——进去了出得来货吗？市场没有承接。天顺股份（002800）也是弱周期出不去货的典型：拉起来、也换手了，但出不去。所以是周期错了——弱周期里市场承接不住；强周期里市场就承接得住。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_45.avif" alt="天顺股份：弱周期里跌停出不去货" loading="lazy">
+  <p class="video-caption">📷 天顺股份：弱周期里跌停出不去货<br><a href="video_source.mp4#t=1305" target="_blank" rel="noopener">回到原视频 (00:21:45)</a></p>
+</div>
+
+<h2 id="7">7 极强周期是所有玩法的共同背景</h2>
+<p>不管是做稳定波段的、打板的，还是做可转债的，终究都逃不过"超越个股的力量"。极强周期是所有玩法挣钱的好机会：在这种周期里，个股更容易封板、更容易顶出缩量涨停或开一字；其他正股的股性也被激活——波动率、振幅、情绪激活以后，更容易涨停、去助攻前排。</p>
+<p>做可转债会发现在极强周期里可转债特别活跃——正股活跃带着可转债活跃。所以在极强的一个月周期里，可转债的赚钱效应也会非常好：这不只影响波段和打板，而是全方面的影响，因为全部股票都被激活，成交量跟前面完全不同——极强周期的放量非常大。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="上证指数：极强周期的明显放量" loading="lazy">
+  <p class="video-caption">📷 上证指数：极强周期的明显放量<br><a href="video_source.mp4#t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<h2 id="8">8 这门课能帮你避开什么</h2>
+<h3 id="81">8.1 别在极弱里抄底</h3>
+<p>课程最后回到教学动机：出这课也是想多认识学员，未来说不定有"众人拾柴火焰高"的一天。几百块的课费，耐心等一个很确定的极强周期就能挣回——按课程的说法，光一个极弱极强的识别能力就能避开大量亏损：最起码知道大盘在这种位置是不能抄底的。很多人一看大盘跌破了前面的低点就进来抄底——一字跌停开盘当天从20家很快扩大到50家缩量跌停，进来就死了，很多人被这一波砍了30个点。</p>
+<h3 id="82">8.2 泉峰汽车的教训</h3>
+<p>课程用泉峰汽车（603982）收尾：4月22日、25日、26日，它是被摧毁的状态——已经跌了那么多，还能继续往下跌，一直跌回原点；4月25日是一个跌停，跌了这么多还往下砸；但4月27日却到底了，因为那天刺透、极弱解除了。只是资金意识还是慢了一点，到后面才慢慢老实（拉升）。这说明：<strong>位置低不等于底部，周期是否解除才是关键。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="泉峰汽车：4月极弱末端被摧毁后的见底回升" loading="lazy">
+  <p class="video-caption">📷 泉峰汽车：4月极弱末端被摧毁后的见底回升<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

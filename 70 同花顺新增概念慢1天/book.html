@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新增概念慢一天：同花顺概念板块如何造出「无法解释的上涨」</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">新增概念慢一天：同花顺概念板块如何造出「无法解释的上涨」</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：70 同花顺新增概念慢1天</li>
+<li><strong>视频时长</strong>：00:23:05</li>
+<li><strong>核心内容</strong>：同花顺在散户中的绝对影响力；新闻与概念板块发布如何瞬间撬动股价（中国联通、抗原检测）；低辐射玻璃 3 月 18 日完整复盘（北玻股份、耀皮玻璃、万顺转债）；信创、空气能热泵等失败案例；互联网电商的「乌龙」小板块；垒知集团盘中 13:41 被加入抗原检测概念后正股涨停、可转债从 5% 拉到 19%；抓取新增概念的工程难题（500 个公告页面、延迟 10–30 分钟、封 IP）与由此产生的连续「攻击波」；新增概念的判断口径（题材质量 × 股票数量）；同花顺行情中心「概念时间表」的查看方法；Web3.0 与英联股份「慢一天」的延迟实证。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，多处专有名词与画面不符，已按视频画面与同花顺行情中心页面逐处校正。主要校正如下——「童花顺 / 童花润 / 童花顿 / 童话上 / 童瓦顺」→<strong>同花顺</strong>；「描摆了」→<strong>秒板了</strong>；「日限」→<strong>日线</strong>；「大掌 / 和掌庭 / 长风」→<strong>大涨 / 涨停 / 涨疯</strong>；「幽宁维，维诺赞」→<strong>幽门螺杆菌、诺唯赞</strong>（画面个股为诺唯赞 688105）；「易翘神州」→<strong>义翘神州</strong>；「万福生物」→<strong>万福生物</strong>（300639，画面可见）；「蕾芝集团 / 蕾芝 / 累质」→<strong>垒知集团</strong>（002398）；「蕾芝转债 / 累质转捷」→<strong>垒知转债</strong>（127062）；「北波股份」→<strong>北玻股份</strong>；「药皮玻璃 / 要皮玻璃」→<strong>耀皮玻璃</strong>；「万顺新财」→<strong>万顺新材</strong>；「客转站 / 客转债 / 转债」→<strong>可转债</strong>；「数字证物」→<strong>数字政务</strong>；「外部 3.0 / 外有 3.0 / 外国 3.0 / 外博 3.0」→<strong>Web3.0</strong>（同花顺概念编号 886017）；「浮石股份 / 腹肢控股」→<strong>福石控股</strong>；「东树西算 / 东树西钻」→<strong>东数西算</strong>；「TOPGN 电池」→<strong>TOPCon 电池</strong>；「英联股份 / BD 同伯」→<strong>英联股份</strong>；「攻击波」→<strong>攻击波</strong>（讲师原话，指抓数延迟造成的连续买盘）；「冲动教义」→<strong>冲动交易</strong>；「无言池」→<strong>无延迟</strong>；「禁报」→<strong>劲爆</strong>；「先进风桩」→<strong>先进封装</strong>；「额物冲突」→<strong>俄乌冲突</strong>；「动作贸易」→<strong>中俄贸易</strong>；「分实财服务器」→<strong>分十台服务器</strong>；「叮叮群压」→<strong>钉钉群</strong>；「三元份 / 三月份」→<strong>三月份</strong>。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">同花顺为什么能一句话撬动股价</a></li>
+<li><a href="#2">抗原检测：新增概念引爆板块的当下样本</a></li>
+<li><a href="#3-3-18">低辐射玻璃：3 月 18 日的完整复盘</a></li>
+<li><a href="#4">失败案例：决定成败的是「股票数量」</a></li>
+<li><a href="#5-1341">盘中新增：垒知集团与垒知转债的 13:41</a></li>
+<li><a href="#6">抓取新增概念：一道工程难题</a></li>
+<li><a href="#7">判断口径：题材质量 × 股票数量</a></li>
+<li><a href="#8">怎么查：同花顺行情中心的「概念时间表」</a></li>
+<li><a href="#9">全年清单复盘：一年能成的只有十来个</a></li>
+<li><a href="#10">同花顺加概念本身也慢：英联股份的「慢一天」</a></li>
+</ol>
+<h2 id="1">1 同花顺为什么能一句话撬动股价</h2>
+<p><em>(参考时间: 00:00:02)</em> 炒股的散户基本上都在用同花顺。这里有一个很朴素的对照：哪怕另一个资讯软件比同花顺<strong>早两分钟</strong>发出同一条新闻，股票价格往往<strong>毫无动静</strong>；可同花顺一旦把这条新闻发出来，相当数量的股民都会看到，股价就会<strong>秒飞</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_10.avif" alt="课件开篇：炒股的人基本都用同花顺，同花顺发新闻股票就秒飞" loading="lazy">
+  <p class="video-caption">📷 课件开篇：炒股的人基本都用同花顺，同花顺发新闻股票就秒飞<br><a href="video_source.mp4#t=10" target="_blank" rel="noopener">回到原视频 (00:00:10)</a></p>
+</div>
+
+<p>这就是同花顺的巨大影响力——在同类行情软件里，它应该排第一。</p>
+<h3 id="11">1.1 中国联通：别的软件先发没动，同花顺一发就涨停</h3>
+<p><em>(参考时间: 00:00:25)</em> 拿中国联通这一天来说。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_30.avif" alt="中国联通日线：第一天涨停的那一天" loading="lazy">
+  <p class="video-caption">📷 中国联通日线：第一天涨停的那一天<br><a href="video_source.mp4#t=30" target="_blank" rel="noopener">回到原视频 (00:00:30)</a></p>
+</div>
+
+<p>中国联通<strong>第一天涨停</strong>的时候，同花顺的新闻其实已经「卖了」五分钟了——这个「卖」不是卖出，而是指这条新闻已经在同花顺上挂了五分钟，也就是说<strong>已经有很多人看到了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_45.avif" alt="中国联通涨停当天的分时与成交：14 点前后的封单变化" loading="lazy">
+  <p class="video-caption">📷 中国联通涨停当天的分时与成交：14 点前后的封单变化<br><a href="video_source.mp4#t=45" target="_blank" rel="noopener">回到原视频 (00:00:45)</a></p>
+</div>
+
+<p>这里面的细节很值得琢磨：真正的情况是，<strong>14 点零几分</strong>的时候，别的软件就已经把这条消息发出来了，但当时<strong>有买单、不多</strong>；等同花顺一发，股价直接<strong>秒板</strong>。这就很离谱——别的软件发得比同花顺还早一点，可股价的启动是在同花顺发布之后。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_55.avif" alt="同花顺发布后买单迅速堆积、股价封住涨停" loading="lazy">
+  <p class="video-caption">📷 同花顺发布后买单迅速堆积、股价封住涨停<br><a href="video_source.mp4#t=55" target="_blank" rel="noopener">回到原视频 (00:00:55)</a></p>
+</div>
+
+<p>讲师把这笔资金的性质点了一下：这应该是<strong>内幕资金</strong>。也就是说，14 点刚过就动手的那批钱，知道消息，但不知道「同花顺什么时候发」；而绝大多数散户要等同花顺的推送才会看到。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_06.avif" alt="课件小结：同花顺影响力排第一，所以概念板块新增一个板块很容易炒起来" loading="lazy">
+  <p class="video-caption">📷 课件小结：同花顺影响力排第一，所以概念板块新增一个板块很容易炒起来<br><a href="video_source.mp4#t=66" target="_blank" rel="noopener">回到原视频 (00:01:06)</a></p>
+</div>
+
+<p>由此推到本课真正的主题：<strong>如果同花顺的概念板块新增了一个板块，那是很容易被炒作起来的。</strong></p>
+<h2 id="2">2 抗原检测：新增概念引爆板块的当下样本</h2>
+<p><em>(参考时间: 00:01:14)</em> 课是 2022 年 10 月底讲的（课件标题为「2022 年 10 月课」，当日为 11 月 29 日），讲师先拿<strong>当下正在发生</strong>的抗原检测举例。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_18.avif" alt="同花顺概念板块涨幅榜：抗原检测排在概念指数第一名" loading="lazy">
+  <p class="video-caption">📷 同花顺概念板块涨幅榜：抗原检测排在概念指数第一名<br><a href="video_source.mp4#t=78" target="_blank" rel="noopener">回到原视频 (00:01:18)</a></p>
+</div>
+
+<p>打开同花顺的 A 股板块，看<strong>概念指数</strong>排行，第一名就是<strong>抗原检测</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_23.avif" alt="抗原检测概念指数日线：今天这一根是第一天" loading="lazy">
+  <p class="video-caption">📷 抗原检测概念指数日线：今天这一根是第一天<br><a href="video_source.mp4#t=83" target="_blank" rel="noopener">回到原视频 (00:01:23)</a></p>
+</div>
+
+<p>切到日线看，今天这一根是<strong>第一根</strong>——也就是说，这是同花顺<strong>第一次添加</strong>这个概念，是一个彻头彻尾的新概念。而这个板块今天就涨了<strong>八个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_40.avif" alt="抗原检测板块成分股：泰林生物、诺唯赞、义翘神州、万福生物等集体大涨" loading="lazy">
+  <p class="video-caption">📷 抗原检测板块成分股：泰林生物、诺唯赞、义翘神州、万福生物等集体大涨<br><a href="video_source.mp4#t=100" target="_blank" rel="noopener">回到原视频 (00:01:40)</a></p>
+</div>
+
+<p>于是这个板块里的所有股票都被抢：泰林生物、诺唯赞、义翘神州、万福生物……<strong>只要在这个板块里的，肯定被抢</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_04.avif" alt="板块内个股几乎全线大涨，唯一下跌的是科华生物" loading="lazy">
+  <p class="video-caption">📷 板块内个股几乎全线大涨，唯一下跌的是科华生物<br><a href="video_source.mp4#t=124" target="_blank" rel="noopener">回到原视频 (00:02:04)</a></p>
+</div>
+
+<p>讲师顺手点了一只跌的：九安医疗这些都在涨，<strong>唯一一只下跌的是科华</strong>（科华生物），其余全部大涨；基本前排都是十几个点的涨停级涨幅。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_32.avif" alt="蕾芝（垒知）集团：抗原检测板块的成员，后面会单独讲" loading="lazy">
+  <p class="video-caption">📷 蕾芝（垒知）集团：抗原检测板块的成员，后面会单独讲<br><a href="video_source.mp4#t=152" target="_blank" rel="noopener">回到原视频 (00:02:32)</a></p>
+</div>
+
+<p>注意画面里还有一只<strong>垒知集团</strong>，它也是抗原检测的成员——这只票一会儿要单独讲，因为它是<strong>盘中</strong>被加进来的，性质完全不同。</p>
+<h3 id="21">2.1 真正的爆发点不是消息，而是「同花顺把它显示出来的那一天」</h3>
+<p><em>(参考时间: 00:01:53)</em> 这里有一个讲师反复强调的反直觉之处：<strong>抗原检测这个题材，其实已经吹了很多天了</strong>。但真正的爆发，不是消息出来的那天，而是<strong>同花顺把它放进板块列表里显示出来的那一天</strong>。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[题材消息已经在市场流传多日] --&gt; B[股价毫无反应]
+  C[同花顺概念板块新增该概念] --&gt; D[概念指数首次出现在涨幅榜]
+  D --&gt; E[散户打开软件第一眼看到「概念第一」]
+  E --&gt; F[资金不断涌入、不断顶]
+  F --&gt; G[板块内个股除 ST 外集体大涨]
+  G --&gt; H[前排多只涨停]
+</code></pre></div>
+
+<p>逻辑链是这样的：同花顺只要把一个概念添加进来，绝大多数炒股的人用的就是同花顺；它一旦把这个板块排到<strong>概念第一</strong>，大家都会看一眼，然后就会有<strong>不断的资金来买</strong>，来买来买，于是这个板块除了 ST 以外全部大涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_16.avif" alt="同花顺概念板块列表里抗原检测排在第一位" loading="lazy">
+  <p class="video-caption">📷 同花顺概念板块列表里抗原检测排在第一位<br><a href="video_source.mp4#t=136" target="_blank" rel="noopener">回到原视频 (00:02:16)</a></p>
+</div>
+
+<p>所以「同花顺新增概念」这件事本身就是一次<strong>流量分发</strong>：它不是消息，它是<strong>注意力</strong>。</p>
+<h2 id="3-3-18">3 低辐射玻璃：3 月 18 日的完整复盘</h2>
+<p><em>(参考时间: 00:02:41)</em> 抗原检测是「当下正在发生」的样本，讲师再举一个<strong>三月份</strong>的例子——这个例子他自己「挣了比较多的钱」，叫<strong>低辐射玻璃</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_04.avif" alt="低辐射玻璃概念板块：切到日线，3 月 18 日是第一天" loading="lazy">
+  <p class="video-caption">📷 低辐射玻璃概念板块：切到日线，3 月 18 日是第一天<br><a href="video_source.mp4#t=184" target="_blank" rel="noopener">回到原视频 (00:03:04)</a></p>
+</div>
+
+<p>看日线：低辐射玻璃这个板块是 <strong>3 月 18 日</strong>出来的。出来的这一天，<strong>大盘是低开的</strong>，但低辐射玻璃板块<strong>明显高开</strong>，而且是<strong>第一天</strong>，也没有任何理由，反正就是涨了<strong>六个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_20.avif" alt="低辐射玻璃板块日线：3 月 18 日首日大涨 6 个点，次日高开 2 个点" loading="lazy">
+  <p class="video-caption">📷 低辐射玻璃板块日线：3 月 18 日首日大涨 6 个点，次日高开 2 个点<br><a href="video_source.mp4#t=200" target="_blank" rel="noopener">回到原视频 (00:03:20)</a></p>
+</div>
+
+<p>紧接着<strong>下一天，整个板块又高开了两个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_36.avif" alt="低辐射玻璃板块成分股列表：北玻股份、耀皮玻璃、万顺新材等" loading="lazy">
+  <p class="video-caption">📷 低辐射玻璃板块成分股列表：北玻股份、耀皮玻璃、万顺新材等<br><a href="video_source.mp4#t=216" target="_blank" rel="noopener">回到原视频 (00:03:36)</a></p>
+</div>
+
+<h3 id="31">3.1 北玻股份：放量板可以买进去，后面三个一字</h3>
+<p><em>(参考时间: 00:03:34)</em> 板块里有哪些票？<strong>北玻股份、耀皮玻璃</strong>。先看北玻股份。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_50.avif" alt="北玻股份日线：3 月 17 日已两个板，3 月 18 日放量板" loading="lazy">
+  <p class="video-caption">📷 北玻股份日线：3 月 17 日已两个板，3 月 18 日放量板<br><a href="video_source.mp4#t=230" target="_blank" rel="noopener">回到原视频 (00:03:50)</a></p>
+</div>
+
+<p>北玻股份 <strong>3 月 17 日</strong>本来已经<strong>两个板</strong>了；<strong>3 月 18 日</strong>大家注意是一个<strong>放量板</strong>——而且这个板<strong>炸了</strong>，也就是说<strong>这一天是可以买进去的</strong>，竞价排队是能排到的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_02.avif" alt="北玻股份 3 月 18 日分时：炸板回封，量能明显放大" loading="lazy">
+  <p class="video-caption">📷 北玻股份 3 月 18 日分时：炸板回封，量能明显放大<br><a href="video_source.mp4#t=242" target="_blank" rel="noopener">回到原视频 (00:04:02)</a></p>
+</div>
+
+<p>关键在于：<strong>你排了这个板，后面是三个一字</strong>。为什么？讲师给的答案非常干脆——</p>
+<blockquote>
+<p>就是因为它是低辐射玻璃，就是因为它是同花顺新加的概念而已。</p>
+</blockquote>
+<h3 id="32">3.2 耀皮玻璃：老二跟风，竞价发现赶紧买</h3>
+<p><em>(参考时间: 00:04:14)</em> 板块的<strong>老二耀皮玻璃</strong>，这时候<strong>跟风</strong>就出来了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_24.avif" alt="耀皮玻璃日线：3 月 18 日首板启动，随后两个一字" loading="lazy">
+  <p class="video-caption">📷 耀皮玻璃日线：3 月 18 日首板启动，随后两个一字<br><a href="video_source.mp4#t=264" target="_blank" rel="noopener">回到原视频 (00:04:24)</a></p>
+</div>
+
+<p>耀皮玻璃也是 <strong>3 月 18 日</strong>启动。讲师的操作建议是：<strong>竞价如果发现了，赶紧买</strong>。买进来以后<strong>又是两个一字</strong>，所以哪怕是那个时候进，也有<strong>三十个点</strong>。</p>
+<h3 id="33">3.3 万顺转债：平开一路拉到二十多个点</h3>
+<p><em>(参考时间: 00:04:40)</em> 板块里还有一只票——<strong>万顺新材</strong>，它有<strong>可转债</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_50.avif" alt="万顺新材与万顺转债：3 月 18 日正股与转债同时启动" loading="lazy">
+  <p class="video-caption">📷 万顺新材与万顺转债：3 月 18 日正股与转债同时启动<br><a href="video_source.mp4#t=290" target="_blank" rel="noopener">回到原视频 (00:04:50)</a></p>
+</div>
+
+<p>万顺转债 <strong>3 月 18 日</strong>涨多少？<strong>从平开一直拉到二十多个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_58.avif" alt="万顺转债 3 月 18 日分时：平开后一路拉升超 20%" loading="lazy">
+  <p class="video-caption">📷 万顺转债 3 月 18 日分时：平开后一路拉升超 20%<br><a href="video_source.mp4#t=298" target="_blank" rel="noopener">回到原视频 (00:04:58)</a></p>
+</div>
+
+<p>原因讲得很直白：我们一打开同花顺，发现这个概念板块是<strong>第一名</strong>，「哎呀，它一直涨」，那很多人肯定就再去寻找这个可转债了，于是<strong>把万顺盯起来了</strong>。讲师说「所以我在这个里面挣了很多钱」。</p>
+<h3 id="34">3.4 三月份的上证：行情烂成那样也能赚钱</h3>
+<p><em>(参考时间: 00:05:12)</em> 为了说明这个套利的强度，讲师直接切到<strong>三月份的上证指数</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_17.avif" alt="三月份上证指数日线：整体下行的弱势行情" loading="lazy">
+  <p class="video-caption">📷 三月份上证指数日线：整体下行的弱势行情<br><a href="video_source.mp4#t=317" target="_blank" rel="noopener">回到原视频 (00:05:17)</a></p>
+</div>
+
+<p>三月份的上证就是这个样子——一路走弱。「对不对，我还能赚钱啊。」这句话是本课最有力的注脚：<strong>新增概念带来的涨幅，与大盘环境几乎无关</strong>。</p>
+<blockquote>
+<p>所以一定要特别注意观察同花顺的<strong>新增概念板块</strong>，非常重要。</p>
+</blockquote>
+<h2 id="4">4 失败案例：决定成败的是「股票数量」</h2>
+<p><em>(参考时间: 00:05:23)</em> 抗原检测作为当下热点，新增了以后很容易起来。那<strong>失败</strong>的呢？讲师说「基本上是很少」，但他挑了几个典型的出来。</p>
+<h3 id="41">4.1 信创：题材不性感 + 股票太多 = 第一天起不来</h3>
+<p><em>(参考时间: 00:05:30)</em> 第一个是<strong>信创</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_36.avif" alt="信创概念板块日线：概念刚出的第一天并没有涨" loading="lazy">
+  <p class="video-caption">📷 信创概念板块日线：概念刚出的第一天并没有涨<br><a href="video_source.mp4#t=336" target="_blank" rel="noopener">回到原视频 (00:05:36)</a></p>
+</div>
+
+<p>信创是什么？就是<strong>数字政务</strong>、办公用的那一套。它出来以后<strong>没啥用，就下跌</strong>。真正炒起来是<strong>后面十月份</strong>那一波，概念刚出的时候<strong>没人注意它</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_16.avif" alt="信创概念成分股列表：密密麻麻，两百只左右" loading="lazy">
+  <p class="video-caption">📷 信创概念成分股列表：密密麻麻，两百只左右<br><a href="video_source.mp4#t=376" target="_blank" rel="noopener">回到原视频 (00:06:16)</a></p>
+</div>
+
+<p>讲师给的第一条原因是<strong>股票太多</strong>：</p>
+<blockquote>
+<p>新创这个里面这么多股票，一下子<strong>两百只</strong>，谁知道炒哪一只。</p>
+</blockquote>
+<h3 id="42">4.2 低辐射玻璃为什么行：数量少，一只涨停就是板块第一</h3>
+<p><em>(参考时间: 00:06:20)</em> 反过来看低辐射玻璃，它就不一样——<strong>股票数量少</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_28.avif" alt="低辐射玻璃概念成分股：只有十来只" loading="lazy">
+  <p class="video-caption">📷 低辐射玻璃概念成分股：只有十来只<br><a href="video_source.mp4#t=388" target="_blank" rel="noopener">回到原视频 (00:06:28)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph LR
+  A[新增概念板块] --&gt; B{成分股数量}
+  B --&gt;|少: 10 只左右| C[一只顶涨停 → 板块涨幅榜第一]
+  C --&gt; D[散户第一眼看到 → 资金涌入 → 全板块起飞]
+  B --&gt;|多: 200 只| E[资金分散 → 谁也顶不动]
+  E --&gt; F[第一天起不来]
+</code></pre></div>
+
+<p>逻辑非常清晰：<strong>只要有一只股能顶涨停，这个概念立马排在同花顺第一名</strong>；排到第一名，大家又会一窝蜂进来，于是就起来了。</p>
+<h3 id="43">4.3 互联网电商：同花顺的「乌龙事件」</h3>
+<p><em>(参考时间: 00:06:41)</em> 同花顺还出过一个<strong>乌龙事件</strong>——<strong>互联网电商</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_50.avif" alt="互联网电商概念板块：股票特别少" loading="lazy">
+  <p class="video-caption">📷 互联网电商概念板块：股票特别少<br><a href="video_source.mp4#t=410" target="_blank" rel="noopener">回到原视频 (00:06:50)</a></p>
+</div>
+
+<p>互联网电商这个板块<strong>股票特别少</strong>。有一天，有个人<strong>一不小心</strong>把这个板块里的一只股票拉了涨停，结果这个板块就跑到同花顺<strong>排行第一</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_16.avif" alt="互联网电商成分股：只有十几只，几乎全部顶板" loading="lazy">
+  <p class="video-caption">📷 互联网电商成分股：只有十几只，几乎全部顶板<br><a href="video_source.mp4#t=436" target="_blank" rel="noopener">回到原视频 (00:07:16)</a></p>
+</div>
+
+<p>大家一看「哎呀它怎么排行第一了」，也没再管，<strong>反正就是把这些股票都顶板了</strong>，就很无语。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_12.avif" alt="互联网电商板块次日走势：大幅低开，市场发现拉错了" loading="lazy">
+  <p class="video-caption">📷 互联网电商板块次日走势：大幅低开，市场发现拉错了<br><a href="video_source.mp4#t=1032" target="_blank" rel="noopener">回到原视频 (00:17:12)</a></p>
+</div>
+
+<p>所以讲师讲这个互联网电商的意思是：<strong>有些人会专门去找这种同花顺概念里只有十只股票的概念</strong>，把某一只顶上涨停，这样资金就会把其余的也往上顶。</p>
+<blockquote>
+<p>没有办法啊，谁要同花顺影响力这么大。</p>
+</blockquote>
+<h3 id="44-9-35-174">4.4 抗原检测的盘口：9 点 35 分就已经 1.74%</h3>
+<p><em>(参考时间: 00:07:41)</em> 抗原检测也是这样起来的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_45.avif" alt="抗原检测概念指数分时：9 点 35 分涨幅已到 1.74%" loading="lazy">
+  <p class="video-caption">📷 抗原检测概念指数分时：9 点 35 分涨幅已到 1.74%<br><a href="video_source.mp4#t=465" target="_blank" rel="noopener">回到原视频 (00:07:45)</a></p>
+</div>
+
+<p>抗原其实到了 <strong>9 点 35 分</strong>都已经涨了 <strong>1.74%</strong>，排名就已经比较靠前了。然后<strong>资金就是不断地顶</strong>——讲师用了「顶过了，有点过」来形容。这同样是<strong>同花顺影响力比较大</strong>的结果。</p>
+<h2 id="5-1341">5 盘中新增：垒知集团与垒知转债的 13:41</h2>
+<p><em>(参考时间: 00:08:22)</em> 前面讲的抗原检测是「整个板块第一天上线」。但概念板块还有<strong>第二种</strong>玩法：板块已经存在，<strong>成分股会不断往里加</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_33.avif" alt="抗原检测概念成分股：股票数量不是恒定的，会不断往里加" loading="lazy">
+  <p class="video-caption">📷 抗原检测概念成分股：股票数量不是恒定的，会不断往里加<br><a href="video_source.mp4#t=513" target="_blank" rel="noopener">回到原视频 (00:08:33)</a></p>
+</div>
+
+<p>也就是说，概念出来以后，<strong>会有人不断去申请</strong>把某只股票加进来，同花顺那边的<strong>管理员一旦同意</strong>，这只票就正式成为概念成员。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_44.avif" alt="垒知集团分时：13:30 左右被加入抗原检测概念后直线拉升" loading="lazy">
+  <p class="video-caption">📷 垒知集团分时：13:30 左右被加入抗原检测概念后直线拉升<br><a href="video_source.mp4#t=524" target="_blank" rel="noopener">回到原视频 (00:08:44)</a></p>
+</div>
+
+<p><strong>垒知集团</strong>就是今天<strong>一点半左右</strong>被加进来的。被加进来以后，<strong>直接往上冲</strong>，直接开始涨就<strong>封板</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_52.avif" alt="垒知集团盘中封住涨停" loading="lazy">
+  <p class="video-caption">📷 垒知集团盘中封住涨停<br><a href="video_source.mp4#t=532" target="_blank" rel="noopener">回到原视频 (00:08:52)</a></p>
+</div>
+
+<p>而它的可转债——<strong>垒知转债</strong>——同一时间<strong>开始拉伸</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_57.avif" alt="垒知转债分时：13:30 起一路拉伸" loading="lazy">
+  <p class="video-caption">📷 垒知转债分时：13:30 起一路拉伸<br><a href="video_source.mp4#t=537" target="_blank" rel="noopener">回到原视频 (00:08:57)</a></p>
+</div>
+
+<p>从一点半开始，<strong>一直涨了十九个点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_07.avif" alt="垒知转债当日涨幅 19%" loading="lazy">
+  <p class="video-caption">📷 垒知转债当日涨幅 19%<br><a href="video_source.mp4#t=547" target="_blank" rel="noopener">回到原视频 (00:09:07)</a></p>
+</div>
+
+<p>讲师对这笔行情的性质下了一个定义：</p>
+<blockquote>
+<p>因为这是一个<strong>新概念</strong>，而且大家一看它是一个新概念，就不断地往上顶。这属于一种<strong>冲动交易</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_27.avif" alt="讲师笔记：抗原概念大量是 9，垒知转债 13:41 被添加" loading="lazy">
+  <p class="video-caption">📷 讲师笔记：抗原概念大量是 9，垒知转债 13:41 被添加<br><a href="video_source.mp4#t=567" target="_blank" rel="noopener">回到原视频 (00:09:27)</a></p>
+</div>
+
+<p>所以同花顺新增概念有两种形态，讲师在这里做了区分：</p>
+<table>
+<thead>
+<tr>
+<th>形态</th>
+<th>触发时点</th>
+<th>样本</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>板块首日上线</strong></td>
+<td>盘前（夜里就能查到）</td>
+<td>抗原检测、低辐射玻璃</td>
+<td>全板块第一天集体大涨</td>
+</tr>
+<tr>
+<td><strong>盘中成分股扩容</strong></td>
+<td>盘中任意时刻（管理员审核）</td>
+<td>垒知集团 13:41</td>
+<td>该股瞬间被抢，正股封板、转债拉 19%</td>
+</tr>
+</tbody>
+</table>
+<p><em>(参考时间: 00:09:31)</em> 垒知转债比 13:41 还要早——讲师说「我是随便写了一个」，他笔记上写的是「添加了抗原概念」，而垒知集团本身是<strong>建材概念</strong>，被加进了抗原检测。</p>
+<h2 id="6">6 抓取新增概念：一道工程难题</h2>
+<p><em>(参考时间: 00:09:42)</em> 看到这里，思路自然就来了：</p>
+<blockquote>
+<p>假如说这个转债或者正股<strong>一旦刚加入这个板块</strong>，那我<strong>立马去买</strong>这个可转债——买进来之后，让<strong>别人给我抬</strong>。</p>
+</blockquote>
+<p>这个思路本身是成立的，因为「这个地方有很多人在抓」。但<strong>怎么抓</strong>？</p>
+<h3 id="61">6.1 数据源在同花顺的个股公告页</h3>
+<p><em>(参考时间: 00:10:05)</em> 抓数据，从哪抓？<strong>从同花顺的公告里抓</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_13.avif" alt="同花顺个股公告页面：每只个股都有公告，公告上会显示所属概念" loading="lazy">
+  <p class="video-caption">📷 同花顺个股公告页面：每只个股都有公告，公告上会显示所属概念<br><a href="video_source.mp4#t=613" target="_blank" rel="noopener">回到原视频 (00:10:13)</a></p>
+</div>
+
+<p>每只个股都会有公告，公告上会显示它所属的概念。但问题在于——<strong>你得一只一只个股地抓</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_45.avif" alt="同花顺个股列表：可转债对应的正股约 500 只" loading="lazy">
+  <p class="video-caption">📷 同花顺个股列表：可转债对应的正股约 500 只<br><a href="video_source.mp4#t=645" target="_blank" rel="noopener">回到原视频 (00:10:45)</a></p>
+</div>
+
+<p>很多人以为「抓数据不就是一下子抓上了」，但<strong>并不是这样</strong>：</p>
+<ul>
+<li>你要写一个软件，然后去抓这个数据；</li>
+<li>你要<strong>一个个股一个个股地翻</strong>；</li>
+<li><strong>有转债的个股大概是 500 个</strong>，你要翻 500 次，这才是<strong>一轮</strong>；</li>
+<li>一轮下来<strong>肯定是有延迟的</strong>，用软件抓一轮大概<strong>一两分钟</strong>。</li>
+</ul>
+<h3 id="62-5000-1030">6.2 抓 5000 只，延迟就是 10–30 分钟</h3>
+<p><em>(参考时间: 00:11:03)</em> 上面还只是抓<strong>带转债的个股</strong>。很多人抓新增概念是<strong>抓五千只</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_10.avif" alt="全市场五千只个股列表：抓一轮的延迟被放大到十分钟以上" loading="lazy">
+  <p class="video-caption">📷 全市场五千只个股列表：抓一轮的延迟被放大到十分钟以上<br><a href="video_source.mp4#t=670" target="_blank" rel="noopener">回到原视频 (00:11:10)</a></p>
+</div>
+
+<p>抓五千只的话，一轮下来延迟可能<strong>二十分钟、十分钟</strong>，<strong>三十分钟都有可能</strong>——每个人的软件不一样。</p>
+<h3 id="63">6.3 「攻击波」的真正成因：延迟不一样</h3>
+<p><em>(参考时间: 00:11:19)</em> 于是就解释了一个之前看起来很玄的现象：<strong>为什么会有不断的「攻击波」</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_25.avif" alt="垒知转债分时上的多波连续上攻：攻击波形态" loading="lazy">
+  <p class="video-caption">📷 垒知转债分时上的多波连续上攻：攻击波形态<br><a href="video_source.mp4#t=685" target="_blank" rel="noopener">回到原视频 (00:11:25)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[13:41 垒知集团被加入抗原检测] --&gt; B[延迟 1-2 分钟的软件抓到 → 立刻买]
+  A --&gt; C[延迟 10 分钟的软件抓到 → 继续买]
+  A --&gt; D[延迟 20 分钟的软件抓到 → 继续买]
+  A --&gt; E[延迟 30 分钟的软件抓到 → 继续买]
+  B --&gt; F[第一波上攻]
+  C --&gt; G[第二波上攻]
+  D --&gt; H[第三波上攻]
+  E --&gt; I[第四波上攻]
+  F --&gt; G --&gt; H --&gt; I
+  I --&gt; J[股价被连续抬到 19%]
+</code></pre></div>
+
+<p>就是因为他们<strong>软件的延迟</strong>。等他们抓到的时候，<strong>那都可能涨了十个点了</strong>，但他们<strong>还在买</strong>。</p>
+<blockquote>
+<p>所以你明白为什么这种会长了吗？因为主要抓这个的还是<strong>个体户</strong>，他们的延迟太大了。</p>
+</blockquote>
+<p><em>(参考时间: 00:11:51)</em> 这种线<strong>很常见</strong>。像<strong>连城转债</strong>——连城精密原来也是一个新增概念。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="连城转债尾盘走势：不断往上走的攻击波形态" loading="lazy">
+  <p class="video-caption">📷 连城转债尾盘走势：不断往上走的攻击波形态<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>它<strong>尾盘</strong>也是这种线，就是<strong>不断往上走、不断往上走、不断往上走</strong>，就是因为每个人的软件延迟不一样：有的延迟二十分钟，有的延迟三十分钟，他们不断地往上，<strong>有攻击波，不断有攻击波</strong>。</p>
+<blockquote>
+<p>说白了，就是你要是能做到<strong>延迟小</strong>，你就能<strong>提前进</strong>，让<strong>别人给你抬轿子</strong>。</p>
+</blockquote>
+<h3 id="64">6.4 讲师自己的经历：做出来了，然后搁置了</h3>
+<p><em>(参考时间: 00:12:23)</em> 这件事讲师<strong>当年在 B 站就讲过</strong>一次，只是没有讲太细，「我只是说这个新增概念可以注意一下而已」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_30.avif" alt="课件回顾：新增概念可以注意一下" loading="lazy">
+  <p class="video-caption">📷 课件回顾：新增概念可以注意一下<br><a href="video_source.mp4#t=750" target="_blank" rel="noopener">回到原视频 (00:12:30)</a></p>
+</div>
+
+<p>后来他们自己也<strong>找人</strong>做这个——「飞哥」他们找人弄，<strong>原来是弄好了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_48.avif" alt="转债新规与股票新规：八九月份之后市场低迷" loading="lazy">
+  <p class="video-caption">📷 转债新规与股票新规：八九月份之后市场低迷<br><a href="video_source.mp4#t=768" target="_blank" rel="noopener">回到原视频 (00:12:48)</a></p>
+</div>
+
+<p>但是<strong>后面八九月份</strong>，加上<strong>转债新规</strong>、加上<strong>股票新规</strong>，各种的股市也是<strong>比较低迷</strong>，所以他们也就<strong>没再弄了</strong>。弄好了以后也没太看。</p>
+<p><em>(参考时间: 00:12:56)</em> 而现在情况变了：<strong>转债这一边要比三四个月前火爆太多了，玩的人特别多</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_06.avif" alt="可转债市场成交明显放大，参与资金增多" loading="lazy">
+  <p class="video-caption">📷 可转债市场成交明显放大，参与资金增多<br><a href="video_source.mp4#t=786" target="_blank" rel="noopener">回到原视频 (00:13:06)</a></p>
+</div>
+
+<p>所以现在<strong>这种熟悉的线又来了</strong>——「都抬轿子」，说白了就是<strong>有人在抬轿子</strong>。而<strong>更多的人是还不知道它为什么涨</strong>，因为他们看得都比较慢：有的人一看垒知涨到十个点，才看一眼是「新冠抗原检测」就赶紧进来。<strong>进来就是说不断的有人抬轿子</strong>。</p>
+<h3 id="65">6.5 想做到「几秒延迟」：三个硬约束</h3>
+<p><em>(参考时间: 00:13:30)</em> 所以很多人肯定问：「陶哥，咱不能弄一个<strong>几秒延迟</strong>的那一种？咱提前进，让别人给咱抬。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_44.avif" alt="同花顺概念板块页面：500 只正股对应 500 个公告页面" loading="lazy">
+  <p class="video-caption">📷 同花顺概念板块页面：500 只正股对应 500 个公告页面<br><a href="video_source.mp4#t=824" target="_blank" rel="noopener">回到原视频 (00:13:44)</a></p>
+</div>
+
+<p>思路很好，但有三个硬约束：</p>
+<p><strong>第一，页面数量。</strong> 抓同花顺的公告，就那一个界面——但这个股的话，「我们就抓这 500 支，它是 <strong>500 个界面</strong>」，500 个界面用软件去跑，一轮下来<strong>肯定是有点延迟的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_58.avif" alt="分十台服务器并行抓取，每台只跑 50 个" loading="lazy">
+  <p class="video-caption">📷 分十台服务器并行抓取，每台只跑 50 个<br><a href="video_source.mp4#t=838" target="_blank" rel="noopener">回到原视频 (00:13:58)</a></p>
+</div>
+
+<p><strong>第二，只能靠堆机器。</strong> 想消除延迟，那就只能<strong>分十台服务器</strong>，或者<strong>十个电脑挂着</strong>，这样每一台就跑那 50 个，专门抓这 50 个。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_09.avif" alt="机器人把新增概念推送到钉钉群" loading="lazy">
+  <p class="video-caption">📷 机器人把新增概念推送到钉钉群<br><a href="video_source.mp4#t=849" target="_blank" rel="noopener">回到原视频 (00:14:09)</a></p>
+</div>
+
+<p>一旦出现新增概念，就<strong>立马用机器人发到钉钉群</strong>或者什么，这样就能看到了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_23.avif" alt="同花顺访问频率过高被限制 IP 的提示" loading="lazy">
+  <p class="video-caption">📷 同花顺访问频率过高被限制 IP 的提示<br><a href="video_source.mp4#t=863" target="_blank" rel="noopener">回到原视频 (00:14:23)</a></p>
+</div>
+
+<p><strong>第三，封 IP。</strong> 同花顺这边，「你如果抓数据抓得太快，他会<strong>限你的 IP</strong>」。所以<strong>怎么样他不封你的 IP，这也是一个关键</strong>。</p>
+<h3 id="66">6.6 讲师对学员的期许</h3>
+<p><em>(参考时间: 00:14:29)</em> 讲师把这件事当成一个<strong>开放问题</strong>抛给了学员：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_38.avif" alt="课堂互动：有没有懂程序的学员一起讨论" loading="lazy">
+  <p class="video-caption">📷 课堂互动：有没有懂程序的学员一起讨论<br><a href="video_source.mp4#t=878" target="_blank" rel="noopener">回到原视频 (00:14:38)</a></p>
+</div>
+
+<blockquote>
+<p>我也不知道有没有懂的学员——其实咱们这个干程序的人很多呀，光我认识的、我发现的<strong>都有十个</strong>了。所以这个是<strong>能赚钱的</strong>，如果说当下热点题材概念，我觉得是能挣的。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_56.avif" alt="延迟缩小到几秒以内的技术路径" loading="lazy">
+  <p class="video-caption">📷 延迟缩小到几秒以内的技术路径<br><a href="video_source.mp4#t=896" target="_blank" rel="noopener">回到原视频 (00:14:56)</a></p>
+</div>
+
+<p>核心命题就一句：<strong>怎么能把这个延迟缩小到几秒以内</strong>。讲师的态度是「知道了早一些还是有好处的，因为同花顺的影响力还是比较大的」，而且「很多人都在做这个，只是他们做的不好，<strong>延迟太大</strong>，他们确实会<strong>抬轿子</strong>」。</p>
+<h3 id="67">6.7 回头解释那些「无法解释的上涨」</h3>
+<p><em>(参考时间: 00:15:07)</em> 讲到这里，讲师回过头来，把前面所有现象串成一条解释链：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_26.avif" alt="垒知集团日线：建筑材料股被新增到抗原概念后起飞" loading="lazy">
+  <p class="video-caption">📷 垒知集团日线：建筑材料股被新增到抗原概念后起飞<br><a href="video_source.mp4#t=926" target="_blank" rel="noopener">回到原视频 (00:15:26)</a></p>
+</div>
+
+<p>为什么有一些股票<strong>突然间的拉升、涨停、突然就这么大的量</strong>？</p>
+<blockquote>
+<p>就是因为他被同花顺<strong>新增概念</strong>了，新增到抗原概念里了。</p>
+</blockquote>
+<p>垒知集团<strong>原来是个建材</strong>——建筑材料的股，是个建设综合公司——「但是他还是跟抗原有点关系」，<strong>新增概念以后就起飞了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_48.avif" alt="可转债分时上莫名其妙的连续上涨" loading="lazy">
+  <p class="video-caption">📷 可转债分时上莫名其妙的连续上涨<br><a href="video_source.mp4#t=948" target="_blank" rel="noopener">回到原视频 (00:15:48)</a></p>
+</div>
+
+<p>同样，<strong>有一些转债能够一直往上涨，你觉得得很离谱的</strong>，那也是被同花顺新增概念了。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[同花顺新增概念] --&gt; B[正股被抢 → 突然放量拉升/涨停]
+  A --&gt; C[可转债被抢 → 连续上涨、形态离谱]
+  B --&gt; D[第一类：慢的人看到涨幅才去找原因]
+  C --&gt; E[第二类：抓数软件延迟 10-30 分钟仍在买]
+  D --&gt; F[抬轿子]
+  E --&gt; F
+  F --&gt; G[形成一波接一波的攻击波]
+</code></pre></div>
+
+<p>讲师对这类交易的定性还是那四个字：<strong>冲动交易</strong>。「很多人看到以后发现新增概念就往上抢了，我还有一些有延迟的，就是延迟三十分钟的那种还在往上抬轿子。」</p>
+<h2 id="7">7 判断口径：题材质量 × 股票数量</h2>
+<p><em>(参考时间: 00:16:04)</em> 讲到这里，讲师给了一个明确的<strong>总结</strong>，也是本课最可操作的部分。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_11.avif" alt="课件总结：同花顺影响力很大" loading="lazy">
+  <p class="video-caption">📷 课件总结：同花顺影响力很大<br><a href="video_source.mp4#t=971" target="_blank" rel="noopener">回到原视频 (00:16:11)</a></p>
+</div>
+
+<blockquote>
+<p>同花顺的影响力很大。如果他发了一个<strong>新增概念的板块</strong>，里面<strong>还没有几只股</strong>，那这个板块<strong>今天肯定是要起来</strong>。</p>
+<p>如果里面<strong>股票太多</strong>，那就不一定能起来。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_22.avif" alt="信创概念成分股：股票太多，题材也一般" loading="lazy">
+  <p class="video-caption">📷 信创概念成分股：股票太多，题材也一般<br><a href="video_source.mp4#t=982" target="_blank" rel="noopener">回到原视频 (00:16:22)</a></p>
+</div>
+
+<p>像<strong>信创</strong>，股票太多了，而且这个题材「也是个垃圾」，那就<strong>不好顶</strong>了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_36.avif" alt="低辐射玻璃成分股：只有十只左右" loading="lazy">
+  <p class="video-caption">📷 低辐射玻璃成分股：只有十只左右<br><a href="video_source.mp4#t=996" target="_blank" rel="noopener">回到原视频 (00:16:36)</a></p>
+</div>
+
+<p>所以<strong>新增板块，你既要看它的质量，也要看它的数量</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>有利</th>
+<th>不利</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>题材质量</strong></td>
+<td>级别高、想象空间大（Web3.0、东数西算、俄乌冲突）</td>
+<td>说不清用途、不性感（数字政务）</td>
+</tr>
+<tr>
+<td><strong>股票数量</strong></td>
+<td>十只左右，一只涨停就能顶到概念榜第一</td>
+<td>两百只，资金分散，谁也顶不动</td>
+</tr>
+<tr>
+<td><strong>结论</strong></td>
+<td>两个都满足 → 首日必起</td>
+<td>任一不满足 → 首日大概率哑火</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>里面股票的数量如果很少，像低辐射玻璃，<strong>你管它是什么呢</strong>，它反正就<strong>十只股</strong>，那就炒呗——拉一个涨停就上到概念板块的<strong>龙一</strong>了，那资金不就进嘛，吸力过头就给拉起来了。</p>
+</blockquote>
+<h3 id="71">7.1 「偷鸡」：互联网电商那一次的完整逻辑</h3>
+<p><em>(参考时间: 00:16:47)</em> 所以很多人是在<strong>偷鸡</strong>。互联网电商那一次也是。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_52.avif" alt="互联网电商概念板块：莫名其妙被顶到概念榜第一" loading="lazy">
+  <p class="video-caption">📷 互联网电商概念板块：莫名其妙被顶到概念榜第一<br><a href="video_source.mp4#t=1012" target="_blank" rel="noopener">回到原视频 (00:16:52)</a></p>
+</div>
+
+<p>「这不就<strong>偷鸡</strong>起来了吗？谁都不知道为什么起来了。」讲师自己都承认：「反正就是我都没有办法，<strong>我都跟着去买了</strong>。你不买没有办法呀，反正买了能赚钱，第二天咋给他们就是了。」</p>
+<blockquote>
+<p>这个互联网电商的管那么多干什么，他既然拉起来了。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_02.avif" alt="互联网电商板块内个股被集体顶板" loading="lazy">
+  <p class="video-caption">📷 互联网电商板块内个股被集体顶板<br><a href="video_source.mp4#t=1022" target="_blank" rel="noopener">回到原视频 (00:17:02)</a></p>
+</div>
+
+<p>更戏剧的是<strong>第二天</strong>——「下一天你看，<strong>低开这么多</strong>，大家都发现<strong>拉错了</strong>，很有意思。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_14.avif" alt="互联网电商次日大幅低开" loading="lazy">
+  <p class="video-caption">📷 互联网电商次日大幅低开<br><a href="video_source.mp4#t=1034" target="_blank" rel="noopener">回到原视频 (00:17:14)</a></p>
+</div>
+
+<h3 id="72">7.2 落在可转债上：无延迟抓取 = 让别人抬轿子</h3>
+<p><em>(参考时间: 00:17:22)</em> 讲师把落点收在<strong>可转债</strong>上：</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_26.avif" alt="新增概念板块里的可转债标的" loading="lazy">
+  <p class="video-caption">📷 新增概念板块里的可转债标的<br><a href="video_source.mp4#t=1046" target="_blank" rel="noopener">回到原视频 (00:17:26)</a></p>
+</div>
+
+<blockquote>
+<p>可转债的话，就是<strong>新增的那个里面的可转债</strong>，可以关注一下。也就是说如果你能做到<strong>无延迟</strong>的一个抓取，那就可以让<strong>后面的人给你抬轿子</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_34.avif" alt="抬轿子示意图：先进入者被后进入者抬起" loading="lazy">
+  <p class="video-caption">📷 抬轿子示意图：先进入者被后进入者抬起<br><a href="video_source.mp4#t=1054" target="_blank" rel="noopener">回到原视频 (00:17:34)</a></p>
+</div>
+
+<p>最后一句话是整课的题眼：</p>
+<blockquote>
+<p>总之，告诉你这个同花顺的新增概念板块，它可能比较<strong>稀金</strong>，这个要注意一下。<strong>有一些你没法解释的上涨，就可能是因为这个。</strong></p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_50.avif" alt="课件收尾：无法解释的上涨往往来自新增概念" loading="lazy">
+  <p class="video-caption">📷 课件收尾：无法解释的上涨往往来自新增概念<br><a href="video_source.mp4#t=1070" target="_blank" rel="noopener">回到原视频 (00:17:50)</a></p>
+</div>
+
+<h2 id="8">8 怎么查：同花顺行情中心的「概念时间表」</h2>
+<p><em>(参考时间: 00:17:51)</em> 前面都是「事后复盘」，这一节讲<strong>怎么在事前/当晚查到</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_55.avif" alt="百度搜索「同花顺新增概念」的搜索结果" loading="lazy">
+  <p class="video-caption">📷 百度搜索「同花顺新增概念」的搜索结果<br><a href="video_source.mp4#t=1075" target="_blank" rel="noopener">回到原视频 (00:17:55)</a></p>
+</div>
+
+<p>方法很简单：<strong>通过百度搜「同花顺新增概念」</strong>，就能找到<strong>同花顺行情中心</strong>的一个板块——<strong>概念板块</strong>这个地方。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_02.avif" alt="同花顺行情中心概念板块列表：新增概念的名称与日期都可见" loading="lazy">
+  <p class="video-caption">📷 同花顺行情中心概念板块列表：新增概念的名称与日期都可见<br><a href="video_source.mp4#t=1082" target="_blank" rel="noopener">回到原视频 (00:18:02)</a></p>
+</div>
+
+<p>在这个页面上，<strong>同花顺新增概念的名称都是可以看到的</strong>。也就是说——<strong>你在当天晚上，你都是可以看到的</strong>。</p>
+<p>这一点非常关键：它把「新增概念」从一件<strong>盘中突发</strong>的事，变成了<strong>当晚可查、次日可交易</strong>的事。</p>
+<h3 id="81-web30">8.1 Web3.0：第一天涨了十二个点</h3>
+<p><em>(参考时间: 00:18:10)</em> 讲师举的例子是 <strong>Web3.0</strong>（同花顺概念编号 <strong>886017</strong>）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_25.avif" alt="Web3.0（886017）概念指数日线：首日出现即大涨" loading="lazy">
+  <p class="video-caption">📷 Web3.0（886017）概念指数日线：首日出现即大涨<br><a href="video_source.mp4#t=1105" target="_blank" rel="noopener">回到原视频 (00:18:25)</a></p>
+</div>
+
+<p>「你看 Web3.0 第一天出现的时候，<strong>涨了十二个点</strong>。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_33.avif" alt="Web3.0 概念指数分时与成交明细：首日放量上攻" loading="lazy">
+  <p class="video-caption">📷 Web3.0 概念指数分时与成交明细：首日放量上攻<br><a href="video_source.mp4#t=1113" target="_blank" rel="noopener">回到原视频 (00:18:33)</a></p>
+</div>
+
+<blockquote>
+<p>Web3.0 这个题材不用说了吧，这个 Web3.0 多牛逼啊。Web3.0 就跟<strong>元宇宙</strong>是一个意思了，就这么牛逼的一个题材，他被同花顺竟然新增出来了——你现在<strong>下一天</strong>那不得<strong>涨疯了</strong>。</p>
+</blockquote>
+<h3 id="82-20">8.2 福石控股：平开 → 20 厘米 → 莫名其妙一个一字</h3>
+<p><em>(参考时间: 00:18:45)</em> 那一天，聪明的那些人都去买谁了？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_50.avif" alt="Web3.0 概念成分股列表：刚开始只有十几只" loading="lazy">
+  <p class="video-caption">📷 Web3.0 概念成分股列表：刚开始只有十几只<br><a href="video_source.mp4#t=1130" target="_blank" rel="noopener">回到原视频 (00:18:50)</a></p>
+</div>
+
+<blockquote>
+<p>去买<strong>福石股份</strong>了。因为本身里面就没几只股，Web3.0 本来就没几只股——多一点都是后面加的，刚开始就<strong>十几只股</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_15.avif" alt="福石控股日线：概念新增当天从平开直拉 20 厘米" loading="lazy">
+  <p class="video-caption">📷 福石控股日线：概念新增当天从平开直拉 20 厘米<br><a href="video_source.mp4#t=1155" target="_blank" rel="noopener">回到原视频 (00:19:15)</a></p>
+</div>
+
+<p>讲师回忆当时<strong>怎么找的</strong>这只票：Web3.0 概念里「唯一的一个」标的，就是<strong>福石控股</strong>（原福石股份）。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_20.avif" alt="福石控股次日一字板" loading="lazy">
+  <p class="video-caption">📷 福石控股次日一字板<br><a href="video_source.mp4#t=1160" target="_blank" rel="noopener">回到原视频 (00:19:20)</a></p>
+</div>
+
+<blockquote>
+<p>然后他就是这天新增概念出来了，本来是平开吧，<strong>啪啪啪就二十厘米了</strong>，然后<strong>莫名其妙地开了一字</strong>，哈哈，就这么老讽了。</p>
+</blockquote>
+<p>「所以还是要关注啊。」</p>
+<h3 id="83">8.3 这一节的可操作结论</h3>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[每晚百度搜「同花顺新增概念」] --&gt; B[打开同花顺行情中心 → 概念板块]
+  B --&gt; C[看到当天新增的概念名称与编号]
+  C --&gt; D{成分股数量少吗}
+  D --&gt;|是, 十几只| E[题材级别高 → 次日重点关注]
+  D --&gt;|否, 上百只| F[资金分散 → 放弃或只做龙头]
+  E --&gt; G[优先找其中的可转债]
+  G --&gt; H[次日竞价/开盘介入]
+  F --&gt; I[等待后续真正被市场选中]
+</code></pre></div>
+
+<p>一句话：<strong>「当天晚上就能看到」+「股票数量少」+「题材级别高」= 次日大概率起飞。</strong></p>
+<h2 id="9">9 全年清单复盘：一年能成的只有十来个</h2>
+<p><em>(参考时间: 00:19:28)</em> 讲师把同花顺<strong>一整年新增的概念</strong>拉出来过了一遍，先声明「央国企改革这些我就不讲了」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_57.avif" alt="同花顺概念板块年度列表：抗原检测、空气能热泵、先进封装、减速器、TOPCon 电池、东数西算等" loading="lazy">
+  <p class="video-caption">📷 同花顺概念板块年度列表：抗原检测、空气能热泵、先进封装、减速器、TOPCon 电池、东数西算等<br><a href="video_source.mp4#t=1197" target="_blank" rel="noopener">回到原视频 (00:19:57)</a></p>
+</div>
+
+<ul>
+<li><strong>抗原检测</strong>——就是今天这根大阳线，「也是开放状态做」；</li>
+<li><strong>空气能热泵</strong>、<strong>先进封装</strong>、<strong>减速器</strong>、<strong>TOPCon 电池</strong>——「这种就很一般了，这种都没啥」；</li>
+<li><strong>东数西算</strong>——「还凑」；</li>
+<li><strong>低辐射玻璃</strong>——刚才讲过；</li>
+<li><strong>信创</strong>——「也都没有成功啊，信创的股票太多了」。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_35.avif" alt="空气能热泵概念指数日线：上市第一天高开低走" loading="lazy">
+  <p class="video-caption">📷 空气能热泵概念指数日线：上市第一天高开低走<br><a href="video_source.mp4#t=1235" target="_blank" rel="noopener">回到原视频 (00:20:35)</a></p>
+</div>
+
+<p><strong>空气能热泵</strong>是失败案例里最典型的一个：它刚上市的第一天，<strong>那时候大盘是最弱的时候</strong>，结果<strong>高开低走</strong>，「抢得太过了」。当时的逻辑是「欧洲未来很冷」，<strong>吹得太过了</strong>，所以就下来了。不过<strong>到后面又有反复炒作</strong>，所以「不是很劲爆的，你就不要看了」。</p>
+<p><em>(参考时间: 00:21:08)</em> 真正值得看的只有<strong>高级别</strong>的：</p>
+<blockquote>
+<p>像 <strong>Web3.0</strong> 这种级别的、<strong>东数西算</strong>那种级别的，看一看还可以。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_30.avif" alt="年度新增概念成功案例：俄乌冲突、中俄贸易" loading="lazy">
+  <p class="video-caption">📷 年度新增概念成功案例：俄乌冲突、中俄贸易<br><a href="video_source.mp4#t=1290" target="_blank" rel="noopener">回到原视频 (00:21:30)</a></p>
+</div>
+
+<p>所以讲师建议<strong>自己做回测</strong>：</p>
+<blockquote>
+<p>一年能成功的能有<strong>十个</strong>吧。你看他这么多概念，一年成功的能有十个，都是什么——<strong>俄乌冲突</strong>这个炒了是吧，<strong>中俄贸易</strong>。他都是<strong>必须要很牛逼的概念</strong>，很牛逼的，而且<strong>股票还得少一点</strong>。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_46.avif" alt="课件提示：不要想着出一个概念就干" loading="lazy">
+  <p class="video-caption">📷 课件提示：不要想着出一个概念就干<br><a href="video_source.mp4#t=1306" target="_blank" rel="noopener">回到原视频 (00:21:46)</a></p>
+</div>
+
+<blockquote>
+<p>所以一年的话<strong>能做个几次就可以了</strong>，不要想着<strong>出一个概念就干</strong>，这个不现实。</p>
+</blockquote>
+<h2 id="10">10 同花顺加概念本身也慢：英联股份的「慢一天」</h2>
+<p><em>(参考时间: 00:21:48)</em> 课的最后，讲师补上了一个容易被忽略的前提——<strong>同花顺自己加概念也是延迟的</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_54.avif" alt="Web3.0、PCT 同步等概念都是炒起来之后才被加上" loading="lazy">
+  <p class="video-caption">📷 Web3.0、PCT 同步等概念都是炒起来之后才被加上<br><a href="video_source.mp4#t=1314" target="_blank" rel="noopener">回到原视频 (00:21:54)</a></p>
+</div>
+
+<blockquote>
+<p>像 Web3.0 这种，包括 <strong>PCT 同步</strong>，它都是<strong>炒起来了才加的概念</strong>。你包括抗原也是——这一次抗原其实<strong>泰林</strong>这边已经<strong>拉了一个板</strong>了，然后同花顺才加的概念。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_08.avif" alt="抗原检测概念首日：前排个股此前已先涨" loading="lazy">
+  <p class="video-caption">📷 抗原检测概念首日：前排个股此前已先涨<br><a href="video_source.mp4#t=1328" target="_blank" rel="noopener">回到原视频 (00:22:08)</a></p>
+</div>
+
+<p>所以结论是双向的：</p>
+<blockquote>
+<p>所以同花顺这一个加概念，我觉得是<strong>有延迟的</strong>，它确实是有延迟，<strong>只是它影响力太大</strong>。像 Web3.0 这种可能就是<strong>用嘴炒</strong>的话，没有拉太多，但是<strong>同花顺一加概念就起来了</strong>。</p>
+</blockquote>
+<h3 id="101-21-22">10.1 英联股份：21 号加的概念，22 号才显示</h3>
+<p><em>(参考时间: 00:22:27)</em> 为了证明这个延迟，讲师给了一个<strong>可验证的实证</strong>——<strong>英联股份</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_32.avif" alt="英联股份日线：概念被加上的次日开出一字" loading="lazy">
+  <p class="video-caption">📷 英联股份日线：概念被加上的次日开出一字<br><a href="video_source.mp4#t=1352" target="_blank" rel="noopener">回到原视频 (00:22:32)</a></p>
+</div>
+
+<blockquote>
+<p>英联的话，它是<strong>21 号加的概念</strong>……哦是下一天了，<strong>21 号加、22 号才显示</strong>，对不对。所以这个英联才<strong>开了个一字</strong>嘛。</p>
+</blockquote>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_56.avif" alt="英联股份 11 月 21 日至 22 日走势：慢一天的实证" loading="lazy">
+  <p class="video-caption">📷 英联股份 11 月 21 日至 22 日走势：慢一天的实证<br><a href="video_source.mp4#t=1376" target="_blank" rel="noopener">回到原视频 (00:22:56)</a></p>
+</div>
+
+<blockquote>
+<p>所以他是<strong>晚了一天</strong>。其实 <strong>11 月 21 号</strong>我们就已经知道在炒这个了嘛，同花顺是<strong>晚一天</strong>的。</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+  participant M as 市场（资金/嘴）
+  participant T as 同花顺
+  participant P as 散户（看同花顺的人）
+  M-&gt;&gt;M: 11/21 题材开始被炒，圈内已知道
+  M-&gt;&gt;T: 有人申请把英联股份加入概念
+  T-&gt;&gt;T: 管理员审核通过，标注日期为 11/21
+  T-&gt;&gt;P: 11/22 概念才在软件上显示出来
+  P-&gt;&gt;M: 散户看到后抢筹 → 英联开一字
+  Note over M,P: 慢一天：信息在 21 号，流量在 22 号
+</code></pre></div>
+
+<h3 id="102">10.2 全课结论</h3>
+<p><em>(参考时间: 00:23:00)</em> 把整课的逻辑压成三条：</p>
+<ol>
+<li><strong>同花顺是散户的信息入口</strong>——别的软件早发两分钟股价不动，它一发就秒板（中国联通）。它的新增概念是一次<strong>流量分发</strong>，不是消息。</li>
+<li><strong>判断口径是「题材质量 × 股票数量」</strong>——题材要牛逼，成分股要少（十只量级）。低辐射玻璃、Web3.0、互联网电商都符合；信创、空气能热泵不符合。</li>
+<li><strong>它有延迟，而这个延迟就是机会</strong>——同花顺加概念慢一天，抓数软件慢 10–30 分钟，于是形成一波接一波的<strong>攻击波</strong>。能做到<strong>无延迟</strong>的人，让后面的人<strong>抬轿子</strong>。</li>
+</ol>
+<blockquote>
+<p>所以，<strong>有一些你没法解释的上涨，就可能是因为这个。</strong></p>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

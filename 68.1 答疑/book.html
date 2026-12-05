@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>答疑：模式、级别与估值——一次把二十个问题讲透</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">答疑：模式、级别与估值——一次把二十个问题讲透</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：68.1 答疑</li>
+<li><strong>视频时长</strong>：00:43:52</li>
+<li><strong>核心内容</strong>：答疑课，讲师对着文档里同学提出的二十余个问题逐条解答。看别人的交割单能不能反推策略；升级与降级在日 K 级和盘中各自的具体标准；庄股为什么基本绝迹；新闻联播对 A 股大阳线的真实作用；新行业赛道为什么是「第一级预期」——从市盈率公式推到茅台、半导体、汇顶科技、九安医疗；美利云一字封单巨大却没有跟风的原因；主图指标与条件选股公式的导入操作；西安饮食 51 万手封单如何判断次日开板；集合竞价 9:15—9:25 的撮合规则与「核按钮」；降准、缠论、主力成本软件、超级复盘等零散问题；以及「把炒股当开公司、用五十个模式替代乱操作」的交易纪律。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，专有名词、数字与术语多处与画面不符，已按视频画面（答疑文档原文与行情软件界面）逐处校正。主要校正如下——「答义」→<strong>答疑</strong>；「诚子哥 / 橙子哥」→<strong>橙子哥</strong>；「股有诞习获富」→<strong>股有旦吸惑复</strong>（画面文档原文写法）；「完成交个单」→<strong>完整的交割单</strong>；「机箱击入」→<strong>提前介入</strong>；「小环鼓」→<strong>小盘股</strong>；「玩药」→<strong>医药</strong>；「隔夜特衣 / 特医转债」→<strong>隔夜特一转债</strong>；「若软墙」→<strong>弱转强</strong>；「高标 / 跟风鼓」→<strong>高标 / 跟风股</strong>；「零盘高开」→<strong>临盘高开</strong>；「适应率 / 摄影率」→<strong>市盈率</strong>；「毛泽哥 / 茅台」→<strong>茅台</strong>；「风涨 / 废」→<strong>疯涨</strong>；「集团梯暗冒火」→<strong>计算器都按冒烟了</strong>；「赵一创新」→<strong>兆易创新</strong>；「9i」→<strong>九安医疗</strong>；「江南佳节」→<strong>江南嘉捷</strong>；「奉主访职」→<strong>丰原药业</strong>；「约一聊」→<strong>以岭药业</strong>；「上荣」→<strong>尚荣医疗</strong>；「方舱概念」→<strong>方舱概念</strong>；「弱周期」→<strong>弱周期</strong>；「恩节股份 / N鞋股份」→<strong>国联股份</strong>；「金澳科技」→<strong>金奥博</strong>；「撕来转债」→<strong>斯莱转债</strong>；「客专债 / 客转站 / 客转债」→<strong>可转债</strong>；「风灯 / 风呐 / 封呐」→<strong>封单</strong>；「椅子板 / 椅子跌停 / 椅子涨停」→<strong>一字板 / 一字跌停 / 一字涨停</strong>；「机枪」→<strong>极强</strong>；「手余费 / 手於位」→<strong>手续费</strong>；「掌杀爹」→<strong>追涨杀跌</strong>；「传论」→<strong>缠论</strong>；「土 2018 年 10 月」→<strong>图：2018 年 10 月</strong>；「装股 / 庄股」→<strong>庄股</strong>；「缠缅」→<strong>缠绵</strong>；「巨量丰南」→<strong>巨量封单</strong>；「红牌率」本课未出现。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">只看别人的交割单，能反推出他的策略吗</a></li>
+<li><a href="#2-k">升级与降级：日 K 级和盘中完全是两套标准</a></li>
+<li><a href="#3">庄股是什么：一种基本已经绝迹的形态</a></li>
+<li><a href="#4">新闻联播有用吗：提股市的时候真的有用</a></li>
+<li><a href="#5">为什么新行业赛道是第一级预期：把估值算给市场看</a></li>
+<li><a href="#6">为什么美利云一字封单这么大，却没有跟风</a></li>
+<li><a href="#7">主图指标与条件选股公式怎么导入</a></li>
+<li><a href="#8-51-24">西安饮食 51 万手封单，怎么判断 24 号能开板</a></li>
+<li><a href="#9">西安饮食和医药不是一个板块，为什么它的一字跌停能带崩医药</a></li>
+<li><a href="#10">前一天买了可转债、次日临盘高开想砸盘，什么时候挂单</a></li>
+<li><a href="#11-915">领涨股跨级别一字涨停，为什么跟风股 9:15 高开不多</a></li>
+<li><a href="#12">对降准消息怎么看：影响真的很小</a></li>
+<li><a href="#13">凤竹纺织和鱼跃医疗会助攻尚荣医疗开一字吗</a></li>
+<li><a href="#14">预判领跌的一字跌停明天打开，能不能提前埋伏？</a></li>
+<li><a href="#15">怎么查日内涨停封单的变化</a></li>
+<li><a href="#16-200">亏了 200 多万、乱操作管不住手：把炒股当开公司</a></li>
+<li><a href="#17-9-20-9-25">9 点 20 挂单，为什么 9 点 25 才成交</a></li>
+<li><a href="#18">主做短线，有必要学缠论吗</a></li>
+<li><a href="#19">个股的主力成本软件里看的是真实的吗</a></li>
+<li><a href="#20-roe">九安医疗市盈率这么低、ROE 这么高，为什么总是差</a></li>
+<li><a href="#21">当初没辞职的时候是怎么炒的</a></li>
+</ol>
+<h2 id="1">1 只看别人的交割单，能反推出他的策略吗</h2>
+<p>第一个问题来自一位同学：假如知道了<strong>橙子哥</strong>（股有旦吸惑复公众号）<strong>完整的交割单</strong>，以我的水平，有办法猜出他的策略吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_20.avif" alt="答疑文档第一条问题：能否从橙子哥的完整交割单反推策略" loading="lazy">
+  <p class="video-caption">📷 答疑文档第一条问题：能否从橙子哥的完整交割单反推策略<br><a href="video_source.mp4#t=20" target="_blank" rel="noopener">回到原视频 (00:00:20)</a></p>
+</div>
+
+<p>讲师的回答是斩钉截铁的：<strong>不可能，绝对不可能。</strong></p>
+<p>理由很朴素——你怎么可能光看一个人的结果，就把他背后的策略做出来？同样的道理，马云、腾讯以及各种企业起来了，你知道它起来了，难道你也能开一家这样的企业吗？不可能。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_01.avif" alt="讲师以「看懂学霸做题不等于自己是学霸」作类比" loading="lazy">
+  <p class="video-caption">📷 讲师以「看懂学霸做题不等于自己是学霸」作类比<br><a href="video_source.mp4#t=121" target="_blank" rel="noopener">回到原视频 (00:02:01)</a></p>
+</div>
+
+<p>讲师用自己的一段经历来对照。<strong>4 月 27 日抄底</strong>，那一次是最低点。这个决定在当时看是不被理解的，大家觉得很离谱，最后发现他对了。但讲师强调，他靠的是<strong>提前介入</strong>，而不是事后看图说话——「这个你要不懂，你可能学了这个觉得很简单，这是送的」。因为那一天的时机本身就特殊：4 月底那个时间点，又赶上十几个一字跌停，事后看当然觉得不难，但当时看肯定觉得不可思议。</p>
+<p>顺着这条线，讲师连举了几个当时没人理解、事后看很简单的例子：</p>
+<ul>
+<li><strong>新能源 ETF 涨停</strong>：为什么新能源 ETF 能涨停？1 月还只是小盘股在玩，喊了又有几个听的；</li>
+<li><strong>10 月喊医药</strong>：它是玩预期的；</li>
+<li><strong>退潮高潮时隔夜特一转债</strong>：包括这一笔。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_43.avif" alt="隔夜特一转债这一笔：从高标一字跌停跨级别影响跟风股弱转强" loading="lazy">
+  <p class="video-caption">📷 隔夜特一转债这一笔：从高标一字跌停跨级别影响跟风股弱转强<br><a href="video_source.mp4#t=103" target="_blank" rel="noopener">回到原视频 (00:01:43)</a></p>
+</div>
+
+<p>尤其是<strong>隔夜特一转债</strong>这一笔，讲师明确说「这个都不是一两句话能讲清的」。它的链条是：最后是一个竞价的<strong>弱转强</strong>——从高标能打开一字跌停，是<strong>跨级别</strong>影响到它的跟风股，让跟风股弱转强，最后导致转债临盘高开。这背后是一个很复杂的逻辑、一个很复杂的模式、一个技巧、一个诀窍。</p>
+<p>所以讲师给出的结论是：<strong>一个看起来很简单的操作，背后可能是很复杂的逻辑与模式</strong>，而且这个东西他可能一辈子都悟不出来，「所以还是必须得让他交给我」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_08.avif" alt="看学霸做题不等于自己是学霸：能赚钱的人一定有模式技巧" loading="lazy">
+  <p class="video-caption">📷 看学霸做题不等于自己是学霸：能赚钱的人一定有模式技巧<br><a href="video_source.mp4#t=128" target="_blank" rel="noopener">回到原视频 (00:02:08)</a></p>
+</div>
+
+<p>这就好比上学的时候看学霸做题——看学霸做题，自己就是学霸了吗？肯定不是。<strong>能赚钱的人肯定是有技巧的、有诀窍的。</strong> 讲师还补了一句：有的老师玩 ST 都能翻十倍，都有这种人。</p>
+<h3 id="11">1.1 赢面与盈亏比：为什么「靠感觉」一定赚不到钱</h3>
+<p><em>(参考时间: 00:02:08)</em> 讲师把这件事接到前面课程已经算过的一笔账上：股市这个地方，你想跑赢，靠的是一个数学问题——你必须有很大的赢面、很大的盈亏比才能赚钱。</p>
+<p>如果你是靠感觉去买，前面已经算过：<strong>60% 的赢面、一比一的盈亏比，都不赚钱。</strong> 而普通人能不能达到 60% 的胜率外加一比一的盈亏比？股市里还有这么多雷。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[只看到别人的结果: 交割单/收益] --&gt; B[以为策略很简单]
+  B --&gt; C[自己照做 → 缺前置条件与时机 → 失效]
+  D[靠感觉交易] --&gt; E[赢面 60% + 盈亏比 1:1]
+  E --&gt; F[扣掉手续费 → 有效操作几乎为零]
+  G[靠模式交易] --&gt; H[高胜率 × 高盈亏比]
+  H --&gt; I[可复制的稳定盈利]
+</code></pre></div>
+
+<p>所以那些能赚大钱的人——<strong>50 倍、100 倍</strong>——肯定是有模式、有诀窍、有技巧的，不可能是光靠运气。所谓「靠运气」，那是人家谦虚；他不把原理教给你，你肯定学不会。</p>
+<p>讲师还顺带说了一句自己的判断：他讲过股市里那么多的模式，「积极股外的战法很多的」，他自己的这些战法你在外面见过吗？绝对没有见过。每个人的路都不一样，模式也都不一样——他的模式是他的模式，外面另外一位老师（比如橙子老师）又是另外的模式。讲师说如果橙子老师出课他肯定会买，因为那「肯定是跟我完全不同的一个方向」。</p>
+<p>回到最初的问题，答案就清楚了：<strong>以他的水平，也不可能从完整的交割单里拆出策略</strong>，绝对不可能。</p>
+<h2 id="2-k">2 升级与降级：日 K 级和盘中完全是两套标准</h2>
+<p>第二个问题：升级、降级具体怎么算？讲师说「你这个肯定是以转债为主了」，因为可转债是这套级别玩法最集中的地方。它分成两种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_18.avif" alt="答疑文档第二条：升级、降级的具体标准" loading="lazy">
+  <p class="video-caption">📷 答疑文档第二条：升级、降级的具体标准<br><a href="video_source.mp4#t=258" target="_blank" rel="noopener">回到原视频 (00:04:18)</a></p>
+</div>
+
+<h3 id="21-k">2.1 日 K 级的升级与降级</h3>
+<p><strong>日 K 的升级</strong>只有两种形态：</p>
+<ul>
+<li><strong>一字跌停的日 K → 正常的 K 线</strong>（一字跌停被打开，变成正常走势）；</li>
+<li><strong>正常走势 / 正常涨停 → 一字涨停</strong>（原本正常涨停的票，开出一个一字涨停）。</li>
+</ul>
+<p>也就是说，你想玩升级，就是「一字跌停到打开」，或者「正常涨停开出一次一字涨停」，这就算是升级了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_47.avif" alt="日K升级的两种形态：一字跌停到正常、正常涨停到一字涨停" loading="lazy">
+  <p class="video-caption">📷 日K升级的两种形态：一字跌停到正常、正常涨停到一字涨停<br><a href="video_source.mp4#t=287" target="_blank" rel="noopener">回到原视频 (00:04:47)</a></p>
+</div>
+
+<h3 id="22">2.2 盘中的升级与降级</h3>
+<p>盘中则完全是另一套标准，因为盘中要走<strong>分时</strong>：</p>
+<ul>
+<li><strong>跌停打开</strong>：不管是一字跌停还是普通跌停，跌停打开肯定算；其中<strong>一字跌停打开是最好的</strong>，因为一字跌停的强度最大，一旦能打开，涨得最多——「一字跌停比普通跌停要强度大」，这是肯定的；</li>
+<li><strong>正常走势 → 涨停</strong>：从正常走势直接涨停，这种盘中肯定会瞄涨一下。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_05.avif" alt="盘中的两种形态：跌停打开（一字跌停强度最大）与正常走势涨停" loading="lazy">
+  <p class="video-caption">📷 盘中的两种形态：跌停打开（一字跌停强度最大）与正常走势涨停<br><a href="video_source.mp4#t=305" target="_blank" rel="noopener">回到原视频 (00:05:05)</a></p>
+</div>
+
+<p>所以结论是：<strong>日 K 级别的升级降级，跟盘中是不一样的</strong>，两套口径不能混用。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[升级/降级] --&gt; B[日K级]
+  A --&gt; C[盘中级]
+  B --&gt; B1[一字跌停 → 正常K线]
+  B --&gt; B2[正常走势/正常涨停 → 一字涨停]
+  C --&gt; C1[跌停打开: 一字跌停强度最大, 打开涨幅最多]
+  C --&gt; C2[正常走势 → 涨停]
+  C1 --&gt; D[盘中走分时, 判定靠分时形态]
+  B1 --&gt; E[可转债是这套玩法最集中的品种]
+</code></pre></div>
+
+<h2 id="3">3 庄股是什么：一种基本已经绝迹的形态</h2>
+<p>第三个问题：庄股是什么？讲师的回答很直接：<strong>基本绝迹了</strong>，就是 K 线单边走势、很缠绵的那种。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_46.avif" alt="答疑文档第三条：庄股是什么" loading="lazy">
+  <p class="video-caption">📷 答疑文档第三条：庄股是什么<br><a href="video_source.mp4#t=466" target="_blank" rel="noopener">回到原视频 (00:07:46)</a></p>
+</div>
+
+<p>讲师先举了一只票（<strong>东控股</strong>），说「这个就算一个庄股」：它不鸟大盘，自己走，也没什么成交量，反正一直往上涨，K 线都是这样的——「他这种 K 线是跟死了一样」。这类票必须和普通的股票区分开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_14.avif" alt="庄股的分时与普通低价股的分时对比" loading="lazy">
+  <p class="video-caption">📷 庄股的分时与普通低价股的分时对比<br><a href="video_source.mp4#t=494" target="_blank" rel="noopener">回到原视频 (00:08:14)</a></p>
+</div>
+
+<p>为了说明区别，讲师又找了一只<strong>一块钱的低价股</strong>做对照，把两张分时图放在一起比较力度：</p>
+<ul>
+<li>庄股那边的分时是<strong>棱角分明</strong>的；</li>
+<li>低价股那边的分时是<strong>有点弯弯绕绕</strong>的。</li>
+</ul>
+<p>讲师特意强调：<strong>右边不是庄股，右边只是因为价格低</strong>——价格低的话，它只能这么走；左边才是庄股。「打一个勾：左边是，右边不是。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_00.avif" alt="左边是庄股、右边不是：差别在价格低导致的分时形态" loading="lazy">
+  <p class="video-caption">📷 左边是庄股、右边不是：差别在价格低导致的分时形态<br><a href="video_source.mp4#t=540" target="_blank" rel="noopener">回到原视频 (00:09:00)</a></p>
+</div>
+
+<p>最后讲师给了一个现实判断：<strong>现在基本没有什么庄股了</strong>，也就是几十只，不用再担心了。</p>
+<h2 id="4">4 新闻联播有用吗：提股市的时候真的有用</h2>
+<p>第四个问题：新闻联播有用吗？讲师说：<strong>有用，但只在「提股市的时候」有用。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_24.avif" alt="答疑文档第四条：新闻联播有用吗" loading="lazy">
+  <p class="video-caption">📷 答疑文档第四条：新闻联播有用吗<br><a href="video_source.mp4#t=564" target="_blank" rel="noopener">回到原视频 (00:09:24)</a></p>
+</div>
+
+<p>他的论据是一个非常硬的历史统计：<strong>A 股从 2016 年以来，所有超过 5 个点的大阳线，全是靠新闻联播。</strong> 「那肯定是有用的啊。」</p>
+<h3 id="41-2019-2-25-56">4.1 2019 年 2 月 25 日：证券集体一字带出 5.6 个点</h3>
+<p>看 2 月 23 号（周六）新闻联播的第一条：<strong>深化金融改革、增强金融服务实体经济能力</strong>，讲了 15 分钟。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_56.avif" alt="2月23日新闻联播第一条：深化金融改革讲了15分钟" loading="lazy">
+  <p class="video-caption">📷 2月23日新闻联播第一条：深化金融改革讲了15分钟<br><a href="video_source.mp4#t=596" target="_blank" rel="noopener">回到原视频 (00:09:56)</a></p>
+</div>
+
+<p>再对照上证指数：2 月 22 号是周五，2 月 25 号是周一，新闻是周六晚上播的。结果 2 月 25 号大盘<strong>开盘就一个点，最后涨到 5.6 个点，单边上涨</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_17.avif" alt="2月25日上证指数：开盘一个点，单边涨到5.6个点" loading="lazy">
+  <p class="video-caption">📷 2月25日上证指数：开盘一个点，单边涨到5.6个点<br><a href="video_source.mp4#t=617" target="_blank" rel="noopener">回到原视频 (00:10:17)</a></p>
+</div>
+
+<p>为什么？<strong>因为它把证券都顶一字了</strong>——证券开盘全是一字，那能不涨吗？东方财富也是一字，开了个一字很快就回封，后面又开了个快一字。所以那一天的上涨，主要就是靠证券。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_50.avif" alt="证券板块集体一字：东方财富一字涨停后迅速回封" loading="lazy">
+  <p class="video-caption">📷 证券板块集体一字：东方财富一字涨停后迅速回封<br><a href="video_source.mp4#t=650" target="_blank" rel="noopener">回到原视频 (00:10:50)</a></p>
+</div>
+
+<h3 id="42-2020-7-6">4.2 2020 年 7 月 6 日：同一个剧本再演一遍</h3>
+<p>同样的形态在 2020 年 7 月 6 日又出现了一次：大盘也是高开一个点，也是靠证券开一字板，最后涨了 5.8 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_21.avif" alt="2020年7月6日与2019年2月25日：同一个剧本" loading="lazy">
+  <p class="video-caption">📷 2020年7月6日与2019年2月25日：同一个剧本<br><a href="video_source.mp4#t=681" target="_blank" rel="noopener">回到原视频 (00:11:21)</a></p>
+</div>
+
+<p>讲师把两次并排放在一起看：<strong>2020 年 7 月 6 日、2019 年 2 月 25 日，都是靠证券一堆一字带起来的</strong>；而证券为什么能开一字？<strong>新闻联播。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_34.avif" alt="两次大阳线都靠证券一堆巨量一字" loading="lazy">
+  <p class="video-caption">📷 两次大阳线都靠证券一堆巨量一字<br><a href="video_source.mp4#t=694" target="_blank" rel="noopener">回到原视频 (00:11:34)</a></p>
+</div>
+
+<p>于是讲师有一句带点自嘲的总结：「很无语的一点是，我们那个年代大盘往上能走，竟然全是靠新闻联播喊的，这真的是这个样子，你没有办法。」<strong>新闻联播确实能喊出来一个一字板。</strong></p>
+<h3 id="43-6">4.3 为什么后来再也看不到 6 个点的阳线</h3>
+<p>而到后面，这些涨就都是技术性的了——<strong>再也没出现过那种 6 个点以上的阳线</strong>，不存在了。逻辑很直白：证券开不了集体一字涨停，银行也动不了，那大盘怎么可能一天涨五个点？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_02.avif" alt="后面的大涨都是技术性的：证券开不出集体一字，6个点的阳线不再出现" loading="lazy">
+  <p class="video-caption">📷 后面的大涨都是技术性的：证券开不出集体一字，6个点的阳线不再出现<br><a href="video_source.mp4#t=722" target="_blank" rel="noopener">回到原视频 (00:12:02)</a></p>
+</div>
+
+<p>回到提问：新闻联播到底有没有用？讲师拿自己 2019 年 2 月 25 日的操作作答——<strong>当时他才 10 万块钱，直接买了二板的紫金银行</strong>。理由都不用想：「新闻联播讲了 15 分钟要干金融，你就直接买呗，二板就买呗，他还能板不了嘛。」后面涨了 8 个板，这一波就挣了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_22.avif" alt="紫金银行二板：新闻联播讲15分钟要干金融，直接买二板" loading="lazy">
+  <p class="video-caption">📷 紫金银行二板：新闻联播讲15分钟要干金融，直接买二板<br><a href="video_source.mp4#t=742" target="_blank" rel="noopener">回到原视频 (00:12:22)</a></p>
+</div>
+
+<p>但讲师也点出了这个模式的现实约束：<strong>2021 年没有喊，2022 年没有喊，不知道明年喊不喊。</strong></p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[新闻联播周六晚: 深化金融改革讲15分钟] --&gt; B[周一开盘: 证券板块集体一字涨停]
+  B --&gt; C[东方财富等大市值券商一字, 迅速回封]
+  C --&gt; D[上证指数开盘即涨1个点, 单边涨到5.6/5.8个点]
+  D --&gt; E[2019.2.25 / 2020.7.06 同一剧本]
+  F[2021、2022 新闻联播不再提股市] --&gt; G[证券开不出集体一字]
+  G --&gt; H[6个点以上的大阳线消失, 上涨只剩技术性]
+</code></pre></div>
+
+<h2 id="5">5 为什么新行业赛道是第一级预期：把估值算给市场看</h2>
+<p>第五个问题是全场最长的一个：为什么新行业赛道是<strong>第一级</strong>的预期？它为什么会涨那么多？讲师是从<strong>估值公式</strong>讲起的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_46.avif" alt="答疑文档第五条：为什么新行业赛道是第一级预期" loading="lazy">
+  <p class="video-caption">📷 答疑文档第五条：为什么新行业赛道是第一级预期<br><a href="video_source.mp4#t=766" target="_blank" rel="noopener">回到原视频 (00:12:46)</a></p>
+</div>
+
+<h3 id="51">5.1 股票是用利润来估的：市盈率就是「利润的多少倍」</h3>
+<p>先把口径统一：股票的估值、价值、市值，讲师说「我们大概都当一个意思吧」，毕竟市值也好、估值也好，都是围绕价值的。</p>
+<p><strong>股市是用利润来算的</strong>——我们是用利润的多少倍来当市值。也就是：</p>
+<div class="highlight"><pre><span></span><code>市值 = 利润 × 市盈率倍数
+</code></pre></div>
+
+<p>好比利润 10 个亿，市盈率倍数如果是 10，那市值就是 100 个亿。公式变形一下，就变成：</p>
+<div class="highlight"><pre><span></span><code>市盈率 = 市值 / 利润
+</code></pre></div>
+
+<p>市值在分子、利润在分母，所以市盈率又叫「估值倍数」——<strong>市盈率就是我能给你多少倍利润的估值，也就是利润的多少倍是市值。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="市盈率=市值/利润：市值在分子、利润在分母" loading="lazy">
+  <p class="video-caption">📷 市盈率=市值/利润：市值在分子、利润在分母<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<p>那市盈率是怎么给出来的？讲师说它<strong>一般是用增速来估的</strong>，也就是<strong>增速 + 一个前景系数</strong>：</p>
+<ul>
+<li>前景系数看的是这家公司未来的前景，前景特别好就会再加很多；</li>
+<li>一般假设给 10；像半导体这种很有前景的企业，可能能加 100，也就是多给利润 100 倍的估值；</li>
+<li><strong>每加一个 1，都代表多加了一个利润的倍数。</strong></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_30.avif" alt="市盈率=增速+前景系数：假设茅台增速25、利润500亿、给35倍市盈率" loading="lazy">
+  <p class="video-caption">📷 市盈率=增速+前景系数：假设茅台增速25、利润500亿、给35倍市盈率<br><a href="video_source.mp4#t=870" target="_blank" rel="noopener">回到原视频 (00:14:30)</a></p>
+</div>
+
+<p>用<strong>茅台</strong>来算一遍：假设茅台增速 25、利润 500 个亿，前景系数给 10，那市盈率就是 35 倍，35 倍的利润就是它的市值——<strong>13500 个亿</strong>，现在也差不多是 1.5 万个亿。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_54.avif" alt="茅台最高给到2600元：60多倍市盈率已经高估" loading="lazy">
+  <p class="video-caption">📷 茅台最高给到2600元：60多倍市盈率已经高估<br><a href="video_source.mp4#t=894" target="_blank" rel="noopener">回到原视频 (00:14:54)</a></p>
+</div>
+
+<p>而茅台最高的时候给到 2600 元，对应 60 多倍的市盈率，讲师认为「这个肯定是有点高估了」：你想想它现在的利润才 500 多个亿，贵州茅台在这个位置的市盈率不得 70？<strong>而且它现在的利润肯定不如两年以后</strong>，所以这个估值给得还是偏高了——因为它增速也就是 20 倍，你给它 70 倍的估值，等于前景系数多给到 50，「我觉得还是有点偏高了」。一般像茅台这种，前景也就这样了，增速也是稳定的，前景系数给个 5～10，再看好点给个 11，但给到 70 肯定是过了。</p>
+<h3 id="52">5.2 情形一：增速不变时，股票的涨速只取决于业绩增速</h3>
+<p>讲师把估值分成三种情况来推。</p>
+<p><strong>第一种：假设增速不变</strong>——就是这家公司一直像茅台这样增速不变，大环境也没有变化。设上一年的利润为 X，能给的倍数就是市盈率 PE。增速如果是 10，前景系数再给 10，那 PE 就是 20。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_40.avif" alt="情形一：增速不变，PE=增速10+前景系数10=20" loading="lazy">
+  <p class="video-caption">📷 情形一：增速不变，PE=增速10+前景系数10=20<br><a href="video_source.mp4#t=940" target="_blank" rel="noopener">回到原视频 (00:15:40)</a></p>
+</div>
+
+<ul>
+<li><strong>去年市值</strong> = X × 20</li>
+<li><strong>今年市值</strong> = 今年的利润 × 市盈率。今年的利润是多少？去年利润是 X，利润增速是 10%，那就是 1+10%，<strong>今年的利润是去年的 1.1 倍</strong>——这个不难理解。所以今年市值 = X × 1.1 × 20。</li>
+<li><strong>明年市值</strong>：利润每年增长 10%，那明年的利润就是去年的 1.1 倍再乘 1.1 倍；因为增速不变，市盈率也不会变，前景也不变，所以明年市值 = X × 1.1 × 1.1 × 20。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_14.avif" alt="平稳情况下，股票的涨速只取决于业绩增速" loading="lazy">
+  <p class="video-caption">📷 平稳情况下，股票的涨速只取决于业绩增速<br><a href="video_source.mp4#t=1034" target="_blank" rel="noopener">回到原视频 (00:17:14)</a></p>
+</div>
+
+<p>于是结论出来了：<strong>在发展平稳的情况下，股票的涨速只取决于它的业绩增速。</strong></p>
+<p>所以做价值投资，就是找业绩增速大的——增速够、增速最大的就是我们要投的，<strong>而且得稳定</strong>。讲师反问：「那我要是投一个银行，它增速可能一年 3%，那有必要吗？」没有必要，很难。想发大财的话，肯定不能那么投。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_33.avif" alt="银行一年3%的增速：想发大财就不能这么投" loading="lazy">
+  <p class="video-caption">📷 银行一年3%的增速：想发大财就不能这么投<br><a href="video_source.mp4#t=1053" target="_blank" rel="noopener">回到原视频 (00:17:33)</a></p>
+</div>
+
+<h3 id="53">5.3 情形二：行业预期变了，估值是「双重提高」</h3>
+<p><strong>第二种：行业发生变化，具有极高的发展预期</strong>——就像半导体、新能源说 2035 年电动车那种，增速从 10 变成 50，也就是增加了 40 个点。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_08.avif" alt="情形二：行业预期变化，增速从10变为50" loading="lazy">
+  <p class="video-caption">📷 情形二：行业预期变化，增速从10变为50<br><a href="video_source.mp4#t=1088" target="_blank" rel="noopener">回到原视频 (00:18:08)</a></p>
+</div>
+
+<p>利润这一块很好算：增速变成 50%，就代表明年的利润是今年的 1.5 倍。<strong>关键是增速变大了，市盈率也会变。</strong></p>
+<p>那市盈率能不能简单地「你增加了 40，我也加 40」？原来 10 加上前景系数 10 是 20，简单加 40 就变 60 倍市盈率了。<strong>不行，它有损耗的。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_02.avif" alt="市盈率不能简单加40：没有行业能保证每年50%的增速" loading="lazy">
+  <p class="video-caption">📷 市盈率不能简单加40：没有行业能保证每年50%的增速<br><a href="video_source.mp4#t=1142" target="_blank" rel="noopener">回到原视频 (00:19:02)</a></p>
+</div>
+
+<p>损耗的理由很实在：<strong>你说哪个行业能保证每年增速 50%？</strong> 每年要是增速 50%，10 年得增大 100 倍，没有这种行业。所以你不能给它简单地加 40——因为市场也有分歧。<strong>假设损耗之后只加 20</strong>，那就是 20+20=40 倍。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_24.avif" alt="假设损耗后只加20：市盈率从20变为40" loading="lazy">
+  <p class="video-caption">📷 假设损耗后只加20：市盈率从20变为40<br><a href="video_source.mp4#t=1164" target="_blank" rel="noopener">回到原视频 (00:19:24)</a></p>
+</div>
+
+<p>这样一来就厉害了：它今年的市值，利润本来就是 1.5 倍了，市盈率还给得比原来高了——<strong>这就是双重的增加。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_44.avif" alt="新行业赛道增速暴增：增速与估值倍数同时提高" loading="lazy">
+  <p class="video-caption">📷 新行业赛道增速暴增：增速与估值倍数同时提高<br><a href="video_source.mp4#t=1184" target="_blank" rel="noopener">回到原视频 (00:19:44)</a></p>
+</div>
+
+<p>所以<strong>新行业赛道增速暴增，不只是导致增速变化，还导致了估值倍数也有提高</strong>，对股票整个估值是双重的、提高得非常多，<strong>很容易疯涨</strong>。例如当初的 10 倍半导体就是这样：它增速一旦说特别稳，给大家一种很牛的预期，那这个计算器就开始按了——按这个 10 年利润一算，这个半导体企业能挣几百个亿。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_02.avif" alt="当初的10倍半导体：计算器都按冒烟了" loading="lazy">
+  <p class="video-caption">📷 当初的10倍半导体：计算器都按冒烟了<br><a href="video_source.mp4#t=1202" target="_blank" rel="noopener">回到原视频 (00:20:02)</a></p>
+</div>
+
+<p>讲师给这种行为下了个判断：<strong>其实是一个冲动交易</strong>。事实上没有行业能连续几年维持极高的增速，它基本上增两年就完蛋了，下一年就不增了，还可能降。因为新行业体量变大了，增速肯定下降——<strong>赚钱的行业会内卷，大家都进来，谁不想来分一杯羹</strong>，增速自然就下来了。讲师拿猪周期做类比：猪肉价格低的时候能到 10 块钱，高的时候能到 40，就是这样。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_27.avif" alt="新行业体量变大后内卷，增速自然下降" loading="lazy">
+  <p class="video-caption">📷 新行业体量变大后内卷，增速自然下降<br><a href="video_source.mp4#t=1227" target="_blank" rel="noopener">回到原视频 (00:20:27)</a></p>
+</div>
+
+<p>算下来，新行业赛道一开始刚出来肯定是疯涨的，因为市场给的预期太高了：你这么一算，它的市盈率比原来大了一倍，利润也因为增速增大而变大了，估值倍数也提了，那市值肯定疯涨。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_19.avif" alt="赛道刚出来时市盈率比原来大一倍，市值疯涨" loading="lazy">
+  <p class="video-caption">📷 赛道刚出来时市盈率比原来大一倍，市值疯涨<br><a href="video_source.mp4#t=1279" target="_blank" rel="noopener">回到原视频 (00:21:19)</a></p>
+</div>
+
+<h3 id="54">5.4 情形三：炒作翻倍之后增速下滑，是「双杀」</h3>
+<p><strong>第三种情况是反过来</strong>：当这个新行业赛道炒作翻 10 倍以后，行业增速还是下滑了——那就是对这只股票的估值<strong>整体双杀</strong>：既把估值倍数杀了，又把增速给杀了，那这个股票就完了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_51.avif" alt="情形三：炒作翻10倍后增速下滑，增速与市盈率同时下杀" loading="lazy">
+  <p class="video-caption">📷 情形三：炒作翻10倍后增速下滑，增速与市盈率同时下杀<br><a href="video_source.mp4#t=1311" target="_blank" rel="noopener">回到原视频 (00:21:51)</a></p>
+</div>
+
+<p><strong>汇顶科技</strong>就是典型：当初按计算器的时候按得挺猛，按出来这个企业未来能到几千个亿；后面一看，它跌破新低了——因为发现这个企业增速就那两年好，到后面增速就没有了，一下子计算器按不动了；再一按计算器发现不对，赶紧跑，就崩了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_07.avif" alt="汇顶科技：增速维持不住，计算器按不动了" loading="lazy">
+  <p class="video-caption">📷 汇顶科技：增速维持不住，计算器按不动了<br><a href="video_source.mp4#t=1327" target="_blank" rel="noopener">回到原视频 (00:22:07)</a></p>
+</div>
+
+<p><strong>兆易创新</strong>也是这样：当初按计算器的时候「火星都冒出来了」，后面一看增速不行、维持不住。<strong>半导体都是这样</strong>，本质上是一种冲动交易、赛道冲动交易。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_34.avif" alt="兆易创新：同样的赛道冲动交易" loading="lazy">
+  <p class="video-caption">📷 兆易创新：同样的赛道冲动交易<br><a href="video_source.mp4#t=1354" target="_blank" rel="noopener">回到原视频 (00:22:34)</a></p>
+</div>
+
+<p>当年的<strong>互联网</strong>也是同一个剧本：一块钱、两块钱、一块钱涨到 100，说是炒得疯牛；其实那个时候大家都觉得互联网能发展得好，电商也好什么也好。但事实上电商后面发展的增速很快就下来了，<strong>因为毛利下来了，大家都进来赚钱就内卷</strong>。所以这还是一种冲动交易。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_47.avif" alt="当年的互联网：一块钱涨到100，随后增速回落" loading="lazy">
+  <p class="video-caption">📷 当年的互联网：一块钱涨到100，随后增速回落<br><a href="video_source.mp4#t=1367" target="_blank" rel="noopener">回到原视频 (00:22:47)</a></p>
+</div>
+
+<p>那我们能做的是什么？讲师说得很直白：<strong>第一时间发现这个赛道，赶紧进来参与，享受它那一波泡沫</strong>；然后你及时看出来它不大靠谱，提前跑就可以了。所以<strong>新行业赛道肯定是一级预期</strong>，它这个很牛的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_22.avif" alt="新行业赛道是一级预期：第一时间参与泡沫，不靠谱就提前跑" loading="lazy">
+  <p class="video-caption">📷 新行业赛道是一级预期：第一时间参与泡沫，不靠谱就提前跑<br><a href="video_source.mp4#t=1402" target="_blank" rel="noopener">回到原视频 (00:23:22)</a></p>
+</div>
+
+<h3 id="55">5.5 增速越离谱，市盈率反而给得越小</h3>
+<p>但要注意一个反向的边界：<strong>增速越大，市盈率肯定就给的越小。</strong></p>
+<ul>
+<li>假如增速达到 <strong>500%</strong>，这种肯定就不正常了，市盈率可能不光不能加，还得减——比如给 10。因为大家都知道 500 的增速不可能持久；增速 5000 的话，可能就给个 2 或者 3。</li>
+<li>总之，<strong>增速越离谱，给的市盈率越小</strong>，因为都知道是一锤子买卖。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_45.avif" alt="增速500%只给10倍市盈率，增速5000%只给2到3倍" loading="lazy">
+  <p class="video-caption">📷 增速500%只给10倍市盈率，增速5000%只给2到3倍<br><a href="video_source.mp4#t=1425" target="_blank" rel="noopener">回到原视频 (00:23:45)</a></p>
+</div>
+
+<p>所以那种突发事件爆发式的增长，是给不了那么高的估值的。讲师举了<strong>九安医疗</strong>：他记得九安医疗的业绩是增长了 32000%（320 倍），那它的市盈率也就给到 1 了——因为它原来的市盈率可能是几十，业绩增长了 300 多倍的话，这个股票翻个 20 多倍就差不多了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_45.avif" alt="九安医疗业绩增长32000%，市盈率只给到1" loading="lazy">
+  <p class="video-caption">📷 九安医疗业绩增长32000%，市盈率只给到1<br><a href="video_source.mp4#t=1485" target="_blank" rel="noopener">回到原视频 (00:24:45)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[新行业赛道: 增速从10跳到50] --&gt; B[利润: 明年是今年的1.5倍]
+  A --&gt; C[市盈率: 不能简单+40, 有损耗, 假设只+20]
+  B --&gt; D[估值双重提高 → 很容易疯涨]
+  C --&gt; D
+  D --&gt; E[计算器按10年利润 → 冲动交易]
+  E --&gt; F[体量变大 + 内卷 → 增速必然回落]
+  F --&gt; G[炒作翻10倍后增速下滑 → 增速与市盈率双杀]
+  G --&gt; H[汇顶科技 / 兆易创新 / 当年互联网]
+  I[增速500%/5000%/32000%] --&gt; J[市盈率反而给10 / 2~3 / 1]
+  J --&gt; K[九安医疗]
+</code></pre></div>
+
+<h2 id="6">6 为什么美利云一字封单这么大，却没有跟风</h2>
+<p>第六个问题：为什么<strong>美利云</strong>一字封单这么大，就没有跟风？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_08.avif" alt="答疑文档第六条：为什么美利云一字封单这么大却没有跟风" loading="lazy">
+  <p class="video-caption">📷 答疑文档第六条：为什么美利云一字封单这么大却没有跟风<br><a href="video_source.mp4#t=1508" target="_blank" rel="noopener">回到原视频 (00:25:08)</a></p>
+</div>
+
+<p>讲师的答案只有一个方向：<strong>资产并购、重组，或者被收购</strong>——是它自己的事情，它的<strong>企业性质就变了</strong>，跟原来不一样了，所以它是一个新企业，跟别人没有关系了，自然就没有跟风。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_18.avif" alt="企业性质变了：并购重组让它成为一家新企业" loading="lazy">
+  <p class="video-caption">📷 企业性质变了：并购重组让它成为一家新企业<br><a href="video_source.mp4#t=1518" target="_blank" rel="noopener">回到原视频 (00:25:18)</a></p>
+</div>
+
+<p>讲师举了最经典的例子：<strong>360 借壳江南嘉捷</strong>。壳都让人借走了，它都不是江南嘉捷了。美利云也是——它原来是个计算机（公司），现在应该是跟新能源沾边，它跟原来的自己都没有关系了，就跟被夺舍了一样，它都不是它自己了。你说它原来的那些跟风还会跟吗？就不会跟了，<strong>甚至都会改名字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_25_34.avif" alt="360借壳江南嘉捷：壳被借走，它已经不是原来的它" loading="lazy">
+  <p class="video-caption">📷 360借壳江南嘉捷：壳被借走，它已经不是原来的它<br><a href="video_source.mp4#t=1534" target="_blank" rel="noopener">回到原视频 (00:25:34)</a></p>
+</div>
+
+<p>所以这个一字封单大的，你先看看它是不是这几个（并购、重组、被收购）；如果是，它跟别人没有关系。即使有跟风，也是那种<strong>异想天开的跟风</strong>——散户可能凭着情绪买一买，这种强度都很小，不用去指望。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_14.avif" alt="即使有跟风也只是散户凭情绪买，强度很小" loading="lazy">
+  <p class="video-caption">📷 即使有跟风也只是散户凭情绪买，强度很小<br><a href="video_source.mp4#t=1574" target="_blank" rel="noopener">回到原视频 (00:26:14)</a></p>
+</div>
+
+<h2 id="7">7 主图指标与条件选股公式怎么导入</h2>
+<p>第七个问题是纯操作：主图指标、条件选股怎么导入？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_28.avif" alt="答疑文档第七条：主图指标、条件选股怎么导入" loading="lazy">
+  <p class="video-caption">📷 答疑文档第七条：主图指标、条件选股怎么导入<br><a href="video_source.mp4#t=1588" target="_blank" rel="noopener">回到原视频 (00:26:28)</a></p>
+</div>
+
+<p>操作步骤是：</p>
+<ol>
+<li><strong>先把指标下载下来</strong>，下载到一个地方；</li>
+<li>在 K 线图上<strong>点右键 → 主图指标 → 选择主图指标</strong>；</li>
+<li>这里有个<strong>公式管理</strong>，点进去就能看到你的这些公式；</li>
+<li>导入公式现在很简单，<strong>点「导入公式」</strong>，然后选择路径；假如你要导入这个指标就点它，把这些都选上，然后点确定就可以了。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_36.avif" alt="右键选择主图指标，打开公式管理" loading="lazy">
+  <p class="video-caption">📷 右键选择主图指标，打开公式管理<br><a href="video_source.mp4#t=1596" target="_blank" rel="noopener">回到原视频 (00:26:36)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_44.avif" alt="公式管理里的技术指标列表" loading="lazy">
+  <p class="video-caption">📷 公式管理里的技术指标列表<br><a href="video_source.mp4#t=1604" target="_blank" rel="noopener">回到原视频 (00:26:44)</a></p>
+</div>
+
+<p>导入时有两个选项要注意：<strong>「不导入同名公式」和「覆盖同名」</strong>。你点覆盖同名，就把同名的给覆盖了，原来那个就没了；你点不导入同名，那如果又是同名的，你就<strong>把前面的改个名</strong>就可以。一般你没有指标，那就直接点确定就可以了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_11.avif" alt="导入公式时的两个选项：不导入同名公式与覆盖同名" loading="lazy">
+  <p class="video-caption">📷 导入公式时的两个选项：不导入同名公式与覆盖同名<br><a href="video_source.mp4#t=1631" target="_blank" rel="noopener">回到原视频 (00:27:11)</a></p>
+</div>
+
+<h3 id="71">7.1 主图指标和条件选股是两个不同的东西</h3>
+<p>讲师特别强调这两者的区别：</p>
+<ul>
+<li><strong>技术公式</strong>是放在<strong>主图和副图</strong>的，它是放到图里来<strong>显示</strong>的——比如布林线，显示个布林线这种；</li>
+<li><strong>条件选股</strong>是用来<strong>选股</strong>的。导入完之后点条件选股，这个地方就会拉到最后（条件选股是拉到最后），会出现比如「一字跌停」，你就选它，然后执行选股就可以了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_36.avif" alt="主图指标用来显示，如布林线" loading="lazy">
+  <p class="video-caption">📷 主图指标用来显示，如布林线<br><a href="video_source.mp4#t=1656" target="_blank" rel="noopener">回到原视频 (00:27:36)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_56.avif" alt="条件选股拉到最后：选择一字跌停等条件并执行选股" loading="lazy">
+  <p class="video-caption">📷 条件选股拉到最后：选择一字跌停等条件并执行选股<br><a href="video_source.mp4#t=1676" target="_blank" rel="noopener">回到原视频 (00:27:56)</a></p>
+</div>
+
+<p>所以：<strong>主图是用来显示图的，条件选股是用来选股的；条件选股不能显示在主图上</strong>，它们是两个不同的东西，因此条件选股公式跟主图公式肯定是两个公式。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_10.avif" alt="条件选股不能显示在主图，两者必然是两个公式" loading="lazy">
+  <p class="video-caption">📷 条件选股不能显示在主图，两者必然是两个公式<br><a href="video_source.mp4#t=1690" target="_blank" rel="noopener">回到原视频 (00:28:10)</a></p>
+</div>
+
+<p>讲师还现场演示了一次：选今天的一字跌停，「应该是没有吧，因为今天没有一字跌停的，大盘低开高走嘛」，所以选出来就没有。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[下载指标文件] --&gt; B[K线图右键 → 主图指标 → 选择主图指标]
+  B --&gt; C[公式管理]
+  C --&gt; D[导入公式 → 选路径 → 全选 → 确定]
+  D --&gt; E{同名公式怎么处理}
+  E --&gt; F[覆盖同名: 原公式被替换]
+  E --&gt; G[不导入同名: 给新公式改名]
+  C --&gt; H[技术公式 → 放在主图/副图, 用于显示]
+  C --&gt; I[条件选股 → 用于选股, 拉到最后选择条件并执行]
+</code></pre></div>
+
+<h2 id="8-51-24">8 西安饮食 51 万手封单，怎么判断 24 号能开板</h2>
+<p>第八个问题：西安饮食 23 号 51 万手封单，怎么判断 24 号能开板？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_42.avif" alt="答疑文档第八条：西安饮食23号51万手封单，怎么判断24号能开板" loading="lazy">
+  <p class="video-caption">📷 答疑文档第八条：西安饮食23号51万手封单，怎么判断24号能开板<br><a href="video_source.mp4#t=1722" target="_blank" rel="noopener">回到原视频 (00:28:42)</a></p>
+</div>
+
+<p>讲师的判断依据是<strong>前面已经跌了很多</strong>：「人家前面跌了两个跌停，再一字，本身前面已经跌了很多了，好吧，下一天不至于再开一字了。」</p>
+<p>切到副图一看就明白了：前面已经两个跌停，再跌一个一字——你让它再跌一个一字跌停，那下一天卖的人会不会少？因为 <strong>8 块钱不认可</strong>，但 <strong>7 块 2 的话卖的人就少了</strong>，「还有谁挂呀，谁还愿意 7 块 2 才卖啊，你自己你心疼吗」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_01.avif" alt="副图上看：前面已经两个跌停，再加速一次" loading="lazy">
+  <p class="video-caption">📷 副图上看：前面已经两个跌停，再加速一次<br><a href="video_source.mp4#t=1741" target="_blank" rel="noopener">回到原视频 (00:29:01)</a></p>
+</div>
+
+<p>所以 9 点 15 的时候它的卖单就少了、买单就多；大伙一看，到了 9 点 20 很多都撤单了；到了 9 点 25，最后是开了一个<strong>负四个多点</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_23.avif" alt="8块钱不认可、7块2卖的人少：价格太低没人愿意挂卖单" loading="lazy">
+  <p class="video-caption">📷 8块钱不认可、7块2卖的人少：价格太低没人愿意挂卖单<br><a href="video_source.mp4#t=1763" target="_blank" rel="noopener">回到原视频 (00:29:23)</a></p>
+</div>
+
+<p>也就是说：前一天是 50 多万手的封单，但下一天很多人就不愿意卖了。而且关键是<strong>他前面已经跌了两个跌停</strong>——如果前面没有这两个跌停，那如果直接开一字，可能还得再跌一个一字、下一天才能开；但他前面已经跌了两个，再加速一下，下一天就打开了。</p>
+<h3 id="81">8.1 对照：天鹅股份、西安饮食、三湘印象</h3>
+<p>讲师用三只票做了对照：</p>
+<ul>
+<li><strong>天鹅股份</strong>：为什么它正两个一字？因为它前面没有下跌的底儿，直接就是一字、一字，那第三天再打开，那确实是；</li>
+<li><strong>西安饮食</strong>：前面已经三个跌停了，所以下一天就打开了；</li>
+<li><strong>三湘印象</strong>：也是同一个结构，一字跌停，「你看它都跌到这个地方了，难道说下一天再一字跌停？你怎么可能呢？」它不也打开了吗。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_14.avif" alt="天鹅股份：前面没有下跌底儿，直接一字再一字" loading="lazy">
+  <p class="video-caption">📷 天鹅股份：前面没有下跌底儿，直接一字再一字<br><a href="video_source.mp4#t=1814" target="_blank" rel="noopener">回到原视频 (00:30:14)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_56.avif" alt="三湘印象一字跌停：跌到这个位置，下一天不可能再一字" loading="lazy">
+  <p class="video-caption">📷 三湘印象一字跌停：跌到这个位置，下一天不可能再一字<br><a href="video_source.mp4#t=1856" target="_blank" rel="noopener">回到原视频 (00:30:56)</a></p>
+</div>
+
+<p>它们都是同一天一字跌停的，那这个一字能打开，<strong>不就算一个升级吗</strong>？对了——下一天竞价的话就会转强，因为很多散户都觉得打不开，其实它就是能打开。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+  A[前一交易日: 巨量封单一字跌停] --&gt; B{前面跌了多少}
+  B --&gt; C[前面已跌2~3个跌停] --&gt; D[再加速一下, 卖盘枯竭]
+  B --&gt; E[前面没有下跌底儿] --&gt; F[可能再走一个一字, 第三天才打开]
+  D --&gt; G[9:15 卖单少、买单多]
+  G --&gt; H[9:20 很多挂单撤掉]
+  H --&gt; I[9:25 开出负四个多点 → 一字被打开]
+  I --&gt; J[一字打开 = 升级 → 次日竞价转强]
+  E --&gt; K[天鹅股份: 连着两个一字]
+  D --&gt; L[西安饮食 / 三湘印象]
+</code></pre></div>
+
+<h2 id="9">9 西安饮食和医药不是一个板块，为什么它的一字跌停能带崩医药</h2>
+<p>第九个问题紧接着上面：西安饮食和医药不是一个板块，它的一字跌停为什么能把医药给带着跌停？它打开，医药也跟着修复呢？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_30.avif" alt="答疑文档第九条：西安饮食一字跌停为什么带跌医药" loading="lazy">
+  <p class="video-caption">📷 答疑文档第九条：西安饮食一字跌停为什么带跌医药<br><a href="video_source.mp4#t=1830" target="_blank" rel="noopener">回到原视频 (00:30:30)</a></p>
+</div>
+
+<p>讲师的解释是：那天西安饮食也是炒<strong>放开预期</strong>——「他不是饮食吗」，而天鹅、三湘印象这不都是高标吗？<strong>这高标后面会讲</strong>，「它都是一起的，大家都是妖股」。包括三湘印象，它不也是一个一字跌停吗——它都跌到这个地方了，下一天怎么可能再一字跌停？它不也打开了吗。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_44.avif" alt="西安饮食也是炒放开预期，天鹅、三湘印象都是高标" loading="lazy">
+  <p class="video-caption">📷 西安饮食也是炒放开预期，天鹅、三湘印象都是高标<br><a href="video_source.mp4#t=1844" target="_blank" rel="noopener">回到原视频 (00:30:44)</a></p>
+</div>
+
+<p>所以这里的联动关系是：<strong>同一批高标妖股靠的是同一个预期（放开预期），它们是一个情绪共同体</strong>——领头的那个一字跌停打开（升级），其余的就会跟着修复；反之它一路一字跌停，同一批的也就被带着跌。这套高标的联动逻辑，讲师说后面会专门讲。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_54.avif" alt="同为妖股的高标是一个情绪共同体" loading="lazy">
+  <p class="video-caption">📷 同为妖股的高标是一个情绪共同体<br><a href="video_source.mp4#t=1854" target="_blank" rel="noopener">回到原视频 (00:30:54)</a></p>
+</div>
+
+<h2 id="10">10 前一天买了可转债、次日临盘高开想砸盘，什么时候挂单</h2>
+<p>第十个问题：如果前一天买入可转债，第二天临盘高开想砸盘卖出，什么时候挂单比较好？是直接挂转债的跌停价出吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_21.avif" alt="答疑文档第十条：可转债次日临盘高开想砸盘卖出，何时挂单" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十条：可转债次日临盘高开想砸盘卖出，何时挂单<br><a href="video_source.mp4#t=1881" target="_blank" rel="noopener">回到原视频 (00:31:21)</a></p>
+</div>
+
+<p>讲师的回答分两层：</p>
+<ul>
+<li>如果你<strong>不看好盘中</strong>，那你就在 <strong>9 点 25 以前挂卖</strong>；</li>
+<li>挂什么价？<strong>可以直接挂跌停的价格卖出</strong>，可以。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_38.avif" alt="不看好盘中就在9点25以前挂卖，可以直接挂跌停价" loading="lazy">
+  <p class="video-caption">📷 不看好盘中就在9点25以前挂卖，可以直接挂跌停价<br><a href="video_source.mp4#t=1898" target="_blank" rel="noopener">回到原视频 (00:31:38)</a></p>
+</div>
+
+<p>而挂跌停价这个动作，就是俗称的<strong>「核按钮」</strong>。它的关键在于：<strong>即使你挂跌停，最后还是按开盘价成交</strong>——你一定是按这个开盘价成交的。这一点是理解集合竞价撮合规则的直接推论，后面第 17 个问题里讲师讲得更细。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_50.avif" alt="挂跌停价即「核按钮」，但最终仍按开盘价成交" loading="lazy">
+  <p class="video-caption">📷 挂跌停价即「核按钮」，但最终仍按开盘价成交<br><a href="video_source.mp4#t=1910" target="_blank" rel="noopener">回到原视频 (00:31:50)</a></p>
+</div>
+
+<h2 id="11-915">11 领涨股跨级别一字涨停，为什么跟风股 9:15 高开不多</h2>
+<p>第十一个问题：领涨股跨级别一字涨停，昨天没有买跟风股的人后悔了，为什么跟风股 9 点 15 可能高开不多呢？按道理应该在集合竞价抢筹才对。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_04.avif" alt="答疑文档第十一条：为什么跟风股9点15高开不多" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十一条：为什么跟风股9点15高开不多<br><a href="video_source.mp4#t=1924" target="_blank" rel="noopener">回到原视频 (00:32:04)</a></p>
+</div>
+
+<p>讲师说：<strong>这个你不用看。集合竞价的 9 点 15 到 9 点 20 是可以撤单的</strong>，真正的竞价是 <strong>9 点 20 才开始</strong>——9 点 20 到 9 点 25 <strong>不可以撤单</strong>，这个才是真正愿意买的人、愿意卖的人才开始卖的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_16.avif" alt="9:15到9:20可撤单，9:20到9:25不可撤单才是真实竞价" loading="lazy">
+  <p class="video-caption">📷 9:15到9:20可撤单，9:20到9:25不可撤单才是真实竞价<br><a href="video_source.mp4#t=1936" target="_blank" rel="noopener">回到原视频 (00:32:16)</a></p>
+</div>
+
+<p>所以领涨股开一字涨停，<strong>很多人 9 点 15 还没反应过来</strong>，因此 9 点 15 可能高开不多；<strong>但 9 点 20 以后就开始抢了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_48.avif" alt="9点15还没反应过来，9点20以后才开始抢" loading="lazy">
+  <p class="video-caption">📷 9点15还没反应过来，9点20以后才开始抢<br><a href="video_source.mp4#t=1968" target="_blank" rel="noopener">回到原视频 (00:32:48)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[集合竞价 9:15—9:25] --&gt; B[9:15—9:20 可撤单]
+  A --&gt; C[9:20—9:25 不可撤单 = 真实竞价]
+  B --&gt; D[领涨股开一字涨停, 跟风股9:15反应不过来 → 高开不多]
+  C --&gt; E[9:20以后资金开始抢筹 → 竞价抬升]
+  C --&gt; F[9:25 统一按开盘价成交]
+  G[看盘只看9:15的挂单] --&gt; H[误判: 忽略了可撤单阶段]
+</code></pre></div>
+
+<h2 id="12">12 对降准消息怎么看：影响真的很小</h2>
+<p>第十二个问题：陶老师，你对这个降准消息怎么看？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_32_56.avif" alt="答疑文档第十二条：降准消息" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十二条：降准消息<br><a href="video_source.mp4#t=1976" target="_blank" rel="noopener">回到原视频 (00:32:56)</a></p>
+</div>
+
+<p>讲师的态度很淡：<strong>「降准一般都是提前反应的」</strong>——都会提前反应一到两天，因为这个消息有可能泄露。而且<strong>降准是不如降息</strong>的。他自己「一般就是没啥反应」。</p>
+<p>理由是量级：<strong>一般降低 0.25 个点，也就释放 5000 个亿</strong>；这 5000 个亿流入股市有多少？没有多少，很少。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_24.avif" alt="降准0.25个点释放约5000亿，流入股市的很少" loading="lazy">
+  <p class="video-caption">📷 降准0.25个点释放约5000亿，流入股市的很少<br><a href="video_source.mp4#t=2004" target="_blank" rel="noopener">回到原视频 (00:33:24)</a></p>
+</div>
+
+<p>为了做量级对照，讲师翻出前面课程讲过的一笔账：<strong>公募加仓最疯狂的时候，一周都两千个亿</strong>——人家是真金白银全在股市里。「你这五千个亿能有多少呢，没有什么影响。」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_50.avif" alt="公募加仓最疯狂时一周两千个亿：真金白银全在股市" loading="lazy">
+  <p class="video-caption">📷 公募加仓最疯狂时一周两千个亿：真金白银全在股市<br><a href="video_source.mp4#t=2030" target="_blank" rel="noopener">回到原视频 (00:33:50)</a></p>
+</div>
+
+<h3 id="121-2018-10-1">12.1 2018 年 10 月降准 1%：该暴跌还是暴跌</h3>
+<p>讲师给了一个反例图：2018 年 10 月降准了 <strong>1 个百分点</strong>，「厉害吧」，那大盘怎么走的？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_06.avif" alt="2018年10月降准1个百分点的公告" loading="lazy">
+  <p class="video-caption">📷 2018年10月降准1个百分点的公告<br><a href="video_source.mp4#t=2046" target="_blank" rel="noopener">回到原视频 (00:34:06)</a></p>
+</div>
+
+<p>答案是：<strong>一点没有影响，照样暴跌</strong>。而且这个降准是 10 月 7 号国庆节期间发的——「还是必须该暴跌的还是暴跌」，一点都不影响。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_20.avif" alt="2018年10月降准1%之后大盘照样暴跌" loading="lazy">
+  <p class="video-caption">📷 2018年10月降准1%之后大盘照样暴跌<br><a href="video_source.mp4#t=2060" target="_blank" rel="noopener">回到原视频 (00:34:20)</a></p>
+</div>
+
+<h2 id="13">13 凤竹纺织和鱼跃医疗会助攻尚荣医疗开一字吗</h2>
+<p>第十三个问题：凤竹纺织和鱼跃医疗，这两只会助攻<strong>尚荣医疗</strong>开一字吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_34_37.avif" alt="答疑文档第十三条：凤竹纺织和鱼跃医疗会助攻尚荣开一字吗" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十三条：凤竹纺织和鱼跃医疗会助攻尚荣开一字吗<br><a href="video_source.mp4#t=2077" target="_blank" rel="noopener">回到原视频 (00:34:37)</a></p>
+</div>
+
+<p>讲师先否掉助攻这个前提：<strong>这两个只是跟风</strong>。「你看凤竹纺织它都没有涨停啊」，<strong>小股票你起码得涨停才算助攻</strong>。</p>
+<p>而且<strong>尚荣医疗相当于仅靠自己方舱概念在那儿「创业」</strong>——创业就是它自己往上涨的意思。「弱周期根本就没有跟风助攻涨停的」，它位置又很高。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_02.avif" alt="尚荣医疗仅靠方舱概念自己往上涨，位置已经很高" loading="lazy">
+  <p class="video-caption">📷 尚荣医疗仅靠方舱概念自己往上涨，位置已经很高<br><a href="video_source.mp4#t=2102" target="_blank" rel="noopener">回到原视频 (00:35:02)</a></p>
+</div>
+
+<p>讲师指着图上的位置说：尚荣的位置已经非常高了，「在这种位置，你想让他开个一字，我的天，他得开到哪去」——你看它这个一字得开到这里，<strong>它凭啥？全是套牢盘</strong>，你这个想法太大胆了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_16.avif" alt="在这个位置开一字要开到哪里去，全是套牢盘" loading="lazy">
+  <p class="video-caption">📷 在这个位置开一字要开到哪里去，全是套牢盘<br><a href="video_source.mp4#t=2116" target="_blank" rel="noopener">回到原视频 (00:35:16)</a></p>
+</div>
+
+<p>而且<strong>本人位置高也就算了，它还是个弱周期</strong>。弱周期的股票，跟封单、跟股性的关系还不是那么大，<strong>它们这些股票都很难开一字</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_30.avif" alt="弱周期的股票很难开一字" loading="lazy">
+  <p class="video-caption">📷 弱周期的股票很难开一字<br><a href="video_source.mp4#t=2130" target="_blank" rel="noopener">回到原视频 (00:35:30)</a></p>
+</div>
+
+<p>那什么时候才好开一字？讲师给了明确的条件：</p>
+<ul>
+<li><strong>极强周期</strong>的时候，政策已经放大了、放大好几倍；</li>
+<li>而且<strong>这个板块的位置低</strong>；</li>
+<li><strong>助攻股一堆一堆的</strong>，像特一那种。</li>
+</ul>
+<p>满足这些才好开一字。<strong>平时还是少做一字隔夜</strong>——因为现在你涨停，都得开一字才有隔夜转的肉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_35_46.avif" alt="开一字的三个条件：极强周期、板块位置低、助攻股一堆" loading="lazy">
+  <p class="video-caption">📷 开一字的三个条件：极强周期、板块位置低、助攻股一堆<br><a href="video_source.mp4#t=2146" target="_blank" rel="noopener">回到原视频 (00:35:46)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[某只票能否开一字隔夜] --&gt; B{位置高不高}
+  B --&gt; C[位置很高 + 全是套牢盘] --&gt; D[开一字需要极大幅度, 不现实]
+  A --&gt; E{周期强不强}
+  E --&gt; F[弱周期: 股性弱, 很难开一字]
+  E --&gt; G[极强周期: 政策放大好几倍, 板块位置低]
+  G --&gt; H[助攻股一堆一堆, 如特一] --&gt; I[好开一字]
+  J[凤竹纺织/鱼跃医疗] --&gt; K[只是跟风, 小股涨停才算助攻]
+  K --&gt; L[尚荣仅靠方舱概念, 无涨停助攻]
+</code></pre></div>
+
+<h2 id="14">14 预判领跌的一字跌停明天打开，能不能提前埋伏？</h2>
+<p>第十四个问题：抄了久其转债，看<strong>国联股份</strong>一字跌停明天开板——也就是预判一个板块<strong>领跌的一字跌停明天会打开</strong>，可以提前埋伏股票第二天冲高吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_06.avif" alt="答疑文档第十四条：预判领跌一字跌停明天打开，提前埋伏股票" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十四条：预判领跌一字跌停明天打开，提前埋伏股票<br><a href="video_source.mp4#t=2166" target="_blank" rel="noopener">回到原视频 (00:36:06)</a></p>
+</div>
+
+<p>讲师把这个思路<strong>转化成一个更一般的问题</strong>：预判一个板块的领跌一字跌停明天会打开，然后埋伏股票等第二天冲高。他的态度很诚实：<strong>这个我缺乏回测。</strong></p>
+<p>他给了两个观察到的样本，但都不构成结论：</p>
+<ul>
+<li><strong>国联股份</strong> 11 月 23 号打开一字的时候，<strong>金奥博</strong> 11 月 23 号确实是冲了一个大阳线；<strong>但他是最弱的才跌了</strong>，你不能说「别的都会涨」；</li>
+<li><strong>北方华创</strong>这一波 11 月 12 号一字跌停，上证也确实跟着跌了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_36_34.avif" alt="国联股份11月23日打开一字，金奥博同日冲大阳线" loading="lazy">
+  <p class="video-caption">📷 国联股份11月23日打开一字，金奥博同日冲大阳线<br><a href="video_source.mp4#t=2194" target="_blank" rel="noopener">回到原视频 (00:36:34)</a></p>
+</div>
+
+<p>所以讲师反复强调「我还缺乏数据回测，你们可以测一下，按道理的话还是回测吧，回测完再说吧」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_37_16.avif" alt="北方华创11月12日一字跌停，上证同步下跌" loading="lazy">
+  <p class="video-caption">📷 北方华创11月12日一字跌停，上证同步下跌<br><a href="video_source.mp4#t=2236" target="_blank" rel="noopener">回到原视频 (00:37:16)</a></p>
+</div>
+
+<p><strong>最稳的做法</strong>是什么？——<strong>关注这个板块的趋势债</strong>。「要是真的涨的话，你可以跟一下趋势债。」比如国联股份 11 月 23 号那不是打开了吗，那你关注一下<strong>斯莱转债</strong>；看 11 月 23 号，斯莱转债开盘还是下跌了一些，是企稳了、踩着上走的，<strong>它确实是会有异动</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_37_50.avif" alt="斯莱转债（123082）日线：讲师据此说明11月23日的异动" loading="lazy">
+  <p class="video-caption">📷 斯莱转债（123082）日线：讲师据此说明11月23日的异动<br><a href="video_source.mp4#t=2270" target="_blank" rel="noopener">回到原视频 (00:37:50)</a></p>
+</div>
+
+<h2 id="15">15 怎么查日内涨停封单的变化</h2>
+<p>第十五个问题：不知道怎么查日内涨停封单的变化？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_05.avif" alt="答疑文档第十五条：怎么查日内涨停封单的变化" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十五条：怎么查日内涨停封单的变化<br><a href="video_source.mp4#t=2285" target="_blank" rel="noopener">回到原视频 (00:38:05)</a></p>
+</div>
+
+<p>答案很简短：<strong>手机东方财富的「超级复盘」APP</strong>——超级复盘是东方财富的一个应用。</p>
+<h2 id="16-200">16 亏了 200 多万、乱操作管不住手：把炒股当开公司</h2>
+<p>第十六个问题有两个：「亏了 200 多万了，乱操作，管不住手」，以及「陶哥，怎么看待新手频繁操作、追涨杀跌的，有没有办法调整自己」。讲师说这类问题很多，他截了两个。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_16.avif" alt="答疑文档第十六条：亏200多万乱操作、如何看待新手频繁操作" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十六条：亏200多万乱操作、如何看待新手频繁操作<br><a href="video_source.mp4#t=2296" target="_blank" rel="noopener">回到原视频 (00:38:16)</a></p>
+</div>
+
+<h3 id="161">16.1 炒股就是开公司，要有主营业务</h3>
+<p>讲师的核心类比是：<strong>我们炒股就是开公司，我们要有自己的主营业务</strong>，不是说拿着钱凭感觉瞎投。</p>
+<p>给你 1000 万开公司，你又凭感觉，这里开个麻辣烫，那里开个水果摊，你能活吗？这一档折腾很累的，<strong>很累</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_36.avif" alt="凭感觉开公司：这里开个麻辣烫，那里开个水果摊" loading="lazy">
+  <p class="video-caption">📷 凭感觉开公司：这里开个麻辣烫，那里开个水果摊<br><a href="video_source.mp4#t=2316" target="_blank" rel="noopener">回到原视频 (00:38:36)</a></p>
+</div>
+
+<p>更关键的是：<strong>这个业务模型的胜率、盈亏比，你是跑不出盈利的</strong>，必亏。「这个你自己算去，你想明白这个道理就行了。」</p>
+<h3 id="162-21-11">16.2 盈亏比 2:1 和 1:1，效率差四倍</h3>
+<p>讲师把前面课程证明过的结论再搬出来：<strong>盈亏比如果是 2 比 1、胜率 60%，和盈亏比 1 比 1、胜率 60%，差了 4 倍的效率</strong>——这还是胜率 60 的情况下；如果胜率再往上提呢？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_38_56.avif" alt="盈亏比2:1与1:1在胜率60%时效率差4倍" loading="lazy">
+  <p class="video-caption">📷 盈亏比2:1与1:1在胜率60%时效率差4倍<br><a href="video_source.mp4#t=2336" target="_blank" rel="noopener">回到原视频 (00:38:56)</a></p>
+</div>
+
+<p>这就解释了一个现象：为什么有的人人家一年挣的顶别人 10 年挣的，他还不那么累？<strong>就是效率高。</strong></p>
+<p>反过来，胜率 60、盈亏比 1:1 的这种模型，你最后扣完手续费，<strong>有效操作基本是零蛋</strong>——100 次操作，有效操作都零蛋；去掉手续费，有效操作也就 20 次，<strong>有效操作的次数太少了</strong>。</p>
+<h3 id="163">16.3 盈利靠的是「具体写到纸上的高级业务模型」</h3>
+<p>所以我们盈利靠的是什么？<strong>靠的是具体写到纸上的高级业务模型</strong>——极高的胜率、盈亏比，我们是<strong>让模型去跑</strong>，然后每年都赚。</p>
+<p>什么叫「具体写到纸上」？讲师要求得很死：</p>
+<ul>
+<li><strong>买入条件</strong>是什么，写上；</li>
+<li><strong>卖出条件</strong>是什么，写上；</li>
+<li><strong>胜率</strong>是怎么样，你去回测；</li>
+<li><strong>盈亏比</strong>怎么样，盈利最大能赚多少、亏损最大能亏多少，都要写上。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_39_35.avif" alt="具体写到纸上的高级业务模型：买入卖出条件、胜率、盈亏比都要写" loading="lazy">
+  <p class="video-caption">📷 具体写到纸上的高级业务模型：买入卖出条件、胜率、盈亏比都要写<br><a href="video_source.mp4#t=2375" target="_blank" rel="noopener">回到原视频 (00:39:35)</a></p>
+</div>
+
+<p>我们有一个算一个，建立一个，<strong>想办法建立它 50 个</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_39_47.avif" alt="有一个算一个，建立一个，想办法建立50个模型" loading="lazy">
+  <p class="video-caption">📷 有一个算一个，建立一个，想办法建立50个模型<br><a href="video_source.mp4#t=2387" target="_blank" rel="noopener">回到原视频 (00:39:47)</a></p>
+</div>
+
+<h3 id="164-50">16.4 50 个模型：每年每个只出现一次也够了</h3>
+<p>这样算一笔账：每年哪怕就最保守的、<strong>每个模式只出现一次</strong>，哪怕是极弱极强的那种，一年就出现一次，一次挣 20 个点，一点都不难——就那前四天，你就能挣很多很多了。</p>
+<p>而且你只要有 50 个模式，哪怕每年每个只出现一次，<strong>你就算只抓到三分之一的机会</strong>，那还有几十个点。</p>
+<h3 id="165">16.5 时间：一辈子等，还是现在就开始</h3>
+<p>最后讲师把选择摆在面前：时间的话，<strong>你要么就是一直等，等一辈子你再去做；或者你现在就开始做。</strong></p>
+<p>所以就是想清楚自己到底想要什么：</p>
+<ul>
+<li>要是永远想<strong>追涨杀跌</strong>、去赌博的话，那就去赌吧；</li>
+<li>如果你想<strong>翻十倍</strong>，那你就建立模式，没有办法。靠赌博不可能赌出来十倍——<strong>这跟赌球还不如赌球呢</strong>，赌球起码要么他赢要么他赢；股市 5000 只股，谁知道哪个赢啊？没有具体的模式，你怎么去 5000 只股里面选？<strong>而且未来 6000 只、7000 只，明年就 6000 只了。</strong></li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_40_54.avif" alt="靠赌博赌不出十倍：赌球还有五五开，股市5000只股无从选起" loading="lazy">
+  <p class="video-caption">📷 靠赌博赌不出十倍：赌球还有五五开，股市5000只股无从选起<br><a href="video_source.mp4#t=2454" target="_blank" rel="noopener">回到原视频 (00:40:54)</a></p>
+</div>
+
+<div class="highlight"><pre><span></span><code>graph TD
+  A[拿到1000万本金] --&gt; B{怎么投}
+  B --&gt; C[凭感觉乱投: 麻辣烫/水果摊] --&gt; D[业务模型胜率盈亏比跑不出盈利 → 必亏]
+  B --&gt; E[建立主营业务 = 交易模式]
+  E --&gt; F[把买入/卖出条件具体写到纸上]
+  F --&gt; G[回测胜率与盈亏比, 写明最大盈亏]
+  G --&gt; H[有一个算一个, 建立50个模型]
+  H --&gt; I[每年每个模式只出现一次, 一次正20个点]
+  I --&gt; J[只抓到三分之一机会也有几十个点]
+  D --&gt; K[胜率60%+盈亏比1:1 → 扣手续费后有效操作零蛋]
+  K --&gt; L[追涨杀跌 = 赌博, 赌不出十倍]
+</code></pre></div>
+
+<h2 id="17-9-20-9-25">17 9 点 20 挂单，为什么 9 点 25 才成交</h2>
+<p>第十七个问题：我 9 点 20 挂单，为什么 9 点 25 才成交？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_41_09.avif" alt="答疑文档第十七条：9点20挂单为何9点25才成交" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十七条：9点20挂单为何9点25才成交<br><a href="video_source.mp4#t=2469" target="_blank" rel="noopener">回到原视频 (00:41:09)</a></p>
+</div>
+
+<p>讲师说前面课程已经讲过：<strong>集合竞价是撮合成交，是撮合到最后一刻</strong>——也就是符合成交条件的，在 <strong>9 点 25 分统一按开盘价成交</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_41_21.avif" alt="集合竞价撮合到最后一刻，9点25统一按开盘价成交" loading="lazy">
+  <p class="video-caption">📷 集合竞价撮合到最后一刻，9点25统一按开盘价成交<br><a href="video_source.mp4#t=2481" target="_blank" rel="noopener">回到原视频 (00:41:21)</a></p>
+</div>
+
+<p>所以你 9 点 15 到 9 点 25 都是不成交的，<strong>只是挂单</strong>——它去凑在一起，撮合出一个开盘价。</p>
+<p>举个具体例子：假设最后出来的开盘价是 <strong>5 元</strong>，那么：</p>
+<ul>
+<li><strong>5 元以上的买单，9 点 25 分都会成交</strong>，因为它挂得比开盘价还要高；</li>
+<li><strong>5 元以下的都不会成交</strong>，因为你出价低——开盘价是 5 块，那凭什么给你成交。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_41_38.avif" alt="开盘价5元：5元以上的买单成交，5元以下的不成交" loading="lazy">
+  <p class="video-caption">📷 开盘价5元：5元以上的买单成交，5元以下的不成交<br><a href="video_source.mp4#t=2498" target="_blank" rel="noopener">回到原视频 (00:41:38)</a></p>
+</div>
+
+<p>一句话：<strong>9 点 25 我们统一按开盘价成交，符合条件的就都成交，不符合条件的就不成交，就给你挂在那儿。</strong> 这也正是前面第 10 个问题里「挂跌停价核按钮仍然按开盘价成交」的原理。</p>
+<h2 id="18">18 主做短线，有必要学缠论吗</h2>
+<p>第十八个问题：主做短线有必要学缠论吗？有的话是全部学还是学部分就可以？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_42_06.avif" alt="答疑文档第十八条：主做短线有必要学缠论吗" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十八条：主做短线有必要学缠论吗<br><a href="video_source.mp4#t=2526" target="_blank" rel="noopener">回到原视频 (00:42:06)</a></p>
+</div>
+
+<p>讲师的回答是：<strong>我个人觉得是没必要，没有必要。</strong></p>
+<h2 id="19">19 个股的主力成本软件里看的是真实的吗</h2>
+<p>第十九个问题：个股的主力成本，软件里看的是真实的吗？（个人成本在主力成本附近是不是就基本安全？）</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_42_12.avif" alt="答疑文档第十九条：个股主力成本软件是否真实" loading="lazy">
+  <p class="video-caption">📷 答疑文档第十九条：个股主力成本软件是否真实<br><a href="video_source.mp4#t=2532" target="_blank" rel="noopener">回到原视频 (00:42:12)</a></p>
+</div>
+
+<p>讲师说：<strong>它不准。因为主力会对倒</strong>——它既挂买单，又挂卖单：我在卖一的位置挂一万手，我去拿自己的钱吃那一万手，那软件肯定是算上了，但其实这个主力是在<strong>骗软件</strong>。你想他既买又卖，最后他没有变，他骗软件。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_42_23.avif" alt="主力对倒：自己挂卖一1万手，又用自己的钱吃回来" loading="lazy">
+  <p class="video-caption">📷 主力对倒：自己挂卖一1万手，又用自己的钱吃回来<br><a href="video_source.mp4#t=2543" target="_blank" rel="noopener">回到原视频 (00:42:23)</a></p>
+</div>
+
+<p>结论：<strong>这个参考一下就好了，仅仅是一个参考。</strong></p>
+<h2 id="20-roe">20 九安医疗市盈率这么低、ROE 这么高，为什么总是差</h2>
+<p>第二十个问题：九安医疗市盈率这么低、ROE 这么高、业绩增长那么高，为什么总是差？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_42_42.avif" alt="答疑文档第二十条：九安医疗市盈率低ROE高为什么总是差" loading="lazy">
+  <p class="video-caption">📷 答疑文档第二十条：九安医疗市盈率低ROE高为什么总是差<br><a href="video_source.mp4#t=2562" target="_blank" rel="noopener">回到原视频 (00:42:42)</a></p>
+</div>
+
+<p>讲师的解释是：<strong>因为他靠大单，不持久</strong>——他不是稳定增长的业绩，<strong>市盈率是给不高的</strong>。这种爆发式的增长，我们一般都认为他明年就不持续了，所以市盈率给得很低。</p>
+<p>这与第 5 章的结论是同一件事：增速越离谱、越是一次性的爆发，市场给的市盈率倍数反而越小。</p>
+<h2 id="21">21 当初没辞职的时候是怎么炒的</h2>
+<p>最后一个问题：涛子哥当初没辞职的时候怎么炒的？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_43_02.avif" alt="答疑文档第二十一条：没辞职时怎么炒股" loading="lazy">
+  <p class="video-caption">📷 答疑文档第二十一条：没辞职时怎么炒股<br><a href="video_source.mp4#t=2582" target="_blank" rel="noopener">回到原视频 (00:43:02)</a></p>
+</div>
+
+<p>讲师的经历分成清楚的两段。</p>
+<p><strong>第一段：没有模型，天天看盘。</strong> 他刚开始的时候天天看盘，上班挺有时间的——「我天天看，没有模型，<strong>天天亏成狗</strong>，亏好多年」。他倒挺有时间的，<strong>但是他没有模型</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_43_11.avif" alt="没有模型时天天看盘，结果天天亏" loading="lazy">
+  <p class="video-caption">📷 没有模型时天天看盘，结果天天亏<br><a href="video_source.mp4#t=2591" target="_blank" rel="noopener">回到原视频 (00:43:11)</a></p>
+</div>
+
+<p><strong>第二段：有模式之后，反而不用时时刻刻看盘。</strong> 他后面有模式了，反而不用时时刻刻看盘。</p>
+<p>他举了当天的例子：比如说他知道房地产很火，那就想着那个模式——那个模式可能 20 啊、11 啊；当今天有一个很牛的板块的时候，<strong>要注意五分钟</strong>：有没有人去可能把这个板块再往上涨，可能会抢一下可转债，「那我就盯一下就好了」，看一下我的模式就 OK 了，就不用时时刻刻看了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_43_32.avif" alt="有模式之后：只在关键的五分钟盯一下自己的模式" loading="lazy">
+  <p class="video-caption">📷 有模式之后：只在关键的五分钟盯一下自己的模式<br><a href="video_source.mp4#t=2612" target="_blank" rel="noopener">回到原视频 (00:43:32)</a></p>
+</div>
+
+<p>于是「我就关注这五分钟，我看一下那就 OK 了」。从<strong>天天看盘、天天亏</strong>到<strong>只看五分钟、只盯模式</strong>，这就是建立模型带来的改变——这与第 16 章「把炒股当开公司、让模型去跑」是同一个答案。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

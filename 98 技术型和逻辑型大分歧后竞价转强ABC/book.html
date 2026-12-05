@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>封单、预期与竞价：弱转强的一整套判断顺序</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">封单、预期与竞价：弱转强的一整套判断顺序</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：98 技术型和逻辑型大分歧后竞价转强ABC</li>
+<li><strong>视频时长</strong>：00:30:31</li>
+<li><strong>核心内容</strong>：封单「手数」的三个换算口径（股价×手数=金额、金额÷市值=强度）；「一字到一字」作为涨停第三形态与「好小弟」的判断；DC（低吸）战法与把思路转成选股指标做回测；半导体的趋势确认；英联转债为何被杀；竞价弱转强必须先判断「板块预期走完没有」（道恩股份、豫能控股、智慧农业、九安医疗）；深振业A为什么高开即跌；尾盘买、吃次日「抢竞价」的回流龙/补涨龙玩法；技术性跟风高开与逻辑性高开的分野（龙头A、龙二B、回流龙C模型，中国武夷—中交地产—深振业A，众生药业—特一药业—神奇制药）；可转债指数为何远弱于大盘（国证2000、中证500、沪深300与12月杀溢价）。</li>
+<li><strong>编者说明</strong>：本课字幕为语音识别结果，专有名词与多处数字与画面不符，已按视频画面逐处校正。主要校正如下——「中华研土 / 中画研途 / 中华盐土 / 中化研土」→<strong>中化岩土</strong>（002542，画面右上角行情面板与标题栏可见，现价 3.60 元）；「盘龙二十亿是只 / 潘龙寨」→<strong>盘龙药业</strong>（002864，45 元股价、约 20 亿市值）；「中国一要 / 中文要 / 中卫要 / 中国五一 / 中国武艺 / 中国伍仪」→<strong>中国医药</strong>（600056）与<strong>中国武夷</strong>（000797），前者属医药、后者属地产，画面切换处可见；「特一要 / 特医药液 / 特意药液」→<strong>特一药业</strong>（002728，及其<strong>特一转债</strong>）；「众生药液 / 众生药要」→<strong>众生药业</strong>（002317）；「神奇之药 / 神奇最要」→<strong>神奇制药</strong>（600613）；「九岸医疗」→<strong>九安医疗</strong>（002432）；「道恩武分 / 道恩」→<strong>道恩股份</strong>（002838，口罩<strong>熔喷布</strong>）；「预能控股」→<strong>豫能控股</strong>（001896，煤炭）；「郑中霉店」→<strong>郑州煤电</strong>（600121）；「深圳夜A / 深圳业 / 深圳EIA / 深圳叶」→<strong>深振业A</strong>（000006，地产，画面右上角可见「000006 深振业A」，总股本 13.5 亿、总市值 76.00 亿；此前稿误记为深物业A，已按画面更正）；「朝一创新」→<strong>兆易创新</strong>（603986，画面右上角可见）；「英联转载」→<strong>英联转债</strong>；「客转站 / 客转债 / 转载 / 转债」统一为<strong>可转债</strong>；「护身300」→<strong>沪深300</strong>；「国正两千 / 国证两千」→<strong>国证2000</strong>；「中正500」→<strong>中证500</strong>；「克罗莱指数 / 克勒战指数」→<strong>可转债指数</strong>；「1TF」→<strong>ETF</strong>；「毛台友不发占」→<strong>茅台又不发债</strong>；「杀议价」→<strong>杀溢价</strong>；「腰债」→<strong>妖债</strong>；「掌停风 / 涨停风 / 分单 / 风带」→<strong>涨停封单 / 封单</strong>；「净价 / 进价 / 静价 / 经驾 / 净架」→<strong>竞价</strong>；「弱转前 / 转墙 / 强净价」→<strong>弱转强 / 强竞价</strong>；「架索 / 架锁 / 加速上场」→<strong>加速</strong>；「阴险 / 阴陷」→<strong>阴线</strong>；「主声」→<strong>主升</strong>；「腰骨的预袭 / 玉琪米走完」→<strong>板块预期没走完</strong>；「夏天」→<strong>下一天</strong>；「大级建国 / 基建骨子」→<strong>大基建股</strong>；「盘骨 / 盘口」→<strong>盘口</strong>；「DC」按讲师原义为<strong>低吸</strong>；「客车站 / 客战人 / 科证 / 科转案 / 客人」在 ABC 模型语境下统一为<strong>可转债</strong>（「把 C 当作龙二 B 的可转债来做」）；「圆龙头」→<strong>原龙头</strong>；「富二开」→<strong>负二开</strong>（-2% 开盘）；「中交地产」画面代码为 000736；「风语筑」为 603466；「红牌率」「药明康德」本课未出现。</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">封单的手数是假的：三个换算口径</a></li>
+<li><a href="#2">「一字到一字」是第三种形态：盘龙药业的隔夜单错在哪</a></li>
+<li><a href="#3-dc">DC（低吸）战法的本义：不是「水下买」</a></li>
+<li><a href="#4">认知的不确定性，与把思路变成选股指标</a></li>
+<li><a href="#5">趋势确认：半导体的趋势根本不用看</a></li>
+<li><a href="#6">竞价弱转强的唯一前提：这个板块的预期走完没有</a></li>
+<li><a href="#7">尾盘买、下一天吃「抢竞价」：回流龙与补涨龙的玩法</a></li>
+<li><a href="#8">技术性跟风高开与逻辑性高开</a></li>
+<li><a href="#9">可转债指数为什么创新低、远远弱于大盘</a></li>
+</ol>
+<h2 id="1">1 封单的手数是假的：三个换算口径</h2>
+<p>开篇先回答第一个问题：明天能不能开百万封单的一字？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_46.avif" alt="讲义第 3 条：9:50 涨停封单 7 万手、10:13 打开涨停、10:19 又涨停且封单 15 万手" loading="lazy">
+  <p class="video-caption">📷 讲义第 3 条：9:50 涨停封单 7 万手、10:13 打开涨停、10:19 又涨停且封单 15 万手<br><a href="local?t=46" target="_blank" rel="noopener">回到原视频 (00:00:46)</a></p>
+</div>
+
+<p>有同学拿这样一天来问：9 点 50 涨停，封单 7 万手；10 点 13 打开涨停（破板）；10 点 19 又涨停而且封单 15 万手——7 万手和 15 万手能说明转强吗？</p>
+<p>答案是不能。这种事天天见。先看他为什么涨停，再看事实大不大。一个随随便便的二次封板，怎么能代表转强？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_08.avif" alt="讲义第 4 条：3 元左右一股 100 万手封单涨停，与 10 元左右一股 100 万手封单涨停" loading="lazy">
+  <p class="video-caption">📷 讲义第 4 条：3 元左右一股 100 万手封单涨停，与 10 元左右一股 100 万手封单涨停<br><a href="local?t=68" target="_blank" rel="noopener">回到原视频 (00:01:08)</a></p>
+</div>
+
+<p>第二个问题是：「3 元左右一股 100 万手封单涨停，和 10 元左右一股 100 万手封单涨停，力量都是一样的吗？」</p>
+<p>这里要分两层换算。</p>
+<p><strong>第一层：手数要换成金额。</strong> 3 元一股 100 万手是 3 个亿；10 元左右一股 100 万手就是 10 个亿。当然不同，10 个亿肯定猛。</p>
+<p><strong>第二层：金额要除以市值。</strong> 10 亿市值的股票如果有 3 亿封单，那相当猛；100 亿市值有 10 亿封单当然也不小，但它只占了 10% 的市值。10 亿市值能打出 3 亿封单，性质完全不同。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_52.avif" alt="中化岩土（002542）日线：现价 3.60，2022 年 12 月 2 日放量涨停" loading="lazy">
+  <p class="video-caption">📷 中化岩土（002542）日线：现价 3.60，2022 年 12 月 2 日放量涨停<br><a href="local?t=112" target="_blank" rel="noopener">回到原视频 (00:01:52)</a></p>
+</div>
+
+<p>把这个口径落到具体的股上。有同学问：<strong>中化岩土</strong>的封单 100 万手，下一天能不能开一字？</p>
+<p>100 万手也就 3 亿封单，而中化岩土是 60 多个亿市值的大基建股——60 多个亿可不小了。这种股 3 亿封单怎么开一字？没有额外板块的利好，根本不可能。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_02_02.avif" alt="盘龙药业（002864）45 元股价、约 20 亿市值，封单只有几万手" loading="lazy">
+  <p class="video-caption">📷 盘龙药业（002864）45 元股价、约 20 亿市值，封单只有几万手<br><a href="local?t=122" target="_blank" rel="noopener">回到原视频 (00:02:02)</a></p>
+</div>
+
+<p>对比<strong>盘龙药业</strong>：20 亿市值、45 元股价，封单只有几万手，看起来远不如 100 万手。但你把它「切成 3 块钱的股」再看——一个 3 元股、一个 45 元股，两者差了 15 倍。看似盘龙药业封单只有几万手，如果按 3 元股折算，那也得是个五六十万手；它的封单金额是一个多亿。</p>
+<p>所以真正要看的是<strong>封单金额 ÷ 市值</strong>，而不是手数。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_03.avif" alt="中化岩土历史涨停：次日基本没有一字，只是高开一两个点" loading="lazy">
+  <p class="video-caption">📷 中化岩土历史涨停：次日基本没有一字，只是高开一两个点<br><a href="local?t=183" target="_blank" rel="noopener">回到原视频 (00:03:03)</a></p>
+</div>
+
+<p>中化岩土的历史也印证了这一点：你看它哪一次涨停，下一天有一字？都没有。这一天封得也很好，下一天只高开了一两个点；这一天秒板涨停还被打开了，下一天同样只是高开一个点。就这种股性——盘子太大，就是个基建股。一个基建股怎么可能随便给你开个一字？</p>
+<p>而且它涨的时候，基建板块甚至都没动。这方面如果很缺经验、刚炒股的新手，有个笨办法：每天做回测。把当天涨停的股票下午弄个单子（或者晚上弄上），自己预测每只下一天能高开几个点——四五十只涨停股全预测一遍，下一天对答案，晚上再预测明天的。这样你就不至于犯「指望一个 60 多亿的大基建股开一字板」这种错误。</p>
+<h2 id="2">2 「一字到一字」是第三种形态：盘龙药业的隔夜单错在哪</h2>
+<p><em>(参考时间: 00:04:08)</em></p>
+<p>第二个问题是一位同学这样问的：「如果我预期<strong>中国医药</strong>周一继续大单一字，那么今天<strong>盘龙药业</strong>虽然没板，隔夜盘龙有没有问题？」</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_09.avif" alt="讲义第 5 条：预期中国医药周一继续大单一字，今天盘龙药业没板，隔夜盘龙有没有问题" loading="lazy">
+  <p class="video-caption">📷 讲义第 5 条：预期中国医药周一继续大单一字，今天盘龙药业没板，隔夜盘龙有没有问题<br><a href="local?t=249" target="_blank" rel="noopener">回到原视频 (00:04:09)</a></p>
+</div>
+
+<p>这个问题「太大了」，而且是两个问题都大。</p>
+<p><strong>第一处错：把「一字到一字」当成了普通的跨级别。</strong> 中国医药周五是一字涨停，如果周一继续一字，这是涨停的第几种形态？是<strong>第三种形态</strong>——龙头以一字涨停想启动，从一字走到一字。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_27.avif" alt="中国医药（600056）周五一字涨停的K线位置" loading="lazy">
+  <p class="video-caption">📷 中国医药（600056）周五一字涨停的K线位置<br><a href="local?t=267" target="_blank" rel="noopener">回到原视频 (00:04:27)</a></p>
+</div>
+
+<p>关键在于：<strong>一字到一字不算跨，要单独讨论、各谈各的</strong>。也就是说，一旦进入「一字到一字」这种形态，你就不要再去看中国医药了，只看它自己怎么样就够了。所以「中国医药能不能一字」这个前提，在盘龙药业这笔交易里其实并不重要——因为中国医药一不一字，盘龙药业都不太行。盘龙药业只能靠自己，而靠自己它能行吗？肯定不行。</p>
+<p><strong>第二处错：找错了跟随对象。</strong> 假设这个问题是周四问的，那也不对。因为周四中国医药涨停的时候，盘龙药业<strong>跟了没有？没有跟</strong>；而<strong>特一药业跟了</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_05_34.avif" alt="周四中国医药涨停时，盘龙药业未跟、特一药业跟随的分时对照" loading="lazy">
+  <p class="video-caption">📷 周四中国医药涨停时，盘龙药业未跟、特一药业跟随的分时对照<br><a href="local?t=334" target="_blank" rel="noopener">回到原视频 (00:05:34)</a></p>
+</div>
+
+<p>所以，如果你真的认为中国医药下一天能从一个自然涨停<strong>跨到一字</strong>（它这个特效药利好确实比较厉害——原来中国医药就是因为这个利好开的一字，现在又是一字），那么理论上你应该隔夜的是<strong>特一药业</strong>，而不是盘龙药业。<strong>应该看谁更跟它。</strong></p>
+<p><strong>「好小弟」的判断标准</strong>就在这里：盘龙药业如果真是中国医药的好小弟，大哥都已经能继续开一字了，它自己却连个板都上不了——这叫好小弟吗？</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_25.avif" alt="盘龙药业在中国医药一字之后的走势：始终上不了板" loading="lazy">
+  <p class="video-caption">📷 盘龙药业在中国医药一字之后的走势：始终上不了板<br><a href="local?t=385" target="_blank" rel="noopener">回到原视频 (00:06:25)</a></p>
+</div>
+
+<p>中国医药都这样了，盘龙药业还上不了板，这就直接告诉你：<strong>盘龙药业不是什么好小弟</strong>。既然不是好小弟，你为什么要隔夜它？反过来说，周四中国医药涨停那一下没进的话，应该进的是特一药业。</p>
+<div class="highlight"><pre><span></span><code>graph TD
+    A[想隔夜某只跟风股] --&gt; B{龙头下一板是&lt;br/&gt;「一字到一字」吗}
+    B -- 是 --&gt; C[不算跨，单独讨论&lt;br/&gt;只看它自己行不行]
+    B -- 否 --&gt; D{龙头涨停当天&lt;br/&gt;它跟了吗}
+    D -- 没跟 --&gt; E[不是好小弟&lt;br/&gt;不要隔夜它]
+    D -- 跟了 --&gt; F[隔夜跟得最紧的那只]
+</code></pre></div>
+
+<blockquote>
+<p>编者说明：「一字到一字」是讲师对涨停形态的分类用语，指连续两个交易日都封一字板；讲师强调它与「自然涨停跨到一字」性质不同，前者不构成跨级别，因此不适用「龙头打开一字→龙二强竞价」那条跟风链条。</p>
+</blockquote>
+<h2 id="3-dc">3 DC（低吸）战法的本义：不是「水下买」</h2>
+<p><em>(参考时间: 00:07:14)</em></p>
+<p>另一位同学提到「车神」的 DC 战法，说自己「想学，但追高胆子小」。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_16.avif" alt="讲义第 6 条：车神的 DC 战法，追高胆子小" loading="lazy">
+  <p class="video-caption">📷 讲义第 6 条：车神的 DC 战法，追高胆子小<br><a href="local?t=436" target="_blank" rel="noopener">回到原视频 (00:07:16)</a></p>
+</div>
+
+<p>先把 DC 的口径讲清楚。<strong>在车神那里，DC 的意思是「非常涨停买的都叫 DC」</strong>——他涨停板上买是 DC，挣 8 个点买也是 DC，负一（跌 1 个点）买也是 DC。也就是说，<strong>DC 战法就是预判涨停的战法</strong>，它涵盖一切「非涨停买入」。</p>
+<p>你跟打板的人聊 DC，他的 DC 是「半路」，也就是普通人理解的那个水下买——那只是<strong>普通人的 DC</strong>。人家车神的 DC 是把你所有非涨停的买入都算作 DC。</p>
+<p>所以「想学 DC 但胆子小」这件事，跟 DC 本身没有关系。<strong>车神大部分都是挣 8 个点、挣 9 个点买</strong>，他也会说「我今天 DC 了某某」，意思就是他挣 8、挣 9、挣 5 买了什么。你还是不敢买，那问题在于<strong>胆子小</strong>，而不在于战法。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_23.avif" alt="讲师切换到「该竞价上的众生药业」的界面" loading="lazy">
+  <p class="video-caption">📷 讲师切换到「该竞价上的众生药业」的界面<br><a href="local?t=503" target="_blank" rel="noopener">回到原视频 (00:08:23)</a></p>
+</div>
+
+<p>讲师顺手给了一个替代方案：胆子小，那就<strong>一个点、两个点买</strong>，总可以吧？真正牛的板块，<strong>不都是直接往上冲吗</strong>？光想着水下买再涨，是把顺序想反了。</p>
+<blockquote>
+<p>编者说明：DC 是讲师沿用的口语代号，本课按讲师原义译作<strong>低吸</strong>（低吸、打半路、追涨都被他归入同一个「非涨停买入」大类）。</p>
+</blockquote>
+<h2 id="4">4 认知的不确定性，与把思路变成选股指标</h2>
+<p><em>(参考时间: 00:08:23)</em></p>
+<h3 id="41">4.1 「我只知道众生是特效药」——不敢买是因为认知不够</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_08_35.avif" alt="讲义第 11 条：今天早上竞价该上众生药业，因为中国医药一字封单一直加大" loading="lazy">
+  <p class="video-caption">📷 讲义第 11 条：今天早上竞价该上众生药业，因为中国医药一字封单一直加大<br><a href="local?t=515" target="_blank" rel="noopener">回到原视频 (00:08:35)</a></p>
+</div>
+
+<p>这条提问很典型：「今天早上竞价该上<strong>众生药业</strong>的，我看到<strong>中国医药</strong>一字封单一直加大，就想了同是特效药的众生，再加入众生竞价最后都在抢，第三是药已经调整三天了大概也会有回流。但我没有，一是我太怂了，潜意识里觉得抢太高，二是我只知道众生是特效药，至于它到底做什么的我实在不了解，所以它对我来说有不确定性，是我认知的不确定性。」</p>
+<p>讲师的回答很实在：先补认知，再谈买点——<strong>把那个 5000 个的表弄出来，你就知道它做啥了</strong>。</p>
+<h3 id="42">4.2 想验证自己的模式，就把思路转成选股指标</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_20.avif" alt="讲义第 12 条：能不能讲讲怎么做回测，直接找人把思路变成选股指标，选出来回测" loading="lazy">
+  <p class="video-caption">📷 讲义第 12 条：能不能讲讲怎么做回测，直接找人把思路变成选股指标，选出来回测<br><a href="local?t=560" target="_blank" rel="noopener">回到原视频 (00:09:20)</a></p>
+</div>
+
+<p>有同学问「能不能讲讲你怎么做回测的，比如自己有一个模式猜想想去验证」。</p>
+<p>讲师的回答分两层：</p>
+<ul>
+<li><strong>思路要能落成指标。</strong> 你想验证某个模式，就把这个思路转换成<strong>选股指标</strong>，用指标选出来再回测。回测难的不是软件，是你<strong>思路到底是个啥</strong>——你得先有一二三四五，才能跟人讲清楚。</li>
+<li><strong>花钱买，或者找人一起做。</strong> 上淘宝跟人讲清楚，花个八十、一百块钱他能给你做；想免费的，那就进那个程序员的群，真有人想做什么的，一块帮忙做做也可以。</li>
+</ul>
+<blockquote>
+<p>编者说明：讲师提到的「5000 个的表」和「程序员的群」是他自己日常用的工具与社群，课程中未展开。</p>
+</blockquote>
+<h2 id="5">5 趋势确认：半导体的趋势根本不用看</h2>
+<p><em>(参考时间: 00:09:27)</em></p>
+<h3 id="51-92">5.1 「92 课说半导体趋势成立，怎么判断趋势」</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_05.avif" alt="兆易创新（603986）日线：自 30 多元涨到 216.91 元，12 月 23 日收 103.62" loading="lazy">
+  <p class="video-caption">📷 兆易创新（603986）日线：自 30 多元涨到 216.91 元，12 月 23 日收 103.62<br><a href="local?t=605" target="_blank" rel="noopener">回到原视频 (00:10:05)</a></p>
+</div>
+
+<p>讲师对这个问题的态度近乎无语：<strong>这还用看吗？</strong> 别人天天都在暴跌，它红三个；「你每天看不出来半导体有多强吗」。</p>
+<p>判断趋势的方法就是<strong>对比</strong>：</p>
+<ul>
+<li>别的板块都在跌，它天天在这儿夸夸地涨，比别的板块猛太多了；</li>
+<li>指数上，<strong>0.4 很快就涨到 1 块多</strong>；</li>
+<li>随便切一只<strong>兆易创新</strong>，30 多涨到 200 多，你看不出来半导体在涨吗；</li>
+<li>玩 ETF 更明显：别的 ETF 都在跌，它的 ETF 一直在涨；<strong>每次大盘一爆跌，它都是扛着大盘往上走的</strong>，根本就不鸟大盘。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_35.avif" alt="半导体ETF（512480）日线，叠加 2019 年 12 月 24 日分时：大盘还在晃悠，它已经往上走" loading="lazy">
+  <p class="video-caption">📷 半导体ETF（512480）日线，叠加 2019 年 12 月 24 日分时：大盘还在晃悠，它已经往上走<br><a href="local?t=695" target="_blank" rel="noopener">回到原视频 (00:11:35)</a></p>
+</div>
+
+<p>举一个具体的抗跌例子：<strong>12 月 24 号</strong>（画面分时为 2019 年 12 月 24 日）。你看大盘那天还在那儿晃悠，半导体 10 点 55 分已经绝对往上走了——<strong>大盘天天跌，它都不跌</strong>，这就是趋势确认。</p>
+<h3 id="52">5.2 英联转债为什么被杀得这么狠</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_20.avif" alt="讲义第 15 条：英联转债为啥被杀这么狠；第 16 条：竞价弱转强的票能不能直接上车" loading="lazy">
+  <p class="video-caption">📷 讲义第 15 条：英联转债为啥被杀这么狠；第 16 条：竞价弱转强的票能不能直接上车<br><a href="local?t=740" target="_blank" rel="noopener">回到原视频 (00:12:20)</a></p>
+</div>
+
+<p>提问是：「这个<strong>英联转债</strong>为啥会被杀这么狠，溢价也不是太高，就因为昨天正股涨停、今天正股强度低于预期吗？」</p>
+<p>讲师的解释只有两句，但很硬：</p>
+<ul>
+<li><strong>股票涨停，第二天没法连板，第三天基本都会低开很多。</strong> 昨天整个涨停板都没法连板，肯定跌。</li>
+<li><strong>可转债是预判正股的</strong>——正股都没法涨停续板，转债自然跌。</li>
+</ul>
+<blockquote>
+<p>编者说明：讲师的口径是「可转债是预判正股的」，即转债价格里已经包含了正股下一步的预期，所以正股一旦续板失败，转债杀得比正股更狠。</p>
+</blockquote>
+<h2 id="6">6 竞价弱转强的唯一前提：这个板块的预期走完没有</h2>
+<p><em>(参考时间: 00:12:12)</em></p>
+<h3 id="61">6.1 「咋分辨高开是弱转强，还是高开套人」</h3>
+<p>提问原文（讲义第 16 条）：「对于<strong>竞价弱转强</strong>的票可以直接上车么？还是要考量其他因素……那它的买点在哪呢？是开盘还是上板的那刻？这个问题 = 咋分辨高开是弱转强，还是高开套人？」</p>
+<p>讲师的回答是一句口诀：<strong>这种超弱转强，全看这个板块预期走完没有，极具预判性、主观性。</strong></p>
+<ul>
+<li><strong>没走完</strong>：前一天阴线，下一天高开就是<strong>加速</strong>；</li>
+<li><strong>走完了</strong>：就是<strong>套人</strong>。</li>
+</ul>
+<p>买点在哪、是不是开盘上板，都不重要——重要的是这个前提。</p>
+<h3 id="62">6.2 四个「预期没走完」的标准样本</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_05.avif" alt="道恩股份（002838）日线：口罩熔喷布行情，12 月 23 日收 24.30（+4.83%）" loading="lazy">
+  <p class="video-caption">📷 道恩股份（002838）日线：口罩熔喷布行情，12 月 23 日收 24.30（+4.83%）<br><a href="local?t=785" target="_blank" rel="noopener">回到原视频 (00:13:05)</a></p>
+</div>
+
+<p><strong>道恩股份</strong>：口罩<strong>熔喷布</strong>的预期肯定没有走完。这一天是一个很大的分歧——虽然没走出阴线，但分歧很大、<strong>超级放量</strong>、还没板住；下一天能高开，这就是<strong>加速的开始</strong>，那就是主升。</p>
+<p><strong>九安医疗</strong>：更简单一点。那天虽然分歧很大，但它的逻辑已经被大家知晓，所以它就能在这种阴线以后开一个高开，这一个高开就解决了分歧，后面就是往上走，各种开一字。</p>
+<p><strong>豫能控股</strong>：一根线，板块（煤电）的预期没走完，年底下一天的高开你打一眼就还行，还能往上走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_50.avif" alt="智慧农业（000816）日线：烂板之后连续上冲，12 月 23 日收 4.17（+1.02%）" loading="lazy">
+  <p class="video-caption">📷 智慧农业（000816）日线：烂板之后连续上冲，12 月 23 日收 4.17（+1.02%）<br><a href="local?t=830" target="_blank" rel="noopener">回到原视频 (00:13:50)</a></p>
+</div>
+
+<p><strong>智慧农业</strong>：这种形态还挺常见的——烂板，下一天觉得预期没走完，直接上冲，一路往上走。</p>
+<blockquote>
+<p>编者说明：「超弱转强」指极大分歧之后的下一天高开转强。讲师强调它与普通「弱转强」的区别在于<strong>分歧的量级</strong>（量非常大），因此必须配合板块预期的主观预判，不能机械打。</p>
+</blockquote>
+<h3 id="63-a">6.3 反例：深振业A 高开之后为什么还是跌</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_14_35.avif" alt="讲义第 16 条：这种超弱转强全看板块预期走完没有——没走完是加速，走完了就是套人" loading="lazy">
+  <p class="video-caption">📷 讲义第 16 条：这种超弱转强全看板块预期走完没有——没走完是加速，走完了就是套人<br><a href="local?t=875" target="_blank" rel="noopener">回到原视频 (00:14:35)</a></p>
+</div>
+
+<p>很多人在说<strong>深振业A</strong>要模仿<strong>豫能控股</strong>。讲师把两者拆开：</p>
+<ul>
+<li><strong>豫能控股</strong>那时候，煤电的预期没走完，人家确实该涨；<strong>郑州煤电</strong>到后面也一样，那时候煤炭炒得多好，煤炭不也是天天还在涨吗，一直涨到 12 月底，预期没走完，那就没有问题。</li>
+<li><strong>深振业A</strong>呢？房地产就一个利好刺激一下，<strong>预期已经走完了</strong>——它就是一个庄家打出来的一条<strong>回流</strong>，是等回流的时候专门用来出货的一条路。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_20.avif" alt="深振业A（000006）日线：12 月 5 日冲高 7.45 后一路回落，12 月 23 日收 5.63（-2.55%），总市值 76 亿" loading="lazy">
+  <p class="video-caption">📷 深振业A（000006）日线：12 月 5 日冲高 7.45 后一路回落，12 月 23 日收 5.63（-2.55%），总市值 76 亿<br><a href="local?t=920" target="_blank" rel="noopener">回到原视频 (00:15:20)</a></p>
+</div>
+
+<p>所以「哪一个股票高开了就一定涨」是错的。<strong>这种反包都要看你这个个股的预期到底咋样，你是要预判的，这不是随便买了。</strong></p>
+<h3 id="64">6.4 结论：分歧越大、量越大，越要预判</h3>
+<p>说白了就是：大家有一个<strong>很大的分歧</strong>，但在下一天你得预判出来——<strong>这个板块预期没走完</strong>，大家已经趋于一致，一致就是要加速了。</p>
+<p>这个<strong>主观性非常强</strong>，千万别瞎买。</p>
+<h2 id="7">7 尾盘买、下一天吃「抢竞价」：回流龙与补涨龙的玩法</h2>
+<p><em>(参考时间: 00:15:28)</em></p>
+<h3 id="71-12-2">7.1 聪明人在 12 月 2 日尾盘买的是哪一只</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_05.avif" alt="中国武夷（000797）日线：连续一字涨停之后回落，12 月 23 日收 4.01" loading="lazy">
+  <p class="video-caption">📷 中国武夷（000797）日线：连续一字涨停之后回落，12 月 23 日收 4.01<br><a href="local?t=965" target="_blank" rel="noopener">回到原视频 (00:16:05)</a></p>
+</div>
+
+<p>讲师说，这个地方很多聪明人是在<strong>这一天尾盘进</strong>的（12 月 2 日），而且<strong>非常强调火候</strong>，一般人不要随便买。</p>
+<p>进的理由要顺着这条链推：</p>
+<ol>
+<li><strong>中国武夷</strong>下一天肯定不可能再开一字了——哪有说两个连着一字的，这个板肯定封不住；</li>
+<li>板封不住，中国武夷的竞价就会<strong>跨级别</strong>，最起码竞价是<strong>转强</strong>的；</li>
+<li>这时<strong>深振业A</strong>的竞价刚开始很可能是个<strong>跌停</strong>，但到了 9 点 20 多、中国武夷那个一字要打开的时候，它的竞价就会<strong>一直往上冲</strong>，转强；</li>
+<li>因为它是这个板块<strong>波动最大的一只股</strong>，很多人就玩它转强、<strong>抢竞价</strong>，最后抢出一个高开五六个点，接着抢。</li>
+</ol>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_50.avif" alt="深振业A（000006）2022 年 12 月 5 日分时：竞价抢到高开约 7%，开盘后封涨停 7.45（+10.04%）维持到 13:00，炸板后一路走低收 6.26（-7.17%）" loading="lazy">
+  <p class="video-caption">📷 深振业A（000006）2022 年 12 月 5 日分时：竞价抢到高开约 7%，开盘后封涨停 7.45（+10.04%）维持到 13:00，炸板后一路走低收 6.26（-7.17%）<br><a href="local?t=1010" target="_blank" rel="noopener">回到原视频 (00:16:50)</a></p>
+</div>
+
+<p>所以这些聪明人<strong>吃的是这个竞价弱转强、抢竞价的钱</strong>：这天尾盘进，下一天等板块里出现中国武夷这种回流的东西，赌中国武夷竞价能打开一字、资金能回流过来，这样深振业A 就能有一个很大的高开。</p>
+<p><strong>这龙头必须要能抢竞价才可以。</strong></p>
+<h3 id="72">7.2 神奇制药：药的预期没走完，所以它能走出来</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_20.avif" alt="神奇制药（600613）日线，叠加 2022 年 11 月 14 日分时：全天一字涨停 9.72（+9.95%），成交极小、盘口极强；12 月 23 日收 10.26" loading="lazy">
+  <p class="video-caption">📷 神奇制药（600613）日线，叠加 2022 年 11 月 14 日分时：全天一字涨停 9.72（+9.95%），成交极小、盘口极强；12 月 23 日收 10.26<br><a href="local?t=1100" target="_blank" rel="noopener">回到原视频 (00:18:20)</a></p>
+</div>
+
+<p><strong>神奇制药</strong>也是同一个逻辑：这一天尾盘有一个很大的分歧，但<strong>盘口是很强的</strong>。</p>
+<p>对照<strong>众生药业</strong>：那天尾盘走了一个<strong>天地板</strong>，但那是周五，主要是资金兑现了一波。关键问题是——<strong>药的预期走完了没有？没有。</strong> 只要药的预期没走完：</p>
+<ul>
+<li>众生药业周一的竞价本来是<strong>一字跌停</strong>，但它会在竞价里转强往上抢，抢到接近<strong>负二开</strong>（-2%）；</li>
+<li>在它抢的过程中，<strong>神奇制药</strong>也跟着往上抢竞价，能抢到<strong>高开 8、9 个点</strong>；</li>
+<li>因为板块预期没走完，抢完以后直接就<strong>反包</strong>，然后往上冲。</li>
+</ul>
+<p>所以神奇制药这一天是个<strong>烂板</strong>，封不封得上都不重要——下一天众生药业一抢，它一样能走一个加速。</p>
+<h3 id="73-a">7.3 深振业A 高开之后为什么跌</h3>
+<p>反过来看深振业A：它高开了以后后面还是跌了，<strong>因为这个板块的预期已经不行了、已经走完了</strong>，它本身就是个<strong>回流龙</strong>。神奇制药不一样，它这个预期没走完，所以它能走出来。</p>
+<h3 id="74">7.4 玩法总结：尾盘买 + 博抢竞价</h3>
+<p>说白了，这个地方做的是<strong>抢竞价的钱</strong>：选择一个<strong>正波动非常大</strong>、当下板块变质度最高的股；当板块的一些龙头回调、出现一个极大回调的时候<strong>尾盘买入</strong>这只股，等下一天龙头变成抢竞价，这只股就会抢得非常厉害。</p>
+<p>这种<strong>尾盘买</strong>的方式，跟玩<strong>可转债</strong>是一样的——都是尾盘买，下一天博一个竞价转强、抢竞价的钱。<strong>这个很需要火候</strong>，讲师说得很直白：一般的散户，连个正股下一天能高开几个点都玩不明白，别费那个劲了。</p>
+<h2 id="8">8 技术性跟风高开与逻辑性高开</h2>
+<p><em>(参考时间: 00:20:17)</em></p>
+<h3 id="81">8.1 抢竞价造成的跟风高开有两种</h3>
+<ul>
+<li><strong>技术性的跟风高开</strong>：板块波动最大的股，前一天没跌停；但<strong>前龙头</strong>下一天会<strong>竞价转强（强竞价）</strong>，导致这个波动最大的股也跟着<strong>跟风高开</strong>。</li>
+<li><strong>逻辑性的高开</strong>：大家认识到这个板块的<strong>逻辑持续性</strong>，看好这只股票的逻辑才抢，<strong>它不是跟风</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_35.avif" alt="讲义第 16 条：技术性跟风抢竞价高开——板块波动最大的股，前一天没跌停，因为前龙头下一天竞价转强抢竞价，导致这个波动最大的股也跟风抢高开" loading="lazy">
+  <p class="video-caption">📷 讲义第 16 条：技术性跟风抢竞价高开——板块波动最大的股，前一天没跌停，因为前龙头下一天竞价转强抢竞价，导致这个波动最大的股也跟风抢高开<br><a href="local?t=1235" target="_blank" rel="noopener">回到原视频 (00:20:35)</a></p>
+</div>
+
+<h3 id="82-a-b-c">8.2 A / B / C 模型</h3>
+<p>讲义上的例子几乎就是这套玩法的全部定义：</p>
+<blockquote>
+<p>板块内有个<strong>原龙头 A</strong> 一字跌停，板块内的<strong>龙二 B</strong> 跟风也自然跌停，但是此时有只<strong>盘口最强的回流龙 C</strong> 是巨大分歧，没跌停。
+这时候下一天竞价就把他 <strong>C 当作板块龙二 B 的可转债</strong>做了。
+龙头下一天打开一字，龙二会抢竞价，这个 <strong>C 高开幅度大</strong>。
+这种非常需要火候。</p>
+</blockquote>
+<p>把这个模型翻译成链条：</p>
+<ol>
+<li>龙头 A 一字跌停 → 下一天<strong>打开一字</strong>；</li>
+<li>龙二 B 是自然跟风跌停 → 因为龙一跨级别了，它的竞价会<strong>强竞价</strong>，强到<strong>接近平开</strong>是大概率的，但<strong>能不能到高开不知道</strong>；</li>
+<li>C 不一样——C 是巨大分歧但没跌停、盘口最强的回流龙，<strong>它的高开幅度会强得很大</strong>。</li>
+</ol>
+<p>所以这套玩法的核心判断是：<strong>此时这个回流龙 C，是能够当作龙二 B 的一个「可转债」来做的。</strong></p>
+<h3 id="83-a">8.3 用地产板块验证：中国武夷—中交地产—深振业A</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_05.avif" alt="中交地产（000736）日线：自 22.67 高点回落后反弹，12 月 23 日收 20.46（+4.07%）" loading="lazy">
+  <p class="video-caption">📷 中交地产（000736）日线：自 22.67 高点回落后反弹，12 月 23 日收 20.46（+4.07%）<br><a href="local?t=1325" target="_blank" rel="noopener">回到原视频 (00:22:05)</a></p>
+</div>
+
+<p>假如<strong>中国武夷</strong>一字跌停，下一天打开一字，<strong>中交地产</strong>都跟着跌停了——那最好在「好小弟」了。这时候：</p>
+<ul>
+<li>如果<strong>中交地产有可转债</strong>，我们选择在这一天<strong>尾盘进</strong>，下一天基本高开三四个点没有问题——因为正股强竞价都强到接近零，那转债肯定抢得更凶；</li>
+<li>但<strong>中交地产没有可转债</strong>，那就麻烦了。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_50.avif" alt="中交地产（000736）2022 年 12 月 5 日分时：竞价只抢到接近平开，开盘冲高到 21.65（+6.81%）后回落，尾盘收 18.95" loading="lazy">
+  <p class="video-caption">📷 中交地产（000736）2022 年 12 月 5 日分时：竞价只抢到接近平开，开盘冲高到 21.65（+6.81%）后回落，尾盘收 18.95<br><a href="local?t=1370" target="_blank" rel="noopener">回到原视频 (00:22:50)</a></p>
+</div>
+
+<p>问题是：即使你知道中国武夷下一天要打开一字、要抢竞价，中交地产也是能抢竞价的，但<strong>你不能保证中交地产能抢到高开</strong>——因为股票跟股票相关也还是弱的。<strong>高开肯定不能指望，你只能指望冲高</strong>：中国武夷打开一字往上冲的时候，中交地产跟着冲一个高。说实话这个还是有点风险的，万一冲的高不及预期，那你可能亏。</p>
+<p>这时候<strong>深振业A</strong>出现了：它的波动很大，是板块前一天<strong>盘口最强</strong>的一只股，虽然尾盘炸板了但是很强——<strong>这个时候就把它当做一个中交地产的可转债来做了</strong>。中交地产抢竞价，它这个深振业A 抢得比中交还要猛，抢得更高、高开更多。</p>
+<p>所以深振业A 这个地方就是：<strong>把它当中交地产的可转债来做了</strong>——地产板块因为中国武夷的一字打开都在那儿抢竞价，中交也在抢，深振业A 抢得更猛。</p>
+<p><strong>新手你肯定是搞不懂的</strong>；这个就是有火候的人做，能感觉出来这种情况下它确实是行的。</p>
+<h3 id="84">8.4 用医药板块验证：众生药业—特一药业—神奇制药</h3>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_20.avif" alt="特一药业（002728）日线：自 11.66 低点连续拉升，12 月 23 日收 28.00（+4.24%）" loading="lazy">
+  <p class="video-caption">📷 特一药业（002728）日线：自 11.66 低点连续拉升，12 月 23 日收 28.00（+4.24%）<br><a href="local?t=1460" target="_blank" rel="noopener">回到原视频 (00:24:20)</a></p>
+</div>
+
+<p><strong>众生药业</strong>那天是一个<strong>天地板</strong>，大家感觉药板块预期走完了，下一天都说要开一字跌停。但讲师说白了——<strong>对药感觉有预期的</strong>，就不会觉得它一字跌停，它会抢一下、开不了一字跌停。</p>
+<p>那这个时候<strong>特一药业</strong>是不是也炸了？也很惨。但我们觉得众生下一天不会那么惨，<strong>那特一药业竞价也会抢</strong>——众生只要没那么惨，特一药业竞价就会强得很高。</p>
+<p><strong>这时候完全可以买特一转债</strong>，因为特一转债是可以直接买的，下一天高开五六个点。</p>
+<p>而<strong>神奇制药</strong>呢？众生药业强竞价，板块内那些<strong>其余自然跌停的股</strong>也会抢，这时候<strong>神奇制药又当作他们的可转债做了</strong>——下一天众生强竞价，它就会抢得更高。</p>
+<h3 id="85">8.5 最稳的形态，以及「补涨龙 / 回流龙」的身份</h3>
+<p>判断要点（讲师原话整理）：</p>
+<ul>
+<li>一个板块内的龙头、前龙头都在那儿跌停了，<strong>最好是原龙头自然一字跌停，这个是最稳的</strong>；</li>
+<li>跟风龙自然跌停；</li>
+<li>板块有一只<strong>回流龙，巨大分歧没跌停</strong>；</li>
+<li>那下一天 A 的一字跌停能打开，龙二 B 跟风竞价强的接近平开，<strong>回流龙 C 肯定能抢一个高开很大</strong>。</li>
+</ul>
+<p>再看身份：<strong>原来的两个龙头（龙头和它的跟风龙，也就是板块的龙一龙二）都回调了</strong>，那这个时候 C 是板块内的一个<strong>新秀</strong>——回流龙是新秀，补涨龙也是新秀，都是低位、都是高切低，所以他们不是这个板块原来的龙头。</p>
+<p><strong>神奇制药能成为补涨龙而不是回流龙</strong>，那是因为<strong>龙头没有死</strong>；你说龙头像中国武夷那样死了，那它就是回流龙了——板块已经死了；板块还没死、有预期的，那就成为补涨龙了。</p>
+<h3 id="86">8.6 逻辑性高开：它自己就是龙</h3>
+<p>逻辑性的高开跟抢竞价就不一样：<strong>大家认识到这个板块的逻辑持续性</strong>，看好这只股票的逻辑才转强抢，<strong>它不是跟风，是这个股原来就是龙头</strong>。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_20.avif" alt="九安医疗（002432）日线：2022 年净利润 161 亿、ROE 80.78%，12 月 23 日收 62.09" loading="lazy">
+  <p class="video-caption">📷 九安医疗（002432）日线：2022 年净利润 161 亿、ROE 80.78%，12 月 23 日收 62.09<br><a href="local?t=1640" target="_blank" rel="noopener">回到原视频 (00:27:20)</a></p>
+</div>
+
+<p>例如<strong>九安医疗</strong>：它本身就是一个龙头，我们认可到它的逻辑了，觉得它还能涨、<strong>业绩可能还能涨</strong>，才转强涨——所以这种是<strong>龙头轮</strong>，我们认可它的逻辑往上走。</p>
+<p>包括<strong>道恩股份</strong>：我们认识到这个口罩的<strong>熔喷布</strong>逻辑，大家给逻辑普及了一下，可能马上到周五了、周末要发酵，然后这个熔喷布、口罩会卖得很火，疫情很严重——大家在周五的时候是<strong>逻辑性地认可道恩这个大龙头</strong>，道恩是绝对的熔喷布口罩龙头，它并不需要参考任何人，<strong>它自己就是龙</strong>。</p>
+<p>但是<strong>抢竞价这种跟风的</strong>，更多的还是<strong>当作龙二的一个可转债来做的</strong>，那需要判断，这个才是有很大的难度的。</p>
+<h3 id="87">8.7 给新手的最后一句</h3>
+<p>总之就是<strong>尾盘买，下一天吃高开，吃一个抢竞价的高开</strong>。</p>
+<p>讲师的原话很难听但很实在：<strong>菜鸟可别想着去找那个 C</strong>，这种是老鸟做的。你自己别找个 C 做，你以为它是 C、你觉得行，结果下一天要是万一竞价没抢出来一个高开，那你不尴尬了、你肯定不会处理了。</p>
+<h2 id="9">9 可转债指数为什么创新低、远远弱于大盘</h2>
+<p><em>(参考时间: 00:28:40)</em></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_50.avif" alt="讲义第 18 条：为什么可转债指数创新低了，远远弱于股市大盘指数" loading="lazy">
+  <p class="video-caption">📷 讲义第 18 条：为什么可转债指数创新低了，远远弱于股市大盘指数<br><a href="local?t=1730" target="_blank" rel="noopener">回到原视频 (00:28:50)</a></p>
+</div>
+
+<p>问题：「桃哥你好，为什么<strong>可转债指数</strong>创新低了，远远弱于股市大盘指数啊？」</p>
+<p>讲师说这个问题他<strong>再讲一遍</strong>。前面他专门把指数的百分比算出来、专门把「<strong>国证2000</strong> 只占这个股市百分之十几」讲出来，就是想让你明白：</p>
+<ul>
+<li><strong>小盘股的市值只占大盘的很少</strong>，<strong>沪深300</strong> 占的多；</li>
+<li>那你说可转债指数里面有多少是沪深300 的票？<strong>有几个呀</strong>——可转债的股票大部分是<strong>普通的股票</strong>，你跟大盘比什么呀；</li>
+<li><strong>茅台又不发债</strong>，对不对？普通的股票应该跟<strong>中证500</strong> 比。</li>
+</ul>
+<p>所以可转债指数跌了，只能说明一件事：<strong>最近小盘股行情不好</strong>——国证2000 跌了呗。你只能说明这个道理，还能说明啥呢？<strong>小盘股在跌呗。</strong></p>
+<p>那<strong>上证指数</strong>肯定跌得少一点啊，它毕竟都是大盘股在影响的。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_20.avif" alt="讲义第 18 条：可转债的股票大部分是普通股票，应该和中证 500 比；②12 月是法定杀溢价月" loading="lazy">
+  <p class="video-caption">📷 讲义第 18 条：可转债的股票大部分是普通股票，应该和中证 500 比；②12 月是法定杀溢价月<br><a href="local?t=1820" target="_blank" rel="noopener">回到原视频 (00:30:20)</a></p>
+</div>
+
+<p>还有第二层原因：<strong>12 月份是法定杀溢价的月份</strong>。每年 12 月份有一些溢价多的都会提前杀一下，因为马上 1 月了。所以<strong>你只要不做那些妖债就不会影响</strong>。</p>
+<p>结论：<strong>中证500 和大盘虽然他们是同方向的，但是跌幅不一样的</strong>——完全可能中证500 跌三个点、大盘跌一个点，是不是这个道理。</p>
+<blockquote>
+<p>编者说明：本课录制于 2022 年 12 月 25 日（画面右下角系统时间 2022/12/25 03:48），因此文中「下一天」指 12 月 26 日（周一）；讲义第 19 条（注册制新股首日集合竞价与临停制度）在本视频中未被讲解，故未收录。</p>
+</blockquote>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>

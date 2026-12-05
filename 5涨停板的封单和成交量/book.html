@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>涨停板的封单和成交量：账号体系、集合竞价与涨停强度</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── 西文自托管字体：CaskaydiaCove Nerd Font Mono（中文无字形，自动回落到下面的 Noto Serif SC） ── */
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/caskaydia-nfm-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/caskaydia-nfm-semibold.woff2') format('woff2'); }
+        @font-face { font-family: 'CaskaydiaCove NFM'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/caskaydia-nfm-bold.woff2') format('woff2'); }
+
+        /* ── 基础重置 ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            color-scheme: light dark;
+            --bg-primary: #f7f7f8;
+            --bg-secondary: #ffffff;
+            --bg-card: #eef0f3;
+            --bg-code: #f2f3f5;
+            --text-primary: #1f2328;
+            --text-strong: #0f172a;
+            --text-secondary: #57606a;
+            --text-muted: #6e7781;
+            --text-inverse: #f0f6fc;
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.08);
+            --heading-gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+            --code-text: #6d28d9;
+            --border: #d9dce1;
+            --border-subtle: #e7e9ec;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+            --shadow-hover: 0 8px 32px rgba(15, 23, 42, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-card: #21262d;
+                --bg-code: #161b22;
+                --text-primary: #e6edf3;
+                --text-strong: #f0f6fc;
+                --text-secondary: #b1bac4;
+                --text-muted: #8b949e;
+                --accent: #58a6ff;
+                --accent-glow: rgba(88, 166, 255, 0.15);
+                --heading-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+                --code-text: #c4b5fd;
+                --border: #30363d;
+                --border-subtle: #21262d;
+                --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+                --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'CaskaydiaCove NFM', 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── 文章容器 ── */
+        .book-content {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 60px 32px 120px;
+        }
+
+        /* ── 标题 ── */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 0 0 12px;
+            background: var(--heading-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 56px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 36px 0 12px;
+        }
+
+        /* ── 段落与文字 ── */
+        p {
+            margin: 0 0 16px;
+            color: var(--text-primary);
+        }
+
+        strong {
+            color: var(--text-strong);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        /* ── 引用 ── */
+        blockquote {
+            margin: 24px 0;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            color: var(--text-secondary);
+        }
+        blockquote p { margin: 0; }
+
+        /* ── 列表 ── */
+        ul, ol {
+            margin: 12px 0 20px 24px;
+            color: var(--text-primary);
+        }
+        li {
+            margin: 6px 0;
+        }
+
+        /* ── 分割线 ── */
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ── 表格 ── */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 24px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        thead {
+            background: var(--bg-card);
+        }
+        th {
+            padding: 12px 16px;
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        td {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        tbody tr {
+            background: var(--bg-secondary);
+            transition: background 0.15s;
+        }
+        tbody tr:hover {
+            background: var(--bg-card);
+        }
+
+        /* ── 代码 ── */
+        code {
+            font-family: 'CaskaydiaCove NFM', 'JetBrains Mono', monospace;
+            background: var(--bg-code);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.88em;
+            color: var(--code-text);
+        }
+
+        pre {
+            margin: 20px 0;
+            padding: 20px 24px;
+            background: var(--bg-code);
+            border-radius: var(--radius);
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.9em;
+            color: var(--text-primary);
+        }
+
+        /* ── 视频嵌入卡片 ── */
+        .video-card {
+            margin: 32px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .video-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .video-caption {
+            padding: 12px 16px;
+            font-size: 0.88em;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .video-caption a {
+            color: var(--accent);
+        }
+
+        .video-card.fallback {
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ── Lightbox：截图点击放大 ── */
+        .screenshot-card img { cursor: zoom-in; transition: opacity 0.15s; }
+        .screenshot-card img:hover { opacity: 0.9; }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 999;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(5, 5, 8, 0.92); backdrop-filter: blur(4px);
+            cursor: zoom-out; padding: 24px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 96vw; max-height: 90vh;
+            border-radius: 8px; box-shadow: 0 12px 60px rgba(0,0,0,0.7);
+        }
+        .lightbox-caption {
+            position: absolute; bottom: 14px; left: 0; right: 0;
+            text-align: center; color: var(--text-inverse); font-size: 0.85em;
+        }
+
+        /* ── 顶部信息栏 ── */
+        .book-content > blockquote:first-of-type {
+            background: var(--accent-glow);
+            border-left-color: var(--accent);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        /* ── 图表居中 ── */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        /* ── 滚动条 ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+        /* ── 响应式 ── */
+        @media (max-width: 640px) {
+            .book-content { padding: 32px 16px 80px; }
+            h1 { font-size: 1.7em; }
+            h2 { font-size: 1.3em; }
+        }
+    </style>
+</head>
+<body>
+    <article class="book-content">
+        <h1 id="_1">涨停板的封单和成交量：账号体系、集合竞价与涨停强度</h1>
+<blockquote>
+<ul>
+<li><strong>课程</strong>：5涨停板的封单和成交量</li>
+<li><strong>视频时长</strong>：00:34:50</li>
+<li><strong>核心内容</strong>：股票的三类账号与沪深股东账号规则、集合竞价高开低开的预期内与临场分类、涨停跌停的定义，以及涨停板封单和成交量对涨停强度的判断意义</li>
+</ul>
+</blockquote>
+<h2 id="_2">目录</h2>
+<ol>
+<li><a href="#1">股票的三类账号</a></li>
+<li><a href="#2">集合竞价的高开与低开</a></li>
+<li><a href="#3">临场高开：弱转强</a></li>
+<li><a href="#4">临场低开：强转弱</a></li>
+<li><a href="#5">涨停与跌停的定义</a></li>
+<li><a href="#6">涨停板的封单与强度</a></li>
+<li><a href="#7">涨停的成交量与强度</a></li>
+<li><a href="#8">成交量实例复盘</a></li>
+<li><a href="#9">无量一字涨停：最强形态</a></li>
+<li><a href="#10">课程小结与后续内容</a></li>
+</ol>
+<h2 id="1">1 股票的三类账号</h2>
+<h3 id="11">1.1 资金账号：登录软件用的账号</h3>
+<p>很多老股民为了更低的手续费，从一家券商换到另一家（课程前面已经讲过「万一免五」），手里积累了不少账号，所以先补讲一下账号体系。开户之后，券商会发来几个号码，归根结底是三种：</p>
+<ul>
+<li><strong>资金账号</strong>：用来登录交易软件，最早叫「股票账号」，后来改叫资金账号。一个人可以有二十多个，课件写着大于 20 个，课程补充「你想开可以开很多家」，基本可以当成无限。</li>
+<li><strong>股东账号</strong>：分上海和深圳两种，是本节的重点。</li>
+<li><strong>一码通账号</strong>：中国登记结算发的，课程认为没什么用，自己留个截图就行，不用操心。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_00_00.avif" alt="开户后拿到的三类账号" loading="lazy">
+  <p class="video-caption">📷 开户后拿到的三类账号<br><a href="video_source.mp4#t=0" target="_blank" rel="noopener">回到原视频 (00:00:00)</a></p>
+</div>
+
+<h3 id="12">1.2 沪市股东账号：一人三户，只能「新开」</h3>
+<p>上海股东账号隶属在券商资金账号之下。想买沪市股票（6 开头的代码），名下必须有沪市股东账号，否则买入时会提示「资金账号限制」之类的错误。它有两条特殊规则：</p>
+<ol>
+<li>每个人最多只能有 <strong>3 个</strong> 上海股东账号；</li>
+<li>账号之间<strong>不可共用</strong>，只能挂在对应的资金账号之下使用。</li>
+</ol>
+<p>也就是说，就算你开了很多资金账号，也只有挂着沪市股东账号的前三个能交易沪市股票。想开第六个账号、还想交易沪市怎么办？把原来不用的、带沪市股东账号的账户先销掉，再重新开户。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_01_30.avif" alt="上海股东账号：一人三户、不可共用" loading="lazy">
+  <p class="video-caption">📷 上海股东账号：一人三户、不可共用<br><a href="video_source.mp4#t=90" target="_blank" rel="noopener">回到原视频 (00:01:30)</a></p>
+</div>
+
+<p>开户界面上有「新开」和「下挂」两个选项。点「新开」，系统会提醒你已经开了三个沪市账号、不能新开；「下挂」理论上是个办法，但要同时找原来的券商和现在的券商两边办手续，两边客户经理都未必有空理会，还得打电话来回折腾。课程的结论很干脆：<strong>沪市开户一定选「新开」</strong>，先把多余的账户销掉再开，谁都不麻烦。</p>
+<h3 id="13">1.3 深市股东账号与一码通</h3>
+<p>深市股东账号正好相反：每个人可以有 <strong>20 个</strong>，而且<strong>账号之间可以共用</strong>——几个资金账号可以共用同一个深市股东账号。所以基本不用考虑「能不能买深市」的问题，开户时新开、下挂随便选都行。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_03_00.avif" alt="深市股东账号：20个且可共用" loading="lazy">
+  <p class="video-caption">📷 深市股东账号：20个且可共用<br><a href="video_source.mp4#t=180" target="_blank" rel="noopener">回到原视频 (00:03:00)</a></p>
+</div>
+
+<p>简单概括：沪市只能开三个、要选新开；深市无所谓、随便选；一码通不用看；资金账号是登录软件用的。</p>
+<h2 id="2">2 集合竞价的高开与低开</h2>
+<h3 id="21">2.1 高开与低开的定义</h3>
+<ul>
+<li><strong>高开</strong>：股票今天的开盘价高于昨天的收盘价；</li>
+<li><strong>低开</strong>：股票今天的开盘价低于昨天的收盘价。</li>
+</ul>
+<p>例如昨天收在 8 块钱：今天开盘价定在 7.9，就是低开；定在 8.1，就是高开。比较对象永远是昨天的收盘价。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_04_30.avif" alt="高开与低开的定义" loading="lazy">
+  <p class="video-caption">📷 高开与低开的定义<br><a href="video_source.mp4#t=270" target="_blank" rel="noopener">回到原视频 (00:04:30)</a></p>
+</div>
+
+<h3 id="22">2.2 预期内的高开与低开</h3>
+<p>集合竞价从 9:15 开始，到 9:25 定出开盘价，中间 15 分钟盘面每时每刻都在变。课程把高开、低开分成两类：<strong>预期内的</strong>和<strong>临场的</strong>，区别只有一句话——</p>
+<ul>
+<li><strong>预期内</strong>：昨天晚上、或者前几天，大部分人都已经知道的消息；</li>
+<li><strong>临场</strong>：昨天晚上大部分人都不知道的变化。</li>
+</ul>
+<p>预期内的高开：股票出了大利好（有的前几天就公布、复牌后上涨，有的前一晚刚出），9:15 一开盘就有大量买盘把股价顶成高开，并且稳稳维持 10 分钟到 9:25，最后开盘价比昨天收盘价高。预期内的低开则相反：股票出了大利空，最典型的就是业绩不及预期、股东减持，9:15 一开盘大量卖盘把股价压成低开，10 分钟里多头始终没能组织进攻、空头一直压制，最后开盘价低于昨收。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_06_00.avif" alt="预期内的高开与低开" loading="lazy">
+  <p class="video-caption">📷 预期内的高开与低开<br><a href="video_source.mp4#t=360" target="_blank" rel="noopener">回到原视频 (00:06:00)</a></p>
+</div>
+
+<p>因为预期内的盘面大家都提前知道，课程重点讲的是信息价值更大的<strong>临场</strong>。</p>
+<h2 id="3">3 临场高开：弱转强</h2>
+<h3 id="31">3.1 发生机制</h3>
+<p>临场高开，也叫<strong>弱转强</strong>：9:15 集合竞价开始时本来是低开，但这 10 分钟里的某一时刻，突然出现了一些好的变化，让看多的人预期转好——本来一看低开不想买，现在买入热情突然变大，巨大的买盘不惜一切代价冲掉一档又一档的卖单，最后 9:25 定出来的开盘价是高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_07_30.avif" alt="临场高开（弱转强）的发生机制" loading="lazy">
+  <p class="video-caption">📷 临场高开（弱转强）的发生机制<br><a href="video_source.mp4#t=450" target="_blank" rel="noopener">回到原视频 (00:07:30)</a></p>
+</div>
+
+<h3 id="32">3.2 盘口特征：开盘价下方的买单非常扎实</h3>
+<p>正因为价格是一档一档扫上去的（而不是一开始就高开然后守住），临场高开非常扎实。9:25 出结果时，往往是<strong>开盘价以下的每个档位买盘都很充实</strong>——挂低了的人都没买到。</p>
+<p>课程举了两个盘口例子。第一个：开盘价定在 22.60 元，买一档还压着 2942 手买单，折合六百多万元；下面的档位也都是买盘，上面的卖单反而稀疏。当天买盘从 22.56 一路扫到 22.60，最后在这一档成交了大约一千万元，还有六百多万元的买单没成交、留在盘口上。更有意思的是空方的反应：多方预期转好的同时，空方也不砸盘了——他们也发现情况变了，不卖了，甚至转多，只有原来来不及撤单的空单被吃掉。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_09_45.avif" alt="临场高开后的盘口：22.60下方买单厚实" loading="lazy">
+  <p class="video-caption">📷 临场高开后的盘口：22.60下方买单厚实<br><a href="video_source.mp4#t=585" target="_blank" rel="noopener">回到原视频 (00:09:45)</a></p>
+</div>
+
+<p>第二个例子是 13.91 元：买盘更充实，每一档都非常饱满——买一档将近期货 300 万元，再往下两档分别约 100 万元、100 多万元，上面的卖单同样稀疏。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_10_30.avif" alt="临场高开后的盘口：13.91每一档买单饱满" loading="lazy">
+  <p class="video-caption">📷 临场高开后的盘口：13.91每一档买单饱满<br><a href="video_source.mp4#t=630" target="_blank" rel="noopener">回到原视频 (00:10:30)</a></p>
+</div>
+
+<h2 id="4">4 临场低开：强转弱</h2>
+<h3 id="41">4.1 发生机制</h3>
+<p>临场低开（强转弱）正好反过来：9:15 本来是高开，但临场出现了一些坏的变化——可能是受别的股票影响，也可能突然发了利空——看多的人预期转坏，买入热情突然变小，而卖盘在某一时刻突然增多，为了出货不惜一切代价砸掉一档又一档的买单，最后开盘价定成了低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_11_15.avif" alt="临场低开（强转弱）的发生机制" loading="lazy">
+  <p class="video-caption">📷 临场低开（强转弱）的发生机制<br><a href="video_source.mp4#t=675" target="_blank" rel="noopener">回到原视频 (00:11:15)</a></p>
+</div>
+
+<h3 id="42">4.2 盘口特征：开盘价上方全是没卖出去的卖单</h3>
+<p>9:25 出结果时，往往是<strong>开盘价以上的每个档位卖盘都很充实</strong>。竞价结束后开盘价已定，盘口上留的都是没成交的单子——都想卖，没跑掉。课程举例：有人以为挂在 8.73 总能卖出去，结果没卖掉；8.72、8.71 也一样；另一个档位上还有 100 多万元的卖单压着没成交。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_12_00.avif" alt="临场低开后的盘口：卖单堆积在开盘价上方" loading="lazy">
+  <p class="video-caption">📷 临场低开后的盘口：卖单堆积在开盘价上方<br><a href="video_source.mp4#t=720" target="_blank" rel="noopener">回到原视频 (00:12:00)</a></p>
+</div>
+
+<p>两组结论对仗工整：<strong>临场高开，开盘价以下的单子充实（是一档一档往上扫的）；临场低开，开盘价以上的单子充实（都是没卖出去的）。</strong></p>
+<h3 id="43-915">4.3 「临场」指相对 9:15 的变化</h3>
+<p>课件特别强调时间参照：所谓临场，指的是集合竞价 10 分钟内<strong>相对 9:15 的变化</strong>，比如 9:21 相对 9:15 出现了好的变化，大家发现后开始抢着买，最后一鼓作气把开盘价顶成高开；反过来就是坏的变化、临场低开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_13_30.avif" alt="临场的关键：9点21分相对9点15分的变化" loading="lazy">
+  <p class="video-caption">📷 临场的关键：9点21分相对9点15分的变化<br><a href="video_source.mp4#t=810" target="_blank" rel="noopener">回到原视频 (00:13:30)</a></p>
+</div>
+
+<h2 id="5">5 涨停与跌停的定义</h2>
+<h3 id="51">5.1 涨停与「涨停板」</h3>
+<p><strong>涨停</strong>：为了减少股市交易的投机行为，每个交易日的涨跌幅度最大是 10%，达到 10% 的涨幅就叫涨停，当天不能再涨了。</p>
+<p><strong>涨停板</strong>是另一回事：不少股票摸到 10% 又跌回来，那不算；涨停板指的是<strong>涨到 10% 之后横住了</strong>——没有人卖了，买盘足够大，能一直维持住这个价位。课程举例：某只股票最后封死涨停，在 10% 的涨停价上压着四万多手买单（课件显示当前封单额约 3000 万元），有这笔钱在这维持，股价就在涨停价上走横线，这是一种非常强的形态。为什么横得住？因为买方力量远大于卖方、已经没人卖了；如果有人抛出等量的卖单，就可能横不住、价格往下走。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_00.avif" alt="涨停的定义：达到10%后横住" loading="lazy">
+  <p class="video-caption">📷 涨停的定义：达到10%后横住<br><a href="video_source.mp4#t=900" target="_blank" rel="noopener">回到原视频 (00:15:00)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_15_45.avif" alt="涨停板：巨量买单封住10%的价位" loading="lazy">
+  <p class="video-caption">📷 涨停板：巨量买单封住10%的价位<br><a href="video_source.mp4#t=945" target="_blank" rel="noopener">回到原视频 (00:15:45)</a></p>
+</div>
+
+<p>由此还有一个形态推论：<strong>封住涨停的股票，日 K 线一定是光头阳线</strong>——它已经达到当天最大涨幅，不可能再出现上影线。</p>
+<h3 id="52">5.2 跌停与光脚阴线</h3>
+<p>跌停就是跌 10%，价格横在 -10% 的价位上。课程举例：某股跌停价 5.74 元，卖一档压着 9042 手卖单、当前封单额 519 万元——有五百多万元的筹码挂在这卖，但没有买方愿意接，价格就死在这横住。对应的推论：<strong>跌停板一定是光脚阴线</strong>，因为它已经达到当天最低价，不可能出现比跌停价更低的价位。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_16_30.avif" alt="跌停板：5.74上的巨额卖单" loading="lazy">
+  <p class="video-caption">📷 跌停板：5.74上的巨额卖单<br><a href="video_source.mp4#t=990" target="_blank" rel="noopener">回到原视频 (00:16:30)</a></p>
+</div>
+
+<h2 id="6">6 涨停板的封单与强度</h2>
+<p>课程的出发点很直接：想在股市赚大钱，就要围绕涨得最猛的股票，研究最强的形态，所以先研究涨停。第一个研究角度是<strong>封单</strong>：</p>
+<ul>
+<li><strong>封单越大</strong> → 想买的人越多 → 涨停强度越强 → 前一天没买到的人第二天更愿意抢 → <strong>第二天高开的幅度容易更大</strong>；</li>
+<li><strong>封单越小</strong> → 涨停强度越弱 → 愿意抢的人没那么多 → 第二天高开幅度小，<strong>甚至可能低开</strong>。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_17_15.avif" alt="涨停封单与强度的关系" loading="lazy">
+  <p class="video-caption">📷 涨停封单与强度的关系<br><a href="video_source.mp4#t=1035" target="_blank" rel="noopener">回到原视频 (00:17:15)</a></p>
+</div>
+
+<p>课程用极端例子帮助理解：假设一只股票市值只有 50 亿，封单却大到一个夸张的天文数字，那这个涨停的强度「都能买下地球了」，肯定强；反过来，封单只有 1000 块钱，强度自然就弱。所以涨停的封单越大，涨停强度越强，第二天更容易高开。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_18_00.avif" alt="极端例子：夸张的封单意味着夸张的强度" loading="lazy">
+  <p class="video-caption">📷 极端例子：夸张的封单意味着夸张的强度<br><a href="video_source.mp4#t=1080" target="_blank" rel="noopener">回到原视频 (00:18:00)</a></p>
+</div>
+
+<h2 id="7">7 涨停的成交量与强度</h2>
+<h3 id="71">7.1 成交量代表分歧</h3>
+<p>第二个研究角度是<strong>成交量</strong>。先明确前提：以下全部是<strong>纯技术角度</strong>的分析——假设没有利好、没有外界因素影响、也不考虑其他股票对它的带动。当日涨停的成交量和涨停强度有没有关系？课程的答案是关系巨大，因为<strong>成交量代表买卖双方的分歧</strong>：分歧越小，代表买方越强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_19_30.avif" alt="成交量代表买卖双方的分歧" loading="lazy">
+  <p class="video-caption">📷 成交量代表买卖双方的分歧<br><a href="video_source.mp4#t=1170" target="_blank" rel="noopener">回到原视频 (00:19:30)</a></p>
+</div>
+
+<h3 id="72">7.2 极限分析法：无量一字涨停最强</h3>
+<p>用极限法想：如果涨停了，而且是<strong>没有成交量的一字涨停</strong>——开盘价就是 10%、收盘价也是 10%——连成交量都没有，意味着没有人愿意卖，封单想买买不到。一只股票连空头都没有了（连愿意卖的人都没了），还有比这更强的情况吗？</p>
+<p>很多人习惯说「放量涨停才壮观、才强」。课程的区分是：<strong>壮观不等于强</strong>。成交量大，说明卖的人非常多、抛压非常大——虽然涨停了，但分歧巨大，说明空头并不认可；真正的强，是连空头都转成多头、没人愿意卖了。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_20_15.avif" alt="极限法：无量一字涨停是最强形态" loading="lazy">
+  <p class="video-caption">📷 极限法：无量一字涨停是最强形态<br><a href="video_source.mp4#t=1215" target="_blank" rel="noopener">回到原视频 (00:20:15)</a></p>
+</div>
+
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_21_00.avif" alt="放量涨停壮观，但不等于纯技术角度的强" loading="lazy">
+  <p class="video-caption">📷 放量涨停壮观，但不等于纯技术角度的强<br><a href="video_source.mp4#t=1260" target="_blank" rel="noopener">回到原视频 (00:21:00)</a></p>
+</div>
+
+<h3 id="73">7.3 一个思辨：三季报利好与借壳收购哪个强</h3>
+<p>课程再用一个对比说明，为什么不能把利好混进纯技术分析。例子一：某公司三季报增长 100%，下一天分歧很大、成交量大，最后也涨停了。例子二：某公司被别的公司以 5 倍、10 倍的价格收购，或者被借壳，下一天是无量一字涨停。哪个强？有炒股经验的人都知道借壳意味着什么——只要涉及重组，基本都是连续十个一字涨停、基本没有成交量。答案显然是无量一字涨停更强。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_22_30.avif" alt="三季报放量涨停与收购借壳无量一字的对比" loading="lazy">
+  <p class="video-caption">📷 三季报放量涨停与收购借壳无量一字的对比<br><a href="video_source.mp4#t=1350" target="_blank" rel="noopener">回到原视频 (00:22:30)</a></p>
+</div>
+
+<p>所以结论是：<strong>涨停的量越小，代表抛压越小——卖方都不愿意卖了，越强；成交量越大，代表卖方愿意卖的越多，越弱</strong>（纯技术角度，不要把利好和外界因素混进来）。落到第二天：当日涨停的成交量越小，第二天反而高开越大——成交量代表卖方抛压，卖方没有抛压、大家都看好，下一天自然也没什么人卖。</p>
+<h2 id="8">8 成交量实例复盘</h2>
+<h3 id="81-5">8.1 美利云：放量涨停，次日低开 5%</h3>
+<p>课程先用美利云举例：3 月 1 号这天放量涨停，成交量比左边的 K 线大出非常大一截。第二天低开，而且低开 5%。原因就是前面讲的：卖方抛压很大，虽然多方最后赢了，但一部分多头已经怀疑人生，下一天很多看多的都变成了空头。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_23_15.avif" alt="美利云：放量涨停后的次日低开" loading="lazy">
+  <p class="video-caption">📷 美利云：放量涨停后的次日低开<br><a href="video_source.mp4#t=1395" target="_blank" rel="noopener">回到原视频 (00:23:15)</a></p>
+</div>
+
+<h3 id="82-78">8.2 缩量涨停：次日高开 7%~8%</h3>
+<p>接着看另一个涨停日：这一天的成交量很小，甚至比左边小 K 线的量还小——涨停一笔封上去，没有人卖，多方空方都不愿意卖了。这代表涨停非常强。第二天的结果：高开 7%、8%，并且还能立马再度涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_00.avif" alt="缩量涨停后次日大幅高开" loading="lazy">
+  <p class="video-caption">📷 缩量涨停后次日大幅高开<br><a href="video_source.mp4#t=1440" target="_blank" rel="noopener">回到原视频 (00:24:00)</a></p>
+</div>
+
+<h3 id="83">8.3 南天信息：放量与缩量的次日溢价对比</h3>
+<p>南天信息的图上可以对比两个涨停：第二个涨停比第一个<strong>放量</strong>——下一天只高开了一个点；另一个涨停相对第一个<strong>缩量</strong>（这就是缩量涨停）——下一天高开了 8%。再往后量能继续缩、比前面的小 K 线还小，同样是缩量、同样代表强，于是下一天继续涨。放量与缩量的次日溢价，对比一目了然。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_24_45.avif" alt="南天信息：两个涨停的次日溢价对比" loading="lazy">
+  <p class="video-caption">📷 南天信息：两个涨停的次日溢价对比<br><a href="video_source.mp4#t=1485" target="_blank" rel="noopener">回到原视频 (00:24:45)</a></p>
+</div>
+
+<h3 id="84">8.4 东方中科：抛压极小的底部涨停</h3>
+<p>再看东方中科：底部涨停，成交量跟左边一根阴线的量差不多。涨停板本应是很强的进攻，结果量能并不大、卖方抛压并不大，说明这个涨停质量不错。第二天高开接近三个点，立马秒涨停；而且这一天的量能比左边还要小——一般股价越高抛压越大，它反而更小，代表抛压很小、强度很强。</p>
+<p>再往后一天，开盘价直接开在 10%——开盘就是涨停。当然后面没守住，但那是开盘以后的因素。课程借此明确了边界：<strong>涨停强度只影响下一天的开盘价，不决定全天的走势。</strong></p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_26_15.avif" alt="东方中科：缩量涨停与次日开盘即涨停" loading="lazy">
+  <p class="video-caption">📷 东方中科：缩量涨停与次日开盘即涨停<br><a href="video_source.mp4#t=1575" target="_blank" rel="noopener">回到原视频 (00:26:15)</a></p>
+</div>
+
+<h3 id="85">8.5 辉煌科技：缩量加速与风险提示</h3>
+<p>最后一个例子辉煌科技：第一个涨停量不大，第二个涨停放量，第三个涨停又缩量——缩量涨停代表强度更强，也就是<strong>涨停加速</strong>。第二天开出一字板，开一字涨停同样代表很强，往往下一天表现不错；但再下一天再开 10% 就顶不住了，价格掉头下来。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_27_00.avif" alt="辉煌科技：第三个涨停缩量，次日一字板" loading="lazy">
+  <p class="video-caption">📷 辉煌科技：第三个涨停缩量，次日一字板<br><a href="video_source.mp4#t=1620" target="_blank" rel="noopener">回到原视频 (00:27:00)</a></p>
+</div>
+
+<p>课程的小结是：缩量涨停，量缩得越小，越代表强（技术面上如此）。当然这是「一般情况」：只要没有利空、没有意外、没有外部的负面因素，规律通常就是这个样子；其他要考虑的因素留到以后的课再讲。</p>
+<h2 id="9">9 无量一字涨停：最强形态</h2>
+<h3 id="91-360">9.1 重组是最强的：360 借壳案例</h3>
+<p>课程认为最强的是重组，举了 360 的例子：无量涨停，基本没有量，一开始就是一字涨停。无量涨停、尤其是<strong>无量一字涨停，是最强的形态</strong>。美利云后来也走出了无量一字涨停：下一天的量更小，五个涨停板股价接近翻倍。所以不要再迷信「放量涨停」——课程反复强调，最牛的永远是无量一字涨停。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_28_30.avif" alt="360借壳初期的无量一字涨停" loading="lazy">
+  <p class="video-caption">📷 360借壳初期的无量一字涨停<br><a href="video_source.mp4#t=1710" target="_blank" rel="noopener">回到原视频 (00:28:30)</a></p>
+</div>
+
+<h3 id="92">9.2 新股的一字涨停：药明康德</h3>
+<p>无量一字涨停经常出现在新股身上，因为新股刚上市时主板给的发行价通常比较低。药明康德 2018 年上市，作为独角兽，走出了连续 15 个一字涨停，是曾经的一只医药牛股。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_29_15.avif" alt="药明康德：18年上市连续15个一字涨停" loading="lazy">
+  <p class="video-caption">📷 药明康德：18年上市连续15个一字涨停<br><a href="video_source.mp4#t=1755" target="_blank" rel="noopener">回到原视频 (00:29:15)</a></p>
+</div>
+
+<h3 id="93">9.3 宁德时代与江南嘉捷：巨量封单</h3>
+<p>经典的案例还得看宁德时代：2018 年 6 月独角兽上市，七个涨停。它的市值很大，上市当天成交 86 个亿已经非常了不起；后来业绩兑现，一路飙升了小十倍，仍然是 A 股很有分量的公司。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_00.avif" alt="宁德时代：上市当天成交86亿" loading="lazy">
+  <p class="video-caption">📷 宁德时代：上市当天成交86亿<br><a href="video_source.mp4#t=1800" target="_blank" rel="noopener">回到原视频 (00:30:00)</a></p>
+</div>
+
+<p>无量一字涨停的封单往往是<strong>巨量</strong>：只有封单非常大，大到空头看了都觉得没必要卖、直接不卖，价格才会一动不动封死。最经典的案例是江南嘉捷 2017 年复牌（360 借壳）：封单 1200 万手，折合约百亿元；收盘三小时后仍有 455 万手封单——无量一字涨停加巨量封单，这就是最强形态的样子。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_30_45.avif" alt="江南嘉捷复牌：封单1200万手" loading="lazy">
+  <p class="video-caption">📷 江南嘉捷复牌：封单1200万手<br><a href="video_source.mp4#t=1845" target="_blank" rel="noopener">回到原视频 (00:30:45)</a></p>
+</div>
+
+<h2 id="10">10 课程小结与后续内容</h2>
+<p>结尾把整节课串了一遍：</p>
+<ul>
+<li><strong>账号</strong>：沪市股东账号一人只能开三个、不可共用，开户选新开；深市 20 个、可共用，新开下挂随便选；一码通不用看；资金账号是登录软件用的。</li>
+<li><strong>高开低开</strong>：分预期内和临场，重点关注临场——临场就是相对 9:15 分（刚开盘）的变化。</li>
+<li><strong>涨停强度</strong>：与封单相关，封单越大越强；与成交量相关，量越小越强。最强形态是无量一字涨停，而它往往伴随巨量封单。</li>
+</ul>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_31_30.avif" alt="课程回顾：账号体系" loading="lazy">
+  <p class="video-caption">📷 课程回顾：账号体系<br><a href="video_source.mp4#t=1890" target="_blank" rel="noopener">回到原视频 (00:31:30)</a></p>
+</div>
+
+<p>课程最后提到，这一节原本还想讲波浪理论、上证指数，以及行情软件的用法——例如市盈率、量比、内盘外盘、买量卖量这些指标——但为了先推进主线进度，这些内容留到以后再讲。</p>
+<div class="video-card screenshot-card">
+  <img src="images/shot_00_33_00.avif" alt="行情软件中留待以后讲解的指标" loading="lazy">
+  <p class="video-caption">📷 行情软件中留待以后讲解的指标<br><a href="video_source.mp4#t=1980" target="_blank" rel="noopener">回到原视频 (00:33:00)</a></p>
+</div>
+
+<p>课程的结尾还解释了本系列的授课形式：录播课的课件提前做好，不讲废话、不闲聊，效率远高于直播课——直播要不停回答问题、看评论，三个小时讲完的内容，录播四十分钟就能解决。本课到此结束，下一期继续。</p>
+<hr />
+<p><em>本电子书由 videobook 流水线生成。课程讲义与幻灯片版权归讲师所有，依 <a href="http://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 发布。</em></p>
+    </article>
+
+    <!-- Mermaid 图表引擎初始化 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            mermaid.initialize({ startOnLoad: false, theme: prefersDark ? 'dark' : 'default' });
+            
+            // 兼容普通代码块以及丢失 language-mermaid 类名的情况 (CodeHilite 干扰)
+            const codeNodes = document.querySelectorAll('pre code, .highlight code');
+            codeNodes.forEach(function(node) {
+                const text = node.textContent.trim();
+                // 匹配常见的 mermaid 图表前缀
+                if (text.startsWith('graph ') || text.startsWith('sequenceDiagram') || text.startsWith('gantt') || text.startsWith('pie') || text.startsWith('classDiagram') || text.startsWith('stateDiagram') || text.startsWith('mindmap')) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.className = 'mermaid';
+                    tempDiv.textContent = text;
+                    
+                    // 获取需要替换的最外层父节点 (比如 div.highlight 或者 pre)
+                    const wrapper = node.closest('.highlight') || node.parentNode;
+                    wrapper.replaceWith(tempDiv); 
+                }
+            });
+            
+            // 所有节点转换完成，统一进行图表动态绘制
+            mermaid.run();
+        });
+    </script>
+    <!-- Lightbox：截图点击放大 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lightbox = document.createElement('div');
+            lightbox.className = 'lightbox';
+            lightbox.innerHTML = '<img alt=""><div class="lightbox-caption"></div>';
+            document.body.appendChild(lightbox);
+            const lbImg = lightbox.querySelector('img');
+            const lbCap = lightbox.querySelector('.lightbox-caption');
+            function openLightbox(src, alt) {
+                lbImg.src = src; lbImg.alt = alt || '';
+                lbCap.textContent = alt || '';
+                lightbox.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.screenshot-card img').forEach(function(img) {
+                img.addEventListener('click', function() { openLightbox(img.src, img.alt); });
+            });
+            lightbox.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+        });
+    </script>
+</body>
+</html>
